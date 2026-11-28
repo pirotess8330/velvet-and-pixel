@@ -225,3 +225,5 @@ source-verified prototype features (detail presets, comparison, mirroring,
 Saved Designs, PNG and A4/Letter PDF preparation). Device/artwork and physical
 print acceptance remain open. No store URL, price, release date or simulated
 screenshots are shown. The icon uses the same rounded frames as the other apps.
+
+November 28: renamed the public app display name to Where’s My Stuff Inventory (owner direction), including catalog, product heading, SEO/OG/schema/video labels, privacy directory and policy naming. Product/privacy slugs, Android package and Play link remain unchanged. Existing screenshot/video artwork is retained.

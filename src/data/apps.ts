@@ -95,7 +95,7 @@ export const apps: App[] = [
   },
   {
     slug: "wheres-my-stuff",
-    name: "Where’s My Stuff?",
+    name: "Where’s My Stuff Inventory",
     status: "Available on Google Play",
     storeUrl:
       "https://play.google.com/store/apps/details?id=com.velvetandpixel.wheresmystuff",

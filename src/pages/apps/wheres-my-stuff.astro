@@ -36,7 +36,7 @@ const appUrl = new URL(url("apps/wheres-my-stuff/"), Astro.site).href;
 const software = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Where’s My Stuff?",
+  name: "Where’s My Stuff Inventory",
   url: appUrl,
   downloadUrl: storeUrl,
   operatingSystem: "Android",
@@ -49,10 +49,10 @@ const software = {
 ---
 
 <Layout
-  title="Where’s My Stuff? — Android Inventory Organizer"
+  title="Where’s My Stuff Inventory — Android Inventory Organizer"
   description="Remember what you own and where you put it. Organize items with photos, tags and nested places, then search your inventory on Android. Available on Google Play."
   socialImage={icon.src}
-  socialImageAlt="Where’s My Stuff? neon cube app icon"
+  socialImageAlt="Where’s My Stuff Inventory neon cube app icon"
   structuredData={software}
 >
   <section class="wrap page-head product-head">
@@ -63,7 +63,7 @@ const software = {
       <h1>
         Where’s
         <br />
-        <em>My Stuff?</em>
+        <em>My Stuff Inventory</em>
       </h1>
     </div>
     <p class="intro">Less hunting. More finding.</p>
@@ -108,7 +108,7 @@ const software = {
     <h2 id="demo-title">A place for your stuff.</h2>
     <AppVideo
       href="https://www.youtube.com/shorts/HsG3a7QIZM4"
-      appName="Where’s My Stuff?"
+      appName="Where’s My Stuff Inventory"
     />
   </section>
   <section class="wrap section" aria-labelledby="features-title">
@@ -135,7 +135,7 @@ const software = {
     <h2>Questions about the app?</h2>
     <a
       class="text-link"
-      href="mailto:velvetandpixel@gmail.com?subject=Where%27s%20My%20Stuff%20enquiry"
+      href="mailto:velvetandpixel@gmail.com?subject=Where%27s%20My%20Stuff%20Inventory%20enquiry"
     >
       Email Velvet &amp; Pixel →
     </a>

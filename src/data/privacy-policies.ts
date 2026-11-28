@@ -7,5 +7,5 @@ export const privacyPolicies = [
   { name: "Social Media Manager", path: "privacy/social-media-manager/" },
   { name: "SpinReel", path: "spinreel/privacy/" },
   { name: "Tattoo Flash Sheet Maker", path: "privacy/tattoo-flash-organizer/" },
-  { name: "Where’s My Stuff?", path: "privacy/wheres-my-stuff/" },
+  { name: "Where’s My Stuff Inventory", path: "privacy/wheres-my-stuff/" },
 ].sort((a, b) => a.name.localeCompare(b.name, "en"));
