@@ -229,3 +229,14 @@ screenshots are shown. The icon uses the same rounded frames as the other apps.
 November 28: renamed the public app display name to Where’s My Stuff Inventory (owner direction), including catalog, product heading, SEO/OG/schema/video labels, privacy directory and policy naming. Product/privacy slugs, Android package and Play link remain unchanged. Existing screenshot/video artwork is retained.
 
 November 29: updated the Social HQ (Social Media HQ; formerly Social Media Manager) public privacy policy in place at `/privacy/social-media-manager/`. It covers the hosted private pilot, media/video/workspace processing, optional AI and Meta publishing, Web Push, necessary browser state, provider processing and retention/deletion limits. Existing policy URL stays stable; no Social HQ runtime or provider configuration was modified.
+
+## Social HQ terms and TikTok connection disclosures — November 28, 2026
+
+Owner requested public Terms of Service for Social Media HQ during TikTok setup. Added `/terms/social-media-manager/` and `/terms/`, linked from the shared footer and existing stable privacy route. The terms use the existing operator/contact, describe the current private pilot, rights and approvals, optional AI, third-party processing, publication/retry limits, ending access and mandatory statutory protections. They introduce no billing authorization, invented legal entity, jurisdiction, arbitration or financial liability cap. No attorney review is claimed. The existing Social HQ privacy page additionally discloses the implemented configuration-gated TikTok connection, encrypted credentials, scopes/capability reads and revocation; TikTok publishing remains unavailable. Website content only; no app settings, approved work or provider permissions were changed.
+
+Public URLs after successful main deployment:
+- Website: https://pirotess8330.github.io/velvet-and-pixel/
+- Terms: https://pirotess8330.github.io/velvet-and-pixel/terms/social-media-manager/
+- Privacy: https://pirotess8330.github.io/velvet-and-pixel/privacy/social-media-manager/
+
+TikTok URL ownership verification, app registration, legal review and platform acceptance are separate from publishing these pages. Deployment/check evidence is maintained in the existing canonical project records linked above.

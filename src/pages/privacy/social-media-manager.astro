@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { url } from "../../data/apps";
 ---
 
 <Layout
@@ -26,6 +27,7 @@ import Layout from "../../layouts/Layout.astro";
       media organization, content preparation, supported social connections and
       enabled publishing workflows.
     </p>
+    <p>Use of the service is also covered by our <a href={url("terms/social-media-manager/")}>Terms of Service</a>.</p>
     <h2>Overview</h2>
     <p>
       Social HQ is a Velvet &amp; Pixel tool for organizing business media,
@@ -161,6 +163,9 @@ import Layout from "../../layouts/Layout.astro";
       or previous notification records. Availability and delivery depend on your
       browser, operating system and settings.
     </p>
+    <h2>TikTok account connection</h2>
+    <p>When configured and authorized, TikTok connection testing processes authorization codes, an account identifier and display name, granted scopes, access and refresh tokens, expiry information and connection-check results. If the account grants publishing permission, a manual check can also retrieve available audience choices, interaction restrictions and video-duration limits. Tokens are encrypted in private server storage; ordinary workspace and status responses do not expose them.</p>
+    <p>Connection uses a short-lived, browser-bound authorization state and a secure HttpOnly cookie. Checking a connection may renew credentials and retrieve permitted account information. Disconnecting TikTok revokes the saved token through TikTok before removing the connection when that request succeeds. TikTok connection does not publish a video; TikTok publishing and scheduling are not currently available. TikTok handles authorization and account information under its <a href="https://www.tiktok.com/legal/page/us/privacy-policy/en">Privacy Policy</a>.</p>
     <h2>Cookies and browser storage</h2>
     <p>
       The app uses necessary browser mechanisms for authentication, connection
