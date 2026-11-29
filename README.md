@@ -240,3 +240,5 @@ Public URLs after successful main deployment:
 - Privacy: https://pirotess8330.github.io/velvet-and-pixel/privacy/social-media-manager/
 
 TikTok URL ownership verification, app registration, legal review and platform acceptance are separate from publishing these pages. Deployment/check evidence is maintained in the existing canonical project records linked above.
+
+TikTok icon delivery: `/social-hq-tiktok-icon-1024.png` is the actual downloadable PNG, verified1024×1024, RGB,410084bytes. Chat previews may be resized; use the public file URL when uploading. Existing brand master retained unchanged.
