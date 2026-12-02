@@ -1,5 +1,12 @@
 # Studio website release roadmap
 
+## Official trailer update published — December 2, 2026
+
+Studio source31372f99b44d8b7093aa931df72d521fe14b3a28 deployed successfully in run46839609255. Artifact15583736091,75318835bytes,SHA25664ea7885cc5479d6885a61a755dbf40ba01317d92dfad35cb992875d3ffa3d30. Current watch URL is https://www.youtube.com/watch?v=mCbLhHf5xJU . Live product/VideoGame trailer metadata and official-trailer wording verified; old ID removed. Four public desktop/mobile checks across studio/game trailer sections pass with no overflow or axe violations. Other apps retain demo labels; no runtime player/tracking added. Game still in Google Play review.
+
+YouTube confirms anonymous playability/embedding permission and70-second duration; actual stream progress is UNVERIFIED in the execution environment because its proxy blocks googlevideo/ytimg CDN tunnels. No upload date or rich-result eligibility is invented. Previous trailer records are historical.
+
+
 ## New official game trailer — December 2, 2026
 
 Updated the Cursed Gem Windows product to owner-supplied official whole-game trailer mCbLhHf5xJU. Central trailer metadata holds the current watch and privacy-enhanced embed URLs, YouTube-confirmed title and70-second duration. VideoGame.trailer structured data and accessible/visible trailer wording match. Other apps retain demo wording. No iframe,tracking or autoplay was added; existing approved banner poster remains. App release status remains In Google Play review.
