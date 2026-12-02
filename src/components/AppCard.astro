@@ -1,4 +1,5 @@
 ---
+import ProductWebsiteLink from "./ProductWebsiteLink.astro";
 import AppIcon from "./AppIcon.astro";
 import { Image } from "astro:assets";
 import type { App } from "../data/apps";
@@ -45,6 +46,7 @@ const { app } = Astro.props;
       <h3>{app.name}</h3>
     </div>
     <p>{app.description}</p>
+    <ProductWebsiteLink id={app.slug} />
     {app.storeUrl && (
       <a class="button app-store-link" href={app.storeUrl}>
         Get it on Google Play <span aria-hidden="true">→</span>

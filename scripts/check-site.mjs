@@ -1,6 +1,13 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import assert from "node:assert/strict";
 import path from "node:path";
+import {
+  productWebsites,
+  isPublicWebsite,
+} from "../src/data/product-websites.ts";
+const publicProductURLs = new Set(
+  productWebsites.filter(isPublicWebsite).map((site) => site.url),
+);
 const root = path.resolve("dist");
 const base = "/velvet-and-pixel/";
 const origin = "https://pirotess8330.github.io";
@@ -23,6 +30,13 @@ let checked = 0;
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   assert.match(html, /<html lang="en"/);
+  for (const website of productWebsites.filter(
+    (site) => !isPublicWebsite(site),
+  ))
+    assert.ok(
+      !html.includes(`href="${website.url}"`),
+      `${file}: unverified standalone website link`,
+    );
   assert.match(html, /<title>[^<]+<\/title>/);
   assert.match(html, /<meta name="description" content="[^"]+"/);
   assert.equal(
@@ -43,6 +57,7 @@ for (const file of htmlFiles) {
       if (/^(mailto:|data:|tel:)/.test(link)) continue;
       const target = new URL(link, `${origin}${base}${route}`);
       if (target.origin !== origin) continue;
+      if (publicProductURLs.has(target.href)) continue;
       assert.ok(
         target.pathname.startsWith(base),
         `${file}: escaped base path: ${link}`,
@@ -191,6 +206,25 @@ for (const file of htmlFiles) {
 }
 console.log(
   "Passed: policy directory covers every policy and all footers use one directory link.",
+);
+
+const gameWebsitePage = await readFile(
+  path.join(root, "apps/cursed-gem-windows/index.html"),
+  "utf8",
+);
+assert.ok(gameWebsitePage.includes("In Google Play review"));
+assert.ok(
+  !gameWebsitePage.includes(
+    "play.google.com/store/apps/details?id=com.velvetandpixel.cursedgemwindows",
+  ),
+);
+assert.ok(
+  (await readFile(path.join(root, "index.html"), "utf8")).includes(
+    'id="cursed-gem-website-case-study"',
+  ),
+);
+console.log(
+  "Standalone website links are publication-gated; game review status and portfolio remain distinct.",
 );
 
 const windowsPolicy = await readFile(path.join(root, "privacy/cursed-gem-windows/index.html"), "utf8");
