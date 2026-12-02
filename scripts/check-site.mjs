@@ -231,3 +231,8 @@ const windowsPolicy = await readFile(path.join(root, "privacy/cursed-gem-windows
 for (const text of ["Firebase Authentication", "Cloud Firestore", "complimentary-access", "December 2, 2026"])
   assert.ok(windowsPolicy.includes(text), `Missing current game policy disclosure: ${text}`);
 assert.ok(!windowsPolicy.includes("The app has no Velvet &amp; Pixel account"));
+
+assert.ok(gameWebsitePage.includes("https://www.youtube.com/watch?v=mCbLhHf5xJU"));
+assert.ok(gameWebsitePage.includes("https://www.youtube-nocookie.com/embed/mCbLhHf5xJU"));
+assert.ok(gameWebsitePage.includes("Watch the official trailer on YouTube"));
+assert.ok(!gameWebsitePage.includes("93B7MufBgNo"));

@@ -7,6 +7,7 @@ import icon from "../../assets/cursed-gem-windows/celestial-moon-icon.png";
 import Layout from "../../layouts/Layout.astro";
 import { url } from "../../data/apps";
 import {
+  officialTrailer,
   chapelShowcases,
   gameScreenshots,
   promotionalScreenshots,
@@ -20,6 +21,15 @@ const software = {
   operatingSystem: "Android",
   applicationCategory: "GameApplication",
   genre: "Puzzle",
+  trailer: {
+    "@type": "VideoObject",
+    name: officialTrailer.title,
+    description: "The official whole-game trailer for Cursed Gem Windows.",
+    url: officialTrailer.url,
+    embedUrl: officialTrailer.embedUrl,
+    duration: officialTrailer.duration,
+    thumbnailUrl: new URL(banner.src, Astro.site).href,
+  },
   description:
     "Restore stained-glass windows in a gothic gem puzzle game. Preview nine themed chapels and Grand Restorations with Peaceful and Challenge play.",
   image: new URL(banner.src, Astro.site).href,
@@ -104,7 +114,8 @@ const software = {
     <p class="eyebrow">See the light return</p>
     <h2 id="demo-title">Cursed Gem Windows in motion.</h2>
     <AppVideo
-      href="https://www.youtube.com/watch?v=93B7MufBgNo"
+      href={officialTrailer.url}
+      kind="trailer"
       appName="Cursed Gem Windows"
       poster={banner}
     />

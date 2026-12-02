@@ -5,8 +5,10 @@ interface Props {
   href: string;
   appName: string;
   poster?: ImageMetadata;
+  kind?: "demo" | "trailer";
 }
-const { href, appName, poster } = Astro.props;
+const { href, appName, poster, kind = "demo" } = Astro.props;
+const label = kind === "trailer" ? "official trailer" : "demo";
 ---
 
 <a
@@ -14,7 +16,7 @@ const { href, appName, poster } = Astro.props;
   href={href}
   target="_blank"
   rel="noopener noreferrer"
-  aria-label={`Watch the ${appName} demo on YouTube (opens in a new tab)`}
+  aria-label={`Watch the ${label} on YouTube — ${appName} (opens in a new tab)`}
 >
   {poster && (
     <Image
@@ -34,7 +36,7 @@ const { href, appName, poster } = Astro.props;
     <span class="eyebrow">See it in action</span>
     <strong>{appName}</strong>
     <span class="video-cta">
-      Watch the demo on YouTube{" "}
+      Watch the {label} on YouTube{" "}
       <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
         <path
           d="M4 16 16 4M4 4h12v12"

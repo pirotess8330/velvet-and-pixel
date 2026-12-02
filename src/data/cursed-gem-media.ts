@@ -207,3 +207,12 @@ export const promotionalScreenshots = [
     alt: "Expansion preview of Candlelit Abbey Grand Restoration, included; Moonlit Cathedral is an optional separate purchase.",
   },
 ];
+
+// Owner-selected official whole-game trailer. Website playback is a YouTube watch link.
+export const officialTrailer = {
+  url: "https://www.youtube.com/watch?v=mCbLhHf5xJU",
+  embedUrl: "https://www.youtube-nocookie.com/embed/mCbLhHf5xJU",
+  title:
+    "Cursed Gem Windows: Color Sort | Official Game Trailer – Find Your Light",
+  duration: "PT1M10S",
+};

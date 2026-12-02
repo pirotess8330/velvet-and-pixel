@@ -1,5 +1,12 @@
 # Studio website project handoff
 
+## New official game trailer — December 2, 2026
+
+Updated the Cursed Gem Windows product to owner-supplied official whole-game trailer mCbLhHf5xJU. Central trailer metadata holds the current watch and privacy-enhanced embed URLs, YouTube-confirmed title and70-second duration. VideoGame.trailer structured data and accessible/visible trailer wording match. Other apps retain demo wording. No iframe,tracking or autoplay was added; existing approved banner poster remains. App release status remains In Google Play review.
+
+39-file Astro check,23-page build and933-reference static tests pass, including new trailer URL/schema and absence of the old ID. YouTube's embedded player reports playabilityStatusOK and playableInEmbed=true; this environment blocks googlevideo/ytimg CDN tunnels, so actual stream progress is UNVERIFIED. No upload date or rich-result eligibility is invented. Owner explicitly authorizes deploying this link/metadata update; no new design approval required. Source/actual successful deployment are tracked in GitHub and canonical VP records. Earlier trailer entries are historical.
+
+
 ## Studio update published and live-verified — December 2, 2026
 
 Main studio site: https://pirotess8330.github.io/velvet-and-pixel/ . PR #2 merged at 9fa9917; final accessible-label correction deployed from 19964a1fcb7046982a88c6f43a3af63929b18b2e by successful run 46817213792. Pages artifact 15572873399, 75,322,668 bytes, SHA-256 dbfcbf78e236748ef6a36d07a89f517c6f22d03b6af51c91bb2b10b10e7a6268. Public home/catalog/game product links point to the verified official game website. Real portfolio captures load, Live website status is accurate, and the Android app still says In Google Play review with no download CTA.
