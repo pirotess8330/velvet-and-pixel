@@ -4,6 +4,14 @@ import alignment from "../assets/before-after-studio/alignment.jpg";
 import layouts from "../assets/before-after-studio/layouts.jpg";
 import branding from "../assets/before-after-studio/branding.jpg";
 import website from "../assets/portfolio/website-product.png";
+import gameWebsiteDesktop from "../assets/portfolio/cursed-gem-website-desktop.webp";
+import gameWebsiteMobile from "../assets/portfolio/cursed-gem-website-mobile.webp";
+import gameWebsiteRestoration from "../assets/portfolio/cursed-gem-website-restoration.webp";
+import ProductWebsiteLink from "./ProductWebsiteLink.astro";
+import { getProductWebsite, isPublicWebsite } from "../data/product-websites";
+const gameWebsiteLive = isPublicWebsite(
+  getProductWebsite("cursed-gem-windows"),
+);
 import { url } from "../data/apps";
 ---
 
@@ -18,6 +26,86 @@ import { url } from "../data/apps";
     Original studio projects showing how I approach useful software and
     thoughtful interfaces.
   </p>
+  <article class="case-study" id="cursed-gem-website-case-study">
+    <div class="case-media case-game-website-media">
+      <figure>
+        <Image
+          src={gameWebsiteDesktop}
+          alt="Actual Cursed Gem Windows website production build: candlelit chapel hero, antique-gold navigation and editorial headline on desktop."
+          widths={[400, 700, 1100]}
+          sizes="(max-width: 760px) 90vw, 550px"
+          format="webp"
+          loading="lazy"
+        />
+        <figcaption>Desktop homepage · Production-build capture</figcaption>
+      </figure>
+      <div class="case-website-details">
+        <figure>
+          <Image
+            src={gameWebsiteMobile}
+            alt="Actual portrait homepage layout with Candlelit Abbey artwork and touch-friendly game and trailer links."
+            widths={[200, 390]}
+            sizes="(max-width: 760px) 30vw, 180px"
+            format="webp"
+            loading="lazy"
+          />
+          <figcaption>Mobile layout</figcaption>
+        </figure>
+        <figure>
+          <Image
+            src={gameWebsiteRestoration}
+            alt="Actual interactive restoration comparison showing unrestored and illuminated Candlelit Abbey stained glass with a central reveal handle."
+            widths={[300, 600]}
+            sizes="(max-width: 760px) 55vw, 330px"
+            format="webp"
+            loading="lazy"
+          />
+          <figcaption>Interactive restoration comparison</figcaption>
+        </figure>
+      </div>
+      <p class="fine">
+        {gameWebsiteLive
+          ? "Authentic captures of the production website."
+          : "Authentic website captures from the production build. Public launch pending."}
+      </p>
+    </div>
+    <div class="case-copy">
+      <p class="eyebrow">
+        Own-business commercial website ·{" "}
+        {gameWebsiteLive ? "Live" : "Prepared for launch"}
+      </p>
+      <h3>Cursed Gem Windows — official game website</h3>
+      <p>
+        <strong>The problem.</strong> Give an atmospheric Android puzzle game a
+        dedicated destination for discovery, game information and player
+        support.
+      </p>
+      <p>
+        <strong>What I built.</strong> A standalone website with a distinct
+        gothic and Art Nouveau identity: antique gold, luminous stained glass
+        and editorial typography. Responsive layouts bring the same world to
+        desktop and mobile.
+      </p>
+      <p>
+        Reusable themed chapel pages, artwork galleries, interactive restoration
+        comparisons and a limited gemstone customization preview let visitors
+        explore the game. Static HTML, descriptive metadata, canonical URLs,
+        structured data and a sitemap provide its SEO architecture.
+      </p>
+      <p>
+        <strong>The result.</strong>{" "}
+        {gameWebsiteLive
+          ? "A live standalone website built to market the studio’s own game."
+          : "A completed production website prepared for public launch, built to market the studio’s own game."}{" "}
+        This is an in-house project, not commissioned client work. The Android
+        game is currently in Google Play review.
+      </p>
+      <ProductWebsiteLink id="cursed-gem-windows" prominent />
+      <a class="text-link" href={url("apps/cursed-gem-windows/")}>
+        Explore the game project
+      </a>
+    </div>
+  </article>
   <article class="case-study">
     <div class="case-media case-app-media">
       {[

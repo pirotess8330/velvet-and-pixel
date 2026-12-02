@@ -1311,3 +1311,46 @@ p {
     gap: 28px;
   }
 }
+
+/* Standalone product destinations retain the studio's existing design tokens. */
+.website-launch-note {
+  margin-block: 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.website-launch-note strong,
+.website-launch-note span {
+  display: block;
+}
+.website-launch-note strong {
+  color: var(--text);
+  font-weight: 500;
+}
+.website-launch-feature {
+  border-left: 2px solid var(--pink);
+  padding: 12px 18px;
+}
+.product-website-link {
+  margin-block: 12px;
+}
+.case-game-website-media figure {
+  margin: 0;
+}
+.case-game-website-media img {
+  border: 1px solid var(--line);
+}
+.case-game-website-media figcaption {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+.case-website-details {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  align-items: start;
+  gap: 16px;
+  margin-top: 20px;
+}
+.case-game-website-media .fine {
+  margin-top: 18px;
+}

@@ -125,12 +125,12 @@ export const apps: App[] = [
   {
     slug: "cursed-gem-windows",
     name: "Cursed Gem Windows",
-    status: "In Development",
+    status: "In Google Play review",
     category: "Puzzle Game",
     categoryId: "games",
     platform: "Android",
     description:
-      "Arrange the gems. Restore the light. Preview nine gothic chapels and larger Grand Restorations in the upcoming expansion, with Peaceful and Challenge play.",
+      "Arrange the gems. Restore the light. Explore nine gothic chapels and intricate Grand Restorations, with Peaceful and Challenge play.",
     href: "apps/cursed-gem-windows/",
     artwork: windowsBanner,
     icon: windowsIcon,

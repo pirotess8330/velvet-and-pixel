@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import ProductWebsiteLink from "../../components/ProductWebsiteLink.astro";
 import AppVideo from "../../components/AppVideo.astro";
 import AppIcon from "../../components/AppIcon.astro";
 import icon from "../../assets/cursed-gem-windows/celestial-moon-icon.png";
@@ -20,7 +21,7 @@ const software = {
   applicationCategory: "GameApplication",
   genre: "Puzzle",
   description:
-    "Restore stained-glass windows in a gothic gem puzzle game. Preview nine themed chapels and Grand Restorations in the upcoming expansion, with Peaceful and Challenge play.",
+    "Restore stained-glass windows in a gothic gem puzzle game. Preview nine themed chapels and Grand Restorations with Peaceful and Challenge play.",
   image: new URL(banner.src, Astro.site).href,
   author: { "@type": "Organization", name: "Velvet & Pixel" },
 };
@@ -28,14 +29,14 @@ const software = {
 
 <Layout
   title="Cursed Gem Windows — Gothic Stained-Glass Puzzle Game"
-  description="Preview nine gothic chapels, luminous stained-glass puzzles and Grand Restorations in Cursed Gem Windows’ upcoming Android expansion."
+  description="Preview nine gothic chapels, luminous stained-glass puzzles and Grand Restorations in Cursed Gem Windows, an Android game currently in Google Play review."
   socialImage={banner.src}
   socialImageAlt="Cursed Gem Windows: Find your light, with windows and jeweled settings from a selection of chapels"
   structuredData={software}
 >
   <section class="wrap page-head game-intro">
     <p class="eyebrow">Puzzle Game / Android</p>
-    <span class="status">In Development</span>
+    <span class="status">In Google Play review</span>
     <div class="product-title">
       <AppIcon src={icon} app="cursed-gem-windows" variant="product" />
       <h1>
@@ -52,10 +53,10 @@ const software = {
       time.
     </p>
     <p class="availability">
-      Expansion preview: three new worlds and Grand Restorations are in
-      development. Expansion images show the upcoming update, not a published Google
-      Play release.
+      The Android game is in Google Play review and is not yet publicly
+      available.
     </p>
+    <ProductWebsiteLink id="cursed-gem-windows" prominent />
   </section>
   <figure class="wrap game-banner">
     <Image
@@ -75,7 +76,7 @@ const software = {
     <p class="eyebrow">A closer look</p>
     <h2 id="promo-title">Follow the gems. Find the light.</h2>
     <p>
-      Explore the original game and its upcoming expansion in these enhanced
+      Explore the game’s chapels and restoration artwork in these enhanced
       screenshots. Select one to view it full size.
     </p>
     <div class="screenshots game-promos">
@@ -117,10 +118,11 @@ const software = {
       cosmetic looks.
     </p>
     <p class="fine">
-      Promotional artwork, not gameplay screenshots. Four original chapels are
-      free; Obsidian Organum and Crimson Vespers are optional premium chapels.
-      The upcoming expansion adds Emerald Abyss, Astral Basilica and Cathedral
-      of Cascades as optional premium chapels. Cosmetic upgrades are optional.
+      Promotional artwork, not gameplay screenshots. Four complete chapels are
+      free. Obsidian Organum, Crimson Vespers, Emerald Abyss, Astral Basilica
+      and Cathedral of Cascades each offer six introductory levels free, with
+      optional purchases for the remaining content. Cosmetic upgrades are
+      optional.
     </p>
     <div class="chapel-showcases">
       {chapelShowcases.map(({ image, title, detail, alt }) => (
@@ -154,9 +156,9 @@ const software = {
       <em>to the restored window.</em>
     </h2>
     <p>
-      Actual in-game screens from the original game and the upcoming expansion:
-      restored windows, the collection, gem customization, puzzles, level maps
-      and Grand Restorations. Select any image to see it full size.
+      Actual in-game screens from the game: restored windows, the collection,
+      gem customization, puzzles, level maps and Grand Restorations. Select any
+      image to see it full size.
     </p>
     <div class="screenshots">
       {gameScreenshots.map(({ image, title, alt }) => (
@@ -228,8 +230,8 @@ const software = {
       </article>
     </div>
     <p class="availability">
-      Still in development, with the finishing touches underway. The Google Play
-      link will appear here when the game is publicly available.
+      In Google Play review. The download link will appear here when the game is
+      publicly available.
     </p>
   </section>
   <section class="wrap callout">

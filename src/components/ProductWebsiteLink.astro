@@ -1,0 +1,34 @@
+---
+import { getProductWebsite, isPublicWebsite } from "../data/product-websites";
+interface Props {
+  id: string;
+  prominent?: boolean;
+}
+const { id, prominent = false } = Astro.props;
+const website = getProductWebsite(id);
+---
+
+{website &&
+  (isPublicWebsite(website) ? (
+    <a
+      class={
+        prominent
+          ? "button product-website-link"
+          : "text-link product-website-link"
+      }
+      href={website.url}
+      aria-label={`Visit the ${website.name} official website`}
+    >
+      Visit the official website
+    </a>
+  ) : (
+    <p
+      class:list={[
+        "website-launch-note",
+        { "website-launch-feature": prominent },
+      ]}
+    >
+      <strong>Official website</strong>
+      <span>Public launch coming soon.</span>
+    </p>
+  ))}
