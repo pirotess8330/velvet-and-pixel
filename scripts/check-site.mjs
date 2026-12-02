@@ -192,3 +192,8 @@ for (const file of htmlFiles) {
 console.log(
   "Passed: policy directory covers every policy and all footers use one directory link.",
 );
+
+const windowsPolicy = await readFile(path.join(root, "privacy/cursed-gem-windows/index.html"), "utf8");
+for (const text of ["Firebase Authentication", "Cloud Firestore", "complimentary-access", "December 2, 2026"])
+  assert.ok(windowsPolicy.includes(text), `Missing current game policy disclosure: ${text}`);
+assert.ok(!windowsPolicy.includes("The app has no Velvet &amp; Pixel account"));
