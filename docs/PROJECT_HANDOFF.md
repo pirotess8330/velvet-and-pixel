@@ -1,5 +1,10 @@
 # Studio website project handoff
 
+## December 2, 2026 — Verified public game website; studio links activated
+
+The official game website is verified at https://pirotess8330.github.io/cursed-gem-windows-website/ after successful production deployment 46816472884 from source 5253b4f. Live checks pass for all 21 sitemap routes and 298 media/script references, robots/sitemap and public browser navigation/interactions. Registry now records verified-live / HTTP200 / matching final URL. Catalog, product and portfolio links are active; portfolio copy now accurately says Live. Android app status remains In Google Play review, with no download CTA. Three authentic production-build captures remain accurate. Policy correction 6f3f98d is included in this candidate and already live. Main studio publication is authorized; release outcome is recorded by the GitHub deployment run and canonical VP Drive records. Earlier preparation notes below are historical.
+
+
 ## December 2, 2026 — Standalone website portfolio preparation
 
 Phase: implemented/tested review candidate, not merged, not deployed, not newly accepted as a public release. Baseline is the current studio main 50e7c7d. See branch Git history for this candidate's exact commit. Public game website check is HTTP404; no active external website link and no Android publication claim. Owner confirms Google Play review. Public website activation and hosted verification remain pending.

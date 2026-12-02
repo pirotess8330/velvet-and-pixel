@@ -14,10 +14,10 @@ export const productWebsites: readonly ProductWebsite[] = [
     id: "cursed-gem-windows",
     name: "Cursed Gem Windows",
     url: "https://pirotess8330.github.io/cursed-gem-windows-website/",
-    publication: "awaiting-publication",
+    publication: "verified-live",
     verification: {
       checkedAt: "2026-12-02",
-      httpStatus: 404,
+      httpStatus: 200,
       finalUrl: "https://pirotess8330.github.io/cursed-gem-windows-website/",
     },
   },

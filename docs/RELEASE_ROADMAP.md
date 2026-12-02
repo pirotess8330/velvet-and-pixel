@@ -1,5 +1,10 @@
 # Studio website release roadmap
 
+## December 2, 2026 — Verified public game website; studio links activated
+
+The official game website is verified at https://pirotess8330.github.io/cursed-gem-windows-website/ after successful production deployment 46816472884 from source 5253b4f. Live checks pass for all 21 sitemap routes and 298 media/script references, robots/sitemap and public browser navigation/interactions. Registry now records verified-live / HTTP200 / matching final URL. Catalog, product and portfolio links are active; portfolio copy now accurately says Live. Android app status remains In Google Play review, with no download CTA. Three authentic production-build captures remain accurate. Policy correction 6f3f98d is included in this candidate and already live. Main studio publication is authorized; release outcome is recorded by the GitHub deployment run and canonical VP Drive records. Earlier preparation notes below are historical.
+
+
 ## Current prepared milestone — December 2, 2026
 
 Standalone product websites and Cursed Gem Windows portfolio case are implemented for review on `prepare/cursed-gem-website-portfolio`, based on current production source 50e7c7d. Not merged or deployed. Existing studio production release remains unchanged; package version remains 1.0.0. Source provenance is this branch's Git history. Detailed maintenance and activation instructions: [standalone websites](STANDALONE_WEBSITES.md).
