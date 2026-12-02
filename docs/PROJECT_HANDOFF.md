@@ -1,5 +1,10 @@
 # Studio website project handoff
 
+## Final live trailer-card accessibility verification — December 2, 2026
+
+Final studio source44d040cb804ad1d6c7332e82214c418678edb7a8 deployed successfully in run46840192840. Artifact15584056032,75318792bytes,SHA256158fbb78d64966985eaf78956796b4469631c34f54cfb1834d274551afea4cab. Removed the redundant video-card ARIA override so all visible text supplies its accessible name,with no visual change. All four live desktop/mobile trailer link/a11y checks reran successfully. New watch/embed metadata is verified across22 public pages; old ID absent. YouTube reports playabilityOK/embedding allowed; full stream progress remains unverified because this test network blocks the media CDN. Previous deployment entries below are historical/intermediate checkpoints.
+
+
 ## Official trailer update published — December 2, 2026
 
 Studio source31372f99b44d8b7093aa931df72d521fe14b3a28 deployed successfully in run46839609255. Artifact15583736091,75318835bytes,SHA25664ea7885cc5479d6885a61a755dbf40ba01317d92dfad35cb992875d3ffa3d30. Current watch URL is https://www.youtube.com/watch?v=mCbLhHf5xJU . Live product/VideoGame trailer metadata and official-trailer wording verified; old ID removed. Four public desktop/mobile checks across studio/game trailer sections pass with no overflow or axe violations. Other apps retain demo labels; no runtime player/tracking added. Game still in Google Play review.
