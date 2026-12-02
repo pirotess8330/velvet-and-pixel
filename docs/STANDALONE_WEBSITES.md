@@ -1,5 +1,14 @@
 # Standalone product websites
 
+## Studio update published and live-verified — December 2, 2026
+
+Main studio site: https://pirotess8330.github.io/velvet-and-pixel/ . PR #2 merged at 9fa9917; final accessible-label correction deployed from 19964a1fcb7046982a88c6f43a3af63929b18b2e by successful run 46817213792. Pages artifact 15572873399, 75,322,668 bytes, SHA-256 dbfcbf78e236748ef6a36d07a89f517c6f22d03b6af51c91bb2b10b10e7a6268. Public home/catalog/game product links point to the verified official game website. Real portfolio captures load, Live website status is accurate, and the Android app still says In Google Play review with no download CTA.
+
+Twelve public browser route/viewport checks at 320/390/768/1440px pass for active links, screenshot decoding, no horizontal overflow and scoped portfolio accessibility. A label-in-name mismatch found during live QA was fixed and the full live check rerun successfully. Home/catalog/product/policy, robots, sitemap index and child sitemap return HTTP200. Current game policy includes source-verified optional Firebase Authentication/Firestore and deletion-request disclosures (policy commit 6f3f98d). No app functionality changed. No further design/media/publication approval or Pages setup remains. Future Android publication will require a separate verified listing/download CTA update.
+
+This is a documentation-only post-release record; deployed source/artifact IDs above identify the actual live release. Earlier preparation/in-progress entries below are historical.
+
+
 ## December 2, 2026 — Verified public game website; studio links activated
 
 The official game website is verified at https://pirotess8330.github.io/cursed-gem-windows-website/ after successful production deployment 46816472884 from source 5253b4f. Live checks pass for all 21 sitemap routes and 298 media/script references, robots/sitemap and public browser navigation/interactions. Registry now records verified-live / HTTP200 / matching final URL. Catalog, product and portfolio links are active; portfolio copy now accurately says Live. Android app status remains In Google Play review, with no download CTA. Three authentic production-build captures remain accurate. Policy correction 6f3f98d is included in this candidate and already live. Main studio publication is authorized; release outcome is recorded by the GitHub deployment run and canonical VP Drive records. Earlier preparation notes below are historical.
