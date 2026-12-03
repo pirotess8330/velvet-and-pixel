@@ -18,7 +18,7 @@ This website repository is the source of truth for reusable email source, public
 
 The previously published `global/` and `products/` paths implement the proposed shared/product areas. They are intentionally preserved instead of copied to new `shared/` or root-slug paths. Never break image URLs already used in sent email.
 
-Public asset directory: https://pirotess8330.github.io/velvet-and-pixel/email-media/manifest.json
+Public asset directory: https://velvetandpixel.com/email-media/manifest.json
 
 Do not store duplicate templates, rendered emails or media in Drive. Existing Marketing Strategy and playbooks link to these canonical repository locations. Drive originals retain their sharing state and are not automatically synchronized into this public repository.
 

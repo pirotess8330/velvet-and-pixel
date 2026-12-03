@@ -1,6 +1,7 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import assert from "node:assert/strict";
 import path from "node:path";
+import config from "../astro.config.mjs";
 import {
   productWebsites,
   isPublicWebsite,
@@ -9,8 +10,8 @@ const publicProductURLs = new Set(
   productWebsites.filter(isPublicWebsite).map((site) => site.url),
 );
 const root = path.resolve("dist");
-const base = "/velvet-and-pixel/";
-const origin = "https://pirotess8330.github.io";
+const base = `${(config.base || "/").replace(/\/+$/, "")}/`;
+const origin = new URL(config.site).origin;
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   return (
@@ -129,10 +130,8 @@ for (const file of htmlFiles) {
   assert.ok(!descriptions.has(description), `Duplicate description: ${file}`);
   titles.add(title);
   descriptions.add(description);
-  assert.match(
-    html,
-    /rel="canonical" href="https:\/\/pirotess8330.github.io\/velvet-and-pixel\//,
-  );
+  const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
+  assert.ok(canonical?.startsWith(`${origin}${base}`), `${file}: canonical must use configured production origin/base`);
   for (const property of ["og:title", "og:description", "og:url", "og:image"])
     assert.ok(
       html.includes(`property="${property}"`),

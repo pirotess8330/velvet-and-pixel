@@ -2,11 +2,11 @@ CURSED GEM WINDOWS EMAIL MEDIA — VERSION 1
 
 This is a product namespace in the established Velvet & Pixel email-media library.
 Canonical studio manifest:
-https://pirotess8330.github.io/velvet-and-pixel/email-media/manifest.json
+https://velvetandpixel.com/email-media/manifest.json
 Filtered product manifest (same schema and catalog):
-https://pirotess8330.github.io/velvet-and-pixel/email-media/products/cursed-gem-windows/manifest.json
+https://velvetandpixel.com/email-media/products/cursed-gem-windows/manifest.json
 Complete image URL list, including referenced studio assets:
-https://pirotess8330.github.io/velvet-and-pixel/email-media/products/cursed-gem-windows/asset-urls-v1.txt
+https://velvetandpixel.com/email-media/products/cursed-gem-windows/asset-urls-v1.txt
 
 V4 CINEMATIC PRODUCT SHOWCASE
 Use a 600–640px table layout, explicit dimensions, inline responsive styles, alt text

@@ -4,6 +4,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      https_only:
+        description: Enable HTTPS after the custom-domain certificate is approved, without rebuilding
+        type: boolean
+        default: false
 env:
   ASTRO_TELEMETRY_DISABLED: 1
 permissions:
@@ -13,6 +18,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
+    if: ${{ !inputs.https_only }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -39,8 +45,41 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+      - name: Verify custom-domain DNS before switching Pages
+        run: node scripts/check-domain-dns.mjs
+      - name: Configure the approved custom domain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current_domain=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.cname // ""')
+          if [ "$current_domain" != "velvetandpixel.com" ]; then
+            gh api --method PUT "repos/${GITHUB_REPOSITORY}/pages" -f cname=velvetandpixel.com > /dev/null
+          fi
       - name: Check GitHub Pages configuration
         uses: actions/configure-pages@v6.0.0
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5.0.1
+      - name: Enable HTTPS if the domain certificate is ready
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/enforce-pages-https.mjs --if-ready
+  enable-https:
+    if: github.ref == 'refs/heads/main' && inputs.https_only
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+      - name: Enable HTTPS on the approved custom domain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/enforce-pages-https.mjs

@@ -1,5 +1,14 @@
 # Studio website project handoff
 
+## Custom-domain migration prepared — December 3, 2026
+
+Owner authorizes moving the studio website to https://velvetandpixel.com/ while retaining GitHub Pages hosting. Prepared on custom-domain/velvetandpixel-com, not activated. Changed Astro origin/base, root CNAME, robots/sitemap paths, canonical/social metadata validation and new marketing asset/manifests URLs; all image bytes and route slugs remain. Existing game website domains, app availability, features, policy text and visible design are unchanged.
+
+Initial verified state: Cloudflare authoritative nameservers; no apex A records or www CNAME; GitHub Pages custom domain null. No Cloudflare connection/credential is available. Owner was given four GitHub Pages A records and www CNAME with DNS-only/Auto settings; MX/TXT email records must be preserved. DNS setup is pending, so main remains deployed at the original address. Prepared deployment verifies DNS before idempotently setting Pages cname with the existing pages:write job and deploying. HTTPS enforcement and live legacy-email redirects remain UNVERIFIED until activation. See docs/CUSTOM_DOMAIN.md for the concrete cutover, checks, Search Console and recovery instructions.
+
+Local domain build/check/tests pass for 23 pages, 933 local references, 54 image records, product schema, root canonical/social paths, sitemap/robots and CNAME. No DNS change or production deployment is claimed by this preparation record.
+
+
 ## Universal email source published and live-verified — December 3, 2026
 
 Source 29314937ccc9036b9c1110fbbbf96c8bb5d2a1cb deployed successfully in run 47218024098. All 54 direct public images pass anonymous HTTP200, MIME/signature, byte-length and SHA-256 checks; the CGW filtered media manifest passes too. All 53 previously published image records and the CGW media manifest are preserved exactly. Only new image: transparent Before & After Studio title, 688×253 PNG, 24,732 bytes. Canonical source/manifest/schema/templates are under marketing/; the hosted image index remains /email-media/manifest.json.

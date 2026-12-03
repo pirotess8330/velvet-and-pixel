@@ -1,7 +1,7 @@
 # Public email marketing media
 
-Canonical manifest: https://pirotess8330.github.io/velvet-and-pixel/email-media/manifest.json
-Usage: https://pirotess8330.github.io/velvet-and-pixel/email-media/USAGE.txt
+Canonical manifest: https://velvetandpixel.com/email-media/manifest.json
+Usage: https://velvetandpixel.com/email-media/USAGE.txt
 
 ## Organization
 
@@ -30,8 +30,8 @@ No runtime dependencies, navigation, visible page components, tracking or backen
 
 Added 32 versioned JPEG/PNG product images under public/email-media/products/cursed-gem-windows, referencing the six existing global assets without duplication. Product manifest and complete URL list are generated from scripts/email-media-catalog.json using the existing shared schema.
 
-Product manifest: https://pirotess8330.github.io/velvet-and-pixel/email-media/products/cursed-gem-windows/manifest.json
-Complete URLs: https://pirotess8330.github.io/velvet-and-pixel/email-media/products/cursed-gem-windows/asset-urls-v1.txt
+Product manifest: https://velvetandpixel.com/email-media/products/cursed-gem-windows/manifest.json
+Complete URLs: https://velvetandpixel.com/email-media/products/cursed-gem-windows/asset-urls-v1.txt
 
 Includes nine consistent 600×338 chapel thumbnails, three themed cinematic heroes, authentic gameplay and montage, aligned Abbey/Moonlit restoration pairs, Grand Restoration/customization showcases, transparent official wordmark and architectural ornaments, and official trailer poster with play indicator. All 32 product images are under 500 KB; total 7,254,875 bytes. Use selected images per V4 email rather than loading the whole library.
 
@@ -44,3 +44,7 @@ Local validation passed: Astro check (41 files, zero diagnostics), production bu
 Canonical reusable templates and product manifests now live under `marketing/`; see `marketing/README.md` for rendering, schema, independent-footer contract and approval boundaries. `marketing/products/before-after-studio.json` is the source of product facts and destination links. The backward-compatible public media manifest derives those fields from it instead of duplicating the source in the asset catalog.
 
 Added one missing transparent product-title PNG in the existing product folder, using the approved bundled Cormorant Garamond app font. The prior 21 image URLs/bytes remain unchanged; no parallel shared/product directory or duplicate source library was created. Source templates and manifests are versioned; generated/personalized emails remain in ignored local/private output. Shared footer awaits its separate owner's artifact and is not redesigned here. Final marketing design/Gmail review and campaign production approval remain pending; infrastructure publication is not approval to send.
+
+## Custom domain migration preparation — December 3, 2026
+
+The prepared custom-domain branch changes new manifest image URLs to https://velvetandpixel.com/email-media/ . Original image paths and bytes remain immutable. The existing GitHub-hosted URLs must continue resolving through GitHub Pages' permanent domain redirects after cutover; scripts/verify-domain.mjs verifies every old image against its new URL and SHA-256. Do not announce the new manifest URL or update campaign consumers until DNS, certificate and live checks pass. Historical publication entries retain their original URLs.
