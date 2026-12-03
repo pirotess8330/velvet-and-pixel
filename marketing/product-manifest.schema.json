@@ -141,6 +141,11 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 500
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 700
         }
       }
     },
@@ -237,6 +242,17 @@
     },
     "pressKitUrl": {
       "$ref": "#/$defs/url"
+    },
+    "emailCopy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "invitation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 700
+        }
+      }
     }
   },
   "$defs": {
@@ -334,6 +350,11 @@
         },
         "image": {
           "$ref": "#/$defs/image"
+        },
+        "disclosure": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 700
         }
       }
     }

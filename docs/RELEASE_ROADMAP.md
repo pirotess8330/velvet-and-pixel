@@ -1,5 +1,16 @@
 # Studio website release roadmap
 
+## Approved V5 email production integration — December 3, 2026
+
+Aligned the parameterized utility template/renderer with the owner's approved V5 reference: centered branding/title, banner, personalized introduction, release-gated Play/entitlement line, demo/finished outputs, screenshot-led feature rows, product CTA and full-width shared footer. Canonical approved reference and shared-footer.html remain byte-for-byte unchanged. The Before & After product JSON now carries the approved copy/summary/invitation and output-specific automotive AI disclosure, with reviewStatus approved. No app facts, prices or publication status were invented.
+
+Both utility and game API/CLI renders automatically include the canonical HTML and new corresponding shared-footer.txt. Explicit footer:false / --no-footer is available for tests; custom overrides require matching HTML/plain text. Existing game presentation, escaping, schema/media checks, optional sections and all pre-release gates are retained. Generated HTML/plain text and screenshots remain ignored/private. No emails sent. Final interface and opt-in browser commands are in marketing/README.md.
+
+Validation: 42 browser cases across280/320/390/600/768/1024/1440px, both templates, light/dark preference and image blocking, pass no overflow, broken loaded images, distortion or width beyond600px. Utility pixels match the composed approved V5 reference at every width/color preference. Static Gmail/Outlook conventions include inline presentation tables, system fonts, image dimensions/proportional CSS, background fallbacks and a600px MSO wrapper. Actual new Gmail/Outlook delivery/rendering, forced color inversion and Word/DPI behavior are UNVERIFIED; owner approval covers the prior V5 Gmail-mobile visual reference. No client certification or sending is claimed.
+
+Existing23-page website/933-reference checks,54-image records, marketing unit/CLI/schema/release tests and domain checks pass; Astro check has48files and zero diagnostics. All hosted media records/URLs/bytes and existing website HTML/CSS/JS remain unchanged. Domain migration is complete at https://velvetandpixel.com/; approved footer/reference legacy URLs still resolve through retained permanent redirects. Publication/source verification follows the normal single batched workflow and will be recorded after deployment.
+
+
 ## New-domain Google verification file live — December 3, 2026
 
 Owner-supplied google3fb560a468f24d7f.html is published unchanged at https://velvetandpixel.com/google3fb560a468f24d7f.html . Direct anonymous HTTPS200/no redirects and exact bytes verified; SHA256 7bac3e83363f4fe418eb267b4a8957297ad8b869c6bc972535a9e171bba5bea4. Source dd82be678cd969de33100f04e3b35bc94ed106c3 deployed successfully in run 47226071450 (artifact15784497564,84234642bytes,digest2c4ae97ca6990951baa2ebedbc96bfd7edb30b654ce326bba487fb8e9c6258f5). Build/static/media/schema/domain checks pass; older verification files and concurrent approved marketing/footer changes are retained. No visible site change. Owner must click Verify in Search Console and submit sitemap-index.xml; property ownership/indexing success is not yet confirmed. Existing Drive records updated in place.

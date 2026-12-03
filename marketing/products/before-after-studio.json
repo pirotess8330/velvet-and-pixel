@@ -4,7 +4,7 @@
   "name": "Before & After Studio",
   "slug": "before-after-studio",
   "category": "utility",
-  "reviewStatus": "marketing-review",
+  "reviewStatus": "approved",
   "release": {
     "status": "released",
     "label": "Available on Google Play for Android",
@@ -42,12 +42,13 @@
     "mimeType": "image/jpeg",
     "assetId": "bas-banner"
   },
-  "tagline": "Show the difference.",
-  "introduction": "Turn your own before and after photos into polished comparisons. Choose a layout, add your branding, and save or share the finished image from your Android phone.",
+  "tagline": "Show the transformation. Sell the result.",
+  "introduction": "Turn your own before and after photos into polished comparisons for your portfolio, website and social media. Choose a layout, add your branding and share your work.",
   "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.beforeafterstudio",
   "entitlements": {
     "free": "Create one finished comparison free. Keep editing and previewing at any time.",
-    "pro": "Unlock unlimited exports with a one-time Pro purchase. No subscription. The current localized price is shown in Google Play."
+    "pro": "Unlock unlimited exports with a one-time Pro purchase. No subscription. The current localized price is shown in Google Play.",
+    "summary": "One finished comparison free \u00b7 One-time Pro unlock"
   },
   "demonstration": {
     "url": "https://www.youtube.com/shorts/ou8AF8JMvaw",
@@ -84,7 +85,8 @@
         "height": 1080,
         "mimeType": "image/jpeg",
         "assetId": "bas-comparison-automotive"
-      }
+      },
+      "disclosure": "Automotive example uses illustrative AI-generated photos; the app compares photos you provide."
     }
   ],
   "features": [
@@ -228,7 +230,7 @@
       }
     ]
   },
-  "disclosures": [
-    "The app compares photos you provide; it does not generate or enhance an after photo."
-  ]
+  "emailCopy": {
+    "invitation": "Would you be interested in reviewing Before & After Studio or sharing it with your professional community?"
+  }
 }

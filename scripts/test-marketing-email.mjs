@@ -2,6 +2,13 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {validateProduct,imageReferences} from '../marketing/lib/validate.mjs';
 import {renderEmail} from '../marketing/lib/render.mjs';
+import {spawnSync} from 'node:child_process';
+const canonicalFooter=fs.readFileSync('marketing/templates/shared-footer.html','utf8');
+const canonicalFooterText=fs.readFileSync('marketing/templates/shared-footer.txt','utf8').trim();
+for(const label of ['Your vision. Our expertise.','Custom games','Custom apps','Web development','Automation','Over 15 years of professional software development experience.','To opt out of future outreach, reply with “unsubscribe”.']){
+  assert(canonicalFooter.includes(label)&&canonicalFooterText.includes(label),'Shared HTML/plain footer content diverged: '+label);
+}
+for(const match of canonicalFooter.matchAll(/href="([^"]+)"/g))assert(canonicalFooterText.includes(match[1].replace(/^mailto:/,'')),'Plain footer must retain the corresponding destination');
 
 const media=JSON.parse(fs.readFileSync('public/email-media/manifest.json'));
 const files=fs.readdirSync('marketing/products').filter(f=>f.endsWith('.json'));
@@ -25,18 +32,36 @@ for(const file of files){
   assert.throws(()=>validateProduct(badDate));
   const unsafe=structuredClone(product);unsafe.tagline='<script>alert(1)</script>';
   assert(renderEmail(unsafe).html.includes('&lt;script&gt;'));
-  assert.throws(()=>renderEmail(product,{footer:'<script>alert(1)</script>'}));
+  assert.throws(()=>renderEmail(product,{footer:'<script>alert(1)</script>',footerText:'Bad footer'}));
   const footer='<table role="presentation" width="100%"><tr><td>Approved independent footer</td></tr></table>';
-  assert.equal(renderEmail(product,{footer}).html.split(footer).length-1,1,'Footer inserted exactly once, unchanged');
+  assert.equal(renderEmail(product,{footer,footerText:'Independent plain footer'}).html.split(footer).length-1,1,'Footer inserted exactly once, unchanged');
   assert(!html.includes('Approved independent footer'));
+  assert.equal(html.split(canonicalFooter).length-1,1,'Canonical HTML footer is default, exactly once');
+  assert.equal(plainText.split(canonicalFooterText).length-1,1,'Canonical plain footer is default, exactly once');
+  assert(!plainText.includes('Shared footer HTML supplied separately'));
+  assert(!renderEmail(product,{footer:false}).html.includes(canonicalFooter));
+  assert(!renderEmail(product,{footer:false}).plainText.includes(canonicalFooterText));
+  assert.throws(()=>renderEmail(product,{footer}),/footerText/);
+  assert.throws(()=>renderEmail(product,{footer:false,footerText:'orphan'}));
+  const custom=renderEmail(product,{footer,footerText:'Independent plain footer'});
+  assert(!custom.html.includes(canonicalFooter));assert(custom.plainText.includes('Independent plain footer'));
+  const personalized=renderEmail(product,{greeting:'Hello <team> & friends,',opening:'A <script> is text.'});
+  assert(personalized.html.includes('Hello &lt;team&gt; &amp; friends,'));
+  assert(!personalized.html.includes('<script>'));
+  assert(personalized.plainText.includes('Hello <team> & friends,'));
   for(const category of ['utility','game']) for(const status of ['development','coming-soon','in-review']){
     const p=structuredClone(product);p.category=category;p.release={status,label:'Coming soon for Android'};
-    for(const key of ['banner','titleArtwork','demonstration','entitlements','outputExamples','websiteUrl','pressKitUrl','screenshots','disclosures'])delete p[key];
+    for(const key of ['banner','titleArtwork','demonstration','entitlements','outputExamples','websiteUrl','pressKitUrl','screenshots','disclosures','emailCopy'])delete p[key];
     const result=renderEmail(p);
     assert(!result.html.includes('href="'+p.googlePlayUrl+'"'),'No pre-release download link');
     assert(!result.html.includes('Get it on Google Play'));
     assert(!result.html.includes('See it in motion')&&!result.html.includes('undefined')&&!result.html.includes('{{'));
     assert(!result.plainText.includes(p.googlePlayUrl));
+    assert(result.html.includes(canonicalFooter)&&result.plainText.includes(canonicalFooterText),'Both categories default to the canonical footer');
+    const noFooter=renderEmail(p,{footer:false});assert(!noFooter.html.includes(canonicalFooter));
+    if(category==='utility')assert(!result.html.includes('See the difference.'));
+    const optional=structuredClone(p);optional.outputExamples=product.outputExamples.slice(0,1);optional.titleArtwork=product.titleArtwork;optional.websiteUrl=product.websiteUrl;
+    assert(!renderEmail(optional).html.includes(p.googlePlayUrl));
   }
   if(product.release.status==='released'){
     assert(html.includes(product.googlePlayUrl));assert(plainText.includes(product.googlePlayUrl));
@@ -44,3 +69,18 @@ for(const file of files){
   }
 }
 console.log(`PASS: ${files.length} schema-validated product; media dimensions/MIME/URLs, privacy fields, escaping, independent footer, both templates, optional sections and pre-release download gates.`);
+
+fs.mkdirSync('.marketing-preview',{recursive:true});
+const temp=fs.mkdtempSync('.marketing-preview/cli-test-');
+try{
+  for(const flags of [[],['--no-footer']]){
+    const r=spawnSync(process.execPath,['scripts/render-marketing-email.mjs','before-after-studio','--out',temp,...flags],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);
+    const h=fs.readFileSync(temp+'/before-after-studio.html','utf8');const t=fs.readFileSync(temp+'/before-after-studio.txt','utf8');assert.equal(h.includes(canonicalFooter),flags.length===0);assert.equal(t.includes(canonicalFooterText),flags.length===0);
+  }
+  fs.writeFileSync(temp+'/override.html','<table role="presentation"><tr><td>Custom footer</td></tr></table>');fs.writeFileSync(temp+'/override.txt','Custom plain footer');
+  const pair=spawnSync(process.execPath,['scripts/render-marketing-email.mjs','before-after-studio','--out',temp,'--footer',temp+'/override.html','--footer-text',temp+'/override.txt'],{encoding:'utf8'});assert.equal(pair.status,0,pair.stderr);assert(fs.readFileSync(temp+'/before-after-studio.txt','utf8').includes('Custom plain footer'));
+  for(const flags of [['--footer',temp+'/override.html'],['--no-footer','--footer',temp+'/override.html','--footer-text',temp+'/override.txt'],['--out',temp]]){
+    assert.notEqual(spawnSync(process.execPath,['scripts/render-marketing-email.mjs','before-after-studio','--out',temp,...flags],{encoding:'utf8'}).status,0);
+  }
+}finally{fs.rmSync(temp,{recursive:true,force:true});}
+console.log('PASS: default/omitted/paired override CLI footer modes, no unresolved plain-text footer and no ambiguous arguments.');
