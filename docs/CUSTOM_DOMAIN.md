@@ -1,6 +1,6 @@
 # velvetandpixel.com migration
 
-Status: prepared on `custom-domain/velvetandpixel-com`; not activated until DNS is verified and the main deployment succeeds. The owner authorized the migration on December 3, 2026. Cloudflare DNS changes require owner account access; no Cloudflare connector or credentials are available in this session. Both the connected app and the scoped GitHub Actions token can read Pages settings but their settings-write API returns HTTP403. Custom domain and Enforce HTTPS must be saved through the owner account UI; no credentials or broader token were requested.
+Status: source merged to main; DNS verified, activation blocked on the owner saving the custom domain in GitHub Pages. The first run built successfully but stopped before deployment on the settings-write HTTP403; the corrected workflow now reads settings only. The owner authorized the migration on December 3, 2026. Cloudflare DNS changes require owner account access; no Cloudflare connector or credentials are available in this session. Both the connected app and the scoped GitHub Actions token can read Pages settings but their settings-write API returns HTTP403. Custom domain and Enforce HTTPS must be saved through the owner account UI; no credentials or broader token were requested.
 
 ## Production configuration
 

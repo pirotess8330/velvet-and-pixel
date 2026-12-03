@@ -1,5 +1,14 @@
 # Studio website release roadmap
 
+## Domain cutover blocked on GitHub account setting — December 3, 2026
+
+Owner completed Cloudflare DNS; all five records pass independent verification. Source dde5904497cf173224a47b04acb852e0f9609850 built successfully in run 47221664064, including 23 pages/933 references, 54 images and domain/marketing validation. Deploy stopped before replacing the live site when GitHub rejected Pages custom-domain settings writes with HTTP403, including the scoped Actions token. Pages cname remains null; original production remains https://pirotess8330.github.io/velvet-and-pixel/ .
+
+Correction 3e16e4c changes the pipeline to read-only verification of owner-saved custom-domain settings; unsupported automatic HTTPS/settings writes were removed. That workflow/doc-only correction skips CI while the prerequisite is pending. Owner must save velvetandpixel.com at Repository Settings → Pages → Custom domain, then enable Enforce HTTPS when the certificate is ready. No new publication approval is needed. Resume with one normal workflow deployment from corrected source; verify trusted HTTPS, www/legacy redirects, all page/indexing paths and all 54 old email image checksums before reporting complete.
+
+Updated and read back existing website Drive records and central Marketing Strategy with this blocker and canonical URL still pending; no change to source sharing or campaign sending. Local mobile/desktop checks on ten route/viewports pass loading, overflow and accessibility after existing entrance animations complete. Full live migration checks remain UNVERIFIED until the owner setting is saved. See docs/CUSTOM_DOMAIN.md.
+
+
 ## Custom-domain migration prepared — December 3, 2026
 
 Owner authorizes moving the studio website to https://velvetandpixel.com/ while retaining GitHub Pages hosting. Prepared on custom-domain/velvetandpixel-com, not activated. Changed Astro origin/base, root CNAME, robots/sitemap paths, canonical/social metadata validation and new marketing asset/manifests URLs; all image bytes and route slugs remain. Existing game website domains, app availability, features, policy text and visible design are unchanged.
