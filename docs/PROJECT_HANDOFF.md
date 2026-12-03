@@ -1,5 +1,12 @@
 # Studio website project handoff
 
+## Email media published and live-verified — December 3, 2026
+
+Source 99b13898e773e2b77b9a26fa9131f0db1b4819b9 deployed successfully in GitHub Pages run 47215451704. All 21 public image URLs return anonymous direct HTTP 200 with correct MIME/signatures and matching bytes/SHA-256; canonical manifest is https://pirotess8330.github.io/velvet-and-pixel/email-media/manifest.json . Total image payload: 1,792,431 bytes. Existing rendered HTML/CSS/JS output hashes are unchanged. Astro check: 41 files, zero diagnostics; 23-page/933-reference static checks pass. No visible page changes or new dependencies.
+
+Updated and read back the existing central VP Marketing Strategy, Before & After campaign playbook, and website Drive roadmap/handoff with manifest location, global/product reuse, permanence and publication evidence. No Drive sharing changes or emails sent. In this proxy-based execution environment use NODE_USE_ENV_PROXY=1 npm run test:email-media:live; ordinary environments can use the documented command directly.
+
+
 ## Public email-media library — December 3, 2026
 
 Implemented 21 optimized PNG/JPEG marketing images under public/email-media: one shared global collection and a Before & After Studio collection. Canonical public manifest includes direct URLs, dimensions, descriptions, product/demo links, checksums and linked HTML examples. Approved artwork is reused; MIT Lucide service icons use the existing pink accent. Drive sharing is unchanged; private originals/provenance are excluded. See EMAIL_MEDIA.md for permanence, reuse and validation instructions. No visible site or navigation changes. Local build and 23-page/933-reference validation pass; deployment/live verification will be recorded after publication.
