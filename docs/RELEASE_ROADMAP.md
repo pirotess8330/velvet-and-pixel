@@ -48,3 +48,5 @@ Tested/verified: 39-file Astro check with no diagnostics; 23-page build/static c
 ## 2026-12-03 — SpinReel Photo Video Maker website media/name update
 
 Implemented new owner-supplied December3 banner and banner-confirmed public display name across catalog,product/SEO/schema/social/help/privacy naming. Existing routes and Play link retained;no app functionality,pricing,availability or policy behavior changed. Current five Drive screenshots match existing site bytes and are retained pending the actual new set;owner asked for folder location. Domain migration remains a separate planned task. Local validation passes;publication verified separately below.
+
+Published30591fcb98c250d1f05df8253a7a650966184234 via successful Actions47203873564;four live routes and exact new banner verified. New screenshots remain blocked on locating the actual replacement set. Documentation-only follow-up does not require another deployment.
