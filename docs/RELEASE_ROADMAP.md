@@ -1,5 +1,14 @@
 # Studio website release roadmap
 
+## Universal email source published and live-verified — December 3, 2026
+
+Source 29314937ccc9036b9c1110fbbbf96c8bb5d2a1cb deployed successfully in run 47218024098. All 54 direct public images pass anonymous HTTP200, MIME/signature, byte-length and SHA-256 checks; the CGW filtered media manifest passes too. All 53 previously published image records and the CGW media manifest are preserved exactly. Only new image: transparent Before & After Studio title, 688×253 PNG, 24,732 bytes. Canonical source/manifest/schema/templates are under marketing/; the hosted image index remains /email-media/manifest.json.
+
+Final local validation: 23-page/933-reference static checks, 54-image validation, product schema and renderer tests pass; Astro check has 45 files and zero diagnostics. Ten 280–1024px utility/optional-game browser layouts have no overflow, broken images or detected WCAG A/AA violations. Image-blocked reading/text links pass. Existing site HTML/CSS/JS hashes remain unchanged. Google Play is public and references the verified demo ID; YouTube embedded response reports OK with required referrer. Full stream playback and actual Gmail/Outlook rendering remain UNVERIFIED.
+
+Updated and read back existing VP Master Marketing Strategy, Before & After campaign playbook and website Drive records with canonical repository paths, live image index and footer/approval contract. Generated HTML/plain text and screenshots remain ignored/private, with no Drive duplicates. Independent shared footer, final utility email design and Gmail review/production approval remain marketing handoff items; no campaign sending or recipient-data work was performed. Concurrent CGW media and documentation commits are preserved.
+
+
 ## Universal HTML email infrastructure — December 3, 2026
 
 Implemented versioned utility/game templates, JSON Schema, Before & After Studio product manifest, escaped renderer with plain-text output, and an independent comment-only shared-footer slot under marketing/. The separate footer owner retains its design; no replacement footer or campaign was invented. Added one transparent product-title PNG using approved app typography; all prior 21 asset URLs/bytes remain intact. Product name/destination facts now derive from the canonical product manifest into the backward-compatible public media index. No recipient lists, generated/personalized emails, private assets or credentials are committed.
