@@ -1,5 +1,12 @@
 # Studio website release roadmap
 
+## V5 email integration published and verified — December 3, 2026
+
+Source066fe64f1672a3bff1d0aa5a448ce43b8f246523 passed the existing single build/deploy workflow, run47229073315. Artifact15785663224,84235598bytes,SHA256da6b6209e60d74a43becd7a11d9ce68812d3d0cc8f843f665b7bad5758e6fecb. Existing website HTML/CSS/JS and all54 public asset records/URLs/bytes remain unchanged; live homepage/product bytes match the build. All54 direct hosted images and five canonical-footer legacy images pass anonymous image/MIME/hash checks. Approved reference/footer file hashes are unchanged.
+
+Both email categories now include canonical HTML/plain-text footer pairs by default; paired override and explicit omission are documented in marketing/README.md for marketing chats/Outreach Manager. Utility V5 pixels match the approved composition at all seven requested widths and both browser color preferences. Forty-two browser cases plus unit/CLI/schema/release-gate checks pass; full HTML is11625bytes before transport encoding. Actual final Gmail/Outlook/forced-dark-mode/Word-DPI behavior remains UNVERIFIED; no email was sent and no new design approval is requested. Existing VP Master Marketing Strategy, app playbook and website Drive records were updated/read back in place. Browser screenshots/reports and generated emails remain private/ignored; no duplicate Drive HTML or media library was created.
+
+
 ## Approved V5 email production integration — December 3, 2026
 
 Aligned the parameterized utility template/renderer with the owner's approved V5 reference: centered branding/title, banner, personalized introduction, release-gated Play/entitlement line, demo/finished outputs, screenshot-led feature rows, product CTA and full-width shared footer. Canonical approved reference and shared-footer.html remain byte-for-byte unchanged. The Before & After product JSON now carries the approved copy/summary/invitation and output-specific automotive AI disclosure, with reviewStatus approved. No app facts, prices or publication status were invented.
