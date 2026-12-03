@@ -13,11 +13,6 @@
   },
   "products": {
     "before-after-studio": {
-      "name": "Before & After Studio",
-      "websiteUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
-      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.beforeafterstudio",
-      "youtubeUrl": "https://www.youtube.com/shorts/ou8AF8JMvaw",
-      "youtubeVideoId": "ou8AF8JMvaw",
       "sharedAssets": {
         "wordmark": "studio-wordmark",
         "googlePlayBadge": "google-play-badge",
@@ -43,7 +38,8 @@
         "bas-promo-01",
         "bas-promo-02",
         "bas-promo-03",
-        "bas-promo-04"
+        "bas-promo-04",
+        "bas-title-lockup"
       ],
       "media": {
         "appIcon": "bas-app-icon",
@@ -66,8 +62,20 @@
           "bas-promo-02",
           "bas-promo-03",
           "bas-promo-04"
-        ]
+        ],
+        "titleArtwork": "bas-title-lockup"
       },
+      "productSourcePath": "marketing/products/before-after-studio.json",
+      "name": "Before & After Studio",
+      "release": {
+        "status": "released",
+        "label": "Available on Google Play for Android",
+        "verifiedAt": "2026-12-03"
+      },
+      "websiteUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.beforeafterstudio",
+      "youtubeUrl": "https://www.youtube.com/shorts/ou8AF8JMvaw",
+      "youtubeVideoId": "ou8AF8JMvaw",
       "emailHtml": {
         "demo": "<a href=\"https://www.youtube.com/shorts/ou8AF8JMvaw\"><img src=\"https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/demo-thumbnail.jpg\" width=\"600\" height=\"300\" alt=\"Watch the Before &amp; After Studio demo on YouTube\" style=\"display:block;max-width:100%;height:auto;border:0;\" /></a>",
         "googlePlayBadge": "<a href=\"https://play.google.com/store/apps/details?id=com.velvetandpixel.beforeafterstudio\"><img src=\"https://pirotess8330.github.io/velvet-and-pixel/email-media/global/google-play-badge.png\" width=\"180\" height=\"70\" alt=\"Get it on Google Play\" style=\"display:block;max-width:100%;height:auto;border:0;\" /></a>"
@@ -1330,6 +1338,24 @@
       "bytes": 228516,
       "sha256": "59c0f8fdcf717d060ee35e8ae4bb7911520a99c0949783f3398560f2e22f8f55",
       "displayHeight": 315
+    },
+    {
+      "id": "bas-title-lockup",
+      "path": "products/before-after-studio/title-lockup.png",
+      "alt": "Before & After Studio",
+      "description": "Transparent product title rendered with the approved bundled Cormorant Garamond app display font; no background rectangle. Use on a dark panel.",
+      "displayWidth": 344,
+      "scope": "before-after-studio",
+      "background": "#111014",
+      "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/title-lockup.png",
+      "width": 688,
+      "height": 253,
+      "mimeType": "image/png",
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 24732,
+      "sha256": "c50206abf2c96106fd4a36a2aab34f674f556b24255f78573dcb871f620acbfb",
+      "displayHeight": 127
     }
   ]
 }

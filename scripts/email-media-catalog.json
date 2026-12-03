@@ -84,7 +84,7 @@
     {
       "id": "bas-banner",
       "path": "products/before-after-studio/banner.jpg",
-      "alt": "Before & After Studio — create beautiful before-and-after photo comparisons",
+      "alt": "Before & After Studio \u2014 create beautiful before-and-after photo comparisons",
       "description": "Approved branded banner with original studio typography and real app interface.",
       "displayWidth": 600,
       "scope": "before-after-studio",
@@ -311,7 +311,7 @@
     {
       "id": "cgw-chapel-candlelit-abbey",
       "alt": "Candlelit Abbey chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "candlelit-abbey",
       "path": "products/cursed-gem-windows/chapel-candlelit-abbey-v1.jpg",
@@ -323,7 +323,7 @@
     {
       "id": "cgw-chapel-moonlit-cathedral",
       "alt": "Moonlit Cathedral chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "moonlit-cathedral",
       "path": "products/cursed-gem-windows/chapel-moonlit-cathedral-v1.jpg",
@@ -335,7 +335,7 @@
     {
       "id": "cgw-chapel-overgrown-chapel",
       "alt": "Overgrown Chapel chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "overgrown-chapel",
       "path": "products/cursed-gem-windows/chapel-overgrown-chapel-v1.jpg",
@@ -347,7 +347,7 @@
     {
       "id": "cgw-chapel-blooming-cloister",
       "alt": "Blooming Cloister chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "blooming-cloister",
       "path": "products/cursed-gem-windows/chapel-blooming-cloister-v1.jpg",
@@ -359,7 +359,7 @@
     {
       "id": "cgw-chapel-crimson-vespers",
       "alt": "Crimson Vespers chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "crimson-vespers",
       "path": "products/cursed-gem-windows/chapel-crimson-vespers-v1.jpg",
@@ -371,7 +371,7 @@
     {
       "id": "cgw-chapel-obsidian-organum",
       "alt": "Obsidian Organum chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "obsidian-organum",
       "path": "products/cursed-gem-windows/chapel-obsidian-organum-v1.jpg",
@@ -383,7 +383,7 @@
     {
       "id": "cgw-chapel-emerald-abyss",
       "alt": "Emerald Abyss chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "emerald-abyss",
       "path": "products/cursed-gem-windows/chapel-emerald-abyss-v1.jpg",
@@ -395,7 +395,7 @@
     {
       "id": "cgw-chapel-astral-basilica",
       "alt": "Astral Basilica chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "astral-basilica",
       "path": "products/cursed-gem-windows/chapel-astral-basilica-v1.jpg",
@@ -407,7 +407,7 @@
     {
       "id": "cgw-chapel-cathedral-of-cascades",
       "alt": "Cathedral of Cascades chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "cathedral-of-cascades",
       "path": "products/cursed-gem-windows/chapel-cathedral-of-cascades-v1.jpg",
@@ -478,7 +478,7 @@
     {
       "id": "cgw-restoration-abbey-before",
       "alt": "Candlelit Abbey unrestored Grand Restoration.",
-      "description": "Aligned transparent 360×540 canvas; same framing and artwork position for this before/after pair.",
+      "description": "Aligned transparent 360\u00d7540 canvas; same framing and artwork position for this before/after pair.",
       "intendedEmailPlacement": "restoration comparison before",
       "chapelSlug": "candlelit-abbey",
       "comparisonGroup": "grand-abbey",
@@ -493,7 +493,7 @@
     {
       "id": "cgw-restoration-abbey-after",
       "alt": "Candlelit Abbey completed Grand Restoration.",
-      "description": "Aligned transparent 360×540 canvas; same framing and artwork position for this before/after pair.",
+      "description": "Aligned transparent 360\u00d7540 canvas; same framing and artwork position for this before/after pair.",
       "intendedEmailPlacement": "restoration comparison after",
       "chapelSlug": "candlelit-abbey",
       "comparisonGroup": "grand-abbey",
@@ -520,7 +520,7 @@
     {
       "id": "cgw-restoration-moonlit-before",
       "alt": "Moonlit Cathedral unrestored Grand Restoration.",
-      "description": "Aligned transparent 360×540 canvas; same framing and artwork position for this before/after pair.",
+      "description": "Aligned transparent 360\u00d7540 canvas; same framing and artwork position for this before/after pair.",
       "intendedEmailPlacement": "restoration comparison before",
       "chapelSlug": "moonlit-cathedral",
       "comparisonGroup": "grand-moonlit",
@@ -535,7 +535,7 @@
     {
       "id": "cgw-restoration-moonlit-after",
       "alt": "Moonlit Cathedral completed Grand Restoration.",
-      "description": "Aligned transparent 360×540 canvas; same framing and artwork position for this before/after pair.",
+      "description": "Aligned transparent 360\u00d7540 canvas; same framing and artwork position for this before/after pair.",
       "intendedEmailPlacement": "restoration comparison after",
       "chapelSlug": "moonlit-cathedral",
       "comparisonGroup": "grand-moonlit",
@@ -614,15 +614,19 @@
       "scope": "cursed-gem-windows",
       "version": 1,
       "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/astral-basilica/"
+    },
+    {
+      "id": "bas-title-lockup",
+      "path": "products/before-after-studio/title-lockup.png",
+      "alt": "Before & After Studio",
+      "description": "Transparent product title rendered with the approved bundled Cormorant Garamond app display font; no background rectangle. Use on a dark panel.",
+      "displayWidth": 344,
+      "scope": "before-after-studio",
+      "background": "#111014"
     }
   ],
   "products": {
     "before-after-studio": {
-      "name": "Before & After Studio",
-      "websiteUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
-      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.beforeafterstudio",
-      "youtubeUrl": "https://www.youtube.com/shorts/ou8AF8JMvaw",
-      "youtubeVideoId": "ou8AF8JMvaw",
       "sharedAssets": {
         "wordmark": "studio-wordmark",
         "googlePlayBadge": "google-play-badge",
@@ -648,7 +652,8 @@
         "bas-promo-01",
         "bas-promo-02",
         "bas-promo-03",
-        "bas-promo-04"
+        "bas-promo-04",
+        "bas-title-lockup"
       ],
       "media": {
         "appIcon": "bas-app-icon",
@@ -671,8 +676,10 @@
           "bas-promo-02",
           "bas-promo-03",
           "bas-promo-04"
-        ]
-      }
+        ],
+        "titleArtwork": "bas-title-lockup"
+      },
+      "productSourcePath": "marketing/products/before-after-studio.json"
     },
     "cursed-gem-windows": {
       "name": "Cursed Gem Windows",
@@ -828,9 +835,9 @@
         "alternateBanner": "cgw-astral-restoration-banner"
       },
       "emailGuidance": {
-        "layout": "600–640px table-based V4 template; use explicit width/height and inline responsive image styling, descriptive alt text, text-link fallbacks and no remote fonts/scripts.",
+        "layout": "600\u2013640px table-based V4 template; use explicit width/height and inline responsive image styling, descriptive alt text, text-link fallbacks and no remote fonts/scripts.",
         "selection": "Select a few relevant images, not the entire library. Use chapel-specific IDs for campaign variants; image URLs are shared, never recipient-specific.",
-        "comparisons": "Use the ready-to-embed JPEG panels for compact static emails. Separate transparent PNG pairs have identical360×540 canvases and framing.",
+        "comparisons": "Use the ready-to-embed JPEG panels for compact static emails. Separate transparent PNG pairs have identical360\u00d7540 canvases and framing.",
         "badge": "Reference the shared official badge, but do not display a Play installation CTA until public availability is confirmed and the product gains a verified googlePlayUrl.",
         "delivery": "No sending or automated delivery is enabled by this asset registration."
       }

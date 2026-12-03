@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{name}}</title>
+</head>
+<body style="margin:0;padding:0;background-color:{{background}};color:{{text}};font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{background}}" style="width:100%;border-collapse:collapse;">
+<tr><td align="center" style="padding:16px 0;">
+<!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{{panel}}" style="width:100%;max-width:600px;border-collapse:collapse;table-layout:fixed;">
+<tr><td style="padding:24px;">{{{wordmark}}}</td></tr>
+<tr><td style="padding:0 24px;">{{{personalizedCopy}}}{{{appIcon}}}<h1 style="margin:16px 0 8px;font:normal 30px/1.2 Georgia,serif;">{{{productTitle}}}</h1><p style="margin:16px 0 8px;color:{{accent}};font-size:22px;line-height:1.4;">{{tagline}}</p><p style="margin:0 0 12px;font-size:16px;line-height:1.6;">{{introduction}}</p><p style="margin:0 0 24px;color:{{muted}};font-size:14px;line-height:1.5;">{{releaseLabel}}</p></td></tr>
+{{{bannerRow}}}
+<tr><td style="padding:8px 24px 0;">{{{primaryCta}}}</td></tr>
+<tr><td style="padding:16px 24px 0;"><h2 style="margin:0 0 16px;font:normal 26px/1.3 Georgia,serif;">Inside the game</h2></td></tr>
+{{{featureRows}}}
+{{{outputRows}}}
+{{{videoRow}}}
+{{{entitlementRow}}}
+<tr><td style="padding:0 24px 24px;font-size:14px;line-height:1.6;color:{{muted}};">{{{resourceLinks}}}{{{disclosures}}}</td></tr>
+<!-- VP_SHARED_FOOTER_SLOT: injected independently; no service-footer design is owned here. -->
+{{{sharedFooterRow}}}
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table>
+</body></html>

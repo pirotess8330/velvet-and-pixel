@@ -4,3 +4,6 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Private/local email render output; never commit recipients or outgoing messages.
+.marketing-preview/

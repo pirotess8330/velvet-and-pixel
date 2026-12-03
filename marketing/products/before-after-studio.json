@@ -1,0 +1,234 @@
+{
+  "$schema": "../product-manifest.schema.json",
+  "schemaVersion": 1,
+  "name": "Before & After Studio",
+  "slug": "before-after-studio",
+  "category": "utility",
+  "reviewStatus": "marketing-review",
+  "release": {
+    "status": "released",
+    "label": "Available on Google Play for Android",
+    "verifiedAt": "2026-12-03"
+  },
+  "theme": {
+    "accent": "#ff65ad",
+    "background": "#09090b",
+    "panel": "#111014",
+    "text": "#f4f0f3",
+    "muted": "#bdb6c1",
+    "ink": "#190610"
+  },
+  "appIcon": {
+    "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/app-icon.png",
+    "alt": "Before & After Studio app icon",
+    "width": 256,
+    "height": 256,
+    "mimeType": "image/png",
+    "assetId": "bas-app-icon"
+  },
+  "titleArtwork": {
+    "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/title-lockup.png",
+    "alt": "Before & After Studio",
+    "width": 688,
+    "height": 253,
+    "mimeType": "image/png",
+    "assetId": "bas-title-lockup"
+  },
+  "banner": {
+    "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/banner.jpg",
+    "alt": "Before & After Studio \u2014 create beautiful before-and-after photo comparisons",
+    "width": 1200,
+    "height": 600,
+    "mimeType": "image/jpeg",
+    "assetId": "bas-banner"
+  },
+  "tagline": "Show the difference.",
+  "introduction": "Turn your own before and after photos into polished comparisons. Choose a layout, add your branding, and save or share the finished image from your Android phone.",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.beforeafterstudio",
+  "entitlements": {
+    "free": "Create one finished comparison free. Keep editing and previewing at any time.",
+    "pro": "Unlock unlimited exports with a one-time Pro purchase. No subscription. The current localized price is shown in Google Play."
+  },
+  "demonstration": {
+    "url": "https://www.youtube.com/shorts/ou8AF8JMvaw",
+    "thumbnail": {
+      "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/demo-thumbnail.jpg",
+      "alt": "Watch the Before & After Studio demo on YouTube",
+      "width": 1200,
+      "height": 600,
+      "mimeType": "image/jpeg",
+      "assetId": "bas-demo-thumbnail"
+    },
+    "verifiedAt": "2026-12-03"
+  },
+  "outputExamples": [
+    {
+      "heading": "From artwork to finished tattoo",
+      "description": "A finished comparison showing the original cat artwork beside the tattoo.",
+      "image": {
+        "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/comparison-tattoo.jpg",
+        "alt": "Before and after: cat artwork and finished tattoo",
+        "width": 1080,
+        "height": 1080,
+        "mimeType": "image/jpeg",
+        "assetId": "bas-comparison-tattoo"
+      }
+    },
+    {
+      "heading": "Make the transformation clear",
+      "description": "A finished automotive interior-detailing comparison.",
+      "image": {
+        "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/comparison-automotive.jpg",
+        "alt": "Before and after: automotive interior detailing",
+        "width": 1080,
+        "height": 1080,
+        "mimeType": "image/jpeg",
+        "assetId": "bas-comparison-automotive"
+      }
+    }
+  ],
+  "features": [
+    {
+      "heading": "Choose your layout",
+      "description": "Arrange your photos side by side, top and bottom, or with an adjustable vertical split.",
+      "screenshot": {
+        "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/promos/02-choose-your-layout.jpg",
+        "alt": "Before & After Studio: Choose your layout",
+        "width": 720,
+        "height": 1280,
+        "mimeType": "image/jpeg",
+        "assetId": "bas-promo-02"
+      }
+    },
+    {
+      "heading": "Make it yours",
+      "description": "Add your business name, logo and watermark, then reuse your brand presets.",
+      "screenshot": {
+        "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/promos/03-make-it-yours.jpg",
+        "alt": "Before & After Studio: Make it yours",
+        "width": 720,
+        "height": 1280,
+        "mimeType": "image/jpeg",
+        "assetId": "bas-promo-03"
+      }
+    },
+    {
+      "heading": "Export and share",
+      "description": "Save or share your finished comparison as JPEG or PNG, with square, portrait and story-size options.",
+      "screenshot": {
+        "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/promos/04-create-and-export.jpg",
+        "alt": "Before & After Studio: Create, export and share",
+        "width": 720,
+        "height": 1280,
+        "mimeType": "image/jpeg",
+        "assetId": "bas-promo-04"
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/screenshots/01-empty-projects.jpg",
+      "alt": "Before & After Studio: empty projects",
+      "width": 640,
+      "height": 1262,
+      "mimeType": "image/jpeg",
+      "assetId": "bas-screenshot-01"
+    },
+    {
+      "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/screenshots/02-saved-projects.jpg",
+      "alt": "Before & After Studio: saved projects",
+      "width": 640,
+      "height": 1252,
+      "mimeType": "image/jpeg",
+      "assetId": "bas-screenshot-02"
+    },
+    {
+      "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/screenshots/03-select-photos.jpg",
+      "alt": "Before & After Studio: select photos",
+      "width": 640,
+      "height": 1255,
+      "mimeType": "image/jpeg",
+      "assetId": "bas-screenshot-03"
+    },
+    {
+      "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/screenshots/04-branding-controls.jpg",
+      "alt": "Before & After Studio: branding controls",
+      "width": 640,
+      "height": 1252,
+      "mimeType": "image/jpeg",
+      "assetId": "bas-screenshot-04"
+    },
+    {
+      "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/screenshots/05-comparison-layouts.jpg",
+      "alt": "Before & After Studio: comparison layouts",
+      "width": 640,
+      "height": 1260,
+      "mimeType": "image/jpeg",
+      "assetId": "bas-screenshot-05"
+    },
+    {
+      "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/products/before-after-studio/screenshots/06-logo-and-watermark.jpg",
+      "alt": "Before & After Studio: logo and watermark",
+      "width": 640,
+      "height": 1260,
+      "mimeType": "image/jpeg",
+      "assetId": "bas-screenshot-06"
+    }
+  ],
+  "websiteUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
+  "shared": {
+    "wordmark": {
+      "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/global/velvet-and-pixel-wordmark.png",
+      "alt": "Velvet & Pixel",
+      "width": 788,
+      "height": 224,
+      "mimeType": "image/png",
+      "assetId": "studio-wordmark"
+    },
+    "googlePlayBadge": {
+      "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/global/google-play-badge.png",
+      "alt": "Get it on Google Play",
+      "width": 646,
+      "height": 250,
+      "mimeType": "image/png",
+      "assetId": "google-play-badge"
+    },
+    "serviceIcons": [
+      {
+        "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/global/icons/custom-apps.png",
+        "alt": "Custom applications",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-custom-apps"
+      },
+      {
+        "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/global/icons/games.png",
+        "alt": "Games",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-games"
+      },
+      {
+        "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/global/icons/websites.png",
+        "alt": "Websites",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-websites"
+      },
+      {
+        "url": "https://pirotess8330.github.io/velvet-and-pixel/email-media/global/icons/automation.png",
+        "alt": "Automation",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-automation"
+      }
+    ]
+  },
+  "disclosures": [
+    "The app compares photos you provide; it does not generate or enhance an after photo."
+  ]
+}

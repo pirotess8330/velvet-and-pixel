@@ -1,5 +1,14 @@
 # Studio website project handoff
 
+## Universal HTML email infrastructure — December 3, 2026
+
+Implemented versioned utility/game templates, JSON Schema, Before & After Studio product manifest, escaped renderer with plain-text output, and an independent comment-only shared-footer slot under marketing/. The separate footer owner retains its design; no replacement footer or campaign was invented. Added one transparent product-title PNG using approved app typography; all prior 21 asset URLs/bytes remain intact. Product name/destination facts now derive from the canonical product manifest into the backward-compatible public media index. No recipient lists, generated/personalized emails, private assets or credentials are committed.
+
+Local acceptance: 23-page/933-reference build tests, 22-image metadata/hash checks and schema/escaping/optional-content/footer/release-gate tests pass. Browser review covers utility and optional/pre-launch game variants at 280/320/390/640/1024px: no overflow, broken images or axe WCAG A/AA violations. Image-blocked copy/text links remain readable. Public Play listing HTTP200; YouTube privacy-enhanced player returns HTTP200/playabilityOK with required website referrer. Actual Gmail/Outlook rendering and full video stream remain UNVERIFIED in this environment. Existing rendered site HTML/CSS/JS hashes match baseline exactly. No visible website change.
+
+This is implemented/tested infrastructure for marketing review, not approved campaign design or sending. Final independent footer, utility email design and Gmail approval remain marketing handoff items. Current shared/product asset paths are retained for permanence; deployment and live verification are recorded separately after publication. See marketing/README.md and docs/EMAIL_MEDIA.md.
+
+
 ## Email media published and live-verified — December 3, 2026
 
 Source 99b13898e773e2b77b9a26fa9131f0db1b4819b9 deployed successfully in GitHub Pages run 47215451704. All 21 public image URLs return anonymous direct HTTP 200 with correct MIME/signatures and matching bytes/SHA-256; canonical manifest is https://pirotess8330.github.io/velvet-and-pixel/email-media/manifest.json . Total image payload: 1,792,431 bytes. Existing rendered HTML/CSS/JS output hashes are unchanged. Astro check: 41 files, zero diagnostics; 23-page/933-reference static checks pass. No visible page changes or new dependencies.
