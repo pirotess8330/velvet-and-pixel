@@ -1,5 +1,10 @@
 # Studio website release roadmap
 
+## Public email-media library — December 3, 2026
+
+Implemented 21 optimized PNG/JPEG marketing images under public/email-media: one shared global collection and a Before & After Studio collection. Canonical public manifest includes direct URLs, dimensions, descriptions, product/demo links, checksums and linked HTML examples. Approved artwork is reused; MIT Lucide service icons use the existing pink accent. Drive sharing is unchanged; private originals/provenance are excluded. See EMAIL_MEDIA.md for permanence, reuse and validation instructions. No visible site or navigation changes. Local build and 23-page/933-reference validation pass; deployment/live verification will be recorded after publication.
+
+
 ## Final live trailer-card accessibility verification — December 2, 2026
 
 Final studio source44d040cb804ad1d6c7332e82214c418678edb7a8 deployed successfully in run46840192840. Artifact15584056032,75318792bytes,SHA256158fbb78d64966985eaf78956796b4469631c34f54cfb1834d274551afea4cab. Removed the redundant video-card ARIA override so all visible text supplies its accessible name,with no visual change. All four live desktop/mobile trailer link/a11y checks reran successfully. New watch/embed metadata is verified across22 public pages; old ID absent. YouTube reports playabilityOK/embedding allowed; full stream progress remains unverified because this test network blocks the media CDN. Previous deployment entries below are historical/intermediate checkpoints.

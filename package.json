@@ -8,7 +8,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node scripts/check-site.mjs"
+    "test": "node scripts/check-site.mjs && node scripts/verify-email-media.mjs",
+    "prebuild": "node scripts/build-email-media-manifest.mjs",
+    "test:email-media": "node scripts/verify-email-media.mjs",
+    "test:email-media:live": "node scripts/verify-email-media.mjs --live"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

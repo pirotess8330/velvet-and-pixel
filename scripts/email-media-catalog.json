@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-03",
+  "assets": [
+    {
+      "id": "studio-wordmark",
+      "path": "global/velvet-and-pixel-wordmark.png",
+      "alt": "Velvet & Pixel",
+      "description": "Approved transparent studio wordmark; graceful script and pixel lettering. Use on a dark solid panel.",
+      "displayWidth": 300,
+      "scope": "global",
+      "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/",
+      "background": "#09090b"
+    },
+    {
+      "id": "google-play-badge",
+      "path": "global/google-play-badge.png",
+      "alt": "Get it on Google Play",
+      "description": "Official full-color English Google Play badge, unaltered with original transparency and clear space.",
+      "displayWidth": 180,
+      "scope": "global",
+      "minVisibleBadgeHeight": 28,
+      "sourceUrl": "https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+    },
+    {
+      "id": "service-custom-apps",
+      "path": "global/icons/custom-apps.png",
+      "alt": "Custom applications",
+      "description": "Reusable transparent studio-pink custom applications symbol, derived from MIT-licensed Lucide vectors.",
+      "displayWidth": 64,
+      "scope": "global",
+      "license": "MIT",
+      "licensePath": "global/icons/LUCIDE-LICENSE.txt",
+      "background": "#09090b"
+    },
+    {
+      "id": "service-games",
+      "path": "global/icons/games.png",
+      "alt": "Games",
+      "description": "Reusable transparent studio-pink games symbol, derived from MIT-licensed Lucide vectors.",
+      "displayWidth": 64,
+      "scope": "global",
+      "license": "MIT",
+      "licensePath": "global/icons/LUCIDE-LICENSE.txt",
+      "background": "#09090b"
+    },
+    {
+      "id": "service-websites",
+      "path": "global/icons/websites.png",
+      "alt": "Websites",
+      "description": "Reusable transparent studio-pink websites symbol, derived from MIT-licensed Lucide vectors.",
+      "displayWidth": 64,
+      "scope": "global",
+      "license": "MIT",
+      "licensePath": "global/icons/LUCIDE-LICENSE.txt",
+      "background": "#09090b"
+    },
+    {
+      "id": "service-automation",
+      "path": "global/icons/automation.png",
+      "alt": "Automation",
+      "description": "Reusable transparent studio-pink automation symbol, derived from MIT-licensed Lucide vectors.",
+      "displayWidth": 64,
+      "scope": "global",
+      "license": "MIT",
+      "licensePath": "global/icons/LUCIDE-LICENSE.txt",
+      "background": "#09090b"
+    },
+    {
+      "id": "bas-app-icon",
+      "path": "products/before-after-studio/app-icon.png",
+      "alt": "Before & After Studio app icon",
+      "description": "Official app icon using the existing approved transparent website treatment.",
+      "displayWidth": 128,
+      "scope": "before-after-studio",
+      "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/"
+    },
+    {
+      "id": "bas-banner",
+      "path": "products/before-after-studio/banner.jpg",
+      "alt": "Before & After Studio \u2014 create beautiful before-and-after photo comparisons",
+      "description": "Approved branded banner with original studio typography and real app interface.",
+      "displayWidth": 600,
+      "scope": "before-after-studio",
+      "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/"
+    },
+    {
+      "id": "bas-demo-thumbnail",
+      "path": "products/before-after-studio/demo-thumbnail.jpg",
+      "alt": "Watch the Before & After Studio demo on YouTube",
+      "description": "Approved banner with the existing website play indicator composited into an email-safe thumbnail. Wrap in a link using clickUrl.",
+      "displayWidth": 600,
+      "scope": "before-after-studio",
+      "clickUrl": "https://www.youtube.com/shorts/ou8AF8JMvaw",
+      "youtubeUrl": "https://www.youtube.com/shorts/ou8AF8JMvaw"
+    },
+    {
+      "id": "bas-comparison-automotive",
+      "path": "products/before-after-studio/comparison-automotive.jpg",
+      "alt": "Before and after: automotive interior detailing",
+      "description": "Finished automotive interior-detailing before-and-after export with its original labels and branding.",
+      "displayWidth": 540,
+      "scope": "before-after-studio",
+      "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
+      "sourceUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.beforeafterstudio",
+      "classification": "finished-comparison-export"
+    },
+    {
+      "id": "bas-comparison-tattoo",
+      "path": "products/before-after-studio/comparison-tattoo.jpg",
+      "alt": "Before and after: cat artwork and finished tattoo",
+      "description": "Finished cat artwork-to-tattoo before-and-after export with its original labels and branding.",
+      "displayWidth": 540,
+      "scope": "before-after-studio",
+      "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
+      "sourceUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.beforeafterstudio",
+      "classification": "finished-comparison-export"
+    },
+    {
+      "id": "bas-screenshot-01",
+      "path": "products/before-after-studio/screenshots/01-empty-projects.jpg",
+      "alt": "Before & After Studio: empty projects",
+      "description": "Authentic screenshot from the current public Google Play gallery; original interface content retained.",
+      "displayWidth": 320,
+      "scope": "before-after-studio",
+      "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
+      "sourceUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.beforeafterstudio",
+      "classification": "actual-app-screenshot"
+    },
+    {
+      "id": "bas-screenshot-02",
+      "path": "products/before-after-studio/screenshots/02-saved-projects.jpg",
+      "alt": "Before & After Studio: saved projects",
+      "description": "Authentic screenshot from the current public Google Play gallery; original interface content retained.",
+      "displayWidth": 320,
+      "scope": "before-after-studio",
+      "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
+      "sourceUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.beforeafterstudio",
+      "classification": "actual-app-screenshot"
+    },
+    {
+      "id": "bas-screenshot-03",
+      "path": "products/before-after-studio/screenshots/03-select-photos.jpg",
+      "alt": "Before & After Studio: select photos",
+      "description": "Authentic screenshot from the current public Google Play gallery; original interface content retained.",
+      "displayWidth": 320,
+      "scope": "before-after-studio",
+      "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
+      "sourceUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.beforeafterstudio",
+      "classification": "actual-app-screenshot"
+    },
+    {
+      "id": "bas-screenshot-04",
+      "path": "products/before-after-studio/screenshots/04-branding-controls.jpg",
+      "alt": "Before & After Studio: branding controls",
+      "description": "Authentic screenshot from the current public Google Play gallery; original interface content retained.",
+      "displayWidth": 320,
+      "scope": "before-after-studio",
+      "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
+      "sourceUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.beforeafterstudio",
+      "classification": "actual-app-screenshot"
+    },
+    {
+      "id": "bas-screenshot-05",
+      "path": "products/before-after-studio/screenshots/05-comparison-layouts.jpg",
+      "alt": "Before & After Studio: comparison layouts",
+      "description": "Authentic screenshot from the current public Google Play gallery; original interface content retained.",
+      "displayWidth": 320,
+      "scope": "before-after-studio",
+      "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
+      "sourceUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.beforeafterstudio",
+      "classification": "actual-app-screenshot"
+    },
+    {
+      "id": "bas-screenshot-06",
+      "path": "products/before-after-studio/screenshots/06-logo-and-watermark.jpg",
+      "alt": "Before & After Studio: logo and watermark",
+      "description": "Authentic screenshot from the current public Google Play gallery; original interface content retained.",
+      "displayWidth": 320,
+      "scope": "before-after-studio",
+      "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
+      "sourceUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.beforeafterstudio",
+      "classification": "actual-app-screenshot"
+    },
+    {
+      "id": "bas-promo-01",
+      "path": "products/before-after-studio/promos/01-show-the-difference.jpg",
+      "alt": "Before & After Studio: Show the difference",
+      "description": "Existing approved promotional screenshot, including explanatory typography and real interface.",
+      "displayWidth": 360,
+      "scope": "before-after-studio",
+      "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
+      "classification": "promotional-screenshot"
+    },
+    {
+      "id": "bas-promo-02",
+      "path": "products/before-after-studio/promos/02-choose-your-layout.jpg",
+      "alt": "Before & After Studio: Choose your layout",
+      "description": "Existing approved promotional screenshot, including explanatory typography and real interface.",
+      "displayWidth": 360,
+      "scope": "before-after-studio",
+      "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
+      "classification": "promotional-screenshot"
+    },
+    {
+      "id": "bas-promo-03",
+      "path": "products/before-after-studio/promos/03-make-it-yours.jpg",
+      "alt": "Before & After Studio: Make it yours",
+      "description": "Existing approved promotional screenshot, including explanatory typography and real interface.",
+      "displayWidth": 360,
+      "scope": "before-after-studio",
+      "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
+      "classification": "promotional-screenshot"
+    },
+    {
+      "id": "bas-promo-04",
+      "path": "products/before-after-studio/promos/04-create-and-export.jpg",
+      "alt": "Before & After Studio: Create, export and share",
+      "description": "Existing approved promotional screenshot, including explanatory typography and real interface.",
+      "displayWidth": 360,
+      "scope": "before-after-studio",
+      "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
+      "classification": "promotional-screenshot"
+    }
+  ],
+  "products": {
+    "before-after-studio": {
+      "name": "Before & After Studio",
+      "websiteUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.beforeafterstudio",
+      "youtubeUrl": "https://www.youtube.com/shorts/ou8AF8JMvaw",
+      "youtubeVideoId": "ou8AF8JMvaw",
+      "sharedAssets": {
+        "wordmark": "studio-wordmark",
+        "googlePlayBadge": "google-play-badge",
+        "serviceIcons": [
+          "service-custom-apps",
+          "service-games",
+          "service-websites",
+          "service-automation"
+        ]
+      },
+      "assets": [
+        "bas-app-icon",
+        "bas-banner",
+        "bas-demo-thumbnail",
+        "bas-comparison-automotive",
+        "bas-comparison-tattoo",
+        "bas-screenshot-01",
+        "bas-screenshot-02",
+        "bas-screenshot-03",
+        "bas-screenshot-04",
+        "bas-screenshot-05",
+        "bas-screenshot-06",
+        "bas-promo-01",
+        "bas-promo-02",
+        "bas-promo-03",
+        "bas-promo-04"
+      ],
+      "media": {
+        "appIcon": "bas-app-icon",
+        "banner": "bas-banner",
+        "demoThumbnail": "bas-demo-thumbnail",
+        "comparisons": [
+          "bas-comparison-tattoo",
+          "bas-comparison-automotive"
+        ],
+        "screenshots": [
+          "bas-screenshot-01",
+          "bas-screenshot-02",
+          "bas-screenshot-03",
+          "bas-screenshot-04",
+          "bas-screenshot-05",
+          "bas-screenshot-06"
+        ],
+        "promotionalScreenshots": [
+          "bas-promo-01",
+          "bas-promo-02",
+          "bas-promo-03",
+          "bas-promo-04"
+        ]
+      }
+    }
+  }
+}

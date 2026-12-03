@@ -1,0 +1,13 @@
+VELVET & PIXEL — PUBLIC EMAIL MEDIA
+
+Use manifest.json as the canonical machine-readable directory. Shared wordmark, Google Play badge and service icons live under global/. Product-only assets live under products/<stable-product-id>/. Do not copy shared files into each app folder.
+
+All images are directly hosted PNG/JPEG derivatives for HTML email. The asset file is not itself clickable: wrap it in an ordinary <a href> using the manifest clickUrl. Each product includes ready-to-copy demo and Play badge HTML. Use meaningful alt text, explicit width/height, max-width:100%, height:auto, and ordinary text-link fallbacks. Email clients may block remote images until the recipient permits them. No sending or delivery guarantee is implied.
+
+The light transparent wordmark and studio-pink service icons are intended for a dark solid panel. Keep Google Play's official full-color artwork and clear space; do not recolor/crop/rearrange it. Render the visible badge at least28px high and link to the relevant product's Google Play listing. Google Play brand guidance: https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/
+
+Studio/game/app artwork is provided for approved Velvet & Pixel promotion; publication does not grant a general standalone redistribution license. Shared service symbols derive from Lucide; their MIT attribution is in global/icons/LUCIDE-LICENSE.txt. This library does not imply Google endorsement.
+
+PERMANENCE: Never delete, rename or repurpose an image already used in sent emails. Use a new versioned filename when artwork changes and update the same manifest. Keep old files available. The manifest URL remains stable. Domain migration must preserve /email-media/ paths and verify old image links, then regenerate public absolute URLs for the new origin/base before deployment.
+
+Use only the relevant few images per email. The collection is a reusable library, not one email template requiring every asset. Original Drive files and private source provenance are not exposed through this directory. Drive sharing is unchanged.
