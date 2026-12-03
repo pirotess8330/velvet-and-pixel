@@ -34,7 +34,7 @@ npm ci
 npm run dev
 ```
 
-Open the base-path URL printed by Astro, normally `http://localhost:4321/velvet-and-pixel/`.
+Open the URL printed by Astro, normally `http://localhost:4321/`. Production uses https://velvetandpixel.com/ with base `/`.
 
 ```sh
 npm run check
@@ -51,15 +51,16 @@ The repository owner must select **Settings → Pages → Build and deployment �
 
 Pushes to `main` validate, build, check links and deploy. Pull requests run validation without deployment. After enabling Pages, rerun the workflow or dispatch it from Actions. Successful builds alone do not mean deployment succeeded; verify the deploy job and public pages.
 
-Expected public URLs:
+Verified public URLs (December 3, 2026):
 
-- Home: https://pirotess8330.github.io/velvet-and-pixel/
-- Catalog: https://pirotess8330.github.io/velvet-and-pixel/apps/
-- Product: https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/
-- **Google Play privacy URL:** https://pirotess8330.github.io/velvet-and-pixel/privacy/before-after-studio/
-- Support: https://pirotess8330.github.io/velvet-and-pixel/support/
+- Home: https://velvetandpixel.com/
+- Catalog: https://velvetandpixel.com/apps/
+- Product: https://velvetandpixel.com/apps/before-after-studio/
+- Privacy: https://velvetandpixel.com/privacy/before-after-studio/
+- Support: https://velvetandpixel.com/support/
+- Email media: https://velvetandpixel.com/email-media/manifest.json
 
-`astro.config.mjs` sets the project base path. Use the shared `url()` helper for internal links and public assets. GitHub Pages serves `404.html` for unknown paths; robots.txt is available under the project path (robots exclusion rules apply only when hosted at an origin root).
+`astro.config.mjs` sets the canonical origin and root base. Use the shared `url()` helper for internal links and public assets. GitHub Pages remains the host and serves `404.html` for unknown paths. Root robots.txt now applies to the studio domain. www, HTTP and old GitHub project URLs permanently redirect to the matching secure apex paths; all 54 old email images were verified unchanged. Existing Play privacy URLs continue working through those redirects. Domain settings, DNS and deployment evidence: [CUSTOM_DOMAIN](docs/CUSTOM_DOMAIN.md).
 
 ## Edit and extend
 
@@ -118,9 +119,9 @@ Product name: Tattoo Flash Sheet Maker. The `/privacy/tattoo-flash-organizer/` r
 
 Each page has a unique title/description, canonical URL and Open Graph metadata. The app product page includes factual `SoftwareApplication` JSON-LD and its own sharing image; no invented ratings, release date or download URL. Important content is generated in HTML and works without JavaScript. Upcoming catalog-only projects do not have standalone product pages yet.
 
-In Google Search Console, select or add the URL-prefix property `https://pirotess8330.github.io/velvet-and-pixel/`. An owner-provided verification HTML file is already in `public/`; confirm verification in your account. Submit `https://pirotess8330.github.io/velvet-and-pixel/sitemap-index.xml` under Sitemaps, then use URL Inspection to request indexing for the homepage and `apps/before-after-studio/`. Indexing and search appearance are determined by Google.
+In Google Search Console, add the URL-prefix property `https://velvetandpixel.com/` or a DNS-verified domain property. Keep the existing GitHub property/history. Submit `https://velvetandpixel.com/sitemap-index.xml`, then use URL Inspection for the homepage and key product pages. Existing owner verification files are retained, but Search Console property verification/submission must be completed in the owner's account. Indexing and search appearance are determined by Google.
 
-The project-level robots.txt allows crawling and references the sitemap. Crawlers only apply robots rules at the origin root (`https://pirotess8330.github.io/robots.txt`), so this project file cannot control other repositories or override root rules. The sitemap can be submitted directly in Search Console.
+The origin-root robots.txt at `https://velvetandpixel.com/robots.txt` allows crawling and references the current sitemap. It applies to this studio domain; standalone game websites retain their own configuration.
 
 
 ## Client enquiries and portfolio

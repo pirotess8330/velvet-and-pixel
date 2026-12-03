@@ -23,7 +23,7 @@ Never delete, rename or repurpose image URLs already used in sent emails. Publis
 
 `npm run build` regenerates the public manifest from the catalog, image bytes and actual Astro deployment configuration. `npm test` includes local manifest validation. After the normal main-branch Pages deployment, run `npm run test:email-media:live`; it requires anonymous direct HTTP 200, correct MIME, image signatures, byte sizes and SHA-256 for every image, rejecting redirects and login HTML.
 
-No runtime dependencies, navigation, visible page components, tracking or backend were added. Existing GitHub Pages workflow builds and deploys once per batched main push. The current production base is still GitHub Pages; the purchased custom domain is not configured by this change. A future domain migration must preserve old sent-email URLs and regenerate the manifest using the new site/base configuration.
+No runtime dependencies, navigation, visible page components, tracking or backend were added. Existing GitHub Pages workflow builds and deploys once per batched main push. The production origin is https://velvetandpixel.com/ with root base; GitHub Pages remains the host. The December 3 domain migration preserved all 54 old email-image URLs through permanent redirects and verified their image bytes. New campaigns should use the canonical manifest above.
 
 
 ## December 3, 2026 — Cursed Gem Windows email library v1
@@ -48,3 +48,7 @@ Added one missing transparent product-title PNG in the existing product folder, 
 ## Custom domain migration preparation — December 3, 2026
 
 The prepared custom-domain branch changes new manifest image URLs to https://velvetandpixel.com/email-media/ . Original image paths and bytes remain immutable. The existing GitHub-hosted URLs must continue resolving through GitHub Pages' permanent domain redirects after cutover; scripts/verify-domain.mjs verifies every old image against its new URL and SHA-256. Do not announce the new manifest URL or update campaign consumers until DNS, certificate and live checks pass. Historical publication entries retain their original URLs.
+
+## Domain migration live-verified — December 3, 2026
+
+The canonical manifest is now live at https://velvetandpixel.com/email-media/manifest.json . All 54 direct new-domain images pass anonymous HTTP200/MIME/signature/byte-length/SHA-256 checks. Every old GitHub email image permanently resolves to its matching new URL with identical bytes. No source-media copies were created. Use the new URLs in future work; old sent emails need no edits. This supersedes the preparation warning above.

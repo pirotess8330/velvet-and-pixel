@@ -1,6 +1,6 @@
 # velvetandpixel.com migration
 
-Status: source merged to main; DNS verified, activation blocked on the owner saving the custom domain in GitHub Pages. The first run built successfully but stopped before deployment on the settings-write HTTP403; the corrected workflow now reads settings only. The owner authorized the migration on December 3, 2026. Cloudflare DNS changes require owner account access; no Cloudflare connector or credentials are available in this session. Both the connected app and the scoped GitHub Actions token can read Pages settings but their settings-write API returns HTTP403. Custom domain and Enforce HTTPS must be saved through the owner account UI; no credentials or broader token were requested.
+Status: **live and verified** at https://velvetandpixel.com/ on December 3, 2026. DNS, apex custom domain, certificates for apex/www and HTTPS enforcement are confirmed. Source `29bb0d04a0f6e15f89f801b13c0ad59c932b5ad0` deployed successfully in run `47223197915`. The earlier settings-write HTTP403 blocker was resolved by the owner saving the domain in GitHub; the workflow now verifies those settings read-only. No credentials or broader token were requested.
 
 ## Production configuration
 
@@ -45,3 +45,14 @@ GitHub also recommends verifying domain ownership under **Account Settings → P
 ## Recovery
 
 Keep the prior main commit and workflow deployment record. A rollback must coordinate both Pages custom-domain settings and the site's original `/velvet-and-pixel/` base; reverting only one creates broken paths. Do not delete Cloudflare email records or remove the domain from a live site casually. Keep all original email image files and approved media immutable.
+
+## Publication evidence
+
+- Pages artifact 15781048699, 84,234,657 bytes, SHA-256 269da7742838599c4a9632948110f4e2967c1204a3a41cb05ae00838c179c1ea.
+- All 23 live HTML routes have matching canonical URLs; sitemap, robots and retained verification HTML match the build.
+- HTTP apex, HTTPS www and old GitHub homepage/catalog return permanent HTTP301 redirects to matching secure apex paths.
+- All 54 new image URLs return direct anonymous image responses with matching MIME, signatures, lengths and SHA-256. All 54 legacy image URLs retain their final image paths and bytes.
+- Six live mobile/desktop home/catalog/product checks pass image/font loading and no horizontal overflow. Ten local route/viewports also passed accessibility after existing entrance animations completed.
+- Node's environment proxy rejected its plain-HTTP probe; Python's independent trusted HTTP client verified all four redirects and every legacy image. No TLS verification was disabled.
+- The standalone Cursed Gem Windows site remains HTTP200 at its original GitHub address and canonical URL.
+- Remaining owner task: add/verify the new Search Console property and submit the live sitemap. Search indexing timing is controlled by Google.

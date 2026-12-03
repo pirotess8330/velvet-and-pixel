@@ -1,5 +1,14 @@
 # Studio website release roadmap
 
+## velvetandpixel.com live — December 3, 2026
+
+Canonical production is https://velvetandpixel.com/ . Owner-saved domain settings resolve the earlier API403 blocker; certificate is approved for apex/www and HTTPS enforcement is true. Source 29bb0d04a0f6e15f89f801b13c0ad59c932b5ad0 deployed successfully in run 47223197915. Pages artifact 15781048699, 84,234,657 bytes, SHA256 269da7742838599c4a9632948110f4e2967c1204a3a41cb05ae00838c179c1ea. Earlier preparation/blocker records below are historical.
+
+All 23 live pages have the correct apex canonical; live sitemap, robots and retained verification HTML match the build. HTTP/www/old GitHub home/catalog permanently redirect with HTTP301 to matching HTTPS apex paths. All 54 new image URLs pass anonymous HTTP200, MIME/signature/bytes/SHA256 checks; all 54 old emailed URLs resolve to their exact new image paths with identical bytes. Six live 390/1440px home/catalog/product checks pass fonts/images/overflow. Cursed Gem Windows' standalone GitHub URL and canonical remain unchanged and HTTP200. No design, app status, policy content or source-media bytes changed.
+
+Node's proxy transport blocked its plain-HTTP probe; an independent trusted Python HTTP client verified the redirects and complete legacy image set. No certificate validation was bypassed. Read-only GitHub settings confirm secure canonical URL and enforced HTTPS. Existing VP Marketing Strategy and Drive records are updated in place; no duplicate records, media libraries or outgoing emails were created. Remaining owner action: verify new Search Console property and submit https://velvetandpixel.com/sitemap-index.xml . Google indexing is not guaranteed or immediate. See docs/CUSTOM_DOMAIN.md.
+
+
 ## Domain cutover blocked on GitHub account setting — December 3, 2026
 
 Owner completed Cloudflare DNS; all five records pass independent verification. Source dde5904497cf173224a47b04acb852e0f9609850 built successfully in run 47221664064, including 23 pages/933 references, 54 images and domain/marketing validation. Deploy stopped before replacing the live site when GitHub rejected Pages custom-domain settings writes with HTTP403, including the scoped Actions token. Pages cname remains null; original production remains https://pirotess8330.github.io/velvet-and-pixel/ .
