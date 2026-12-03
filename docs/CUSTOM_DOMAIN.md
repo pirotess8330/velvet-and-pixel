@@ -1,6 +1,6 @@
 # velvetandpixel.com migration
 
-Status: prepared on `custom-domain/velvetandpixel-com`; not activated until DNS is verified and the main deployment succeeds. The owner authorized the migration on December 3, 2026. Cloudflare DNS changes require owner account access; no Cloudflare connector or credentials are available in this session. The connected app can read Pages settings but its direct write API returns HTTP403; the prepared GitHub Actions job uses its existing scoped pages:write permission for the authorized settings changes.
+Status: prepared on `custom-domain/velvetandpixel-com`; not activated until DNS is verified and the main deployment succeeds. The owner authorized the migration on December 3, 2026. Cloudflare DNS changes require owner account access; no Cloudflare connector or credentials are available in this session. Both the connected app and the scoped GitHub Actions token can read Pages settings but their settings-write API returns HTTP403. Custom domain and Enforce HTTPS must be saved through the owner account UI; no credentials or broader token were requested.
 
 ## Production configuration
 
@@ -29,9 +29,9 @@ No wildcard record is needed. Remove conflicting web A/AAAA/CNAME records only i
 ## Cutover
 
 1. Owner adds DNS records. Run `node scripts/check-domain-dns.mjs` to verify resolution. Allow DNS propagation if authoritative and recursive results differ.
-2. Run local check/build/test and merge this prepared branch into main only once DNS is correct. The existing one-batch Pages workflow validates the build, verifies DNS in the deploy job, then idempotently sets `cname` through the job's existing `pages:write` permission and deploys the artifact. Do not disable repository security settings.
-3. If Pages settings API permissions block that step, owner sets **Repository Settings → Pages → Custom domain → velvetandpixel.com → Save**, then reruns the existing failed deployment. Do not create a new hosting project or request broad credentials in chat.
-4. Inspect Pages certificate status. Wait for GitHub to provision the domain's certificate; the deployment automatically enforces HTTPS if it is ready. If still pending, inspect the read-only Pages certificate status and dispatch the same workflow with `https_only=true` once approved. This uses the job's scoped Pages permission and skips build/deploy; no duplicate build is needed. DNS and certificate provisioning can take time. Do not report HTTPS as verified before a trusted connection succeeds.
+2. Run local check/build/test and merge this prepared branch into main only once DNS is correct. The existing one-batch Pages workflow validates the build, verifies DNS in the deploy job, then verifies the owner-saved `cname` without mutating account settings and deploys the artifact. Do not disable repository security settings.
+3. The Pages settings API is confirmed blocked with HTTP403, so the owner sets **Repository Settings → Pages → Custom domain → velvetandpixel.com → Save**, then reruns the existing failed deployment. Do not create a new hosting project or request broad credentials in chat.
+4. Inspect Pages certificate status. Wait for GitHub to provision the domain's certificate, then enable **Enforce HTTPS** on the same Pages settings screen. The deployment reports certificate status read-only; the integration cannot change the enforcement setting. DNS and certificate provisioning can take time. Do not report HTTPS as verified before a trusted connection succeeds.
 5. Run `node scripts/verify-domain.mjs --live` and `NODE_USE_ENV_PROXY=1 npm run test:email-media:live` where the execution proxy requires it. Check mobile/desktop rendering at the final hostname.
 6. Verify old GitHub Pages URLs forward to the matching new paths, including every email image with matching SHA-256. Existing messages keep their original URLs. Normal permanent domain redirects are acceptable; auth/login redirects and HTML instead of images are not.
 7. Update existing website Drive records and VP Marketing Strategy with the verified canonical domain and manifest URL. Preserve release history and distinguish prepared versus published.
