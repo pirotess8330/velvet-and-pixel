@@ -66,3 +66,17 @@ Today's new screenshot set is UNVERIFIED/not located. Both canonical screenshot 
 Stack remains Astro/static existing image pipeline;no dependency/backend/tracking changes. Local typecheck/build/site checks pass:23pages,933local references,metadata/schema/sitemap/policy-directory checks. Responsive browser evidence is recorded in .internal/spinreel-refresh/qa.json. Publication is recorded separately after successful deployment/live verification.
 
 Publication verification:source30591fcb98c250d1f05df8253a7a650966184234 deployed successfully in Actions47203873564. Live product/catalog/privacy/directory return200 with new full display name;live social-banner SHA256 matches today's owner file. Eight desktop/mobile checks pass axe,image decode and overflow. Existing TikTok verification file preserved after rebase. New screenshot set is still awaiting owner folder location;existing five Drive files exactly match current site. Canonical Drive records updated in place.
+
+
+## December 3, 2026 — Cursed Gem Windows email library v1
+
+Added 32 versioned JPEG/PNG product images under public/email-media/products/cursed-gem-windows, referencing the six existing global assets without duplication. Product manifest and complete URL list are generated from scripts/email-media-catalog.json using the existing shared schema.
+
+Product manifest: https://pirotess8330.github.io/velvet-and-pixel/email-media/products/cursed-gem-windows/manifest.json
+Complete URLs: https://pirotess8330.github.io/velvet-and-pixel/email-media/products/cursed-gem-windows/asset-urls-v1.txt
+
+Includes nine consistent 600×338 chapel thumbnails, three themed cinematic heroes, authentic gameplay and montage, aligned Abbey/Moonlit restoration pairs, Grand Restoration/customization showcases, transparent official wordmark and architectural ornaments, and official trailer poster with play indicator. All 32 product images are under 500 KB; total 7,254,875 bytes. Use selected images per V4 email rather than loading the whole library.
+
+Release status is pre-release: the anonymous Google Play listing returned 404 on December 3. No game Google Play URL or install CTA is emitted. Website and press page are public; official trailer is https://www.youtube.com/watch?v=mCbLhHf5xJU. Do not infer game publication from website publication.
+
+Local validation passed: Astro check (41 files, zero diagnostics), production build (23 pages), static/SEO/policy checks (933 references), all 53 root image records and the filtered 38-reference product manifest. Existing 21 image URLs/bytes/hashes and 25 rendered HTML/CSS/JS files remain unchanged. Publication and anonymous live checks follow the normal single batched main deployment; the private Drive handoff records the actual outcome. No navigation changes, source sharing changes, tracking, email sending or automated delivery. New replacement assets require new versioned filenames; keep existing URLs permanent.

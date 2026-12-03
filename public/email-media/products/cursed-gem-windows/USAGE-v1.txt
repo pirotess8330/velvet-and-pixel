@@ -1,0 +1,43 @@
+CURSED GEM WINDOWS EMAIL MEDIA — VERSION 1
+
+This is a product namespace in the established Velvet & Pixel email-media library.
+Canonical studio manifest:
+https://pirotess8330.github.io/velvet-and-pixel/email-media/manifest.json
+Filtered product manifest (same schema and catalog):
+https://pirotess8330.github.io/velvet-and-pixel/email-media/products/cursed-gem-windows/manifest.json
+Complete image URL list, including referenced studio assets:
+https://pirotess8330.github.io/velvet-and-pixel/email-media/products/cursed-gem-windows/asset-urls-v1.txt
+
+V4 CINEMATIC PRODUCT SHOWCASE
+Use a 600–640px table layout, explicit dimensions, inline responsive styles, alt text
+and ordinary text-link fallbacks. Select a few relevant images, not all 32.
+Use cgw-hero or a chapel hero, cgw-gameplay-montage, a single restoration-comparison
+JPEG and an optional customization panel. PNG comparison pairs preserve identical
+360x540 framing and transparency; the JPEG panels are ready for static emails.
+Wordmarks and transparent guide windows need a dark solid background.
+
+The trailer image includes a play indicator. Wrap it in this normal link:
+https://www.youtube.com/watch?v=mCbLhHf5xJU
+The image itself does not play a video. Do not embed players, scripts or remote fonts.
+
+For chapel variants use products.cursed-gem-windows.media.chapels or chapelThumbnails.
+IDs are stable and include all nine chapel slugs. Use the same static image URLs
+for every reader; no recipient IDs, tracking parameters, cookies or tracking pixels.
+
+SHARED STUDIO FOOTER
+Reference studio-wordmark, google-play-badge, service-custom-apps, service-games,
+service-websites and service-automation from the central catalog. No global artwork
+is copied into this product directory. Use the approved studio services footer.
+
+RELEASE GATE
+The official website and press page are public. The game is still pre-release in
+this manifest: public Play installation was not verified (anonymous US lookup404).
+No Google Play listing URL or linked badge is supplied for this game. Do not turn
+the shared badge into a download CTA until public availability is verified and the
+product metadata is deliberately updated. No release date or price is promised.
+
+PERMANENCE
+All product image filenames include -v1. Never rename, remove or repurpose a URL
+already used in an email. Publish replacements as -v2 filenames, update the same
+catalog/manifest and retain v1. Keep original Drive masters private. This media
+publication does not send messages or enable any automated delivery.

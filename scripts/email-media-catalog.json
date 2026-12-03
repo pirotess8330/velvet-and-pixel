@@ -10,7 +10,8 @@
       "displayWidth": 300,
       "scope": "global",
       "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/",
-      "background": "#09090b"
+      "background": "#09090b",
+      "intendedEmailPlacement": "shared studio header or secondary service footer"
     },
     {
       "id": "google-play-badge",
@@ -20,7 +21,8 @@
       "displayWidth": 180,
       "scope": "global",
       "minVisibleBadgeHeight": 28,
-      "sourceUrl": "https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+      "sourceUrl": "https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png",
+      "intendedEmailPlacement": "verified-release installation CTA only"
     },
     {
       "id": "service-custom-apps",
@@ -31,7 +33,8 @@
       "scope": "global",
       "license": "MIT",
       "licensePath": "global/icons/LUCIDE-LICENSE.txt",
-      "background": "#09090b"
+      "background": "#09090b",
+      "intendedEmailPlacement": "secondary custom application development footer"
     },
     {
       "id": "service-games",
@@ -42,7 +45,8 @@
       "scope": "global",
       "license": "MIT",
       "licensePath": "global/icons/LUCIDE-LICENSE.txt",
-      "background": "#09090b"
+      "background": "#09090b",
+      "intendedEmailPlacement": "secondary game development footer"
     },
     {
       "id": "service-websites",
@@ -53,7 +57,8 @@
       "scope": "global",
       "license": "MIT",
       "licensePath": "global/icons/LUCIDE-LICENSE.txt",
-      "background": "#09090b"
+      "background": "#09090b",
+      "intendedEmailPlacement": "secondary website development footer"
     },
     {
       "id": "service-automation",
@@ -64,7 +69,8 @@
       "scope": "global",
       "license": "MIT",
       "licensePath": "global/icons/LUCIDE-LICENSE.txt",
-      "background": "#09090b"
+      "background": "#09090b",
+      "intendedEmailPlacement": "secondary automation footer"
     },
     {
       "id": "bas-app-icon",
@@ -78,7 +84,7 @@
     {
       "id": "bas-banner",
       "path": "products/before-after-studio/banner.jpg",
-      "alt": "Before & After Studio \u2014 create beautiful before-and-after photo comparisons",
+      "alt": "Before & After Studio — create beautiful before-and-after photo comparisons",
       "description": "Approved branded banner with original studio typography and real app interface.",
       "displayWidth": 600,
       "scope": "before-after-studio",
@@ -221,6 +227,393 @@
       "scope": "before-after-studio",
       "clickUrl": "https://pirotess8330.github.io/velvet-and-pixel/apps/before-after-studio/",
       "classification": "promotional-screenshot"
+    },
+    {
+      "id": "cgw-app-icon",
+      "alt": "Cursed Gem Windows official app icon.",
+      "description": "Official approved icon, unchanged.",
+      "intendedEmailPlacement": "product identity",
+      "path": "products/cursed-gem-windows/app-icon-v1.png",
+      "displayWidth": 96,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/"
+    },
+    {
+      "id": "cgw-wordmark",
+      "alt": "Cursed Gem Windows.",
+      "description": "Transparent PNG rasterization of the official SVG using its embedded font.",
+      "intendedEmailPlacement": "header wordmark",
+      "path": "products/cursed-gem-windows/game-wordmark-v1.png",
+      "displayWidth": 480,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/"
+    },
+    {
+      "id": "cgw-gold-divider",
+      "alt": "",
+      "description": "Approved gold jewel and line ornament rasterized to transparent PNG.",
+      "intendedEmailPlacement": "section divider",
+      "path": "products/cursed-gem-windows/gold-divider-v1.png",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/"
+    },
+    {
+      "id": "cgw-hero",
+      "alt": "Cursed Gem Windows cinematic stained-glass world.",
+      "description": "Approved cinematic homepage artwork, proportionally reduced for email.",
+      "intendedEmailPlacement": "lead hero",
+      "path": "products/cursed-gem-windows/hero-cinematic-v1.jpg",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/"
+    },
+    {
+      "id": "cgw-hero-candlelit-abbey",
+      "alt": "Candlelit Abbey atmospheric chapel artwork.",
+      "description": "Approved chapel showcase, full composition retained without stretching.",
+      "intendedEmailPlacement": "chapel-specific lead hero",
+      "chapelSlug": "candlelit-abbey",
+      "path": "products/cursed-gem-windows/hero-candlelit-abbey-v1.jpg",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/candlelit-abbey/"
+    },
+    {
+      "id": "cgw-hero-emerald-abyss",
+      "alt": "Emerald Abyss atmospheric chapel artwork.",
+      "description": "Approved chapel showcase, full composition retained without stretching.",
+      "intendedEmailPlacement": "chapel-specific lead hero",
+      "chapelSlug": "emerald-abyss",
+      "path": "products/cursed-gem-windows/hero-emerald-abyss-v1.jpg",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/emerald-abyss/"
+    },
+    {
+      "id": "cgw-hero-astral-basilica",
+      "alt": "Astral Basilica atmospheric chapel artwork.",
+      "description": "Approved chapel showcase, full composition retained without stretching.",
+      "intendedEmailPlacement": "chapel-specific lead hero",
+      "chapelSlug": "astral-basilica",
+      "path": "products/cursed-gem-windows/hero-astral-basilica-v1.jpg",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/astral-basilica/"
+    },
+    {
+      "id": "cgw-chapel-candlelit-abbey",
+      "alt": "Candlelit Abbey chapel showcase.",
+      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "candlelit-abbey",
+      "path": "products/cursed-gem-windows/chapel-candlelit-abbey-v1.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/candlelit-abbey/"
+    },
+    {
+      "id": "cgw-chapel-moonlit-cathedral",
+      "alt": "Moonlit Cathedral chapel showcase.",
+      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "moonlit-cathedral",
+      "path": "products/cursed-gem-windows/chapel-moonlit-cathedral-v1.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/moonlit-cathedral/"
+    },
+    {
+      "id": "cgw-chapel-overgrown-chapel",
+      "alt": "Overgrown Chapel chapel showcase.",
+      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "overgrown-chapel",
+      "path": "products/cursed-gem-windows/chapel-overgrown-chapel-v1.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/overgrown-chapel/"
+    },
+    {
+      "id": "cgw-chapel-blooming-cloister",
+      "alt": "Blooming Cloister chapel showcase.",
+      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "blooming-cloister",
+      "path": "products/cursed-gem-windows/chapel-blooming-cloister-v1.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/blooming-cloister/"
+    },
+    {
+      "id": "cgw-chapel-crimson-vespers",
+      "alt": "Crimson Vespers chapel showcase.",
+      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "crimson-vespers",
+      "path": "products/cursed-gem-windows/chapel-crimson-vespers-v1.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/crimson-vespers/"
+    },
+    {
+      "id": "cgw-chapel-obsidian-organum",
+      "alt": "Obsidian Organum chapel showcase.",
+      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "obsidian-organum",
+      "path": "products/cursed-gem-windows/chapel-obsidian-organum-v1.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/obsidian-organum/"
+    },
+    {
+      "id": "cgw-chapel-emerald-abyss",
+      "alt": "Emerald Abyss chapel showcase.",
+      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "emerald-abyss",
+      "path": "products/cursed-gem-windows/chapel-emerald-abyss-v1.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/emerald-abyss/"
+    },
+    {
+      "id": "cgw-chapel-astral-basilica",
+      "alt": "Astral Basilica chapel showcase.",
+      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "astral-basilica",
+      "path": "products/cursed-gem-windows/chapel-astral-basilica-v1.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/astral-basilica/"
+    },
+    {
+      "id": "cgw-chapel-cathedral-of-cascades",
+      "alt": "Cathedral of Cascades chapel showcase.",
+      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "cathedral-of-cascades",
+      "path": "products/cursed-gem-windows/chapel-cathedral-of-cascades-v1.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/cathedral-of-cascades/"
+    },
+    {
+      "id": "cgw-gameplay-candlelit-abbey",
+      "alt": "Candlelit Abbey authentic jewel-sorting gameplay.",
+      "description": "Genuine approved gameplay capture; no controls, gems or instructions added.",
+      "intendedEmailPlacement": "gameplay feature",
+      "chapelSlug": "candlelit-abbey",
+      "path": "products/cursed-gem-windows/gameplay-candlelit-abbey-v1.jpg",
+      "displayWidth": 240,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/candlelit-abbey/"
+    },
+    {
+      "id": "cgw-gameplay-emerald-abyss",
+      "alt": "Emerald Abyss authentic jewel-sorting gameplay.",
+      "description": "Genuine approved gameplay capture; no controls, gems or instructions added.",
+      "intendedEmailPlacement": "gameplay feature",
+      "chapelSlug": "emerald-abyss",
+      "path": "products/cursed-gem-windows/gameplay-emerald-abyss-v1.jpg",
+      "displayWidth": 240,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/emerald-abyss/"
+    },
+    {
+      "id": "cgw-gameplay-astral-basilica",
+      "alt": "Astral Basilica authentic jewel-sorting gameplay.",
+      "description": "Genuine approved gameplay capture; no controls, gems or instructions added.",
+      "intendedEmailPlacement": "gameplay feature",
+      "chapelSlug": "astral-basilica",
+      "path": "products/cursed-gem-windows/gameplay-astral-basilica-v1.jpg",
+      "displayWidth": 240,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/astral-basilica/"
+    },
+    {
+      "id": "cgw-gameplay-moonlit-cathedral",
+      "alt": "Moonlit Cathedral authentic jewel-sorting gameplay.",
+      "description": "Genuine approved gameplay capture; no controls, gems or instructions added.",
+      "intendedEmailPlacement": "gameplay feature",
+      "chapelSlug": "moonlit-cathedral",
+      "path": "products/cursed-gem-windows/gameplay-moonlit-cathedral-v1.jpg",
+      "displayWidth": 240,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/moonlit-cathedral/"
+    },
+    {
+      "id": "cgw-gameplay-montage",
+      "alt": "Three authentic gameplay screens: Candlelit Abbey, Emerald Abyss and Astral Basilica.",
+      "description": "Uncropped proportional screenshot montage; labels are outside gameplay pixels.",
+      "intendedEmailPlacement": "gameplay overview",
+      "path": "products/cursed-gem-windows/gameplay-montage-v1.jpg",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/"
+    },
+    {
+      "id": "cgw-restoration-abbey-before",
+      "alt": "Candlelit Abbey unrestored Grand Restoration.",
+      "description": "Aligned transparent 360×540 canvas; same framing and artwork position for this before/after pair.",
+      "intendedEmailPlacement": "restoration comparison before",
+      "chapelSlug": "candlelit-abbey",
+      "comparisonGroup": "grand-abbey",
+      "piecesPlaced": 0,
+      "totalPieces": 43,
+      "path": "products/cursed-gem-windows/restoration-abbey-before-v1.png",
+      "displayWidth": 180,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/candlelit-abbey/"
+    },
+    {
+      "id": "cgw-restoration-abbey-after",
+      "alt": "Candlelit Abbey completed Grand Restoration.",
+      "description": "Aligned transparent 360×540 canvas; same framing and artwork position for this before/after pair.",
+      "intendedEmailPlacement": "restoration comparison after",
+      "chapelSlug": "candlelit-abbey",
+      "comparisonGroup": "grand-abbey",
+      "piecesPlaced": 43,
+      "totalPieces": 43,
+      "path": "products/cursed-gem-windows/restoration-abbey-after-v1.png",
+      "displayWidth": 180,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/candlelit-abbey/"
+    },
+    {
+      "id": "cgw-restoration-abbey-comparison",
+      "alt": "Candlelit Abbey Grand Restoration, before and completed.",
+      "description": "Email-ready static comparison built from the exact aligned original before/after pair.",
+      "intendedEmailPlacement": "restoration comparison panel",
+      "chapelSlug": "candlelit-abbey",
+      "path": "products/cursed-gem-windows/restoration-abbey-comparison-v1.jpg",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/candlelit-abbey/"
+    },
+    {
+      "id": "cgw-restoration-moonlit-before",
+      "alt": "Moonlit Cathedral unrestored Grand Restoration.",
+      "description": "Aligned transparent 360×540 canvas; same framing and artwork position for this before/after pair.",
+      "intendedEmailPlacement": "restoration comparison before",
+      "chapelSlug": "moonlit-cathedral",
+      "comparisonGroup": "grand-moonlit",
+      "piecesPlaced": 0,
+      "totalPieces": 41,
+      "path": "products/cursed-gem-windows/restoration-moonlit-before-v1.png",
+      "displayWidth": 180,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/moonlit-cathedral/"
+    },
+    {
+      "id": "cgw-restoration-moonlit-after",
+      "alt": "Moonlit Cathedral completed Grand Restoration.",
+      "description": "Aligned transparent 360×540 canvas; same framing and artwork position for this before/after pair.",
+      "intendedEmailPlacement": "restoration comparison after",
+      "chapelSlug": "moonlit-cathedral",
+      "comparisonGroup": "grand-moonlit",
+      "piecesPlaced": 41,
+      "totalPieces": 41,
+      "path": "products/cursed-gem-windows/restoration-moonlit-after-v1.png",
+      "displayWidth": 180,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/moonlit-cathedral/"
+    },
+    {
+      "id": "cgw-restoration-moonlit-comparison",
+      "alt": "Moonlit Cathedral Grand Restoration, before and completed.",
+      "description": "Email-ready static comparison built from the exact aligned original before/after pair.",
+      "intendedEmailPlacement": "restoration comparison panel",
+      "chapelSlug": "moonlit-cathedral",
+      "path": "products/cursed-gem-windows/restoration-moonlit-comparison-v1.jpg",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/moonlit-cathedral/"
+    },
+    {
+      "id": "cgw-grand-showcase",
+      "alt": "Completed Candlelit Abbey and Moonlit Cathedral Grand Restoration windows.",
+      "description": "Approved completed artwork on a neutral email panel, with no fabricated intermediate states.",
+      "intendedEmailPlacement": "Grand Restoration feature",
+      "path": "products/cursed-gem-windows/grand-restoration-showcase-v1.jpg",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/"
+    },
+    {
+      "id": "cgw-customization",
+      "alt": "Ornamental gemstone and frame customization showcase.",
+      "description": "Approved owner-composed jewelry artwork; promotional composition, not a gameplay screenshot.",
+      "intendedEmailPlacement": "customization feature",
+      "path": "products/cursed-gem-windows/customization-showcase-v1.jpg",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/"
+    },
+    {
+      "id": "cgw-trailer",
+      "alt": "Play the official Cursed Gem Windows game trailer.",
+      "description": "Existing approved trailer poster with a high-contrast play indicator; link to the official watch URL.",
+      "intendedEmailPlacement": "video click-through",
+      "path": "products/cursed-gem-windows/official-trailer-play-v1.jpg",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://www.youtube.com/watch?v=mCbLhHf5xJU"
+    },
+    {
+      "id": "cgw-gold-architecture",
+      "alt": "",
+      "description": "Transparent architectural base/tracery cropped directly from the approved Abbey window; no redraw.",
+      "intendedEmailPlacement": "ornamental divider",
+      "path": "products/cursed-gem-windows/gold-architectural-tracery-v1.png",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/"
+    },
+    {
+      "id": "cgw-astral-restoration-banner",
+      "alt": "Cursed Gem Windows opalescent glass and gemstone banner.",
+      "description": "Existing approved email banner reused unchanged.",
+      "intendedEmailPlacement": "alternate hero",
+      "chapelSlug": "astral-basilica",
+      "path": "products/cursed-gem-windows/astral-restoration-banner-v1.jpg",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/chapels/astral-basilica/"
     }
   ],
   "products": {
@@ -279,6 +672,167 @@
           "bas-promo-03",
           "bas-promo-04"
         ]
+      }
+    },
+    "cursed-gem-windows": {
+      "name": "Cursed Gem Windows",
+      "websiteUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/",
+      "pressKitUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/press/",
+      "youtubeUrl": "https://www.youtube.com/watch?v=mCbLhHf5xJU",
+      "trailerUrl": "https://www.youtube.com/watch?v=mCbLhHf5xJU",
+      "youtubeVideoId": "mCbLhHf5xJU",
+      "manifestPath": "products/cursed-gem-windows/manifest.json",
+      "assetUrlsPath": "products/cursed-gem-windows/asset-urls-v1.txt",
+      "templateCompatibility": [
+        "v4-cinematic-product-showcase"
+      ],
+      "releaseStatus": {
+        "state": "pre-release",
+        "publicGooglePlayVerified": false,
+        "verifiedAt": "2026-12-03",
+        "verification": "Official website and press page returned HTTP200; public Google Play lookup returned HTTP404 in the anonymous en-US/US check. This does not establish availability in other regions or Console tracks.",
+        "publicWebsiteVerified": true,
+        "marketingLabel": "Upcoming Android game; public Play availability not verified.",
+        "allowGooglePlayCTA": false
+      },
+      "sharedAssets": {
+        "wordmark": "studio-wordmark",
+        "googlePlayBadge": "google-play-badge",
+        "serviceIcons": [
+          "service-custom-apps",
+          "service-games",
+          "service-websites",
+          "service-automation"
+        ]
+      },
+      "assets": [
+        "cgw-app-icon",
+        "cgw-wordmark",
+        "cgw-gold-divider",
+        "cgw-hero",
+        "cgw-hero-candlelit-abbey",
+        "cgw-hero-emerald-abyss",
+        "cgw-hero-astral-basilica",
+        "cgw-chapel-candlelit-abbey",
+        "cgw-chapel-moonlit-cathedral",
+        "cgw-chapel-overgrown-chapel",
+        "cgw-chapel-blooming-cloister",
+        "cgw-chapel-crimson-vespers",
+        "cgw-chapel-obsidian-organum",
+        "cgw-chapel-emerald-abyss",
+        "cgw-chapel-astral-basilica",
+        "cgw-chapel-cathedral-of-cascades",
+        "cgw-gameplay-candlelit-abbey",
+        "cgw-gameplay-emerald-abyss",
+        "cgw-gameplay-astral-basilica",
+        "cgw-gameplay-moonlit-cathedral",
+        "cgw-gameplay-montage",
+        "cgw-restoration-abbey-before",
+        "cgw-restoration-abbey-after",
+        "cgw-restoration-abbey-comparison",
+        "cgw-restoration-moonlit-before",
+        "cgw-restoration-moonlit-after",
+        "cgw-restoration-moonlit-comparison",
+        "cgw-grand-showcase",
+        "cgw-customization",
+        "cgw-trailer",
+        "cgw-gold-architecture",
+        "cgw-astral-restoration-banner"
+      ],
+      "media": {
+        "appIcon": "cgw-app-icon",
+        "gameWordmark": "cgw-wordmark",
+        "banner": "cgw-hero",
+        "chapelHeroes": {
+          "candlelit-abbey": "cgw-hero-candlelit-abbey",
+          "emerald-abyss": "cgw-hero-emerald-abyss",
+          "astral-basilica": "cgw-hero-astral-basilica"
+        },
+        "chapelThumbnails": {
+          "candlelit-abbey": "cgw-chapel-candlelit-abbey",
+          "moonlit-cathedral": "cgw-chapel-moonlit-cathedral",
+          "overgrown-chapel": "cgw-chapel-overgrown-chapel",
+          "blooming-cloister": "cgw-chapel-blooming-cloister",
+          "crimson-vespers": "cgw-chapel-crimson-vespers",
+          "obsidian-organum": "cgw-chapel-obsidian-organum",
+          "emerald-abyss": "cgw-chapel-emerald-abyss",
+          "astral-basilica": "cgw-chapel-astral-basilica",
+          "cathedral-of-cascades": "cgw-chapel-cathedral-of-cascades"
+        },
+        "chapels": {
+          "candlelit-abbey": {
+            "thumbnail": "cgw-chapel-candlelit-abbey",
+            "hero": "cgw-hero-candlelit-abbey",
+            "gameplay": "cgw-gameplay-candlelit-abbey"
+          },
+          "moonlit-cathedral": {
+            "thumbnail": "cgw-chapel-moonlit-cathedral",
+            "gameplay": "cgw-gameplay-moonlit-cathedral"
+          },
+          "overgrown-chapel": {
+            "thumbnail": "cgw-chapel-overgrown-chapel"
+          },
+          "blooming-cloister": {
+            "thumbnail": "cgw-chapel-blooming-cloister"
+          },
+          "crimson-vespers": {
+            "thumbnail": "cgw-chapel-crimson-vespers"
+          },
+          "obsidian-organum": {
+            "thumbnail": "cgw-chapel-obsidian-organum"
+          },
+          "emerald-abyss": {
+            "thumbnail": "cgw-chapel-emerald-abyss",
+            "hero": "cgw-hero-emerald-abyss",
+            "gameplay": "cgw-gameplay-emerald-abyss"
+          },
+          "astral-basilica": {
+            "thumbnail": "cgw-chapel-astral-basilica",
+            "hero": "cgw-hero-astral-basilica",
+            "gameplay": "cgw-gameplay-astral-basilica"
+          },
+          "cathedral-of-cascades": {
+            "thumbnail": "cgw-chapel-cathedral-of-cascades"
+          }
+        },
+        "demoThumbnail": "cgw-trailer",
+        "gameplayMontage": "cgw-gameplay-montage",
+        "screenshots": [
+          "cgw-gameplay-candlelit-abbey",
+          "cgw-gameplay-emerald-abyss",
+          "cgw-gameplay-astral-basilica",
+          "cgw-gameplay-moonlit-cathedral"
+        ],
+        "comparisons": [
+          "cgw-restoration-abbey-comparison",
+          "cgw-restoration-moonlit-comparison"
+        ],
+        "restorations": {
+          "abbey": {
+            "before": "cgw-restoration-abbey-before",
+            "after": "cgw-restoration-abbey-after",
+            "comparison": "cgw-restoration-abbey-comparison"
+          },
+          "moonlit": {
+            "before": "cgw-restoration-moonlit-before",
+            "after": "cgw-restoration-moonlit-after",
+            "comparison": "cgw-restoration-moonlit-comparison"
+          }
+        },
+        "grandRestorationShowcase": "cgw-grand-showcase",
+        "customizationShowcase": "cgw-customization",
+        "dividers": [
+          "cgw-gold-divider",
+          "cgw-gold-architecture"
+        ],
+        "alternateBanner": "cgw-astral-restoration-banner"
+      },
+      "emailGuidance": {
+        "layout": "600–640px table-based V4 template; use explicit width/height and inline responsive image styling, descriptive alt text, text-link fallbacks and no remote fonts/scripts.",
+        "selection": "Select a few relevant images, not the entire library. Use chapel-specific IDs for campaign variants; image URLs are shared, never recipient-specific.",
+        "comparisons": "Use the ready-to-embed JPEG panels for compact static emails. Separate transparent PNG pairs have identical360×540 canvases and framing.",
+        "badge": "Reference the shared official badge, but do not display a Play installation CTA until public availability is confirmed and the product gains a verified googlePlayUrl.",
+        "delivery": "No sending or automated delivery is enabled by this asset registration."
       }
     }
   }
