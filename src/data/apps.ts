@@ -164,7 +164,7 @@ export const apps: App[] = [
   },
   {
     slug: "spinreel",
-    name: "SpinReel",
+    name: "SpinReel Photo Video Maker",
     status: "Available on Google Play",
     storeUrl:
       "https://play.google.com/store/apps/details?id=com.velvetandpixel.spinreel",

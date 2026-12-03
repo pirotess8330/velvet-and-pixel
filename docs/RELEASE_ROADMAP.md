@@ -44,3 +44,7 @@ Public game website returned 404; live links remain inactive. Next milestone is 
 Current stack verified against lockfile: Astro 7.4.5, @astrojs/sitemap 3.7.4, TypeScript 5.9.3, @astrojs/check 0.9.12, self-hosted Fontsource fonts, static HTML/CSS and existing browser scripts. No new runtime dependency or backend. Native Node 24 type stripping supports the small registry imported by static checks.
 
 Tested/verified: 39-file Astro check with no diagnostics; 23-page build/static checks, 933 references; twelve responsive route checks and scoped new-portfolio axe checks pass. Public standalone accessibility remains pending actual deployment; the registry will not activate its URL before a successful real check.
+
+## 2026-12-03 — SpinReel Photo Video Maker website media/name update
+
+Implemented new owner-supplied December3 banner and banner-confirmed public display name across catalog,product/SEO/schema/social/help/privacy naming. Existing routes and Play link retained;no app functionality,pricing,availability or policy behavior changed. Current five Drive screenshots match existing site bytes and are retained pending the actual new set;owner asked for folder location. Domain migration remains a separate planned task. Local validation passes;publication verified separately below.

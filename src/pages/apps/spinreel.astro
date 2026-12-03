@@ -15,34 +15,34 @@ const screenshots = [
   {
     image: photos,
     title: "Make the final photo count",
-    alt: "SpinReel photo-selection screen showing ordering controls and the option to end on a chosen photo.",
+    alt: "SpinReel Photo Video Maker photo-selection screen showing ordering controls and the option to end on a chosen photo.",
   },
   {
     image: pace,
     title: "Shape the buildup",
-    alt: "SpinReel pacing controls with fast-to-slow, slow-to-fast and even-speed choices.",
+    alt: "SpinReel Photo Video Maker pacing controls with fast-to-slow, slow-to-fast and even-speed choices.",
   },
   {
     image: sound,
     title: "Set the mood with sound",
-    alt: "SpinReel audio controls for photo-flip sounds, imported audio and final-photo sound.",
+    alt: "SpinReel Photo Video Maker audio controls for photo-flip sounds, imported audio and final-photo sound.",
   },
   {
     image: effects,
     title: "Give the ending its moment",
-    alt: "SpinReel final-photo effects including fade, wipe and zoom choices.",
+    alt: "SpinReel Photo Video Maker final-photo effects including fade, wipe and zoom choices.",
   },
   {
     image: save,
     title: "Save your next reveal",
-    alt: "SpinReel project screen with saved-project controls, preview and Export video button.",
+    alt: "SpinReel Photo Video Maker project screen with saved-project controls, preview and Export video button.",
   },
 ];
 const storeUrl = apps.find((app) => app.slug === "spinreel")!.storeUrl!;
 const software = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "SpinReel",
+  name: "SpinReel Photo Video Maker",
   url: new URL(url("apps/spinreel/"), Astro.site).href,
   downloadUrl: storeUrl,
   operatingSystem: "Android",
@@ -55,10 +55,10 @@ const software = {
 ---
 
 <Layout
-  title="SpinReel — Photo Roulette Video Maker for Android"
-  description="Turn photos into suspenseful reveal videos with custom pacing, sound and final-photo effects. SpinReel by Velvet & Pixel. Available now on Google Play."
+  title="SpinReel — Photo Video Maker for Android"
+  description="Turn photos into suspenseful reveal videos with custom pacing, sound and final-photo effects. SpinReel Photo Video Maker by Velvet & Pixel. Available now on Google Play."
   socialImage={banner.src}
-  socialImageAlt="SpinReel Photo Roulette banner with the Android editing interface"
+  socialImageAlt="SpinReel Photo Video Maker promotional banner with the Android editing interface"
   structuredData={software}
 >
   <section class="wrap page-head product-head">
@@ -66,9 +66,7 @@ const software = {
     <span class="status">Available on Google Play</span>
     <div class="product-title">
       <AppIcon src={icon} app="spinreel" variant="product" />
-      <h1>
-        SpinReel<em class="spinreel-subtitle">Photo Roulette.</em>
-      </h1>
+      <h1>SpinReel <em class="spinreel-subtitle">Photo Video Maker.</em></h1>
     </div>
     <p class="intro">Your photos. Your pace. One final moment.</p>
     <p>
@@ -114,10 +112,10 @@ const software = {
   </section>
   <section class="wrap section demo-section" aria-labelledby="demo-title">
     <p class="eyebrow">See the buildup. Watch the reveal.</p>
-    <h2 id="demo-title">SpinReel in motion.</h2>
+    <h2 id="demo-title">SpinReel Photo Video Maker in motion.</h2>
     <AppVideo
       href="https://www.youtube.com/shorts/UWl_eNdgTCM"
-      appName="SpinReel"
+      appName="SpinReel Photo Video Maker"
       poster={banner}
     />
   </section>
@@ -140,7 +138,7 @@ const software = {
     </ul>
     <p>
       Editing, audio mixing, and video rendering happen on your device. No
-      SpinReel account is required.
+      SpinReel Photo Video Maker account is required.
     </p>
   </section>
   <section class="wrap section pricing" aria-labelledby="pricing-title">
@@ -203,7 +201,7 @@ const software = {
       <summary>How do I get help?</summary>
       <p>
         Email{" "}
-        <a href="mailto:velvetandpixel@gmail.com?subject=SpinReel%20support">
+        <a href="mailto:velvetandpixel@gmail.com?subject=SpinReel Photo Video Maker%20support">
           velvetandpixel@gmail.com
         </a>{" "}
         with your app version and a description of the problem.
@@ -211,14 +209,14 @@ const software = {
     </details>
   </section>
   <section class="wrap callout">
-    <h2>Questions about SpinReel?</h2>
+    <h2>Questions about SpinReel Photo Video Maker?</h2>
     <div>
       <a class="text-link" href={url("spinreel/privacy/")}>
         Read the privacy policy →
       </a>
       <a
         class="text-link"
-        href="mailto:velvetandpixel@gmail.com?subject=SpinReel%20enquiry"
+        href="mailto:velvetandpixel@gmail.com?subject=SpinReel Photo Video Maker%20enquiry"
       >
         Email the studio →
       </a>
