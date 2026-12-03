@@ -1,5 +1,10 @@
 # Studio website project handoff
 
+## New-domain Google verification file live — December 3, 2026
+
+Owner-supplied google3fb560a468f24d7f.html is published unchanged at https://velvetandpixel.com/google3fb560a468f24d7f.html . Direct anonymous HTTPS200/no redirects and exact bytes verified; SHA256 7bac3e83363f4fe418eb267b4a8957297ad8b869c6bc972535a9e171bba5bea4. Source dd82be678cd969de33100f04e3b35bc94ed106c3 deployed successfully in run 47226071450 (artifact15784497564,84234642bytes,digest2c4ae97ca6990951baa2ebedbc96bfd7edb30b654ce326bba487fb8e9c6258f5). Build/static/media/schema/domain checks pass; older verification files and concurrent approved marketing/footer changes are retained. No visible site change. Owner must click Verify in Search Console and submit sitemap-index.xml; property ownership/indexing success is not yet confirmed. Existing Drive records updated in place.
+
+
 ## velvetandpixel.com live — December 3, 2026
 
 Canonical production is https://velvetandpixel.com/ . Owner-saved domain settings resolve the earlier API403 blocker; certificate is approved for apex/www and HTTPS enforcement is true. Source 29bb0d04a0f6e15f89f801b13c0ad59c932b5ad0 deployed successfully in run 47223197915. Pages artifact 15781048699, 84,234,657 bytes, SHA256 269da7742838599c4a9632948110f4e2967c1204a3a41cb05ae00838c179c1ea. Earlier preparation/blocker records below are historical.
