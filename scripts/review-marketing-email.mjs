@@ -4,12 +4,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
 import assert from 'node:assert/strict';
-import {renderEmail} from '../marketing/lib/render.mjs';
+import {renderEmail,resolveCampaign} from '../marketing/lib/render.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const widths=[280,320,390,600,768,1024,1440];
 const slug=process.argv[2]||'before-after-studio';
 assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug),'Invalid product slug');
-const product=JSON.parse(fs.readFileSync(`marketing/products/${slug}.json`));
+const canonical=JSON.parse(fs.readFileSync(`marketing/products/${slug}.json`));
+const variant=process.argv[3];
+const product=resolveCampaign(canonical,variant).product;
+const render=(p,options={})=>renderEmail(p,{...options,variant});
+if(variant) product.campaignVariants=canonical.campaignVariants;
 const compareReference=slug==='before-after-studio';
 const categories=compareReference?['utility','game']:[product.category];
 const footer=fs.readFileSync('marketing/templates/shared-footer.html','utf8');
@@ -19,8 +23,8 @@ const game=structuredClone(product);game.category='game'; // Layout-only fixture
 // Freeze only the historical copy for the unchanged V5 pixel-baseline check.
 const baseline=structuredClone(product);
 if(compareReference)baseline.introduction='Turn your own before and after photos into polished comparisons for your portfolio, website and social media. Choose a layout, add your branding and share your work.';
-const documents={'/reference':referenceDoc,'/utility':renderEmail(baseline).html,'/game':renderEmail(game).html};
-for(const category of categories){const p=structuredClone(product);p.category=category;p.introduction+='\n\nA second canonical product paragraph.';documents['/personalized-'+category]=renderEmail(p,{signatureEmail:'long-campaign-address-for-mobile-wrapping@outreach.example.invalid',variables:{recipient_name:'Review team',intro_paragraph:'A recipient-specific opening.',collaboration_paragraph:'A recipient-specific collaboration.'}}).html;}
+const documents={'/reference':referenceDoc,'/utility':render(baseline).html,'/game':render(game).html};
+for(const category of categories){const p=structuredClone(product);p.category=category;p.introduction+='\n\nA second canonical product paragraph.';if(variant&&p.campaignVariants[variant].introduction)p.campaignVariants[variant].introduction=p.introduction;documents['/personalized-'+category]=render(p,{signatureEmail:'long-campaign-address-for-mobile-wrapping@outreach.example.invalid',variables:{recipient_name:'Review team',intro_paragraph:'A recipient-specific opening.',collaboration_paragraph:'A recipient-specific collaboration.'}}).html;}
 const server=http.createServer((req,res)=>{const doc=documents[req.url];res.writeHead(doc?200:404,{'Content-Type':'text/html; charset=utf-8'});res.end(doc||'Not found');});
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base=`http://127.0.0.1:${server.address().port}`;

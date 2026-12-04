@@ -142,3 +142,9 @@ Final delivered-pack acceptance: all11files match Game Codex hashes/bytes/dimens
 Final publication verified: VP108ac5399ffa7dc4764c7094d4e7452da4e732f1, successful Pages run https://github.com/pirotess8330/velvet-and-pixel/actions/runs/47275644136 ; artifact15812284196,89369628bytes,SHA256187c5809367fee3f02cfa0506022f121afe5350b77b5425815746b52e9e88b02. All99live library images and filtered manifests pass anonymous directHTTPS200/MIME/signature/length/SHA256 checks.20retained/current CPL images independently decoded; dimensions/integrity match. Game Codex11file pack has exact source hashes/bytes. Existing88records unchanged. Active product fields use delivered art, with earlier9versions retained.
 
 Source-backed learning site prepared at4a537c6e7d04f592562a5217a6df30ce92d05dbd (CI47275161924success), documentationf20f60d. Zero public standalone deployments and launchguard still blocks. Existing owner-only review successfully updated from exact static-build413703aad6499ac0a158d6fcf498188be58939d0;no sharing change. Existing shared Game Codex handoff, CPL playbook, VP master strategy and project records updated/readback; Outreach private consumer contract updated. Educational audit and11file email delivery are now integrated, superseding prior pending-pack notes. Official current teaser URL, Marketing copy/variant and actual Gmail/Outlook acceptance plus existing site/game policy/launch gates remain. No emails sent or sending activated.
+
+December 4, 2026: Cursed Potion Lab now has gaming and creative-learning variants
+in one product manifest/renderer. Six educational derivatives join the existing
+CPL media directory; prior URLs and files remain unchanged. See marketing/README.md
+for the additive variant API/CLI and private personalization contract. Educational
+artwork is for Marketing review; no messages or automation are sent or enabled.

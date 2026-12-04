@@ -174,3 +174,22 @@ Render: `npm run marketing:render -- tattoo-flash-sheet-maker --out .marketing-p
 Render: `npm run marketing:render -- cursed-potion-lab --out .marketing-preview`. Public assets: https://velvetandpixel.com/email-media/products/cursed-potion-lab/manifest.json . Do not link the gated standalone site or enable its future Play URL. Linked hero opens the verified public studio product preview. Game Codex v147 email pack and source-backed educational audit are integrated. Official current YouTube URL remains pending: no fabricated demonstration object. Usage records source versions and the historical studio video. `docs/EMAIL_MEDIA.md` lists images, bytes and caveats. No questionable-judgment, learning-outcome or all-ages safety claims. No email sending.
 
 Game feature media fit the existing 552px content column when landscape; portrait captures retain the established280px maximum. This is orientation-aware sizing in the existing renderer, with unchanged templates, typography, spacing, footer and V6 semantics.
+
+### Cursed Potion Lab campaign variants — December 4, 2026
+
+One canonical product (`products/cursed-potion-lab.json`) and media library serve two independently reviewed compositions. Select `variant: 'gaming'` or `variant: 'creative-learning'` in `renderEmail(product, options)`. Omitting it retains the existing gaming presentation. CLI:
+
+```sh
+npm run marketing:render -- cursed-potion-lab --variant gaming --out .marketing-preview/potion-variants
+npm run marketing:render -- cursed-potion-lab --variant creative-learning --out .marketing-preview/potion-variants
+```
+
+Explicit variants write `<slug>-<variant>.html` and `.txt`; the legacy CLI filename stays unchanged without `--variant`. Generated outputs remain private and ignored. Both use `templates/game-product.html`, the same renderer, and the canonical shared HTML/plain footer exactly once. Footer override/omission remains available for tests.
+
+`campaignVariants` permits presentation, theme, approved imagery and copy overrides; it cannot override identity, category, release status, store destination or shared services. Creative Learning has a parchment hero, Pip guide board, verified artistic game-color observations, proportions, ingredients and a mystery-preserving companion showcase. The gaming composition remains entertainment-led. No age certification, efficacy, chemistry accuracy or formal curriculum is claimed.
+
+V6 private consumer variables remain unchanged: `recipient_name`, `company_name`, `intro_paragraph`, `collaboration_paragraph`, `product_url`, `website_url`, `trailer_url`, `logo_url`, `artwork_url`. The additional `variant` is an API option, not an interpolated template variable. URL consistency checks apply to the selected presentation's canonical assets. The escaped recipient opening precedes **all paragraphs** of the selected canonical pitch; collaboration overrides only its default invitation. `signatureEmail` remains a private canonical-footer option. Do not commit recipient data or rendered messages.
+
+Optional variant `learningDestination: {url, verifiedAt}` must be an independently verified public HTTPS destination. It is currently absent: the dedicated website is private, so neither email exposes a review URL or a Learning Through Magic CTA. Known package URLs never establish release availability. Both campaigns remain pre-launch without Play badges/download buttons. New official teaser URL and actual Gmail/Outlook acceptance remain outstanding; browser light/dark preference tests do not emulate email-client rewriting.
+
+Public inventory and direct URLs: `https://velvetandpixel.com/email-media/products/cursed-potion-lab/manifest.json` and `asset-urls-v1.txt`. Educational-specific IDs share the same product inventory; source originals/identity mappings remain private. No alternate template system, duplicate product or duplicate global assets.

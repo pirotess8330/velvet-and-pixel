@@ -1108,6 +1108,66 @@
       "version": 1,
       "intendedEmailPlacement": "title",
       "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+    },
+    {
+      "id": "cpl-education-learning-hero",
+      "path": "products/cursed-potion-lab/cpl-learning-hero-v1.jpg",
+      "alt": "Little experiments. Big discoveries. Pip and colorful ingredients beside the warm Moonlit Apothecary",
+      "description": "Little experiments. Big discoveries. Pip and colorful ingredients beside the warm Moonlit Apothecary",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "educational-banner"
+    },
+    {
+      "id": "cpl-education-learning-with-pip",
+      "path": "products/cursed-potion-lab/cpl-learning-with-pip-v1.jpg",
+      "alt": "Pip beside three illustrated website activity prompts about predicting color,noticing changes and trying another experiment",
+      "description": "Pip beside three illustrated website activity prompts about predicting color,noticing changes and trying another experiment",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "educational-companion-showcase"
+    },
+    {
+      "id": "cpl-education-learning-ingredients",
+      "path": "products/cursed-potion-lab/cpl-learning-ingredients-v1.jpg",
+      "alt": "Moonwater,Sunspun Syrup,Star sand and Opal Chips for playful visual comparison",
+      "description": "Moonwater,Sunspun Syrup,Star sand and Opal Chips for playful visual comparison",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "educational-ingredients"
+    },
+    {
+      "id": "cpl-education-pip-rest",
+      "path": "products/cursed-potion-lab/cpl-pip-rest-v1.png",
+      "alt": "Pip rest pose on a transparent background",
+      "description": "Pip rest pose on a transparent background",
+      "displayWidth": 128,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "educational-pip-rest"
+    },
+    {
+      "id": "cpl-education-pip-greet",
+      "path": "products/cursed-potion-lab/cpl-pip-greet-v1.png",
+      "alt": "Pip greet pose on a transparent background",
+      "description": "Pip greet pose on a transparent background",
+      "displayWidth": 128,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "educational-pip-greet"
+    },
+    {
+      "id": "cpl-education-pip-celebrate",
+      "path": "products/cursed-potion-lab/cpl-pip-celebrate-v1.png",
+      "alt": "Pip celebrate pose on a transparent background",
+      "description": "Pip celebrate pose on a transparent background",
+      "displayWidth": 128,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "educational-pip-celebrate"
     }
   ],
   "products": {
@@ -1475,7 +1535,13 @@
         "cpl-email-demo-thumbnail",
         "cpl-email-hero",
         "cpl-email-app-icon",
-        "cpl-email-title-lockup"
+        "cpl-email-title-lockup",
+        "cpl-education-learning-hero",
+        "cpl-education-learning-with-pip",
+        "cpl-education-learning-ingredients",
+        "cpl-education-pip-rest",
+        "cpl-education-pip-greet",
+        "cpl-education-pip-celebrate"
       ],
       "media": {
         "appIcon": "cpl-email-app-icon",
@@ -1490,6 +1556,14 @@
           "cpl-email-learning-color",
           "cpl-email-learning-proportions",
           "cpl-email-learning-sparkle"
+        ],
+        "educationalAssets": [
+          "cpl-education-learning-hero",
+          "cpl-education-learning-with-pip",
+          "cpl-education-learning-ingredients",
+          "cpl-education-pip-rest",
+          "cpl-education-pip-greet",
+          "cpl-education-pip-celebrate"
         ]
       }
     }

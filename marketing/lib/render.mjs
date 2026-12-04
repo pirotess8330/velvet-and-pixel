@@ -28,9 +28,29 @@ function resolveFooter(footer, footerText, signatureEmail) {
   return {html:safeFragment(footer),text:footerText.trim()};
 }
 
+// Presentation overrides cannot change product identity, release or shared assets.
+export function resolveCampaign(product, variant) {
+  if (!variant) return {product, campaign:null};
+  const campaign=product.campaignVariants && Object.hasOwn(product.campaignVariants,variant) ? product.campaignVariants[variant] : undefined;
+  assert(campaign, `Unknown campaign variant: ${variant}`);
+  assert.equal(product.category,'game','Campaign variants require a game product');
+  if(campaign.learningDestination){
+    const host=new URL(campaign.learningDestination.url).hostname;
+    assert(!/(?:localhost|\.chatgpt\.site|\.local)$/.test(host) && !/^[\d.]+$/.test(host),'Learning destination must be a verified public website');
+  }
+  const effective={...product};
+  for(const key of ['theme','tagline','introduction','banner','features','emailCopy']) if(campaign[key]) effective[key]=campaign[key];
+  delete effective.campaignVariants;
+  return {product:effective,campaign};
+}
+
 // Public product data only. Personalized text and custom footer pairs remain private arguments.
-export function renderEmail(product, {footer, footerText, greeting, opening, collaboration, signatureEmail, variables = {}, media} = {}) {
+export function renderEmail(product, {footer, footerText, greeting, opening, collaboration, signatureEmail, variables = {}, media, variant} = {}) {
   validateProduct(product, media);
+  const resolved=resolveCampaign(product,variant);
+  product=resolved.product;
+  const campaign=resolved.campaign;
+  validateProduct(product,media);
   validateConsumerVariables(variables);
   // Existing Outreach variables adapt into this renderer; canonical links/media stay authoritative.
   greeting = greeting === undefined && variables.recipient_name?.trim() ? `Hello ${variables.recipient_name.trim()},` : greeting;
@@ -112,20 +132,45 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
       sharedFooterRow
     };
   }
-  const template=fs.readFileSync(new URL(`../templates/${product.category}-product.html`,import.meta.url),'utf8');
+  if(product.category==='game') {
+    content.educationalBody='';
+    if(campaign?.presentation==='creative-learning'){
+      const h=(label)=>`<h2 style="font:normal 26px/1.3 Georgia,serif;margin:0 0 12px;color:${t.text};">${e(label)}</h2>`;
+      content.wordmark=`<table role="presentation" width="100%" cellspacing="0" cellpadding="12" bgcolor="#281724"><tr><td>${content.wordmark}</td></tr></table>`;
+      content.educationalBody=
+        row(image(product.banner,552))+row(`<h1 style="font:normal 30px/1.2 Georgia,serif;margin:0 0 12px;">${e(product.tagline)}</h1>`+paragraph(campaign.supportingMessage,t.accent))+
+        row(content.personalizedCopy+paragraphs(introduction).map(s=>paragraph(s)).join(''))+
+        row(h(campaign.guideHeading)+image(campaign.guideArtwork,552)+paragraph(campaign.guideCopy))+
+        content.featureRows+
+        row(h('A sprinkle of something unexpected.')+image(campaign.ingredientArtwork,552))+
+        row(h(campaign.companionHeading)+image(campaign.companionArtwork,552)+paragraph(campaign.companionCopy))+
+        content.videoRow+
+        row(content.invitation+(campaign.learningDestination?link(campaign.learningDestination.url,'Explore Learning Through Magic'):'')+content.primaryCta+content.resourceLinks+content.disclosures);
+    }
+  }
+  let template=fs.readFileSync(new URL(`../templates/${product.category}-product.html`,import.meta.url),'utf8');
+  if(campaign?.presentation==='creative-learning') template=template.replace(/<!-- VP_GAME_DEFAULT_START -->[\s\S]*?<!-- VP_GAME_DEFAULT_END -->/,'');
   const html=template.replace(/\{\{\{(\w+)\}\}\}|\{\{(\w+)\}\}/g,(_,raw,escaped)=>{
     const key=raw||escaped;assert(Object.hasOwn(content,key),`Unknown template token ${key}`);return raw?content[key]:e(content[key]);
   });
   assert(!/\{\{/.test(html),'Unresolved email token');
   const heading = product.category==='utility'?utilityGreeting:greeting;
-  const plainText = [heading,product.category==='game'?openingCopy:null,product.name,product.tagline,product.category==='utility'?openingCopy:null,introduction,product.release.label,
+  const plainText = [heading,product.category==='game'?openingCopy:null,product.name,product.tagline,campaign?.supportingMessage,product.category==='utility'?openingCopy:null,introduction,product.release.label,
     ...(product.category==='utility'&&entitlementCopy?[entitlementCopy]:[]),
     ...(released?[`Google Play: ${product.googlePlayUrl}`]:[]),
     ...(product.demonstration?[`Watch: ${product.demonstration.url}`]:[]),
     ...examples.flatMap(o=>[o.heading,o.disclosure]),
+    ...(campaign?.presentation==='creative-learning'?[campaign.guideHeading,campaign.guideCopy,campaign.companionHeading,campaign.companionCopy,campaign.learningDestination?.url]:[]),
     ...product.features.map(f=>`${f.heading}: ${f.description}`),
     ...(product.category==='game'&&product.entitlements?[product.entitlements.free,product.entitlements.pro]:[]),
     invitation,product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text
   ].filter(Boolean).join('\n\n')+'\n';
+  if(campaign?.presentation==='creative-learning'){
+    const educationalText=[product.name,product.tagline,campaign.supportingMessage,heading,openingCopy,introduction,campaign.guideHeading,campaign.guideCopy,
+      ...product.features.map(f=>`${f.heading}: ${f.description}`),'A sprinkle of something unexpected.',campaign.companionHeading,campaign.companionCopy,
+      ...(product.demonstration?[`Watch: ${product.demonstration.url}`]:[]),invitation,campaign.learningDestination?.url,product.release.label,
+      ...(released?[`Google Play: ${product.googlePlayUrl}`]:[]),product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text].filter(Boolean).join('\n\n')+'\n';
+    return {html,plainText:educationalText};
+  }
   return {html,plainText};
 }

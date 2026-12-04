@@ -24,3 +24,9 @@ cpl-email-demo-thumbnail	https://velvetandpixel.com/email-media/products/cursed-
 cpl-email-hero	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-hero-v1.jpg
 cpl-email-app-icon	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-app-icon-v1.png
 cpl-email-title-lockup	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-title-lockup-v1.png
+cpl-education-learning-hero	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-hero-v1.jpg
+cpl-education-learning-with-pip	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-with-pip-v1.jpg
+cpl-education-learning-ingredients	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-ingredients-v1.jpg
+cpl-education-pip-rest	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-pip-rest-v1.png
+cpl-education-pip-greet	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-pip-greet-v1.png
+cpl-education-pip-celebrate	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-pip-celebrate-v1.png

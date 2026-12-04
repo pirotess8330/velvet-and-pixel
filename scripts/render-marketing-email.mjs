@@ -7,7 +7,7 @@ const [slug,...args]=process.argv.slice(2);
 assert(slug&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug),'Usage: npm run marketing:render -- <slug> --out <ignored/private directory> [--no-footer | --footer <html> --footer-text <txt>]');
 const options={};
 for(let i=0;i<args.length;i++){
-  const key=args[i];assert(['--out','--footer','--footer-text','--no-footer'].includes(key)&&!Object.hasOwn(options,key),'Unknown or duplicate option');
+  const key=args[i];assert(['--out','--footer','--footer-text','--no-footer','--variant'].includes(key)&&!Object.hasOwn(options,key),'Unknown or duplicate option');
   if(key==='--no-footer')options[key]=true;
   else{assert(args[i+1]&&!args[i+1].startsWith('--'),`Missing value for ${key}`);options[key]=args[++i];}
 }
@@ -19,7 +19,7 @@ assert(!['marketing','public','src','docs'].some(d=>out===path.resolve(d)||out.s
 if(out===process.cwd()||out.startsWith(process.cwd()+path.sep))assert.equal(spawnSync('git',['check-ignore','-q','--no-index','--',path.join(out,`${slug}.html`)]).status,0,'Output inside the repository must be git-ignored; use .marketing-preview or a private external directory');
 const product=JSON.parse(fs.readFileSync(`marketing/products/${slug}.json`));
 const footerOptions=options['--no-footer']?{footer:false}:options['--footer']?{footer:fs.readFileSync(options['--footer'],'utf8'),footerText:fs.readFileSync(options['--footer-text'],'utf8')}:{};
-const result=renderEmail(product,{...footerOptions,media:JSON.parse(fs.readFileSync('public/email-media/manifest.json'))});
+const result=renderEmail(product,{...footerOptions,variant:options['--variant'],media:JSON.parse(fs.readFileSync('public/email-media/manifest.json'))});
 fs.mkdirSync(out,{recursive:true,mode:0o700});
-for(const [ext,body]of [['html',result.html],['txt',result.plainText]])fs.writeFileSync(path.join(out,`${slug}.${ext}`),body,{mode:0o600});
-console.log(`Rendered HTML and plain text: ${out}/${slug}.{html,txt}. No email sent.`);
+for(const [ext,body]of [['html',result.html],['txt',result.plainText]])fs.writeFileSync(path.join(out,`${slug}${options['--variant']?'-'+options['--variant']:''}.${ext}`),body,{mode:0o600});
+console.log(`Rendered HTML and plain text: ${out}/${slug}${options['--variant']?'-'+options['--variant']:''}.{html,txt}. No email sent.`);

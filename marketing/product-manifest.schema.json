@@ -253,6 +253,200 @@
           "maxLength": 700
         }
       }
+    },
+    "campaignVariants": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "presentation"
+        ],
+        "properties": {
+          "theme": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "accent",
+              "background",
+              "panel",
+              "text",
+              "muted",
+              "ink"
+            ],
+            "properties": {
+              "accent": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "background": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "panel": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "text": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "muted": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "ink": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              }
+            }
+          },
+          "tagline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "introduction": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 700
+          },
+          "banner": {
+            "$ref": "#/$defs/image"
+          },
+          "features": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "$ref": "#/$defs/feature"
+            }
+          },
+          "emailCopy": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "invitation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 700
+              }
+            }
+          },
+          "supportingMessage": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 700
+          },
+          "guideHeading": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 700
+          },
+          "guideCopy": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 700
+          },
+          "companionHeading": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 700
+          },
+          "companionCopy": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 700
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 700
+          },
+          "guideArtwork": {
+            "$ref": "#/$defs/image"
+          },
+          "ingredientArtwork": {
+            "$ref": "#/$defs/image"
+          },
+          "companionArtwork": {
+            "$ref": "#/$defs/image"
+          },
+          "presentation": {
+            "enum": [
+              "gaming",
+              "creative-learning"
+            ]
+          },
+          "learningDestination": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "verifiedAt"
+            ],
+            "properties": {
+              "url": {
+                "$ref": "#/$defs/url"
+              },
+              "verifiedAt": {
+                "type": "string",
+                "format": "iso-date"
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "presentation": {
+                  "const": "creative-learning"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "theme",
+                "tagline",
+                "supportingMessage",
+                "introduction",
+                "banner",
+                "features",
+                "guideArtwork",
+                "ingredientArtwork",
+                "companionArtwork",
+                "guideHeading",
+                "guideCopy",
+                "companionHeading",
+                "companionCopy",
+                "emailCopy"
+              ],
+              "properties": {
+                "theme": {},
+                "tagline": {},
+                "supportingMessage": {},
+                "introduction": {},
+                "banner": {},
+                "features": {},
+                "guideArtwork": {},
+                "ingredientArtwork": {},
+                "companionArtwork": {},
+                "guideHeading": {},
+                "guideCopy": {},
+                "companionHeading": {},
+                "companionCopy": {},
+                "emailCopy": {}
+              }
+            }
+          }
+        ]
+      }
     }
   },
   "$defs": {

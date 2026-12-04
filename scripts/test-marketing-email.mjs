@@ -145,3 +145,26 @@ try{
   }
 }finally{fs.rmSync(temp,{recursive:true,force:true});}
 console.log('PASS: default/omitted/paired override CLI footer modes, no unresolved plain-text footer and no ambiguous arguments.');
+
+// Distinct campaign presentation, unchanged product identity/release gates and V6 copy semantics.
+{
+ const p=JSON.parse(fs.readFileSync('marketing/products/cursed-potion-lab.json'));
+ const edu=renderEmail(p,{variant:'creative-learning',opening:'Private opening <script>',collaboration:'Private invitation & more'});
+ const gaming=renderEmail(p,{variant:'gaming'});
+ assert.deepEqual(gaming,renderEmail(p),'Explicit gaming must preserve existing composition');
+ assert.throws(()=>renderEmail(p,{variant:'__proto__'}));
+ assert(edu.html.includes('Little experiments. Big discoveries.') && !gaming.html.includes('Learning is a little more magical with a friend.'));
+ assert(edu.html.includes('&lt;script&gt;') && !edu.html.includes('Private opening <script>'));
+ for(const output of [edu.html,edu.plainText]){
+  assert(output.indexOf('Private opening')<output.indexOf('A little laboratory for curious minds.'));
+  assert(output.includes('Explore creative questions together'));
+  assert(output.includes('Private invitation') && !output.includes(p.campaignVariants['creative-learning'].emailCopy.invitation));
+  assert(!output.includes('play.google.com/store/apps/details') && !output.includes('chatgpt.site'));
+ }
+ assert.throws(()=>renderEmail(p,{variant:'unknown'}));
+ const invalid=structuredClone(p);invalid.campaignVariants['creative-learning'].release={status:'released'};
+ assert.throws(()=>renderEmail(invalid,{variant:'creative-learning'}));
+ const privateLink=structuredClone(p);privateLink.campaignVariants['creative-learning'].learningDestination={url:'https://private.chatgpt.site/learning/',verifiedAt:'2026-12-04'};
+ assert.throws(()=>renderEmail(privateLink,{variant:'creative-learning'}));
+ console.log('PASS: gaming/creative-learning composition, escaped additive pitch, collaboration and immutable release identity.');
+}

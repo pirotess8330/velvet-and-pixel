@@ -198,5 +198,91 @@
   ],
   "disclosures": [
     "In-development game imagery. Final release details and optional content are still being prepared."
-  ]
+  ],
+  "campaignVariants": {
+    "gaming": {
+      "label": "Gaming",
+      "presentation": "gaming"
+    },
+    "creative-learning": {
+      "label": "Creative Learning",
+      "presentation": "creative-learning",
+      "theme": {
+        "accent": "#17666a",
+        "background": "#281724",
+        "panel": "#f5e7cb",
+        "text": "#39291f",
+        "muted": "#66513f",
+        "ink": "#fff5df"
+      },
+      "tagline": "Little experiments. Big discoveries.",
+      "supportingMessage": "Imagine. Experiment. Discover.",
+      "introduction": "A little laboratory for curious minds. Cursed Potion Lab invites players to pour, stir and notice what changes: a green surprise, a little more color, a sprinkle of sparkle.\n\nExplore creative questions together, make a prediction and describe what you discover. These optional shared activities follow the game’s artistic rules; they are an opportunity for curiosity and imagination, not a formal curriculum.",
+      "banner": {
+        "assetId": "cpl-education-learning-hero",
+        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-hero-v1.jpg",
+        "alt": "Little experiments. Big discoveries. Pip and colorful ingredients beside the warm Moonlit Apothecary",
+        "width": 1200,
+        "height": 600,
+        "mimeType": "image/jpeg"
+      },
+      "guideArtwork": {
+        "assetId": "cpl-education-learning-with-pip",
+        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-with-pip-v1.jpg",
+        "alt": "Pip beside three illustrated website activity prompts about predicting color,noticing changes and trying another experiment",
+        "width": 1200,
+        "height": 700,
+        "mimeType": "image/jpeg"
+      },
+      "ingredientArtwork": {
+        "assetId": "cpl-education-learning-ingredients",
+        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-ingredients-v1.jpg",
+        "alt": "Moonwater,Sunspun Syrup,Star sand and Opal Chips for playful visual comparison",
+        "width": 1200,
+        "height": 500,
+        "mimeType": "image/jpeg"
+      },
+      "companionArtwork": {
+        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-companions-v1.jpg",
+        "alt": "Pip beside seven anonymous silhouettes of discoverable companions",
+        "width": 1200,
+        "height": 700,
+        "mimeType": "image/jpeg",
+        "assetId": "cpl-email-companions"
+      },
+      "guideHeading": "Learning is a little more magical with a friend.",
+      "guideCopy": "What do you think will happen? Try a small unfinished mixture, look closely and tell someone what you noticed. Pip accompanies these editorial questions; he is not an in-game tutor.",
+      "companionHeading": "A little company for every experiment.",
+      "companionCopy": "Players can discover little magical companions who accompany their experiments, greet and react. Pip is fully revealed here; the other curious little creatures keep their mystery.",
+      "features": [
+        {
+          "heading": "What happens when colors meet?",
+          "description": "Small Moonwater and Sunspun Syrup mixtures can make a green surprise. These are verified artistic game observations, not real-paint mixing rules.",
+          "screenshot": {
+            "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-color-v1.jpg",
+            "alt": "Three authentic unfinished flasks:turquoise,golden orange and their green mixture",
+            "width": 1200,
+            "height": 700,
+            "mimeType": "image/jpeg",
+            "assetId": "cpl-email-learning-color"
+          }
+        },
+        {
+          "heading": "A little more of this. A little less of that.",
+          "description": "Compare small pours and describe the shift toward teal or yellow-green. Notice sparkle and sheen as well as hue. Predict. Mix. Observe. Discover.",
+          "screenshot": {
+            "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-proportions-v1.jpg",
+            "alt": "Actual mixture comparisons move from teal through green toward yellow green as proportions change",
+            "width": 1200,
+            "height": 700,
+            "mimeType": "image/jpeg",
+            "assetId": "cpl-email-learning-proportions"
+          }
+        }
+      ],
+      "emailCopy": {
+        "invitation": "Would you be interested in exploring Cursed Potion Lab or sharing its creative observation activities with the families, teachers or readers in your community?"
+      }
+    }
+  }
 }
