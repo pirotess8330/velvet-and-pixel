@@ -10,8 +10,13 @@ https://velvetandpixel.com/email-media/products/cursed-gem-windows/asset-urls-v1
 
 V4 CINEMATIC PRODUCT SHOWCASE
 Use a 600–640px table layout, explicit dimensions, inline responsive styles, alt text
-and ordinary text-link fallbacks. Select a few relevant images, not all 32.
-Use cgw-hero or a chapel hero, cgw-gameplay-montage, a single restoration-comparison
+and ordinary text-link fallbacks. Select a few relevant images, not all 33.
+For the owner-approved V4.2 primary banner, use cgw-feature-graphic:
+https://velvetandpixel.com/email-media/products/cursed-gem-windows/feature-graphic-v1.jpg
+This official multi-chapel feature graphic replaces the single-chapel Astral Basilica
+banner in new V4.2 drafts. Its native size is1024x500; preserve that aspect ratio.
+The prior cgw-hero and chapel banners remain available for optional variants.
+Use cgw-gameplay-montage, a single restoration-comparison
 JPEG and an optional customization panel. PNG comparison pairs preserve identical
 360x540 framing and transparency; the JPEG panels are ready for static emails.
 Wordmarks and transparent guide windows need a dark solid background.

@@ -144,12 +144,13 @@
         "cgw-customization",
         "cgw-trailer",
         "cgw-gold-architecture",
-        "cgw-astral-restoration-banner"
+        "cgw-astral-restoration-banner",
+        "cgw-feature-graphic"
       ],
       "media": {
         "appIcon": "cgw-app-icon",
         "gameWordmark": "cgw-wordmark",
-        "banner": "cgw-hero",
+        "banner": "cgw-feature-graphic",
         "chapelHeroes": {
           "candlelit-abbey": "cgw-hero-candlelit-abbey",
           "emerald-abyss": "cgw-hero-emerald-abyss",
@@ -232,14 +233,16 @@
           "cgw-gold-divider",
           "cgw-gold-architecture"
         ],
-        "alternateBanner": "cgw-astral-restoration-banner"
+        "alternateBanner": "cgw-astral-restoration-banner",
+        "featureGraphic": "cgw-feature-graphic"
       },
       "emailGuidance": {
         "layout": "600–640px table-based V4 template; use explicit width/height and inline responsive image styling, descriptive alt text, text-link fallbacks and no remote fonts/scripts.",
         "selection": "Select a few relevant images, not the entire library. Use chapel-specific IDs for campaign variants; image URLs are shared, never recipient-specific.",
         "comparisons": "Use the ready-to-embed JPEG panels for compact static emails. Separate transparent PNG pairs have identical360×540 canvases and framing.",
         "badge": "Reference the shared official badge, but do not display a Play installation CTA until public availability is confirmed and the product gains a verified googlePlayUrl.",
-        "delivery": "No sending or automated delivery is enabled by this asset registration."
+        "delivery": "No sending or automated delivery is enabled by this asset registration.",
+        "primaryBanner": "For V4.2 use cgw-feature-graphic, the official multi-chapel Google Play feature graphic, as the primary banner instead of the single-chapel Astral Basilica banner. Preserve all earlier assets for optional variants and old email URLs."
       },
       "manifestUrl": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/manifest.json",
       "assetUrlsUrl": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/asset-urls-v1.txt",
@@ -1533,6 +1536,26 @@
       "bytes": 89643,
       "sha256": "ff467dece83e7f2c1bee0039d00b443c318fa245634efeb0f6869aee05a7c53f",
       "displayHeight": 640
+    },
+    {
+      "id": "cgw-feature-graphic",
+      "path": "products/cursed-gem-windows/feature-graphic-v1.jpg",
+      "alt": "Cursed Gem Windows — Find your light, with stained-glass artwork from multiple chapels.",
+      "description": "Owner-approved official Google Play feature graphic, preserving the complete multi-chapel composition and colors; optimized JPEG at native1024×500.",
+      "intendedEmailPlacement": "primary V4.2 cinematic email banner",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/feature-graphic-v1.jpg",
+      "width": 1024,
+      "height": 500,
+      "mimeType": "image/jpeg",
+      "format": "JPEG",
+      "transparent": false,
+      "bytes": 291888,
+      "sha256": "d850ba2b56a051d6d0df24addfaccc78a9aa5b894b3e3dec69d3b7e5d19484d0",
+      "displayHeight": 293
     }
   ]
 }

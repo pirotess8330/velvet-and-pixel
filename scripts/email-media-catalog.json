@@ -690,6 +690,17 @@
       "scope": "wheres-my-stuff",
       "clickUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/",
       "classification": "promotional-screenshot"
+    },
+    {
+      "id": "cgw-feature-graphic",
+      "path": "products/cursed-gem-windows/feature-graphic-v1.jpg",
+      "alt": "Cursed Gem Windows \u2014 Find your light, with stained-glass artwork from multiple chapels.",
+      "description": "Owner-approved official Google Play feature graphic, preserving the complete multi-chapel composition and colors; optimized JPEG at native1024\u00d7500.",
+      "intendedEmailPlacement": "primary V4.2 cinematic email banner",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/"
     }
   ],
   "products": {
@@ -811,12 +822,13 @@
         "cgw-customization",
         "cgw-trailer",
         "cgw-gold-architecture",
-        "cgw-astral-restoration-banner"
+        "cgw-astral-restoration-banner",
+        "cgw-feature-graphic"
       ],
       "media": {
         "appIcon": "cgw-app-icon",
         "gameWordmark": "cgw-wordmark",
-        "banner": "cgw-hero",
+        "banner": "cgw-feature-graphic",
         "chapelHeroes": {
           "candlelit-abbey": "cgw-hero-candlelit-abbey",
           "emerald-abyss": "cgw-hero-emerald-abyss",
@@ -899,14 +911,16 @@
           "cgw-gold-divider",
           "cgw-gold-architecture"
         ],
-        "alternateBanner": "cgw-astral-restoration-banner"
+        "alternateBanner": "cgw-astral-restoration-banner",
+        "featureGraphic": "cgw-feature-graphic"
       },
       "emailGuidance": {
         "layout": "600\u2013640px table-based V4 template; use explicit width/height and inline responsive image styling, descriptive alt text, text-link fallbacks and no remote fonts/scripts.",
         "selection": "Select a few relevant images, not the entire library. Use chapel-specific IDs for campaign variants; image URLs are shared, never recipient-specific.",
         "comparisons": "Use the ready-to-embed JPEG panels for compact static emails. Separate transparent PNG pairs have identical360\u00d7540 canvases and framing.",
         "badge": "Reference the shared official badge, but do not display a Play installation CTA until public availability is confirmed and the product gains a verified googlePlayUrl.",
-        "delivery": "No sending or automated delivery is enabled by this asset registration."
+        "delivery": "No sending or automated delivery is enabled by this asset registration.",
+        "primaryBanner": "For V4.2 use cgw-feature-graphic, the official multi-chapel Google Play feature graphic, as the primary banner instead of the single-chapel Astral Basilica banner. Preserve all earlier assets for optional variants and old email URLs."
       }
     },
     "wheres-my-stuff": {
