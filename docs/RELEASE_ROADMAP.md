@@ -320,3 +320,22 @@ Site at source36dc2bd854f5b1d05e3e7e19179a2dba7d7fe6a6;sharing unchanged.
 Generated messages stay private/ignored. Existing shared handoff,CPLplaybook,
 master strategy and Drive project records updated/readback. No new Outreach alpha
 requirements,emails,drafts or automated sends. Prelaunch and public-site gates intact.
+
+
+## December 4 — CPL V2 Android platform cue
+
+Source0075c483f4a906ea5d3618438649e7f102b086e0 adds centered “Coming soon to
+Android” and the existing small shared phone icon between wordmark and hero in
+both variants. Verified released status/date replaces it with the official linked
+Google Play badge; current actual product remains prelaunch. Matching plain text.
+No other V2 styling/copy/art/footer changes,YouTube destination,new media/schema
+or Outreach requirement. Existing npmtest and56browsercases280–1440px pass.
+Focused fixtures verify prelaunch omission of Play badge,rejection of unverified
+released state,and official linked badge before hero for verified release.
+
+Owner-private V2 HTML/plain/screenshots refreshed successfully at review source
+cb607cf6dbd2b8fbe594a27ddd4a771ffef75694;sharing unchanged. Existing Drive/shared
+handoff and CPLplaybook updated/readback. No emails sent or automated sending.
+Actual refreshed Gmail/Outlook rendering remains unverified. Canonical Pages
+workflow47310676536 succeeded;artifact15827473995,90374815bytes,SHA256
+a8d5b82248bc6fae7ed267d41b4e29d9c658af4a4afc9c58dfe72b05929ea78d.
