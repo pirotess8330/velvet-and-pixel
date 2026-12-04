@@ -291,3 +291,36 @@ e08f24eb339109c56398ce5c3040d15367e4e7601e0fb905a8da7a4d6ef7cc6f.
 Existing Drive roadmap/handoff and TFSM campaign playbook updated in place.
 No visible-site/template/footer/release changes or outreach. Actual Gmail/Outlook
 remains unverified; separately queued promo replacements remain separate work.
+
+
+## December 4 — Cursed Potion Lab email V2 review package
+
+Owner rejected both V1 visuals in actual Android Gmail dark mode. V2 source
+72600966aaf5b6927e0c30637a3398bbc2c04918 is prepared for new visual review,
+not accepted for sending. Product-scoped hero-first layout retains the canonical
+renderer/template/schema and V6 interface. Compact centered144px VP wordmark,
+12px header padding,immediate full-width hero,then recipient greeting/opening
+and full product pitch. Removed icon/title stack,duplicate hero headline,top bars
+and inset logo panel. Gaming midnight violet;Creative Learning midnight teal,
+ivory/turquoise and Pip,with parchment confined to illustrated assets.
+
+Shared footer/templates/reference and all106image files remain byte-identical.
+Four other products rendered through both utility/game modes match prior outputs
+byte-for-byte.56browsercases at280/320/390/600/768/1024/1440 pass light/dark
+preferences,blocked images,proportions,600px cap and personalization/signature.
+Build/check/test pass23pages/933references/106images/fiveproduct schemas;
+48Astrofiles zero diagnostics. Browser preferences do not emulate Gmail. Actual
+V2 Gmail/Outlook and visual acceptance remain unverified.
+
+Owner confirms no current/planned YouTube delivery at present: it is no longer
+an outstanding deliverable. Trailer unset;no video/play CTA or older-footage
+fallback. Normal product URL is https://velvetandpixel.com/apps/cursed-potion-lab/ .
+Inactive old thumbnails/URLs retained;historical video anchor/click roles removed.
+Public central/filtered inventories/usage match expected bytes over directHTTPS200.
+Successful existing Pages run47307877923;artifact15826109413,90374804bytes,
+SHA256d7a44cf4292d1e4c4d1b3edf89f1a221e91e5f71eba3c1690bd270778c3d6f9a.
+Private V2 HTML/plain/screenshots delivered through the existing owner-only review
+Site at source36dc2bd854f5b1d05e3e7e19179a2dba7d7fe6a6;sharing unchanged.
+Generated messages stay private/ignored. Existing shared handoff,CPLplaybook,
+master strategy and Drive project records updated/readback. No new Outreach alpha
+requirements,emails,drafts or automated sends. Prelaunch and public-site gates intact.
