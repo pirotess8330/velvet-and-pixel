@@ -18,27 +18,27 @@
     "ink": "#18111e"
   },
   "appIcon": {
-    "assetId": "cpl-app-icon",
-    "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/app-icon-v1.png",
-    "alt": "Cursed Potion Lab app icon",
+    "assetId": "cpl-email-app-icon",
+    "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-app-icon-v1.png",
+    "alt": "Cursed Potion Lab turquoise and violet potion icon",
     "width": 256,
     "height": 256,
     "mimeType": "image/png"
   },
   "titleArtwork": {
-    "assetId": "cpl-title-lockup",
-    "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/title-lockup-v1.png",
+    "assetId": "cpl-email-title-lockup",
+    "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-title-lockup-v1.png",
     "alt": "Cursed Potion Lab",
-    "width": 1000,
-    "height": 133,
+    "width": 1200,
+    "height": 170,
     "mimeType": "image/png"
   },
   "banner": {
-    "assetId": "cpl-banner",
-    "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/banner-v1.jpg",
-    "alt": "Cursed Potion Lab official illustrated promotional banner",
+    "assetId": "cpl-email-hero",
+    "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-hero-v1.jpg",
+    "alt": "Cursed Potion Lab: Mix a little mischief,with a luminous potion and Pip in the gothic laboratory",
     "width": 1200,
-    "height": 675,
+    "height": 600,
     "mimeType": "image/jpeg"
   },
   "tagline": "Mix a little mischief.",
@@ -49,11 +49,11 @@
       "heading": "Pour. Stir. Discover.",
       "description": "Explore luminous liquids, glitter and curious ingredients in tactile potion-making play.",
       "screenshot": {
-        "assetId": "cpl-mixing",
-        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/mixing-v1.jpg",
-        "alt": "Actual development gameplay: potion color and glitter at the workbench",
-        "width": 600,
-        "height": 1125,
+        "assetId": "cpl-email-mixing-showcase",
+        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-mixing-showcase-v1.jpg",
+        "alt": "Actual potion mixing,glitter and optional lightning-effect ingredient",
+        "width": 1200,
+        "height": 700,
         "mimeType": "image/jpeg"
       }
     },
@@ -61,11 +61,11 @@
       "heading": "Some potions have side effects. Occasionally, they're adorable.",
       "description": "Meet Pip and discover a bestiary of curious little things.",
       "screenshot": {
-        "assetId": "cpl-companion",
-        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/companion-v1.jpg",
-        "alt": "Pip the little red dragon beside the potion workbench in actual development gameplay",
-        "width": 600,
-        "height": 1125,
+        "assetId": "cpl-email-companions",
+        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-companions-v1.jpg",
+        "alt": "Pip beside seven anonymous silhouettes of discoverable companions",
+        "width": 1200,
+        "height": 700,
         "mimeType": "image/jpeg"
       }
     },
@@ -73,11 +73,11 @@
       "heading": "Three rooms. Endless inspiration.",
       "description": "Find your atmosphere in Moonlit Apothecary, Velvet Nocturne and The Sparkworks. Collect discoveries and give favorite potions a place on the shelves.",
       "screenshot": {
-        "assetId": "cpl-laboratory",
-        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/laboratory-v1.jpg",
-        "alt": "Actual development gameplay in Velvet Nocturne",
-        "width": 600,
-        "height": 1125,
+        "assetId": "cpl-email-laboratories",
+        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-laboratories-v1.jpg",
+        "alt": "Moonlit Apothecary,Velvet Nocturne and The Sparkworks illustrated rooms",
+        "width": 1200,
+        "height": 740,
         "mimeType": "image/jpeg"
       }
     }
@@ -140,43 +140,59 @@
   },
   "screenshots": [
     {
-      "assetId": "cpl-mixing",
-      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/mixing-v1.jpg",
-      "alt": "Actual development gameplay: potion color and glitter at the workbench",
-      "width": 600,
-      "height": 1125,
+      "assetId": "cpl-email-mixing-showcase",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-mixing-showcase-v1.jpg",
+      "alt": "Actual potion mixing,glitter and optional lightning-effect ingredient",
+      "width": 1200,
+      "height": 700,
       "mimeType": "image/jpeg"
     },
     {
-      "assetId": "cpl-companion",
-      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/companion-v1.jpg",
-      "alt": "Pip the little red dragon beside the potion workbench in actual development gameplay",
-      "width": 600,
-      "height": 1125,
+      "assetId": "cpl-email-companions",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-companions-v1.jpg",
+      "alt": "Pip beside seven anonymous silhouettes of discoverable companions",
+      "width": 1200,
+      "height": 700,
       "mimeType": "image/jpeg"
     },
     {
-      "assetId": "cpl-laboratory",
-      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/laboratory-v1.jpg",
-      "alt": "Actual development gameplay in Velvet Nocturne",
-      "width": 600,
-      "height": 1125,
+      "assetId": "cpl-email-laboratories",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-laboratories-v1.jpg",
+      "alt": "Moonlit Apothecary,Velvet Nocturne and The Sparkworks illustrated rooms",
+      "width": 1200,
+      "height": 740,
       "mimeType": "image/jpeg"
     },
     {
-      "assetId": "cpl-grimoire",
-      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/grimoire-v1.jpg",
-      "alt": "Actual development capture of the illustrated potion grimoire",
-      "width": 600,
-      "height": 1125,
+      "assetId": "cpl-email-curios",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-curios-v1.jpg",
+      "alt": "Ingredient bottles,gold glitter,opals,a botanical curio,a keepsake and ornate collector glass",
+      "width": 1200,
+      "height": 700,
       "mimeType": "image/jpeg"
     },
     {
-      "assetId": "cpl-ingredients",
-      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/ingredients-v1.jpg",
-      "alt": "Illustrated Moonwater, star sand and opal chips from the game",
-      "width": 800,
-      "height": 440,
+      "assetId": "cpl-email-learning-color",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-color-v1.jpg",
+      "alt": "Three authentic unfinished flasks:turquoise,golden orange and their green mixture",
+      "width": 1200,
+      "height": 700,
+      "mimeType": "image/jpeg"
+    },
+    {
+      "assetId": "cpl-email-learning-proportions",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-proportions-v1.jpg",
+      "alt": "Actual mixture comparisons move from teal through green toward yellow green as proportions change",
+      "width": 1200,
+      "height": 700,
+      "mimeType": "image/jpeg"
+    },
+    {
+      "assetId": "cpl-email-learning-sparkle",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-sparkle-v1.jpg",
+      "alt": "Actual green mixture before and after gold glitter or pearlescent material;surface appearance changes",
+      "width": 1200,
+      "height": 700,
       "mimeType": "image/jpeg"
     }
   ],

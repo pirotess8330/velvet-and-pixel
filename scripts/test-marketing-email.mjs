@@ -15,6 +15,11 @@ const files=fs.readdirSync('marketing/products').filter(f=>f.endsWith('.json'));
 for(const file of files){
   const product=JSON.parse(fs.readFileSync(`marketing/products/${file}`));
   validateProduct(product,media);
+  if(product.category==='game'){
+    const rendered=renderEmail(product,{media});
+    for(const f of product.features){const expected=Math.min(f.screenshot.width,f.screenshot.width>f.screenshot.height?552:280);assert(rendered.html.includes(`src="${f.screenshot.url}" alt="${f.screenshot.alt.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'",'&#39;')}" width="${expected}"`),'Game images fit their native orientation in the existing column');}
+  }
+
   assert.equal(file,product.slug+'.json','Filename must match stable slug');
   const {html,plainText}=renderEmail(product,{media});
   assert(!/<\s*(script|iframe|video|audio|link|style|form)\b|\bmin-width\s*:|@font-face|\{\{/.test(html),'Email-unsafe HTML');

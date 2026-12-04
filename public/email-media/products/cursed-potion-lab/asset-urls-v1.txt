@@ -13,3 +13,14 @@ cpl-companion	https://velvetandpixel.com/email-media/products/cursed-potion-lab/
 cpl-laboratory	https://velvetandpixel.com/email-media/products/cursed-potion-lab/laboratory-v1.jpg
 cpl-grimoire	https://velvetandpixel.com/email-media/products/cursed-potion-lab/grimoire-v1.jpg
 cpl-ingredients	https://velvetandpixel.com/email-media/products/cursed-potion-lab/ingredients-v1.jpg
+cpl-email-learning-sparkle	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-sparkle-v1.jpg
+cpl-email-learning-proportions	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-proportions-v1.jpg
+cpl-email-learning-color	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-color-v1.jpg
+cpl-email-curios	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-curios-v1.jpg
+cpl-email-laboratories	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-laboratories-v1.jpg
+cpl-email-companions	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-companions-v1.jpg
+cpl-email-mixing-showcase	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-mixing-showcase-v1.jpg
+cpl-email-demo-thumbnail	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-demo-thumbnail-v1.jpg
+cpl-email-hero	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-hero-v1.jpg
+cpl-email-app-icon	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-app-icon-v1.png
+cpl-email-title-lockup	https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-title-lockup-v1.png

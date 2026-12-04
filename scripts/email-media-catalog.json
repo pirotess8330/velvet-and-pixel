@@ -987,6 +987,127 @@
       "version": 1,
       "intendedEmailPlacement": "game feature showcase",
       "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
+    },
+    {
+      "id": "cpl-email-learning-sparkle",
+      "path": "products/cursed-potion-lab/cpl-learning-sparkle-v1.jpg",
+      "alt": "Actual green mixture before and after gold glitter or pearlescent material;surface appearance changes",
+      "description": "Actual green mixture before and after gold glitter or pearlescent material;surface appearance changes",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "learning-sparkle",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+    },
+    {
+      "id": "cpl-email-learning-proportions",
+      "path": "products/cursed-potion-lab/cpl-learning-proportions-v1.jpg",
+      "alt": "Actual mixture comparisons move from teal through green toward yellow green as proportions change",
+      "description": "Actual mixture comparisons move from teal through green toward yellow green as proportions change",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "learning-proportions",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+    },
+    {
+      "id": "cpl-email-learning-color",
+      "path": "products/cursed-potion-lab/cpl-learning-color-v1.jpg",
+      "alt": "Three authentic unfinished flasks:turquoise,golden orange and their green mixture",
+      "description": "Three authentic unfinished flasks:turquoise,golden orange and their green mixture",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "learning-color",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+    },
+    {
+      "id": "cpl-email-curios",
+      "path": "products/cursed-potion-lab/cpl-curios-v1.jpg",
+      "alt": "Ingredient bottles,gold glitter,opals,a botanical curio,a keepsake and ornate collector glass",
+      "description": "Ingredient bottles,gold glitter,opals,a botanical curio,a keepsake and ornate collector glass",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "ingredient-customization",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+    },
+    {
+      "id": "cpl-email-laboratories",
+      "path": "products/cursed-potion-lab/cpl-laboratories-v1.jpg",
+      "alt": "Moonlit Apothecary,Velvet Nocturne and The Sparkworks illustrated rooms",
+      "description": "Moonlit Apothecary,Velvet Nocturne and The Sparkworks illustrated rooms",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "laboratory-showcase",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+    },
+    {
+      "id": "cpl-email-companions",
+      "path": "products/cursed-potion-lab/cpl-companions-v1.jpg",
+      "alt": "Pip beside seven anonymous silhouettes of discoverable companions",
+      "description": "Pip beside seven anonymous silhouettes of discoverable companions",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "companion-showcase",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+    },
+    {
+      "id": "cpl-email-mixing-showcase",
+      "path": "products/cursed-potion-lab/cpl-mixing-showcase-v1.jpg",
+      "alt": "Actual potion mixing,glitter and optional lightning-effect ingredient",
+      "description": "Actual potion mixing,glitter and optional lightning-effect ingredient",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "mixing-showcase",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+    },
+    {
+      "id": "cpl-email-demo-thumbnail",
+      "path": "products/cursed-potion-lab/cpl-demo-thumbnail-v1.jpg",
+      "alt": "Watch authentic potion-mixing gameplay;static thumbnail with play indicator",
+      "description": "Watch authentic potion-mixing gameplay;static thumbnail with play indicator",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "demo-thumbnail",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+    },
+    {
+      "id": "cpl-email-hero",
+      "path": "products/cursed-potion-lab/cpl-hero-v1.jpg",
+      "alt": "Cursed Potion Lab: Mix a little mischief,with a luminous potion and Pip in the gothic laboratory",
+      "description": "Cursed Potion Lab: Mix a little mischief,with a luminous potion and Pip in the gothic laboratory",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "banner",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+    },
+    {
+      "id": "cpl-email-app-icon",
+      "path": "products/cursed-potion-lab/cpl-app-icon-v1.png",
+      "alt": "Cursed Potion Lab turquoise and violet potion icon",
+      "description": "Cursed Potion Lab turquoise and violet potion icon",
+      "displayWidth": 128,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "app-icon",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+    },
+    {
+      "id": "cpl-email-title-lockup",
+      "path": "products/cursed-potion-lab/cpl-title-lockup-v1.png",
+      "alt": "Cursed Potion Lab",
+      "description": "Cursed Potion Lab",
+      "displayWidth": 344,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "title",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
     }
   ],
   "products": {
@@ -1343,19 +1464,32 @@
         "cpl-companion",
         "cpl-laboratory",
         "cpl-grimoire",
-        "cpl-ingredients"
+        "cpl-ingredients",
+        "cpl-email-learning-sparkle",
+        "cpl-email-learning-proportions",
+        "cpl-email-learning-color",
+        "cpl-email-curios",
+        "cpl-email-laboratories",
+        "cpl-email-companions",
+        "cpl-email-mixing-showcase",
+        "cpl-email-demo-thumbnail",
+        "cpl-email-hero",
+        "cpl-email-app-icon",
+        "cpl-email-title-lockup"
       ],
       "media": {
-        "appIcon": "cpl-app-icon",
-        "titleArtwork": "cpl-title-lockup",
-        "banner": "cpl-banner",
-        "demoThumbnail": "cpl-gameplay-thumbnail",
+        "appIcon": "cpl-email-app-icon",
+        "titleArtwork": "cpl-email-title-lockup",
+        "banner": "cpl-email-hero",
+        "demoThumbnail": "cpl-email-demo-thumbnail",
         "screenshots": [
-          "cpl-mixing",
-          "cpl-companion",
-          "cpl-laboratory",
-          "cpl-grimoire",
-          "cpl-ingredients"
+          "cpl-email-mixing-showcase",
+          "cpl-email-companions",
+          "cpl-email-laboratories",
+          "cpl-email-curios",
+          "cpl-email-learning-color",
+          "cpl-email-learning-proportions",
+          "cpl-email-learning-sparkle"
         ]
       }
     }
