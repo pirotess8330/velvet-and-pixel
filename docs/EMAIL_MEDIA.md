@@ -52,3 +52,24 @@ The prepared custom-domain branch changes new manifest image URLs to https://vel
 ## Domain migration live-verified — December 3, 2026
 
 The canonical manifest is now live at https://velvetandpixel.com/email-media/manifest.json . All 54 direct new-domain images pass anonymous HTTP200/MIME/signature/byte-length/SHA-256 checks. Every old GitHub email image permanently resolves to its matching new URL with identical bytes. No source-media copies were created. Use the new URLs in future work; old sent emails need no edits. This supersedes the preparation warning above.
+
+
+## SpinReel email media — December 4, 2026
+
+Nine selected derivatives use the existing approved assets: canonical icon, Photo Video Maker banner, transparent Cormorant Garamond title, linked demo thumbnail and five authentic screenshots. Shared branding/badge/icons remain global. No visible website or email-template redesign. Canonical product: `marketing/products/spinreel.json` (`marketing-review`, not final copy/send approval). Filtered inventory: https://velvetandpixel.com/email-media/products/spinreel/manifest.json . URL list: https://velvetandpixel.com/email-media/products/spinreel/asset-urls-v1.txt .
+
+| Asset | Pixels | Bytes |
+| --- | --- | --- |
+| [spinreel-app-icon](https://velvetandpixel.com/email-media/products/spinreel/app-icon-v1.png) | 256 × 256 | 37,923 |
+| [spinreel-banner](https://velvetandpixel.com/email-media/products/spinreel/banner-v1.jpg) | 1200 × 600 | 149,154 |
+| [spinreel-demo-thumbnail](https://velvetandpixel.com/email-media/products/spinreel/demo-thumbnail-v1.jpg) | 1200 × 600 | 152,103 |
+| [spinreel-title-lockup](https://velvetandpixel.com/email-media/products/spinreel/title-lockup-v1.png) | 379 × 132 | 6,102 |
+| [spinreel-screen-110645](https://velvetandpixel.com/email-media/products/spinreel/screenshots/01-photo-selection-v1.jpg) | 720 × 1410 | 168,898 |
+| [spinreel-screen-110821](https://velvetandpixel.com/email-media/products/spinreel/screenshots/02-custom-pacing-v1.jpg) | 720 × 1397 | 127,664 |
+| [spinreel-screen-110707](https://velvetandpixel.com/email-media/products/spinreel/screenshots/03-layered-audio-v1.jpg) | 720 × 1406 | 105,308 |
+| [spinreel-screen-110845](https://velvetandpixel.com/email-media/products/spinreel/screenshots/04-final-reveal-v1.jpg) | 720 × 1419 | 105,048 |
+| [spinreel-screen-110628](https://velvetandpixel.com/email-media/products/spinreel/screenshots/05-export-v1.jpg) | 720 × 1419 | 81,489 |
+
+Seven full-resolution PNG corrections are retained beside the untouched original captures in private Drive. Corrections use the canonical outlined Great Vibes/Silkscreen vector. A pixel-difference check verifies zero changes outside each wordmark rectangle (95,55)–(465,150); original pink/teal dots remain untouched. The eighth screenshot is a dialog without the wordmark and needs no correction. Public JPEG derivatives are proportional resizes of selected corrected masters. Original captures, accent colors, phone proportions and banner composition are preserved. No source atlas or private Drive link is committed.
+
+Existing website demo: https://www.youtube.com/shorts/UWl_eNdgTCM . Public embed title/ID identifies “Turn Your Photos Into a Suspenseful Reveal | SpinReel”; direct full-player verification is blocked by embedder-identity error152, so stream playback remains UNVERIFIED here. The live Play description confirms photo selection, custom pacing, layered audio, reveal effects, local export, three free successful saves and one-time Pro. Text/logo overlays and Pulse remain planned. No new video, artwork or hard-coded prices.

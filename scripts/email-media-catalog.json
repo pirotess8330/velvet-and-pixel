@@ -701,6 +701,105 @@
       "scope": "cursed-gem-windows",
       "version": 1,
       "clickUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/"
+    },
+    {
+      "id": "spinreel-app-icon",
+      "path": "products/spinreel/app-icon-v1.png",
+      "alt": "SpinReel canonical neon pink and teal app icon",
+      "description": "SpinReel canonical neon pink and teal app icon",
+      "displayWidth": 128,
+      "scope": "spinreel",
+      "clickUrl": "https://velvetandpixel.com/apps/spinreel/",
+      "version": 1,
+      "intendedEmailPlacement": "product identity"
+    },
+    {
+      "id": "spinreel-banner",
+      "path": "products/spinreel/banner-v1.jpg",
+      "alt": "SpinReel Photo Video Maker \u2014 approved promotional banner",
+      "description": "SpinReel Photo Video Maker \u2014 approved promotional banner",
+      "displayWidth": 600,
+      "scope": "spinreel",
+      "clickUrl": "https://velvetandpixel.com/apps/spinreel/",
+      "version": 1,
+      "intendedEmailPlacement": "product banner"
+    },
+    {
+      "id": "spinreel-demo-thumbnail",
+      "path": "products/spinreel/demo-thumbnail-v1.jpg",
+      "alt": "Watch the SpinReel photo reveal demonstration on YouTube",
+      "description": "Watch the SpinReel photo reveal demonstration on YouTube",
+      "displayWidth": 600,
+      "scope": "spinreel",
+      "clickUrl": "https://www.youtube.com/shorts/UWl_eNdgTCM",
+      "version": 1,
+      "intendedEmailPlacement": "linked demonstration"
+    },
+    {
+      "id": "spinreel-title-lockup",
+      "path": "products/spinreel/title-lockup-v1.png",
+      "alt": "SpinReel",
+      "description": "SpinReel",
+      "displayWidth": 300,
+      "scope": "spinreel",
+      "clickUrl": "https://velvetandpixel.com/apps/spinreel/",
+      "version": 1,
+      "intendedEmailPlacement": "product identity"
+    },
+    {
+      "id": "spinreel-screen-110645",
+      "path": "products/spinreel/screenshots/01-photo-selection-v1.jpg",
+      "alt": "SpinReel: Photo selection and chosen final photo",
+      "description": "SpinReel: Photo selection and chosen final photo",
+      "displayWidth": 220,
+      "scope": "spinreel",
+      "clickUrl": "https://velvetandpixel.com/apps/spinreel/",
+      "version": 1,
+      "intendedEmailPlacement": "feature screenshot"
+    },
+    {
+      "id": "spinreel-screen-110821",
+      "path": "products/spinreel/screenshots/02-custom-pacing-v1.jpg",
+      "alt": "SpinReel: Pacing presets and custom rhythm",
+      "description": "SpinReel: Pacing presets and custom rhythm",
+      "displayWidth": 220,
+      "scope": "spinreel",
+      "clickUrl": "https://velvetandpixel.com/apps/spinreel/",
+      "version": 1,
+      "intendedEmailPlacement": "feature screenshot"
+    },
+    {
+      "id": "spinreel-screen-110707",
+      "path": "products/spinreel/screenshots/03-layered-audio-v1.jpg",
+      "alt": "SpinReel: Photo-flip, final-photo and background audio controls",
+      "description": "SpinReel: Photo-flip, final-photo and background audio controls",
+      "displayWidth": 220,
+      "scope": "spinreel",
+      "clickUrl": "https://velvetandpixel.com/apps/spinreel/",
+      "version": 1,
+      "intendedEmailPlacement": "feature screenshot"
+    },
+    {
+      "id": "spinreel-screen-110845",
+      "path": "products/spinreel/screenshots/04-final-reveal-v1.jpg",
+      "alt": "SpinReel: Final reveal effects and preview",
+      "description": "SpinReel: Final reveal effects and preview",
+      "displayWidth": 220,
+      "scope": "spinreel",
+      "clickUrl": "https://velvetandpixel.com/apps/spinreel/",
+      "version": 1,
+      "intendedEmailPlacement": "feature screenshot"
+    },
+    {
+      "id": "spinreel-screen-110628",
+      "path": "products/spinreel/screenshots/05-export-v1.jpg",
+      "alt": "SpinReel: Local project and Export video control",
+      "description": "SpinReel: Local project and Export video control",
+      "displayWidth": 220,
+      "scope": "spinreel",
+      "clickUrl": "https://velvetandpixel.com/apps/spinreel/",
+      "version": 1,
+      "intendedEmailPlacement": "feature screenshot"
     }
   ],
   "products": {
@@ -953,6 +1052,45 @@
           "wms-promo-01",
           "wms-promo-02",
           "wms-promo-03"
+        ]
+      }
+    },
+    "spinreel": {
+      "productSourcePath": "marketing/products/spinreel.json",
+      "manifestPath": "products/spinreel/manifest.json",
+      "assetUrlsPath": "products/spinreel/asset-urls-v1.txt",
+      "sharedAssets": {
+        "wordmark": "studio-wordmark",
+        "googlePlayBadge": "google-play-badge",
+        "serviceIcons": [
+          "service-custom-apps",
+          "service-games",
+          "service-websites",
+          "service-automation"
+        ]
+      },
+      "assets": [
+        "spinreel-app-icon",
+        "spinreel-banner",
+        "spinreel-demo-thumbnail",
+        "spinreel-title-lockup",
+        "spinreel-screen-110645",
+        "spinreel-screen-110821",
+        "spinreel-screen-110707",
+        "spinreel-screen-110845",
+        "spinreel-screen-110628"
+      ],
+      "media": {
+        "appIcon": "spinreel-app-icon",
+        "banner": "spinreel-banner",
+        "titleArtwork": "spinreel-title-lockup",
+        "demoThumbnail": "spinreel-demo-thumbnail",
+        "screenshots": [
+          "spinreel-screen-110645",
+          "spinreel-screen-110821",
+          "spinreel-screen-110707",
+          "spinreel-screen-110845",
+          "spinreel-screen-110628"
         ]
       }
     }

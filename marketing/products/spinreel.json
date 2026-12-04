@@ -1,0 +1,201 @@
+{
+  "$schema": "../product-manifest.schema.json",
+  "schemaVersion": 1,
+  "name": "SpinReel Photo Video Maker",
+  "slug": "spinreel",
+  "category": "utility",
+  "reviewStatus": "marketing-review",
+  "release": {
+    "status": "released",
+    "label": "Available on Google Play for Android",
+    "verifiedAt": "2026-12-04"
+  },
+  "theme": {
+    "accent": "#ff65ad",
+    "background": "#09090b",
+    "panel": "#111014",
+    "text": "#f4f0f3",
+    "muted": "#bdb6c1",
+    "ink": "#190610"
+  },
+  "appIcon": {
+    "assetId": "spinreel-app-icon",
+    "url": "https://velvetandpixel.com/email-media/products/spinreel/app-icon-v1.png",
+    "alt": "SpinReel canonical neon pink and teal app icon",
+    "width": 256,
+    "height": 256,
+    "mimeType": "image/png"
+  },
+  "titleArtwork": {
+    "assetId": "spinreel-title-lockup",
+    "url": "https://velvetandpixel.com/email-media/products/spinreel/title-lockup-v1.png",
+    "alt": "SpinReel",
+    "width": 379,
+    "height": 132,
+    "mimeType": "image/png"
+  },
+  "banner": {
+    "assetId": "spinreel-banner",
+    "url": "https://velvetandpixel.com/email-media/products/spinreel/banner-v1.jpg",
+    "alt": "SpinReel Photo Video Maker — approved promotional banner",
+    "width": 1200,
+    "height": 600,
+    "mimeType": "image/jpeg"
+  },
+  "tagline": "Make the reveal worth watching.",
+  "introduction": "Turn a collection of photos into a suspenseful reveal video. Choose your final image, shape the pacing and layer the sound, then export a portrait video on your device.",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.spinreel",
+  "entitlements": {
+    "free": "Three successfully saved videos free with every editing feature.",
+    "pro": "A one-time Pro purchase unlocks unlimited exports. No subscription.",
+    "summary": "Three free exports · One-time Pro unlock"
+  },
+  "demonstration": {
+    "url": "https://www.youtube.com/shorts/UWl_eNdgTCM",
+    "thumbnail": {
+      "assetId": "spinreel-demo-thumbnail",
+      "url": "https://velvetandpixel.com/email-media/products/spinreel/demo-thumbnail-v1.jpg",
+      "alt": "Watch the SpinReel photo reveal demonstration on YouTube",
+      "width": 1200,
+      "height": 600,
+      "mimeType": "image/jpeg"
+    },
+    "verifiedAt": "2026-12-04"
+  },
+  "features": [
+    {
+      "heading": "Make the final photo count",
+      "description": "Arrange your photos and choose the image that ends the reveal.",
+      "screenshot": {
+        "assetId": "spinreel-screen-110645",
+        "url": "https://velvetandpixel.com/email-media/products/spinreel/screenshots/01-photo-selection-v1.jpg",
+        "alt": "SpinReel: Photo selection and chosen final photo",
+        "width": 720,
+        "height": 1410,
+        "mimeType": "image/jpeg"
+      }
+    },
+    {
+      "heading": "Shape the buildup",
+      "description": "Choose pacing presets or fine-tune a custom curve, then preview the rhythm.",
+      "screenshot": {
+        "assetId": "spinreel-screen-110821",
+        "url": "https://velvetandpixel.com/email-media/products/spinreel/screenshots/02-custom-pacing-v1.jpg",
+        "alt": "SpinReel: Pacing presets and custom rhythm",
+        "width": 720,
+        "height": 1397,
+        "mimeType": "image/jpeg"
+      }
+    },
+    {
+      "heading": "Set the mood",
+      "description": "Layer photo-flip sounds, final-photo cues and imported background audio.",
+      "screenshot": {
+        "assetId": "spinreel-screen-110707",
+        "url": "https://velvetandpixel.com/email-media/products/spinreel/screenshots/03-layered-audio-v1.jpg",
+        "alt": "SpinReel: Photo-flip, final-photo and background audio controls",
+        "width": 720,
+        "height": 1406,
+        "mimeType": "image/jpeg"
+      }
+    }
+  ],
+  "emailCopy": {
+    "invitation": "Would you be interested in trying SpinReel or sharing it with your creator community?"
+  },
+  "websiteUrl": "https://velvetandpixel.com/apps/spinreel/",
+  "shared": {
+    "wordmark": {
+      "url": "https://velvetandpixel.com/email-media/global/velvet-and-pixel-wordmark.png",
+      "alt": "Velvet & Pixel",
+      "width": 788,
+      "height": 224,
+      "mimeType": "image/png",
+      "assetId": "studio-wordmark"
+    },
+    "googlePlayBadge": {
+      "url": "https://velvetandpixel.com/email-media/global/google-play-badge.png",
+      "alt": "Get it on Google Play",
+      "width": 646,
+      "height": 250,
+      "mimeType": "image/png",
+      "assetId": "google-play-badge"
+    },
+    "serviceIcons": [
+      {
+        "url": "https://velvetandpixel.com/email-media/global/icons/custom-apps.png",
+        "alt": "Custom applications",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-custom-apps"
+      },
+      {
+        "url": "https://velvetandpixel.com/email-media/global/icons/games.png",
+        "alt": "Games",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-games"
+      },
+      {
+        "url": "https://velvetandpixel.com/email-media/global/icons/websites.png",
+        "alt": "Websites",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-websites"
+      },
+      {
+        "url": "https://velvetandpixel.com/email-media/global/icons/automation.png",
+        "alt": "Automation",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-automation"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "assetId": "spinreel-screen-110645",
+      "url": "https://velvetandpixel.com/email-media/products/spinreel/screenshots/01-photo-selection-v1.jpg",
+      "alt": "SpinReel: Photo selection and chosen final photo",
+      "width": 720,
+      "height": 1410,
+      "mimeType": "image/jpeg"
+    },
+    {
+      "assetId": "spinreel-screen-110821",
+      "url": "https://velvetandpixel.com/email-media/products/spinreel/screenshots/02-custom-pacing-v1.jpg",
+      "alt": "SpinReel: Pacing presets and custom rhythm",
+      "width": 720,
+      "height": 1397,
+      "mimeType": "image/jpeg"
+    },
+    {
+      "assetId": "spinreel-screen-110707",
+      "url": "https://velvetandpixel.com/email-media/products/spinreel/screenshots/03-layered-audio-v1.jpg",
+      "alt": "SpinReel: Photo-flip, final-photo and background audio controls",
+      "width": 720,
+      "height": 1406,
+      "mimeType": "image/jpeg"
+    },
+    {
+      "assetId": "spinreel-screen-110845",
+      "url": "https://velvetandpixel.com/email-media/products/spinreel/screenshots/04-final-reveal-v1.jpg",
+      "alt": "SpinReel: Final reveal effects and preview",
+      "width": 720,
+      "height": 1419,
+      "mimeType": "image/jpeg"
+    },
+    {
+      "assetId": "spinreel-screen-110628",
+      "url": "https://velvetandpixel.com/email-media/products/spinreel/screenshots/05-export-v1.jpg",
+      "alt": "SpinReel: Local project and Export video control",
+      "width": 720,
+      "height": 1419,
+      "mimeType": "image/jpeg"
+    }
+  ]
+}

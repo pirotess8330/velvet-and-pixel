@@ -1,0 +1,15 @@
+studio-wordmark	https://velvetandpixel.com/email-media/global/velvet-and-pixel-wordmark.png
+google-play-badge	https://velvetandpixel.com/email-media/global/google-play-badge.png
+service-custom-apps	https://velvetandpixel.com/email-media/global/icons/custom-apps.png
+service-games	https://velvetandpixel.com/email-media/global/icons/games.png
+service-websites	https://velvetandpixel.com/email-media/global/icons/websites.png
+service-automation	https://velvetandpixel.com/email-media/global/icons/automation.png
+spinreel-app-icon	https://velvetandpixel.com/email-media/products/spinreel/app-icon-v1.png
+spinreel-banner	https://velvetandpixel.com/email-media/products/spinreel/banner-v1.jpg
+spinreel-demo-thumbnail	https://velvetandpixel.com/email-media/products/spinreel/demo-thumbnail-v1.jpg
+spinreel-title-lockup	https://velvetandpixel.com/email-media/products/spinreel/title-lockup-v1.png
+spinreel-screen-110645	https://velvetandpixel.com/email-media/products/spinreel/screenshots/01-photo-selection-v1.jpg
+spinreel-screen-110821	https://velvetandpixel.com/email-media/products/spinreel/screenshots/02-custom-pacing-v1.jpg
+spinreel-screen-110707	https://velvetandpixel.com/email-media/products/spinreel/screenshots/03-layered-audio-v1.jpg
+spinreel-screen-110845	https://velvetandpixel.com/email-media/products/spinreel/screenshots/04-final-reveal-v1.jpg
+spinreel-screen-110628	https://velvetandpixel.com/email-media/products/spinreel/screenshots/05-export-v1.jpg

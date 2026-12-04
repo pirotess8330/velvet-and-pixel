@@ -156,3 +156,7 @@ Omit unavailable values. Nonblank mismatches are rejected to preserve verified a
 Outreach Manager must pin this renderer revision, set its campaign signature privately, preserve multipart HTML/plain output and reapprove any changed rendered bytes. Shared contract and campaign-specific configuration are recorded in the existing private Outreach Manager PROJECT_HANDOFF. Actual Outreach runtime adoption and Gmail/Outlook forced-dark-mode/Word-engine behavior remain separate acceptance steps. No email sending is part of this integration.
 
 Acceptance:84browsercases pass (56Before&After/game,28Where’sMyStuff), including long campaign signature bounds at all seven widths; existing V5 pixel baseline and footer source unchanged. Build/schema/regression/release/static checks pass. Browser tests do not establish Gmail/Outlook runtime parity.
+
+## SpinReel media — December 4, 2026
+
+`products/spinreel.json` registers the third utility product, reusing the unchanged V5 renderer and shared footer. Nine versioned public images live under `public/email-media/products/spinreel/`; shared assets remain global. Five authentic screenshots have localized canonical-wordmark corrections; untouched originals and corrected full-resolution PNG masters stay private in their existing Drive folder. Render using `npm run marketing:render -- spinreel --out .marketing-preview`. Copy remains `marketing-review`, not campaign-send approval. See `docs/EMAIL_MEDIA.md` for dimensions, byte counts, provenance summary and video verification limits.

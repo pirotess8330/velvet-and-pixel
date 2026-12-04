@@ -1,0 +1,18 @@
+SpinReel Photo Video Maker — email media, December 4, 2026
+Canonical product copy/media: marketing/products/spinreel.json in the studio website repository.
+Public filtered index: https://velvetandpixel.com/email-media/products/spinreel/manifest.json
+Direct image list: https://velvetandpixel.com/email-media/products/spinreel/asset-urls-v1.txt
+Demo: https://www.youtube.com/shorts/UWl_eNdgTCM
+Google Play: https://play.google.com/store/apps/details?id=com.velvetandpixel.spinreel
+Product page: https://velvetandpixel.com/apps/spinreel/
+Render: npm run marketing:render -- spinreel --out .marketing-preview
+
+Use the existing utility template and default shared footer. Shared wordmark/badge/icons are referenced globally; do not duplicate them. This media registration is not final campaign-copy approval or authorization to send. Product manifest reviewStatus is marketing-review.
+
+Banner is the approved Photo Video Maker composition with corrected in-app VP wordmark; no crop or redesign. Thumbnail adds only a restrained play indicator. Title uses the website's approved Cormorant Garamond typography on transparency. Five real screenshots cover photo selection, pacing, audio, reveal effects and export. Their only full-resolution correction is the canonical Great Vibes/Silkscreen wordmark; the original accent dots and all pixels outside the correction region remain unchanged. Email JPEGs are proportionally reduced derivatives, not replacements for the private original captures/corrected PNG masters.
+
+Three successfully saved videos free; optional one-time Pro unlock for unlimited exports. No subscription. Text overlays, captions, user-logo branding and Pulse are planned, not represented as released. No prices are hard-coded.
+
+The existing website video link and public embed title/ID are verified. This environment denies the full YouTube player request with embedder identity error152; full stream playback remains UNVERIFIED here. No new video was created or hosted.
+
+Preserve all versioned URLs. Link thumbnails to YouTube; never embed video players in email. Use alt text, proportional dimensions and the relevant few images. No recipient data, campaign signature addresses or private source links belong in this public library.
