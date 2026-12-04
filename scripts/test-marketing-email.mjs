@@ -184,3 +184,23 @@ console.log('PASS: default/omitted/paired override CLI footer modes, no unresolv
  }
  console.log('PASS: CPL V2 hero-first compositions, compact logo, no icon stack, duplicate hero heading or historical trailer.');
 }
+
+// Platform cue is visible before the hero, and a Play badge requires verified release state.
+{
+ const p=JSON.parse(fs.readFileSync('marketing/products/cursed-potion-lab.json'));
+ for(const variant of ['gaming','creative-learning']){
+  const hero=variant==='gaming'?p.banner:p.campaignVariants[variant].banner;
+  const draft=renderEmail(p,{variant});
+  assert(draft.html.indexOf('Coming soon to Android')<draft.html.indexOf(hero.url));
+  assert(draft.plainText.includes('Coming soon to Android'));
+  assert(!draft.html.includes(p.shared.googlePlayBadge.url));
+  const unverified=structuredClone(p);unverified.release={status:'released',label:'Available on Google Play'};
+  assert.throws(()=>renderEmail(unverified,{variant}));
+  const verified=structuredClone(unverified);verified.release.verifiedAt='2026-12-04';
+  const live=renderEmail(verified,{variant});
+  assert(!live.html.includes('Coming soon to Android')&&!live.plainText.includes('Coming soon to Android'));
+  assert(live.html.indexOf(p.shared.googlePlayBadge.url)<live.html.indexOf(hero.url));
+  assert(live.html.includes(`href="${p.googlePlayUrl}"`));
+ }
+ console.log('PASS: both platform indicators precede hero; official linked badge requires verified release date.');
+}

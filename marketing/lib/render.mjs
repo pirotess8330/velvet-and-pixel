@@ -155,8 +155,14 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
     const caption=(heading,description)=>`<h2 style="margin:12px 0 8px;font:normal 21px/1.3 Georgia,serif;color:${t.accent};">${e(heading)}</h2>`+paragraph(description);
     const plate=(art,heading,description)=>row(image(art,552)+caption(heading,description));
     content.wordmark=centered(product.shared.wordmark,144,'https://velvetandpixel.com/');
-    // Banner leads: no title/icon stack, colored bars, inset header panel or trailer fallback.
-    content.educationalBody=(product.banner?`<tr><td>${image(product.banner,600)}</td></tr>`:row(paragraph(product.name)))+
+    const platformReleased=released && Boolean(product.release.verifiedAt);
+    const phone=product.shared.serviceIcons?.find(a=>a.assetId==='service-custom-apps');
+    const platform=platformReleased
+      ? (product.shared.googlePlayBadge?centered(product.shared.googlePlayBadge,144,product.googlePlayUrl):link(product.googlePlayUrl,'Available on Google Play'))
+      : `<span style="font:12px/20px Arial,Helvetica,sans-serif;color:${t.accent};">${phone?`<img src="${e(phone.url)}" alt="" width="16" height="16" border="0" style="display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:6px;border:0;" />`:''}Coming soon to Android</span>`;
+    const platformRow=`<tr><td align="center" style="padding:0 16px 10px;color:${t.accent};">${platform}</td></tr>`;
+    // Banner follows compact platform information; no icon/title stack or trailer fallback.
+    content.educationalBody=platformRow+(product.banner?`<tr><td>${image(product.banner,600)}</td></tr>`:row(paragraph(product.name)))+
       `<tr><td style="padding:18px 24px 8px;">${content.personalizedCopy}${content.introduction}</td></tr>`+
       (education?plate(campaign.guideArtwork,campaign.guideHeading,campaign.guideCopy):'')+
       product.features.map(f=>plate(f.screenshot,f.heading,f.description)).join('')+
@@ -172,7 +178,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
   });
   assert(!/\{\{/.test(html),'Unresolved email token');
   const heading = product.category==='utility'?utilityGreeting:greeting;
-  const plainText = [heading,product.category==='game'?openingCopy:null,product.name,product.tagline,campaign?.supportingMessage,product.category==='utility'?openingCopy:null,introduction,product.release.label,
+  const plainText = [heading,product.category==='game'?openingCopy:null,product.name,potionV2&&!released?'Coming soon to Android':null,product.tagline,campaign?.supportingMessage,product.category==='utility'?openingCopy:null,introduction,product.release.label,
     ...(product.category==='utility'&&entitlementCopy?[entitlementCopy]:[]),
     ...(released?[`Google Play: ${product.googlePlayUrl}`]:[]),
     ...(product.demonstration?[`Watch: ${product.demonstration.url}`]:[]),
@@ -183,7 +189,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
     invitation,product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text
   ].filter(Boolean).join('\n\n')+'\n';
   if(campaign?.presentation==='creative-learning'){
-    const educationalText=[product.name,product.tagline,campaign.supportingMessage,heading,openingCopy,introduction,campaign.guideHeading,campaign.guideCopy,
+    const educationalText=[product.name,!released?'Coming soon to Android':null,product.tagline,campaign.supportingMessage,heading,openingCopy,introduction,campaign.guideHeading,campaign.guideCopy,
       ...product.features.map(f=>`${f.heading}: ${f.description}`),'A sprinkle of something unexpected.',campaign.companionHeading,campaign.companionCopy,
       ...(product.demonstration?[`Watch: ${product.demonstration.url}`]:[]),invitation,campaign.learningDestination?.url,product.release.label,
       ...(released?[`Google Play: ${product.googlePlayUrl}`]:[]),product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text].filter(Boolean).join('\n\n')+'\n';

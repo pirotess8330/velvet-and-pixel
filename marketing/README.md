@@ -216,3 +216,10 @@ and the same command with `--variant creative-learning`. HTML and plain text are
 paired outputs; preserve V1 review history privately. Review V2 independently in
 actual Gmail before acceptance. Browser light/dark preferences are layout checks,
 not Gmail/Outlook client emulation. No messages sent or automated sending enabled.
+
+CPL V2 platform refinement: a compact centered “Coming soon to Android” line
+and existing shared phone icon appear between the144px wordmark and hero.
+Existing released status plus verifiedAt switches this slot to the official linked
+Google Play badge. No release status was changed; no new schema/consumer variables,
+media or Outreach requirements. Plain text includes the prelaunch platform cue.
+All remaining V2 composition/copy/footer and the unset trailer remain unchanged.
