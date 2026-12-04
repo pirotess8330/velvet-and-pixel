@@ -148,8 +148,25 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
         row(content.invitation+(campaign.learningDestination?link(campaign.learningDestination.url,'Explore Learning Through Magic'):'')+content.primaryCta+content.resourceLinks+content.disclosures);
     }
   }
+  // CPL V2 is an opt-in product composition; every other product retains its layout.
+  const potionV2=product.category==='game' && product.slug==='cursed-potion-lab';
+  if(potionV2){
+    const education=campaign?.presentation==='creative-learning';
+    const caption=(heading,description)=>`<h2 style="margin:12px 0 8px;font:normal 21px/1.3 Georgia,serif;color:${t.accent};">${e(heading)}</h2>`+paragraph(description);
+    const plate=(art,heading,description)=>row(image(art,552)+caption(heading,description));
+    content.wordmark=centered(product.shared.wordmark,144,'https://velvetandpixel.com/');
+    // Banner leads: no title/icon stack, colored bars, inset header panel or trailer fallback.
+    content.educationalBody=(product.banner?`<tr><td>${image(product.banner,600)}</td></tr>`:row(paragraph(product.name)))+
+      `<tr><td style="padding:18px 24px 8px;">${content.personalizedCopy}${content.introduction}</td></tr>`+
+      (education?plate(campaign.guideArtwork,campaign.guideHeading,campaign.guideCopy):'')+
+      product.features.map(f=>plate(f.screenshot,f.heading,f.description)).join('')+
+      (education?row(image(campaign.ingredientArtwork,552))+plate(campaign.companionArtwork,campaign.companionHeading,campaign.companionCopy):'')+
+      // The owner has no current trailer: never replace it with historical footage.
+      row(content.invitation+content.primaryCta+(education&&campaign.learningDestination?link(campaign.learningDestination.url,'Explore Learning Through Magic'):'')+content.resourceLinks+content.disclosures);
+  }
   let template=fs.readFileSync(new URL(`../templates/${product.category}-product.html`,import.meta.url),'utf8');
-  if(campaign?.presentation==='creative-learning') template=template.replace(/<!-- VP_GAME_DEFAULT_START -->[\s\S]*?<!-- VP_GAME_DEFAULT_END -->/,'');
+  if(potionV2){template=template.replace('<title>{{name}}</title>','<title>{{name}}</title>\n<meta name="color-scheme" content="dark">\n<meta name="supported-color-schemes" content="dark">').replace('border-collapse:collapse;table-layout:fixed;', 'border-collapse:collapse;table-layout:fixed;background-color:{{panel}};color:{{text}};').replace('padding:16px 0;','padding:0;').replace('<tr><td style="padding:24px;">{{{wordmark}}}</td></tr>','<tr><td align="center" style="padding:12px 16px;">{{{wordmark}}}</td></tr>');}
+  if(potionV2 || campaign?.presentation==='creative-learning') template=template.replace(/<!-- VP_GAME_DEFAULT_START -->[\s\S]*?<!-- VP_GAME_DEFAULT_END -->/,'');
   const html=template.replace(/\{\{\{(\w+)\}\}\}|\{\{(\w+)\}\}/g,(_,raw,escaped)=>{
     const key=raw||escaped;assert(Object.hasOwn(content,key),`Unknown template token ${key}`);return raw?content[key]:e(content[key]);
   });

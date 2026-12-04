@@ -10,12 +10,12 @@
     "label": "In release preparation for Android"
   },
   "theme": {
-    "accent": "#93d9cd",
-    "background": "#100d16",
-    "panel": "#281324",
-    "text": "#f6eddf",
-    "muted": "#c4b8c9",
-    "ink": "#18111e"
+    "accent": "#83e3d4",
+    "background": "#100d19",
+    "panel": "#171222",
+    "text": "#fff2e6",
+    "muted": "#cfc4dc",
+    "ink": "#111422"
   },
   "appIcon": {
     "assetId": "cpl-email-app-icon",
@@ -83,9 +83,9 @@
     }
   ],
   "emailCopy": {
-    "invitation": "Would you be interested in a gameplay preview of Cursed Potion Lab or sharing it with your community?"
+    "invitation": "Would you be interested in exploring Cursed Potion Lab or sharing it with your community?"
   },
-  "websiteUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title",
+  "websiteUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/",
   "shared": {
     "wordmark": {
       "url": "https://velvetandpixel.com/email-media/global/velvet-and-pixel-wordmark.png",
@@ -208,12 +208,12 @@
       "label": "Creative Learning",
       "presentation": "creative-learning",
       "theme": {
-        "accent": "#17666a",
-        "background": "#281724",
-        "panel": "#f5e7cb",
-        "text": "#39291f",
-        "muted": "#66513f",
-        "ink": "#fff5df"
+        "accent": "#80e3d7",
+        "background": "#061d25",
+        "panel": "#0b303b",
+        "text": "#fff5e5",
+        "muted": "#bcd4d7",
+        "ink": "#06232c"
       },
       "tagline": "Little experiments. Big discoveries.",
       "supportingMessage": "Imagine. Experiment. Discover.",
@@ -251,13 +251,13 @@
         "assetId": "cpl-email-companions"
       },
       "guideHeading": "Learning is a little more magical with a friend.",
-      "guideCopy": "What do you think will happen? Try a small unfinished mixture, look closely and tell someone what you noticed. Pip accompanies these editorial questions; he is not an in-game tutor.",
+      "guideCopy": "What do you think will happen? Try a small mixture, look closely and share what you notice. Pip keeps you company in the game; these optional questions are activities to explore together.",
       "companionHeading": "A little company for every experiment.",
       "companionCopy": "Players can discover little magical companions who accompany their experiments, greet and react. Pip is fully revealed here; the other curious little creatures keep their mystery.",
       "features": [
         {
           "heading": "What happens when colors meet?",
-          "description": "Small Moonwater and Sunspun Syrup mixtures can make a green surprise. These are verified artistic game observations, not real-paint mixing rules.",
+          "description": "Small Moonwater and Sunspun Syrup mixtures can make a green surprise. Explore the game’s artistic color relationships together; they follow their own magical rules.",
           "screenshot": {
             "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-color-v1.jpg",
             "alt": "Three authentic unfinished flasks:turquoise,golden orange and their green mixture",

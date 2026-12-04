@@ -160,3 +160,24 @@ The previous editor crop is retained byte-for-byte at sheet-example-v1.jpg and
 registered as tfsm-sheet-example-editor-v1. Shown prices are artwork labels,
 not the app purchase price. This output does not establish a new app release.
 No email-template/footer/layout changes or outreach sending.
+
+### Cursed Potion Lab email V2 — December 4, 2026
+
+Both V1 designs were rejected after actual Android Gmail dark-mode review. V2
+is prepared for a fresh Marketing/Gmail review, not approved for sending.
+Product-scoped hero-first composition uses the existing renderer/game template:
+compact centered transparent144px studio wordmark, immediate600px hero, then
+private greeting/opening and complete canonical introduction. No icon/title stack,
+top bars or inset branding panel. Gaming uses midnight violet; Creative Learning
+uses deep teal/ivory/turquoise, keeping parchment inside illustrations and Pip
+prominent. Canonical footer, other product renders and all106image bytes unchanged.
+
+Owner confirms no current YouTube trailer and no planned delivery at this time.
+Video destination stays unset; historical preview fallback and demo anchor removed.
+Current normal product page is https://velvetandpixel.com/apps/cursed-potion-lab/ .
+Legacy thumbnail URLs remain, but have no active trailer/click role in current
+emails/catalog. No new consumer variables, schema or Outreach alpha requirements.
+Existing variant CLI writes paired HTML/plain text to private V2 outputs.
+56browser cases pass280–1440px/light-dark preference/blocked images/proportions/
+600px cap/additive personalization. Browser preferences do not emulate Gmail.
+Actual V2 Gmail/Outlook rendering and visual acceptance remain UNVERIFIED.

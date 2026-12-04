@@ -920,18 +920,17 @@
       "scope": "cursed-potion-lab",
       "version": 1,
       "intendedEmailPlacement": "gameplay preview link",
-      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
     },
     {
       "id": "cpl-gameplay-thumbnail",
       "path": "products/cursed-potion-lab/gameplay-thumbnail-v1.jpg",
       "alt": "Actual development gameplay: pouring a luminous potion; watch the existing studio preview",
-      "description": "Actual development gameplay: pouring a luminous potion; watch the existing studio preview",
+      "description": "Retained published thumbnail. No current trailer exists; omit this play-marked artwork from current emails.",
       "displayWidth": 600,
       "scope": "cursed-potion-lab",
       "version": 1,
-      "intendedEmailPlacement": "gameplay preview link",
-      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+      "intendedEmailPlacement": "inactive legacy thumbnail; no current trailer destination"
     },
     {
       "id": "cpl-mixing",
@@ -997,7 +996,7 @@
       "scope": "cursed-potion-lab",
       "version": 1,
       "intendedEmailPlacement": "learning-sparkle",
-      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
     },
     {
       "id": "cpl-email-learning-proportions",
@@ -1008,7 +1007,7 @@
       "scope": "cursed-potion-lab",
       "version": 1,
       "intendedEmailPlacement": "learning-proportions",
-      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
     },
     {
       "id": "cpl-email-learning-color",
@@ -1019,7 +1018,7 @@
       "scope": "cursed-potion-lab",
       "version": 1,
       "intendedEmailPlacement": "learning-color",
-      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
     },
     {
       "id": "cpl-email-curios",
@@ -1030,7 +1029,7 @@
       "scope": "cursed-potion-lab",
       "version": 1,
       "intendedEmailPlacement": "ingredient-customization",
-      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
     },
     {
       "id": "cpl-email-laboratories",
@@ -1041,7 +1040,7 @@
       "scope": "cursed-potion-lab",
       "version": 1,
       "intendedEmailPlacement": "laboratory-showcase",
-      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
     },
     {
       "id": "cpl-email-companions",
@@ -1052,7 +1051,7 @@
       "scope": "cursed-potion-lab",
       "version": 1,
       "intendedEmailPlacement": "companion-showcase",
-      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
     },
     {
       "id": "cpl-email-mixing-showcase",
@@ -1063,18 +1062,17 @@
       "scope": "cursed-potion-lab",
       "version": 1,
       "intendedEmailPlacement": "mixing-showcase",
-      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
     },
     {
       "id": "cpl-email-demo-thumbnail",
       "path": "products/cursed-potion-lab/cpl-demo-thumbnail-v1.jpg",
       "alt": "Watch authentic potion-mixing gameplay;static thumbnail with play indicator",
-      "description": "Watch authentic potion-mixing gameplay;static thumbnail with play indicator",
+      "description": "Retained published thumbnail. No current trailer exists; omit this play-marked artwork from current emails.",
       "displayWidth": 600,
       "scope": "cursed-potion-lab",
       "version": 1,
-      "intendedEmailPlacement": "demo-thumbnail",
-      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+      "intendedEmailPlacement": "inactive legacy thumbnail; no current trailer destination"
     },
     {
       "id": "cpl-email-hero",
@@ -1085,7 +1083,7 @@
       "scope": "cursed-potion-lab",
       "version": 1,
       "intendedEmailPlacement": "banner",
-      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
     },
     {
       "id": "cpl-email-app-icon",
@@ -1096,7 +1094,7 @@
       "scope": "cursed-potion-lab",
       "version": 1,
       "intendedEmailPlacement": "app-icon",
-      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
     },
     {
       "id": "cpl-email-title-lockup",
@@ -1107,7 +1105,7 @@
       "scope": "cursed-potion-lab",
       "version": 1,
       "intendedEmailPlacement": "title",
-      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
     },
     {
       "id": "cpl-education-learning-hero",
@@ -1559,7 +1557,6 @@
         "appIcon": "cpl-email-app-icon",
         "titleArtwork": "cpl-email-title-lockup",
         "banner": "cpl-email-hero",
-        "demoThumbnail": "cpl-email-demo-thumbnail",
         "screenshots": [
           "cpl-email-mixing-showcase",
           "cpl-email-companions",

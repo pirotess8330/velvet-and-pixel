@@ -8,7 +8,7 @@ Mix a little mischief. Pour. Stir. Discover.
 A little magic. A little mischief. A whole lot of wonder.
 Family-friendly copy uses imagination, curiosity and wonder; avoid poor-judgment framing. Entertainment/discovery remains the canonical pitch. A family/educator-specific introduction belongs in private variables.intro_paragraph and must supplement, never replace, product.introduction. Use collaboration_paragraph for recipient-specific invitation; canonical fallback retained. No promised learning outcomes, scientific accuracy, accreditation or universal age/safety claims.
 
-Pre-launch only. Future package com.velvetandpixel.cursedpotionlab is not release evidence. No Google Play links/badges in generated HTML/plain text. The standalone website remains unpublished/gated. Current valid CTA is the existing public studio product page and its real gameplay preview: https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title . The branded cinematic hero links to that public preview. No private-preview URL or invented YouTube URL. The current studio video is historical v0.0.128 footage; current selected gameplay stills are v146. The Game Codex v147 email pack is now integrated; the official current YouTube URL remains pending; schema demonstration field omitted until a verified official URL is provided. A current-pour thumbnail is registered for that future integration, not passed off as an official YouTube embed.
+Pre-launch only. The owner confirms no current YouTube trailer exists or is planned at this time. Keep demonstration/trailer destination unset: no video section, button, empty link, play indicator or historical-footage fallback in generated emails. Normal verified product information link: https://velvetandpixel.com/apps/cursed-potion-lab/ . Existing unused demo-thumbnail files/URLs remain for permanence, not current use. Future package com.velvetandpixel.cursedpotionlab is not release evidence; no Play install links/badges. Dedicated game/learning URLs remain gated until verified public.
 
 The current eleven Game Codex-delivered email/learning JPEG/PNG derivatives are copied byte-for-byte from their verified approved manifest. Nine earlier published preview derivatives remain available unchanged. Earlier media reuse approved public studio banner and selected official-website media: icon, transparent actual outlined title, linked branded hero, gameplay thumbnail, mixing, Pip-in-game, Nocturne gameplay, grimoire and limited ingredient composition. No owner-only full-color creatures, identity mappings, source atlases, private references, full premium libraries or new gameplay artwork. Shared VP wordmark/Play badge/services reused globally; badge is release-gated. Existing template/footer/schema preserved. No new video hosted or generated.
 
@@ -26,3 +26,14 @@ Use only Pip in full color; companions remain silhouettes. The Pip prompts are
 website/email activities, not an in-game tutoring feature. All assets share the
 existing product and central catalogs. Both compositions require visual review.
 No public Learning Through Magic destination or Play download CTA is enabled.
+
+V2 visual revision — December 4, 2026
+Both V1 designs were rejected after owner review in actual Android Gmail dark mode.
+V2 uses compact centered144px transparent studio branding, full-width hero first,
+then greeting/private opening and complete canonical pitch. No app-icon stack,
+repeated oversized hero headline,top bars or extra logo background panel.
+Gaming uses midnight violet/turquoise; Creative Learning midnight teal/ivory/coral
+artwork accents, with parchment confined to approved illustrations. Pip remains
+prominent. Shared services footer and all published media bytes are unchanged.
+Existing renderer/variant/V6 interface remains unchanged; no Outreach alpha scope.
+V2 requires separate actual Gmail review; browser preferences do not emulate Gmail.

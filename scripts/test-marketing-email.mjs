@@ -35,7 +35,7 @@ for(const file of files){
   assert.throws(()=>validateProduct(unknown),'Recipient fields must not enter public manifests');
   const badDate=structuredClone(product);badDate.release.verifiedAt='2026-99-99';
   assert.throws(()=>validateProduct(badDate));
-  const unsafe=structuredClone(product);unsafe.tagline='<script>alert(1)</script>';
+  const unsafe=structuredClone(product);unsafe.introduction='<script>alert(1)</script>';
   assert(renderEmail(unsafe).html.includes('&lt;script&gt;'));
   assert.throws(()=>renderEmail(product,{footer:'<script>alert(1)</script>',footerText:'Bad footer'}));
   const footer='<table role="presentation" width="100%"><tr><td>Approved independent footer</td></tr></table>';
@@ -167,4 +167,20 @@ console.log('PASS: default/omitted/paired override CLI footer modes, no unresolv
  const privateLink=structuredClone(p);privateLink.campaignVariants['creative-learning'].learningDestination={url:'https://private.chatgpt.site/learning/',verifiedAt:'2026-12-04'};
  assert.throws(()=>renderEmail(privateLink,{variant:'creative-learning'}));
  console.log('PASS: gaming/creative-learning composition, escaped additive pitch, collaboration and immutable release identity.');
+}
+
+// CPL V2: hero precedes private copy, compact centered branding, no disconnected icon/trailer.
+{
+ const p=JSON.parse(fs.readFileSync('marketing/products/cursed-potion-lab.json'));
+ for(const variant of ['gaming','creative-learning']){
+  const result=renderEmail(p,{variant,opening:'Private V2 opening'});
+  const hero=variant==='gaming'?p.banner:p.campaignVariants[variant].banner;
+  assert(result.html.indexOf(hero.url)<result.html.indexOf('Private V2 opening'));
+  assert(!result.html.includes(p.appIcon.url));
+  assert(!result.html.includes('youtube.com')&&!result.html.includes('youtu.be')&&!result.html.includes('#demo-title'));
+  assert(!result.html.includes('max-width:236px')&&!result.html.includes('cellpadding="12"'));
+  assert(result.html.includes('max-width:144px')&&result.html.includes('align="center" style="padding:12px 16px;"'));
+  assert(!result.html.includes('<h1')&&!result.html.includes('bgcolor="#f5e7cb"'));
+ }
+ console.log('PASS: CPL V2 hero-first compositions, compact logo, no icon stack, duplicate hero heading or historical trailer.');
 }

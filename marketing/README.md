@@ -193,3 +193,26 @@ V6 private consumer variables remain unchanged: `recipient_name`, `company_name`
 Optional variant `learningDestination: {url, verifiedAt}` must be an independently verified public HTTPS destination. It is currently absent: the dedicated website is private, so neither email exposes a review URL or a Learning Through Magic CTA. Known package URLs never establish release availability. Both campaigns remain pre-launch without Play badges/download buttons. New official teaser URL and actual Gmail/Outlook acceptance remain outstanding; browser light/dark preference tests do not emulate email-client rewriting.
 
 Public inventory and direct URLs: `https://velvetandpixel.com/email-media/products/cursed-potion-lab/manifest.json` and `asset-urls-v1.txt`. Educational-specific IDs share the same product inventory; source originals/identity mappings remain private. No alternate template system, duplicate product or duplicate global assets.
+
+### Cursed Potion Lab V2 visual review
+
+The owner rejected both V1 compositions in actual Android Gmail dark mode. V2
+preserves the existing `variant` API/CLI, product/schema and canonical footer.
+It scopes a hero-first composition to `cursed-potion-lab`: compact centered144px
+transparent VP wordmark, immediate600px hero, then private greeting/opening and
+complete canonical introduction. No standalone icon, duplicate hero title, top bar
+or inset branding panel. Gaming uses midnight violet; Creative Learning uses deep
+teal and ivory, retaining parchment only inside illustrated assets. No new media
+or Outreach Manager alpha requirements. Other product renders remain byte-identical.
+
+Owner confirms no current YouTube video and no planned delivery at this time.
+Keep `demonstration` unset and omit trailer sections/buttons/play indicators;
+never use historical footage as a fallback. `websiteUrl` is the verified normal
+studio product page, without a video anchor. The dedicated domain remains gated.
+
+Render each existing variant into a private V2 directory:
+`npm run marketing:render -- cursed-potion-lab --variant gaming --out .marketing-preview/potion-v2`
+and the same command with `--variant creative-learning`. HTML and plain text are
+paired outputs; preserve V1 review history privately. Review V2 independently in
+actual Gmail before acceptance. Browser light/dark preferences are layout checks,
+not Gmail/Outlook client emulation. No messages sent or automated sending enabled.
