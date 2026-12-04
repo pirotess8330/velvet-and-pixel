@@ -235,3 +235,31 @@ Final delivered-pack acceptance: all11files match Game Codex hashes/bytes/dimens
 Final publication verified: VP108ac5399ffa7dc4764c7094d4e7452da4e732f1, successful Pages run https://github.com/pirotess8330/velvet-and-pixel/actions/runs/47275644136 ; artifact15812284196,89369628bytes,SHA256187c5809367fee3f02cfa0506022f121afe5350b77b5425815746b52e9e88b02. All99live library images and filtered manifests pass anonymous directHTTPS200/MIME/signature/length/SHA256 checks.20retained/current CPL images independently decoded; dimensions/integrity match. Game Codex11file pack has exact source hashes/bytes. Existing88records unchanged. Active product fields use delivered art, with earlier9versions retained.
 
 Source-backed learning site prepared at4a537c6e7d04f592562a5217a6df30ce92d05dbd (CI47275161924success), documentationf20f60d. Zero public standalone deployments and launchguard still blocks. Existing owner-only review successfully updated from exact static-build413703aad6499ac0a158d6fcf498188be58939d0;no sharing change. Existing shared Game Codex handoff, CPL playbook, VP master strategy and project records updated/readback; Outreach private consumer contract updated. Educational audit and11file email delivery are now integrated, superseding prior pending-pack notes. Official current teaser URL, Marketing copy/variant and actual Gmail/Outlook acceptance plus existing site/game policy/launch gates remain. No emails sent or sending activated.
+
+
+## December 4 — Dedicated Creative Learning campaign
+
+Implementation74354945a8cef88736effadf54a71848a8ee1a08 adds a constrained
+campaignVariants selection to the existing game renderer and CPL manifest.
+Gaming remains the default; creative-learning has a distinct parchment/Pip/color
+composition with matching plain text. Full selected canonical pitch follows escaped
+personal opening; collaboration overrides only the invitation. Identity/release/store/
+shared-footer fields cannot be overridden. Existing utility template, approved V5
+reference and shared HTML/plain footer are byte-identical. See marketing/README.md.
+
+Six educational derivatives bring the public library to105images; all99previous
+records/URLs preserved. Successful deployment47278523257. All105anonymous direct
+HTTPS/MIME/bytes/hashes checks pass;26CPLimages independently decoded.56browser
+email cases across280/320/390/600/768/1024/1440 pass proportions,600px cap,light/dark
+preference,blocked images and additive personalization/signature wrapping. Browser
+checks are not actual Gmail/Outlook acceptance. Current source build/check/test pass.
+
+Pip-guided website activities prepared in standalone source47c828e (CI47278751344
+success);20responsive/axe samples and existing interactions pass. Owner-only Marketing
+preview includes distinct gaming/learning HTML,plain text and390/1440screenshots.
+No dedicated public game-site deployment,Play install CTA,private preview campaign
+link,send or automation activation. Marketing must visually approve each variant;
+actual email-client review,current official teaser and existing game/site policy/
+publication approvals remain outstanding. Public learning CTA remains omitted.
+Existing Drive master strategy,CPL playbook,Game/website shared handoff and private
+Outreach Manager handoff contain the final contract,review links and source revisions.
