@@ -1,0 +1,15 @@
+studio-wordmark	https://velvetandpixel.com/email-media/global/velvet-and-pixel-wordmark.png
+google-play-badge	https://velvetandpixel.com/email-media/global/google-play-badge.png
+service-custom-apps	https://velvetandpixel.com/email-media/global/icons/custom-apps.png
+service-games	https://velvetandpixel.com/email-media/global/icons/games.png
+service-websites	https://velvetandpixel.com/email-media/global/icons/websites.png
+service-automation	https://velvetandpixel.com/email-media/global/icons/automation.png
+cpl-app-icon	https://velvetandpixel.com/email-media/products/cursed-potion-lab/app-icon-v1.png
+cpl-title-lockup	https://velvetandpixel.com/email-media/products/cursed-potion-lab/title-lockup-v1.png
+cpl-banner	https://velvetandpixel.com/email-media/products/cursed-potion-lab/banner-v1.jpg
+cpl-gameplay-thumbnail	https://velvetandpixel.com/email-media/products/cursed-potion-lab/gameplay-thumbnail-v1.jpg
+cpl-mixing	https://velvetandpixel.com/email-media/products/cursed-potion-lab/mixing-v1.jpg
+cpl-companion	https://velvetandpixel.com/email-media/products/cursed-potion-lab/companion-v1.jpg
+cpl-laboratory	https://velvetandpixel.com/email-media/products/cursed-potion-lab/laboratory-v1.jpg
+cpl-grimoire	https://velvetandpixel.com/email-media/products/cursed-potion-lab/grimoire-v1.jpg
+cpl-ingredients	https://velvetandpixel.com/email-media/products/cursed-potion-lab/ingredients-v1.jpg

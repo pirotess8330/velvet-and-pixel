@@ -888,6 +888,105 @@
       "version": 1,
       "intendedEmailPlacement": "finished-sheet preview",
       "clickUrl": "https://velvetandpixel.com/apps/tattoo-flash-sheet-maker/"
+    },
+    {
+      "id": "cpl-app-icon",
+      "path": "products/cursed-potion-lab/app-icon-v1.png",
+      "alt": "Cursed Potion Lab app icon",
+      "description": "Cursed Potion Lab app icon",
+      "displayWidth": 128,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "product identity",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
+    },
+    {
+      "id": "cpl-title-lockup",
+      "path": "products/cursed-potion-lab/title-lockup-v1.png",
+      "alt": "Cursed Potion Lab",
+      "description": "Cursed Potion Lab",
+      "displayWidth": 344,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "product identity",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
+    },
+    {
+      "id": "cpl-banner",
+      "path": "products/cursed-potion-lab/banner-v1.jpg",
+      "alt": "Cursed Potion Lab official illustrated promotional banner",
+      "description": "Cursed Potion Lab official illustrated promotional banner",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "gameplay preview link",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+    },
+    {
+      "id": "cpl-gameplay-thumbnail",
+      "path": "products/cursed-potion-lab/gameplay-thumbnail-v1.jpg",
+      "alt": "Actual development gameplay: pouring a luminous potion; watch the existing studio preview",
+      "description": "Actual development gameplay: pouring a luminous potion; watch the existing studio preview",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "gameplay preview link",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title"
+    },
+    {
+      "id": "cpl-mixing",
+      "path": "products/cursed-potion-lab/mixing-v1.jpg",
+      "alt": "Actual development gameplay: potion color and glitter at the workbench",
+      "description": "Actual development gameplay: potion color and glitter at the workbench",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "game feature showcase",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
+    },
+    {
+      "id": "cpl-companion",
+      "path": "products/cursed-potion-lab/companion-v1.jpg",
+      "alt": "Pip the little red dragon beside the potion workbench in actual development gameplay",
+      "description": "Pip the little red dragon beside the potion workbench in actual development gameplay",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "game feature showcase",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
+    },
+    {
+      "id": "cpl-laboratory",
+      "path": "products/cursed-potion-lab/laboratory-v1.jpg",
+      "alt": "Actual development gameplay in Velvet Nocturne",
+      "description": "Actual development gameplay in Velvet Nocturne",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "game feature showcase",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
+    },
+    {
+      "id": "cpl-grimoire",
+      "path": "products/cursed-potion-lab/grimoire-v1.jpg",
+      "alt": "Actual development capture of the illustrated potion grimoire",
+      "description": "Actual development capture of the illustrated potion grimoire",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "game feature showcase",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
+    },
+    {
+      "id": "cpl-ingredients",
+      "path": "products/cursed-potion-lab/ingredients-v1.jpg",
+      "alt": "Illustrated Moonwater, star sand and opal chips from the game",
+      "description": "Illustrated Moonwater, star sand and opal chips from the game",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 1,
+      "intendedEmailPlacement": "game feature showcase",
+      "clickUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/"
     }
   ],
   "products": {
@@ -1218,6 +1317,45 @@
         ],
         "outputExamples": [
           "tfsm-sheet-example"
+        ]
+      }
+    },
+    "cursed-potion-lab": {
+      "productSourcePath": "marketing/products/cursed-potion-lab.json",
+      "manifestPath": "products/cursed-potion-lab/manifest.json",
+      "assetUrlsPath": "products/cursed-potion-lab/asset-urls-v1.txt",
+      "sharedAssets": {
+        "wordmark": "studio-wordmark",
+        "googlePlayBadge": "google-play-badge",
+        "serviceIcons": [
+          "service-custom-apps",
+          "service-games",
+          "service-websites",
+          "service-automation"
+        ]
+      },
+      "assets": [
+        "cpl-app-icon",
+        "cpl-title-lockup",
+        "cpl-banner",
+        "cpl-gameplay-thumbnail",
+        "cpl-mixing",
+        "cpl-companion",
+        "cpl-laboratory",
+        "cpl-grimoire",
+        "cpl-ingredients"
+      ],
+      "media": {
+        "appIcon": "cpl-app-icon",
+        "titleArtwork": "cpl-title-lockup",
+        "banner": "cpl-banner",
+        "demoThumbnail": "cpl-gameplay-thumbnail",
+        "screenshots": [
+          "cpl-mixing",
+          "cpl-companion",
+          "cpl-laboratory",
+          "cpl-grimoire",
+          "cpl-ingredients"
         ]
       }
     }

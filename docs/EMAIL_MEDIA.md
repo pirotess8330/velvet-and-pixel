@@ -101,3 +101,26 @@ V6 additive opening/complete canonical paragraphs, escaped optional collaboratio
 
 
 Tattoo Flash Sheet Maker publication verified December4: sourceb070146259c83e570f5273b1a65f55158f07220d; successful Pages run https://github.com/pirotess8330/velvet-and-pixel/actions/runs/47271068114 ; artifact15810538537,86611055bytes,SHA2561ad63c5a88323b2ae6713ea248e139707e836747b1c8abfde247237c29e9a4c6. All79live image URLs pass anonymous directHTTPS200/MIME/signatures/length/SHA256. Eight new images independently decoded with expected dimensions/integrity; product manifest/URLlist/usage read back. Existing71asset records and prior product manifests unchanged. Updated/read back existing master marketing strategy, app campaign playbook, website Drive records, app roadmap and private Outreach handoff. Copy remains marketing-review; raw finished export, full YouTube stream and actual Gmail/Outlook acceptance remain explicit gaps. Local private review captures under /workspace/artifacts/tattoo-flash-marketing-review/ include390px and1440px top/full views. No emails sent.
+
+
+## Cursed Potion Lab marketing-review campaign — December 4, 2026
+
+Canonical product: `marketing/products/cursed-potion-lab.json`, category game, marketing-review. Uses existing game template/schema/V6renderer/footer unchanged. Main message Mix a little mischief; supporting Pour. Stir. Discover; imagination/curiosity/wonder positioning. Family/educator appeal remains optional through private intro_paragraph/collaboration_paragraph. No questionable-judgment consumer copy, formal curriculum, age-safety/child-compliance/scientific-outcome claims.
+
+Selected limited derivatives reuse approved public studio and standalone promotional media. No secret creature artwork/identity maps/source atlases/full premium library. Current game-specific email pack/educational audit/official YouTube URL remain requested in existing Game Codex shared handoff. No competing asset library or template. Existing public studio preview fallback is https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title (historical128video); current146stills are development imagery. Standalone production URL remains gated and is not linked. No Play download links/badges or price claims; future package URL remains data only. Existing game template links the branded hero to the real studio preview; demonstration field is omitted until verified official YouTube delivery. Current pour thumbnail is registered for that later integration.
+
+Public filtered inventory: https://velvetandpixel.com/email-media/products/cursed-potion-lab/manifest.json . Direct asset list: https://velvetandpixel.com/email-media/products/cursed-potion-lab/asset-urls-v1.txt .
+
+| Asset | Dimensions | Bytes |
+| --- | --- | ---: |
+| [cpl-app-icon](https://velvetandpixel.com/email-media/products/cursed-potion-lab/app-icon-v1.png) | 256 × 256 | 40,033 |
+| [cpl-title-lockup](https://velvetandpixel.com/email-media/products/cursed-potion-lab/title-lockup-v1.png) | 1000 × 133 | 20,836 |
+| [cpl-banner](https://velvetandpixel.com/email-media/products/cursed-potion-lab/banner-v1.jpg) | 1200 × 675 | 179,955 |
+| [cpl-gameplay-thumbnail](https://velvetandpixel.com/email-media/products/cursed-potion-lab/gameplay-thumbnail-v1.jpg) | 560 × 760 | 107,560 |
+| [cpl-mixing](https://velvetandpixel.com/email-media/products/cursed-potion-lab/mixing-v1.jpg) | 600 × 1125 | 253,572 |
+| [cpl-companion](https://velvetandpixel.com/email-media/products/cursed-potion-lab/companion-v1.jpg) | 600 × 1125 | 251,191 |
+| [cpl-laboratory](https://velvetandpixel.com/email-media/products/cursed-potion-lab/laboratory-v1.jpg) | 600 × 1125 | 252,318 |
+| [cpl-grimoire](https://velvetandpixel.com/email-media/products/cursed-potion-lab/grimoire-v1.jpg) | 600 × 1125 | 177,454 |
+| [cpl-ingredients](https://velvetandpixel.com/email-media/products/cursed-potion-lab/ingredients-v1.jpg) | 800 × 440 | 65,742 |
+
+Render: `npm run marketing:render -- cursed-potion-lab --out .marketing-preview`. Generic and family/educator examples remain ignored/private. Existing sender/footer API unchanged. No automatic sending or contact research changes. Actual Gmail/Outlook acceptance remains separate.

@@ -1,0 +1,186 @@
+{
+  "$schema": "../product-manifest.schema.json",
+  "schemaVersion": 1,
+  "name": "Cursed Potion Lab",
+  "slug": "cursed-potion-lab",
+  "category": "game",
+  "reviewStatus": "marketing-review",
+  "release": {
+    "status": "development",
+    "label": "In release preparation for Android"
+  },
+  "theme": {
+    "accent": "#93d9cd",
+    "background": "#100d16",
+    "panel": "#281324",
+    "text": "#f6eddf",
+    "muted": "#c4b8c9",
+    "ink": "#18111e"
+  },
+  "appIcon": {
+    "assetId": "cpl-app-icon",
+    "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/app-icon-v1.png",
+    "alt": "Cursed Potion Lab app icon",
+    "width": 256,
+    "height": 256,
+    "mimeType": "image/png"
+  },
+  "titleArtwork": {
+    "assetId": "cpl-title-lockup",
+    "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/title-lockup-v1.png",
+    "alt": "Cursed Potion Lab",
+    "width": 1000,
+    "height": 133,
+    "mimeType": "image/png"
+  },
+  "banner": {
+    "assetId": "cpl-banner",
+    "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/banner-v1.jpg",
+    "alt": "Cursed Potion Lab official illustrated promotional banner",
+    "width": 1200,
+    "height": 675,
+    "mimeType": "image/jpeg"
+  },
+  "tagline": "Mix a little mischief.",
+  "introduction": "Pour. Stir. Discover. Step into a whimsical gothic laboratory, mix luminous ingredients, meet curious companions and collect potion discoveries in an illustrated grimoire.\n\nA little magic. A little mischief. A whole lot of wonder. Three laboratories, favorite bottles and decorative keepsakes invite you to make the workbench your own.",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedpotionlab",
+  "features": [
+    {
+      "heading": "Pour. Stir. Discover.",
+      "description": "Explore luminous liquids, glitter and curious ingredients in tactile potion-making play.",
+      "screenshot": {
+        "assetId": "cpl-mixing",
+        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/mixing-v1.jpg",
+        "alt": "Actual development gameplay: potion color and glitter at the workbench",
+        "width": 600,
+        "height": 1125,
+        "mimeType": "image/jpeg"
+      }
+    },
+    {
+      "heading": "Some potions have side effects. Occasionally, they're adorable.",
+      "description": "Meet Pip and discover a bestiary of curious little things.",
+      "screenshot": {
+        "assetId": "cpl-companion",
+        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/companion-v1.jpg",
+        "alt": "Pip the little red dragon beside the potion workbench in actual development gameplay",
+        "width": 600,
+        "height": 1125,
+        "mimeType": "image/jpeg"
+      }
+    },
+    {
+      "heading": "Three rooms. Endless inspiration.",
+      "description": "Find your atmosphere in Moonlit Apothecary, Velvet Nocturne and The Sparkworks. Collect discoveries and give favorite potions a place on the shelves.",
+      "screenshot": {
+        "assetId": "cpl-laboratory",
+        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/laboratory-v1.jpg",
+        "alt": "Actual development gameplay in Velvet Nocturne",
+        "width": 600,
+        "height": 1125,
+        "mimeType": "image/jpeg"
+      }
+    }
+  ],
+  "emailCopy": {
+    "invitation": "Would you be interested in a gameplay preview of Cursed Potion Lab or sharing it with your community?"
+  },
+  "websiteUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/#demo-title",
+  "shared": {
+    "wordmark": {
+      "url": "https://velvetandpixel.com/email-media/global/velvet-and-pixel-wordmark.png",
+      "alt": "Velvet & Pixel",
+      "width": 788,
+      "height": 224,
+      "mimeType": "image/png",
+      "assetId": "studio-wordmark"
+    },
+    "googlePlayBadge": {
+      "url": "https://velvetandpixel.com/email-media/global/google-play-badge.png",
+      "alt": "Get it on Google Play",
+      "width": 646,
+      "height": 250,
+      "mimeType": "image/png",
+      "assetId": "google-play-badge"
+    },
+    "serviceIcons": [
+      {
+        "url": "https://velvetandpixel.com/email-media/global/icons/custom-apps.png",
+        "alt": "Custom applications",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-custom-apps"
+      },
+      {
+        "url": "https://velvetandpixel.com/email-media/global/icons/games.png",
+        "alt": "Games",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-games"
+      },
+      {
+        "url": "https://velvetandpixel.com/email-media/global/icons/websites.png",
+        "alt": "Websites",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-websites"
+      },
+      {
+        "url": "https://velvetandpixel.com/email-media/global/icons/automation.png",
+        "alt": "Automation",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-automation"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "assetId": "cpl-mixing",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/mixing-v1.jpg",
+      "alt": "Actual development gameplay: potion color and glitter at the workbench",
+      "width": 600,
+      "height": 1125,
+      "mimeType": "image/jpeg"
+    },
+    {
+      "assetId": "cpl-companion",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/companion-v1.jpg",
+      "alt": "Pip the little red dragon beside the potion workbench in actual development gameplay",
+      "width": 600,
+      "height": 1125,
+      "mimeType": "image/jpeg"
+    },
+    {
+      "assetId": "cpl-laboratory",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/laboratory-v1.jpg",
+      "alt": "Actual development gameplay in Velvet Nocturne",
+      "width": 600,
+      "height": 1125,
+      "mimeType": "image/jpeg"
+    },
+    {
+      "assetId": "cpl-grimoire",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/grimoire-v1.jpg",
+      "alt": "Actual development capture of the illustrated potion grimoire",
+      "width": 600,
+      "height": 1125,
+      "mimeType": "image/jpeg"
+    },
+    {
+      "assetId": "cpl-ingredients",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/ingredients-v1.jpg",
+      "alt": "Illustrated Moonwater, star sand and opal chips from the game",
+      "width": 800,
+      "height": 440,
+      "mimeType": "image/jpeg"
+    }
+  ],
+  "disclosures": [
+    "In-development game imagery. Final release details and optional content are still being prepared."
+  ]
+}

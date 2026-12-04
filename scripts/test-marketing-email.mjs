@@ -48,7 +48,7 @@ for(const file of files){
   for(const category of ['utility','game']){
     const p={...product,category};
     const signatureEmail='long-campaign-address-for-mobile-wrapping@outreach.example.invalid';
-    const options={signatureEmail,variables:{recipient_name:'<Team> & friends',company_name:'Example',intro_paragraph:'Private <opening>.',collaboration_paragraph:'Private <collaboration>.',product_url:p.googlePlayUrl,website_url:p.websiteUrl,logo_url:p.shared.wordmark.url,artwork_url:p.banner?.url,trailer_url:p.demonstration?.url}};
+    const options={signatureEmail,variables:{recipient_name:'<Team> & friends',company_name:'Example',intro_paragraph:'Private <opening>.',collaboration_paragraph:'Private <collaboration>.',product_url:p.release.status==='released'?p.googlePlayUrl:p.websiteUrl,website_url:p.websiteUrl,logo_url:p.shared.wordmark.url,artwork_url:p.banner?.url,trailer_url:p.demonstration?.url}};
     for(const key of Object.keys(options.variables))if(options.variables[key]===undefined)delete options.variables[key];
     const result=renderEmail(p,options);
     assert(result.html.includes('Hello &lt;Team&gt; &amp; friends,'));
