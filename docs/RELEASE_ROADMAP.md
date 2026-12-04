@@ -1,5 +1,14 @@
 # Studio website release roadmap
 
+## Where’s My Stuff? Inventory media live-verified — December 4, 2026
+
+Source d0c6b0ac729b1e841fb8887a54e683f140a5e997 published successfully in Pages run47240367834. Artifact15791790597,84769046bytes,SHA256d7f08c40190b88ba5b40d7cb1ef213727081dd445f389cb99312421e386929a4. The initial hosted runner did not execute build steps and was cancelled; only the successful same-source full replacement is publication evidence.
+
+All61 root image records pass live anonymous directHTTPS200/MIME/signature/byte-length/SHA256 checks. Each of the seven new WMS images was independently downloaded and decoded to verify actual dimensions and MIME; total599582bytes. Product manifest is marketing/products/wheres-my-stuff.json; public canonical image index is https://velvetandpixel.com/email-media/manifest.json . Existing54 records/image bytes, all approved V5 templates/reference/footers and website HTML/CSS/JS remain unchanged.
+
+The exact requested CLI renders a10476byte HTML body plus matching plain text/default shared footer.21 browser cases at seven280–1440px widths pass light/dark preference, image blocking, proportional artwork and600px cap; no finished-output comparisons appear. Actual Gmail/Outlook rendering remains UNVERIFIED; no emails sent or personalized/contact data committed. Existing Master Marketing Strategy,WMS playbook and website Drive records were updated/read back in place with links, facts, public verification, source and client limitations. Originals/Drive sharing are unchanged; no duplicate source/HTML/media library was created.
+
+
 ## Where’s My Stuff? Inventory email registration — December 4, 2026
 
 Added canonical marketing/products/wheres-my-stuff.json with the owner-specified name, copy, three features,30-free-record/one-time-unlimited-Pro entitlement and current website/Play/demo links. Current product page and public Play listing returnHTTP200; listing confirms offline/no-account/no-ads/no-subscription facts and contains official demo ID HsG3a7QIZM4. YouTube public embedded response reports200/playabilityOK with the website referrer. Full stream progress is not independently claimed. No finished-output examples are registered or rendered.
