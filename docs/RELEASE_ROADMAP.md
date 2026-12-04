@@ -1,5 +1,12 @@
 # Studio website release roadmap
 
+## Official CGW V4.2 feature graphic published — December 4, 2026
+
+Added owner-selected cgw-feature-graphic at https://velvetandpixel.com/email-media/products/cursed-gem-windows/feature-graphic-v1.jpg . The official1024×500PNG was converted to a291888byte progressive JPEG at quality91/4:4:4, with no crop, resize, recolor or composition edit. Sourcea431f63784689db40012942aa8773e3621287207 deployed successfully in run47243650631; artifact15792151630,85063467bytes,SHA25651579a14fdb51dfbb003bb8f694e71ca6adc4f5f79079d208ca2a45a3f8f53b5.
+
+Direct anonymous HTTPS200,image/jpeg, actual1024×500 dimensions, exact deployed bytes and SHA256 were verified. Both live manifests register the stable ID and select it as the primary V4.2 email banner; live URL list and usage instructions contain the new URL. The prior Astral Basilica banner and all61 prior asset records/URLs/bytes remain unchanged. Build/static/media/schema/domain checks pass for23pages,933references,62images. No visible website, game release status or unrelated functionality changed; no email was sent and Drive sharing is unchanged.
+
+
 ## Where’s My Stuff? Inventory media live-verified — December 4, 2026
 
 Source d0c6b0ac729b1e841fb8887a54e683f140a5e997 published successfully in Pages run47240367834. Artifact15791790597,84769046bytes,SHA256d7f08c40190b88ba5b40d7cb1ef213727081dd445f389cb99312421e386929a4. The initial hosted runner did not execute build steps and was cancelled; only the successful same-source full replacement is publication evidence.
