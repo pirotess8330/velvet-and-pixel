@@ -76,3 +76,25 @@ Existing website demo: https://www.youtube.com/shorts/UWl_eNdgTCM . Public embed
 
 
 SpinReel publication verified December4: source0d9b13fa6ea4114d84d57428f362df58f37e7ef1; successful run https://github.com/pirotess8330/velvet-and-pixel/actions/runs/47270106875 ; artifact15810227828,85893847bytes,SHA25661f462a41b26cc7dd2efb1a3e5251d08d4f5a42f89d253e31106ede26f390213. All71live image URLs return anonymous directHTTPS200 with matching MIME/signature/bytes/SHA256. Nine new images independently decoded to verify dimensions/integrity; public filtered manifest/URLlist/usage read back. Product originals/corrected masters remain private and existing62records unchanged. Updated and read back existing marketing strategy, SpinReel campaign playbook and website Drive records. No emails sent. Full YouTube stream and actual Gmail/Outlook remain UNVERIFIED as described above.
+
+
+## Tattoo Flash Sheet Maker marketing registration — December 4, 2026
+
+Canonical source: `marketing/products/tattoo-flash-sheet-maker.json`; selected image inventory and direct URLs: https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/manifest.json and https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/asset-urls-v1.txt . Proposed copy remains `marketing-review`. Existing stable website slug reused.
+
+| Asset | Dimensions | Bytes |
+| --- | --- | ---: |
+| [tfsm-app-icon](https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/app-icon-v1.png) | 256 × 256 | 33,232 |
+| [tfsm-banner](https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/banner-v1.jpg) | 1200 × 600 | 128,762 |
+| [tfsm-demo-thumbnail](https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/demo-thumbnail-v1.jpg) | 1200 × 600 | 131,902 |
+| [tfsm-title-lockup](https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/title-lockup-v1.png) | 453 × 169 | 12,039 |
+| [tfsm-promo-create](https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/promos/01-create-flash-v1.jpg) | 720 × 1280 | 123,322 |
+| [tfsm-promo-organize](https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/promos/02-organize-artwork-v1.jpg) | 720 × 1280 | 116,660 |
+| [tfsm-promo-labels](https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/promos/03-availability-labels-v1.jpg) | 720 × 1280 | 115,061 |
+| [tfsm-sheet-example](https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/sheet-example-v1.jpg) | 720 × 1018 | 77,070 |
+
+Banner and icon reuse approved website originals. Transparent title uses canonical Cormorant Garamond typography. Theme uses approved VP teal accent; utility layout, three-row schema, fixed feature-row styling and pink/teal shared branding remain unchanged. Three selected promos cover sheet composition, library/pricing and availability labels; PNG/JPEG/PDF export is covered in layout copy and entitlement details. No fourth row/schema expansion or template variant. Existing output section contains one authentic sheet preview cropped from an editor capture; it is explicitly not presented as a separate exported file. Sample artwork prices are not app purchase prices. No reconstruction or invented artwork.
+
+Public Play listing verified December4 confirms50active designs/3saved sheets, PNG/JPEG, solid-color removal and backup/restore free; one-time Pro adds unlimited library/sheets and PDF, with50placements per sheet still enforced. No ads/subscription/required account. Website: https://velvetandpixel.com/apps/tattoo-flash-sheet-maker/ . Demo: https://www.youtube.com/shorts/8TwFTnb0Eiw (matches existing official embed/title). Full stream playback and actual Gmail/Outlook rendering remain UNVERIFIED. Physical printer, iOS, AI/cloud features and maintenance candidates are not promoted.
+
+V6 additive opening/complete canonical paragraphs, escaped optional collaboration and canonical footer pair remain unchanged. Campaign contact stays private via existing signatureEmail; no global override or mailbox provision claim. Render: `npm run marketing:render -- tattoo-flash-sheet-maker --out .marketing-preview`. Generated HTML/plain messages and screenshots remain private/ignored. No email sending.

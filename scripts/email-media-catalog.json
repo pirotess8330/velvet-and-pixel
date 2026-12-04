@@ -800,6 +800,94 @@
       "clickUrl": "https://velvetandpixel.com/apps/spinreel/",
       "version": 1,
       "intendedEmailPlacement": "feature screenshot"
+    },
+    {
+      "id": "tfsm-app-icon",
+      "path": "products/tattoo-flash-sheet-maker/app-icon-v1.png",
+      "alt": "Tattoo Flash Sheet Maker neon dagger app icon",
+      "description": "Tattoo Flash Sheet Maker neon dagger app icon",
+      "displayWidth": 128,
+      "scope": "tattoo-flash-sheet-maker",
+      "version": 1,
+      "intendedEmailPlacement": "product identity",
+      "clickUrl": "https://velvetandpixel.com/apps/tattoo-flash-sheet-maker/"
+    },
+    {
+      "id": "tfsm-banner",
+      "path": "products/tattoo-flash-sheet-maker/banner-v1.jpg",
+      "alt": "Tattoo Flash Sheet Maker approved promotional banner",
+      "description": "Tattoo Flash Sheet Maker approved promotional banner",
+      "displayWidth": 600,
+      "scope": "tattoo-flash-sheet-maker",
+      "version": 1,
+      "intendedEmailPlacement": "product banner",
+      "clickUrl": "https://velvetandpixel.com/apps/tattoo-flash-sheet-maker/"
+    },
+    {
+      "id": "tfsm-demo-thumbnail",
+      "path": "products/tattoo-flash-sheet-maker/demo-thumbnail-v1.jpg",
+      "alt": "Watch the official Tattoo Flash Sheet Maker demonstration",
+      "description": "Watch the official Tattoo Flash Sheet Maker demonstration",
+      "displayWidth": 600,
+      "scope": "tattoo-flash-sheet-maker",
+      "version": 1,
+      "intendedEmailPlacement": "linked video",
+      "clickUrl": "https://www.youtube.com/shorts/8TwFTnb0Eiw"
+    },
+    {
+      "id": "tfsm-title-lockup",
+      "path": "products/tattoo-flash-sheet-maker/title-lockup-v1.png",
+      "alt": "Tattoo Flash Sheet Maker",
+      "description": "Tattoo Flash Sheet Maker",
+      "displayWidth": 300,
+      "scope": "tattoo-flash-sheet-maker",
+      "version": 1,
+      "intendedEmailPlacement": "product identity",
+      "clickUrl": "https://velvetandpixel.com/apps/tattoo-flash-sheet-maker/"
+    },
+    {
+      "id": "tfsm-promo-create",
+      "path": "products/tattoo-flash-sheet-maker/promos/01-create-flash-v1.jpg",
+      "alt": "Create professional flash sheets: Halloween sheet in the editor",
+      "description": "Create professional flash sheets: Halloween sheet in the editor",
+      "displayWidth": 220,
+      "scope": "tattoo-flash-sheet-maker",
+      "version": 1,
+      "intendedEmailPlacement": "feature screenshot",
+      "clickUrl": "https://velvetandpixel.com/apps/tattoo-flash-sheet-maker/"
+    },
+    {
+      "id": "tfsm-promo-organize",
+      "path": "products/tattoo-flash-sheet-maker/promos/02-organize-artwork-v1.jpg",
+      "alt": "Organize artwork: design name, price, availability and collections",
+      "description": "Organize artwork: design name, price, availability and collections",
+      "displayWidth": 220,
+      "scope": "tattoo-flash-sheet-maker",
+      "version": 1,
+      "intendedEmailPlacement": "feature screenshot",
+      "clickUrl": "https://velvetandpixel.com/apps/tattoo-flash-sheet-maker/"
+    },
+    {
+      "id": "tfsm-promo-labels",
+      "path": "products/tattoo-flash-sheet-maker/promos/03-availability-labels-v1.jpg",
+      "alt": "Fine-tune sheet labels: price, availability and placement controls",
+      "description": "Fine-tune sheet labels: price, availability and placement controls",
+      "displayWidth": 220,
+      "scope": "tattoo-flash-sheet-maker",
+      "version": 1,
+      "intendedEmailPlacement": "feature screenshot",
+      "clickUrl": "https://velvetandpixel.com/apps/tattoo-flash-sheet-maker/"
+    },
+    {
+      "id": "tfsm-sheet-example",
+      "path": "products/tattoo-flash-sheet-maker/sheet-example-v1.jpg",
+      "alt": "Authentic Halloween flash sheet cropped from the app editor preview",
+      "description": "Authentic Halloween flash sheet cropped from the app editor preview",
+      "displayWidth": 600,
+      "scope": "tattoo-flash-sheet-maker",
+      "version": 1,
+      "intendedEmailPlacement": "finished-sheet preview",
+      "clickUrl": "https://velvetandpixel.com/apps/tattoo-flash-sheet-maker/"
     }
   ],
   "products": {
@@ -1091,6 +1179,45 @@
           "spinreel-screen-110707",
           "spinreel-screen-110845",
           "spinreel-screen-110628"
+        ]
+      }
+    },
+    "tattoo-flash-sheet-maker": {
+      "productSourcePath": "marketing/products/tattoo-flash-sheet-maker.json",
+      "manifestPath": "products/tattoo-flash-sheet-maker/manifest.json",
+      "assetUrlsPath": "products/tattoo-flash-sheet-maker/asset-urls-v1.txt",
+      "sharedAssets": {
+        "wordmark": "studio-wordmark",
+        "googlePlayBadge": "google-play-badge",
+        "serviceIcons": [
+          "service-custom-apps",
+          "service-games",
+          "service-websites",
+          "service-automation"
+        ]
+      },
+      "assets": [
+        "tfsm-app-icon",
+        "tfsm-banner",
+        "tfsm-demo-thumbnail",
+        "tfsm-title-lockup",
+        "tfsm-promo-create",
+        "tfsm-promo-organize",
+        "tfsm-promo-labels",
+        "tfsm-sheet-example"
+      ],
+      "media": {
+        "appIcon": "tfsm-app-icon",
+        "titleArtwork": "tfsm-title-lockup",
+        "banner": "tfsm-banner",
+        "demoThumbnail": "tfsm-demo-thumbnail",
+        "promotionalScreenshots": [
+          "tfsm-promo-create",
+          "tfsm-promo-organize",
+          "tfsm-promo-labels"
+        ],
+        "outputExamples": [
+          "tfsm-sheet-example"
         ]
       }
     }

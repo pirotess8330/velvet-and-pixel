@@ -1,0 +1,16 @@
+Tattoo Flash Sheet Maker — utility marketing registration, December 4, 2026
+Product source: marketing/products/tattoo-flash-sheet-maker.json
+Public filtered media inventory: https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/manifest.json
+Image URLs: https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/asset-urls-v1.txt
+Product: https://velvetandpixel.com/apps/tattoo-flash-sheet-maker/
+Google Play: https://play.google.com/store/apps/details?id=com.velvetandpixel.tattooflashsheetmaker
+Demo: https://www.youtube.com/shorts/8TwFTnb0Eiw
+Render: npm run marketing:render -- tattoo-flash-sheet-maker --out .marketing-preview
+
+Copy is provisional (marketing-review). Use unchanged V5 utility template and latest V6 consumer contract. Personalized intro precedes and supplements the full two-paragraph permanent pitch. Optional collaboration replaces only invitation. Canonical HTML/plain footer appears once. Pass campaign contact privately as signatureEmail; never hard-code campaign addresses in this public manifest or infer mailbox provisioning.
+
+Eight optimized images reuse selected approved website/Drive media. Three feature rows fit the established schema; export details appear in the layout row and entitlements. The optional output is an authentic sheet preview cropped from an existing editor screenshot, not a separate exported file. Preserve that disclosure and identify shown prices as example design labels, not app price. No new artwork, fabricated export, or phone/UI reconstruction.
+
+Public Play listing verified December 4:50 active designs/3 saved sheets/PNG-JPEG/background removal/backup-restore free; one-time Pro adds unlimited library/sheets and PDF. Both tiers retain 50 placements per sheet. No ads/subscriptions/required app account. No cloud sync, AI generation, iOS or integrated printer claim. Do not hard-code prices.
+
+Official website and demo embed identity are verified. Full YouTube stream playback and actual Gmail/Outlook rendering remain UNVERIFIED in this environment. Browser testing does not certify email clients. Shared studio logo, Play badge and service assets remain global; never duplicate. No sending authorized.

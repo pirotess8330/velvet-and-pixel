@@ -1,0 +1,173 @@
+{
+  "$schema": "../product-manifest.schema.json",
+  "schemaVersion": 1,
+  "name": "Tattoo Flash Sheet Maker",
+  "slug": "tattoo-flash-sheet-maker",
+  "category": "utility",
+  "reviewStatus": "marketing-review",
+  "release": {
+    "status": "released",
+    "label": "Available on Google Play for Android",
+    "verifiedAt": "2026-12-04"
+  },
+  "theme": {
+    "accent": "#4ccfc9",
+    "background": "#09090b",
+    "panel": "#111014",
+    "text": "#f4f0f3",
+    "muted": "#bdb6c1",
+    "ink": "#190610"
+  },
+  "appIcon": {
+    "assetId": "tfsm-app-icon",
+    "url": "https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/app-icon-v1.png",
+    "alt": "Tattoo Flash Sheet Maker neon dagger app icon",
+    "width": 256,
+    "height": 256,
+    "mimeType": "image/png"
+  },
+  "titleArtwork": {
+    "assetId": "tfsm-title-lockup",
+    "url": "https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/title-lockup-v1.png",
+    "alt": "Tattoo Flash Sheet Maker",
+    "width": 453,
+    "height": 169,
+    "mimeType": "image/png"
+  },
+  "banner": {
+    "assetId": "tfsm-banner",
+    "url": "https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/banner-v1.jpg",
+    "alt": "Tattoo Flash Sheet Maker approved promotional banner",
+    "width": 1200,
+    "height": 600,
+    "mimeType": "image/jpeg"
+  },
+  "tagline": "Your artwork deserves a great flash sheet.",
+  "introduction": "We developed Tattoo Flash Sheet Maker around a workflow I know firsthand as a working tattoo artist and co-owner of Heartbreaker Tattoo. Preparing flash for an event shouldn't mean juggling image editors, pricing notes and folders full of artwork.\n\nOur app brings your original tattoo designs, flash sheet layouts, pricing and design availability together in one dedicated workspace. Whether you're preparing a flash day, building a portfolio or getting ready for a convention, you can create professional sheets from your own artwork and keep everything organized.",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.tattooflashsheetmaker",
+  "entitlements": {
+    "summary": "50 free designs · 3 saved sheets · One-time Pro upgrade",
+    "free": "50 active designs, 3 saved sheets, PNG/JPEG export, solid-color background removal and backup/restore.",
+    "pro": "A one-time Pro purchase unlocks unlimited library designs and saved sheets plus PDF export. Each sheet retains its 50-placement limit. No ads, subscriptions or required app account."
+  },
+  "demonstration": {
+    "url": "https://www.youtube.com/shorts/8TwFTnb0Eiw",
+    "thumbnail": {
+      "assetId": "tfsm-demo-thumbnail",
+      "url": "https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/demo-thumbnail-v1.jpg",
+      "alt": "Watch the official Tattoo Flash Sheet Maker demonstration",
+      "width": 1200,
+      "height": 600,
+      "mimeType": "image/jpeg"
+    },
+    "verifiedAt": "2026-12-04"
+  },
+  "features": [
+    {
+      "heading": "Create professional flash sheets",
+      "description": "Arrange your artwork using automatic grids or manual layouts, precise sizing and customizable labels. Export PNG/JPEG sheets for sharing or print; Pro adds PDF.",
+      "screenshot": {
+        "assetId": "tfsm-promo-create",
+        "url": "https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/promos/01-create-flash-v1.jpg",
+        "alt": "Create professional flash sheets: Halloween sheet in the editor",
+        "width": 720,
+        "height": 1280,
+        "mimeType": "image/jpeg"
+      }
+    },
+    {
+      "heading": "Organize your flash library",
+      "description": "Keep designs searchable, group artwork into collections and manage prices.",
+      "screenshot": {
+        "assetId": "tfsm-promo-organize",
+        "url": "https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/promos/02-organize-artwork-v1.jpg",
+        "alt": "Organize artwork: design name, price, availability and collections",
+        "width": 720,
+        "height": 1280,
+        "mimeType": "image/jpeg"
+      }
+    },
+    {
+      "heading": "Know what's available",
+      "description": "Track reservations and sales, and distinguish unique designs from repeatable flash.",
+      "screenshot": {
+        "assetId": "tfsm-promo-labels",
+        "url": "https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/promos/03-availability-labels-v1.jpg",
+        "alt": "Fine-tune sheet labels: price, availability and placement controls",
+        "width": 720,
+        "height": 1280,
+        "mimeType": "image/jpeg"
+      }
+    }
+  ],
+  "emailCopy": {
+    "invitation": "Would you be interested in trying Tattoo Flash Sheet Maker or sharing it with the tattoo artists in your community?"
+  },
+  "websiteUrl": "https://velvetandpixel.com/apps/tattoo-flash-sheet-maker/",
+  "shared": {
+    "wordmark": {
+      "url": "https://velvetandpixel.com/email-media/global/velvet-and-pixel-wordmark.png",
+      "alt": "Velvet & Pixel",
+      "width": 788,
+      "height": 224,
+      "mimeType": "image/png",
+      "assetId": "studio-wordmark"
+    },
+    "googlePlayBadge": {
+      "url": "https://velvetandpixel.com/email-media/global/google-play-badge.png",
+      "alt": "Get it on Google Play",
+      "width": 646,
+      "height": 250,
+      "mimeType": "image/png",
+      "assetId": "google-play-badge"
+    },
+    "serviceIcons": [
+      {
+        "url": "https://velvetandpixel.com/email-media/global/icons/custom-apps.png",
+        "alt": "Custom applications",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-custom-apps"
+      },
+      {
+        "url": "https://velvetandpixel.com/email-media/global/icons/games.png",
+        "alt": "Games",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-games"
+      },
+      {
+        "url": "https://velvetandpixel.com/email-media/global/icons/websites.png",
+        "alt": "Websites",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-websites"
+      },
+      {
+        "url": "https://velvetandpixel.com/email-media/global/icons/automation.png",
+        "alt": "Automation",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-automation"
+      }
+    ]
+  },
+  "outputExamples": [
+    {
+      "heading": "A flash sheet, ready to show",
+      "image": {
+        "assetId": "tfsm-sheet-example",
+        "url": "https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/sheet-example-v1.jpg",
+        "alt": "Authentic Halloween flash sheet cropped from the app editor preview",
+        "width": 720,
+        "height": 1018,
+        "mimeType": "image/jpeg"
+      },
+      "disclosure": "Actual sheet preview cropped from an editor capture, not a separate exported file. Artwork prices shown are example design labels, not the app purchase price."
+    }
+  ]
+}

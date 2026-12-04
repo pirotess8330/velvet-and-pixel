@@ -160,3 +160,9 @@ Acceptance:84browsercases pass (56Before&After/game,28Where’sMyStuff), includi
 ## SpinReel media — December 4, 2026
 
 `products/spinreel.json` registers the third utility product, reusing the unchanged V5 renderer and shared footer. Nine versioned public images live under `public/email-media/products/spinreel/`; shared assets remain global. Five authentic screenshots have localized canonical-wordmark corrections; untouched originals and corrected full-resolution PNG masters stay private in their existing Drive folder. Render using `npm run marketing:render -- spinreel --out .marketing-preview`. Copy remains `marketing-review`, not campaign-send approval. See `docs/EMAIL_MEDIA.md` for dimensions, byte counts, provenance summary and video verification limits.
+
+## Tattoo Flash Sheet Maker — December 4, 2026
+
+Product: `products/tattoo-flash-sheet-maker.json`, utility, `marketing-review`. Reuses existing V5 layout, three-row schema, V6 additive personalized opening/full introduction/collaboration fallback and default HTML/plain footer. Existing private `signatureEmail` supports campaign-specific contact without a global change or provisioning claim. Eight versioned public images include three approved promos and one authentic sheet preview (crop of editor capture, explicitly not a raw exported file). All proposed copy awaits marketing preview approval. Public Play description independently verifies current release and entitlement limits.
+
+Render: `npm run marketing:render -- tattoo-flash-sheet-maker --out .marketing-preview`. Filtered inventory: https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/manifest.json . Direct URLs: https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/asset-urls-v1.txt . See `docs/EMAIL_MEDIA.md` for provenance, dimensions, byte counts and limitations. No duplicate template or shared media.

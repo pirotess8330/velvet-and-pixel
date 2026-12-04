@@ -1,0 +1,14 @@
+studio-wordmark	https://velvetandpixel.com/email-media/global/velvet-and-pixel-wordmark.png
+google-play-badge	https://velvetandpixel.com/email-media/global/google-play-badge.png
+service-custom-apps	https://velvetandpixel.com/email-media/global/icons/custom-apps.png
+service-games	https://velvetandpixel.com/email-media/global/icons/games.png
+service-websites	https://velvetandpixel.com/email-media/global/icons/websites.png
+service-automation	https://velvetandpixel.com/email-media/global/icons/automation.png
+tfsm-app-icon	https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/app-icon-v1.png
+tfsm-banner	https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/banner-v1.jpg
+tfsm-demo-thumbnail	https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/demo-thumbnail-v1.jpg
+tfsm-title-lockup	https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/title-lockup-v1.png
+tfsm-promo-create	https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/promos/01-create-flash-v1.jpg
+tfsm-promo-organize	https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/promos/02-organize-artwork-v1.jpg
+tfsm-promo-labels	https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/promos/03-availability-labels-v1.jpg
+tfsm-sheet-example	https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/sheet-example-v1.jpg
