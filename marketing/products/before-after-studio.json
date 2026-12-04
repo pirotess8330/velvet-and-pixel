@@ -36,19 +36,19 @@
   },
   "banner": {
     "url": "https://velvetandpixel.com/email-media/products/before-after-studio/banner.jpg",
-    "alt": "Before & After Studio \u2014 create beautiful before-and-after photo comparisons",
+    "alt": "Before & After Studio — create beautiful before-and-after photo comparisons",
     "width": 1200,
     "height": 600,
     "mimeType": "image/jpeg",
     "assetId": "bas-banner"
   },
   "tagline": "Show the transformation. Sell the result.",
-  "introduction": "Turn your own before and after photos into polished comparisons for your portfolio, website and social media. Choose a layout, add your branding and share your work.",
+  "introduction": "Great work deserves great presentation. Whether you're showcasing a dramatic transformation, building a professional portfolio or attracting your next customer, Before & After Studio makes it easy to turn ordinary project photos into polished, branded comparisons — without spending time wrestling with complicated editing software.\n\nBuilt by an independent software studio that understands the needs of small businesses, it is designed to make professional visual marketing accessible and affordable.",
   "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.beforeafterstudio",
   "entitlements": {
     "free": "Create one finished comparison free. Keep editing and previewing at any time.",
     "pro": "Unlock unlimited exports with a one-time Pro purchase. No subscription. The current localized price is shown in Google Play.",
-    "summary": "One finished comparison free \u00b7 One-time Pro unlock"
+    "summary": "One finished comparison free · One-time Pro unlock"
   },
   "demonstration": {
     "url": "https://www.youtube.com/shorts/ou8AF8JMvaw",
