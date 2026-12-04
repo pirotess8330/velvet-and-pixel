@@ -158,16 +158,16 @@
   },
   "outputExamples": [
     {
-      "heading": "A flash sheet, ready to show",
+      "heading": "A finished flash sheet, ready to share",
       "image": {
         "assetId": "tfsm-sheet-example",
-        "url": "https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/sheet-example-v1.jpg",
-        "alt": "Authentic Halloween flash sheet cropped from the app editor preview",
-        "width": 720,
-        "height": 1018,
+        "url": "https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/sheet-example-v2.jpg",
+        "alt": "Goth Woodblock Collection: an actual exported flash sheet with tattoo artwork and design prices",
+        "width": 1000,
+        "height": 1414,
         "mimeType": "image/jpeg"
       },
-      "disclosure": "Actual sheet preview cropped from an editor capture, not a separate exported file. Artwork prices shown are example design labels, not the app purchase price."
+      "disclosure": "Actual exported flash sheet supplied by the owner. Artwork prices shown are design labels, not the app purchase price."
     }
   ]
 }

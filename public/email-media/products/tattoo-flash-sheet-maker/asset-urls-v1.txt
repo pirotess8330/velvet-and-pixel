@@ -11,4 +11,5 @@ tfsm-title-lockup	https://velvetandpixel.com/email-media/products/tattoo-flash-s
 tfsm-promo-create	https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/promos/01-create-flash-v1.jpg
 tfsm-promo-organize	https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/promos/02-organize-artwork-v1.jpg
 tfsm-promo-labels	https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/promos/03-availability-labels-v1.jpg
-tfsm-sheet-example	https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/sheet-example-v1.jpg
+tfsm-sheet-example	https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/sheet-example-v2.jpg
+tfsm-sheet-example-editor-v1	https://velvetandpixel.com/email-media/products/tattoo-flash-sheet-maker/sheet-example-v1.jpg

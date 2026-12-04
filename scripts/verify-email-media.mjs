@@ -20,6 +20,6 @@ for (const [id,p] of Object.entries(m.products)) {
   const refs=new Set([...p.assets,...Object.values(p.sharedAssets).flat()]);assert.deepEqual(new Set(subset.assets.map(a=>a.id)),refs);
   for(const a of subset.assets)assert.deepEqual(a,m.assets.find(global=>global.id===a.id));
   if(p.releaseStatus?.allowGooglePlayCTA===false)assert(!('googlePlayUrl'in subset.products[id]));
-  for(const a of subset.assets.filter(a=>a.scope===id)){assert.equal(a.version,1);assert(/-v1\.(?:png|jpg)$/.test(a.path));assert(a.intendedEmailPlacement);assert(a.description);}
+  for(const a of subset.assets.filter(a=>a.scope===id)){assert(Number.isInteger(a.version)&&a.version>=1,'Positive asset version required');assert(new RegExp('-v'+a.version+'\\.(?:png|jpg)$').test(a.path),'Filename must match asset version');assert(a.intendedEmailPlacement);assert(a.description);}
   console.log(`PASS: ${id} product manifest uses shared schema/catalog, versioned image filenames and referenced globals.`);
 }

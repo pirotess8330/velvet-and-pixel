@@ -148,3 +148,15 @@ in one product manifest/renderer. Six educational derivatives join the existing
 CPL media directory; prior URLs and files remain unchanged. See marketing/README.md
 for the additive variant API/CLI and private personalization contract. Educational
 artwork is for Marketing review; no messages or automation are sent or enabled.
+
+December 4, 2026 — Tattoo Flash Sheet Maker finished output
+
+The current `tfsm-sheet-example` is the owner's actual Goth Woodblock Collection
+export at `products/tattoo-flash-sheet-maker/sheet-example-v2.jpg`. The1000x1414
+JPEG (230061bytes) preserves the full sheet/title/credit/design prices without
+cropping or artwork changes. The original1448x2048PNG remains private/unchanged.
+Product output/disclosure,central/filtered manifests and URLlist now selectv2.
+The previous editor crop is retained byte-for-byte at sheet-example-v1.jpg and
+registered as tfsm-sheet-example-editor-v1. Shown prices are artwork labels,
+not the app purchase price. This output does not establish a new app release.
+No email-template/footer/layout changes or outreach sending.
