@@ -267,3 +267,27 @@ actual email-client review,current official teaser and existing game/site policy
 publication approvals remain outstanding. Public learning CTA remains omitted.
 Existing Drive master strategy,CPL playbook,Game/website shared handoff and private
 Outreach Manager handoff contain the final contract,review links and source revisions.
+
+
+## December 4 — Actual flash-sheet export replacement published
+
+Source78669e5f6dda90c49944d8aef63ee95b485d491a deployed successfully in Pages
+run47300656439. Owner-supplied Goth Woodblock Collection export is selected by
+stabletfsm-sheet-example at sheet-example-v2.jpg (1000x1414JPEG,230061bytes,
+SHA25606b4844ee4b2e123389712ae763149d8ca4f9b9663266396900a09a6c4fcc194).
+The entire title/credit/art/prices remain visible; only proportional resizing and
+JPEG optimization applied. Private original and all105old public files unchanged.
+Old editor crop remains at sheet-example-v1.jpg under legacy ID
+ tfsm-sheet-example-editor-v1. Product output/disclosure,central+filtered media
+manifests,URLlist/usage updated. Prices shown are artwork labels,not app price.
+
+Build/check/test pass23pages/933references/106images/fiveproduct schemas;
+48Astrofiles zero diagnostics.28browser cases280–1440px pass responsive,
+light/dark preferences,blocked images,proportions,600px maximum and V6 copy.
+All9TFSMimages including old/new examples verified anonymous directHTTPS200,
+MIME,decoded dimensions,bytes/hashes;live manifests/URLlist/usage match.
+Artifact15823403948,90374658bytes,digestSHA256
+e08f24eb339109c56398ce5c3040d15367e4e7601e0fb905a8da7a4d6ef7cc6f.
+Existing Drive roadmap/handoff and TFSM campaign playbook updated in place.
+No visible-site/template/footer/release changes or outreach. Actual Gmail/Outlook
+remains unverified; separately queued promo replacements remain separate work.
