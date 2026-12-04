@@ -1,0 +1,159 @@
+{
+  "$schema": "../product-manifest.schema.json",
+  "schemaVersion": 1,
+  "name": "Where’s My Stuff? Inventory",
+  "slug": "wheres-my-stuff",
+  "category": "utility",
+  "reviewStatus": "approved",
+  "release": {
+    "status": "released",
+    "label": "Available on Google Play for Android",
+    "verifiedAt": "2026-12-04"
+  },
+  "theme": {
+    "accent": "#ff65ad",
+    "background": "#09090b",
+    "panel": "#111014",
+    "text": "#f4f0f3",
+    "muted": "#bdb6c1",
+    "ink": "#190610"
+  },
+  "appIcon": {
+    "assetId": "wms-app-icon",
+    "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/app-icon.png",
+    "alt": "Where’s My Stuff? Inventory neon-pink storage box app icon",
+    "width": 256,
+    "height": 256,
+    "mimeType": "image/png"
+  },
+  "titleArtwork": {
+    "assetId": "wms-title-lockup",
+    "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/title-lockup.png",
+    "alt": "Where’s My Stuff? Inventory",
+    "width": 834,
+    "height": 253,
+    "mimeType": "image/png"
+  },
+  "banner": {
+    "assetId": "wms-banner",
+    "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/banner.jpg",
+    "alt": "Where’s My Stuff? — photograph, organize and find your belongings",
+    "width": 1200,
+    "height": 600,
+    "mimeType": "image/jpeg"
+  },
+  "tagline": "Know what you have. Know where it is.",
+  "introduction": "Stop opening every storage box just to find one thing. Photograph, organize and find your belongings with a practical home inventory and storage organizer.",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.wheresmystuff",
+  "entitlements": {
+    "free": "30 free item records.",
+    "pro": "A one-time Pro purchase unlocks unlimited item records. No subscription, advertising or required account.",
+    "summary": "30 free item records · One-time Pro unlock"
+  },
+  "demonstration": {
+    "url": "https://youtube.com/shorts/HsG3a7QIZM4",
+    "thumbnail": {
+      "assetId": "wms-demo-thumbnail",
+      "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/demo-thumbnail.jpg",
+      "alt": "Watch the Where’s My Stuff? Inventory demonstration on YouTube",
+      "width": 1200,
+      "height": 600,
+      "mimeType": "image/jpeg"
+    },
+    "verifiedAt": "2026-12-04"
+  },
+  "features": [
+    {
+      "heading": "Find it fast",
+      "description": "Search your inventory to find exactly where your belongings are stored.",
+      "screenshot": {
+        "assetId": "wms-promo-01",
+        "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/promos/01-find-your-stuff.jpg",
+        "alt": "Find your stuff: search saved belongings and see their storage paths",
+        "width": 720,
+        "height": 1280,
+        "mimeType": "image/jpeg"
+      }
+    },
+    {
+      "heading": "Organize your places",
+      "description": "Create nested storage locations for rooms, closets, shelves, drawers and boxes.",
+      "screenshot": {
+        "assetId": "wms-promo-02",
+        "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/promos/02-organize-your-places.jpg",
+        "alt": "Organize your places: nested rooms, shelves, drawers and boxes",
+        "width": 720,
+        "height": 1280,
+        "mimeType": "image/jpeg"
+      }
+    },
+    {
+      "heading": "Remember the details",
+      "description": "Add photos, notes, tags and quantities. Your inventory works offline without an account.",
+      "screenshot": {
+        "assetId": "wms-promo-03",
+        "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/promos/03-save-details.jpg",
+        "alt": "Remember the details: item photos, notes, tags, quantities and location",
+        "width": 720,
+        "height": 1280,
+        "mimeType": "image/jpeg"
+      }
+    }
+  ],
+  "emailCopy": {
+    "invitation": "Would you be interested in trying Where’s My Stuff? or sharing it with your clients or community?"
+  },
+  "websiteUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/",
+  "shared": {
+    "wordmark": {
+      "url": "https://velvetandpixel.com/email-media/global/velvet-and-pixel-wordmark.png",
+      "alt": "Velvet & Pixel",
+      "width": 788,
+      "height": 224,
+      "mimeType": "image/png",
+      "assetId": "studio-wordmark"
+    },
+    "googlePlayBadge": {
+      "url": "https://velvetandpixel.com/email-media/global/google-play-badge.png",
+      "alt": "Get it on Google Play",
+      "width": 646,
+      "height": 250,
+      "mimeType": "image/png",
+      "assetId": "google-play-badge"
+    },
+    "serviceIcons": [
+      {
+        "url": "https://velvetandpixel.com/email-media/global/icons/custom-apps.png",
+        "alt": "Custom applications",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-custom-apps"
+      },
+      {
+        "url": "https://velvetandpixel.com/email-media/global/icons/games.png",
+        "alt": "Games",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-games"
+      },
+      {
+        "url": "https://velvetandpixel.com/email-media/global/icons/websites.png",
+        "alt": "Websites",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-websites"
+      },
+      {
+        "url": "https://velvetandpixel.com/email-media/global/icons/automation.png",
+        "alt": "Automation",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png",
+        "assetId": "service-automation"
+      }
+    ]
+  }
+}

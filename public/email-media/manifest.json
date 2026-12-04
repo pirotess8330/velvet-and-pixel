@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "baseUrl": "https://velvetandpixel.com/email-media/",
   "manifestUrl": "https://velvetandpixel.com/email-media/manifest.json",
   "usage": {
@@ -245,6 +245,53 @@
       "assetUrlsUrl": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/asset-urls-v1.txt",
       "emailHtml": {
         "demo": "<a href=\"https://www.youtube.com/watch?v=mCbLhHf5xJU\"><img src=\"https://velvetandpixel.com/email-media/products/cursed-gem-windows/official-trailer-play-v1.jpg\" width=\"600\" height=\"338\" alt=\"Play the official Cursed Gem Windows game trailer.\" style=\"display:block;max-width:100%;height:auto;border:0;\" /></a>"
+      }
+    },
+    "wheres-my-stuff": {
+      "productSourcePath": "marketing/products/wheres-my-stuff.json",
+      "sharedAssets": {
+        "wordmark": "studio-wordmark",
+        "googlePlayBadge": "google-play-badge",
+        "serviceIcons": [
+          "service-custom-apps",
+          "service-games",
+          "service-websites",
+          "service-automation"
+        ]
+      },
+      "assets": [
+        "wms-app-icon",
+        "wms-title-lockup",
+        "wms-banner",
+        "wms-demo-thumbnail",
+        "wms-promo-01",
+        "wms-promo-02",
+        "wms-promo-03"
+      ],
+      "media": {
+        "appIcon": "wms-app-icon",
+        "titleArtwork": "wms-title-lockup",
+        "banner": "wms-banner",
+        "demoThumbnail": "wms-demo-thumbnail",
+        "promotionalScreenshots": [
+          "wms-promo-01",
+          "wms-promo-02",
+          "wms-promo-03"
+        ]
+      },
+      "name": "Where’s My Stuff? Inventory",
+      "release": {
+        "status": "released",
+        "label": "Available on Google Play for Android",
+        "verifiedAt": "2026-12-04"
+      },
+      "websiteUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.wheresmystuff",
+      "youtubeUrl": "https://youtube.com/shorts/HsG3a7QIZM4",
+      "youtubeVideoId": "HsG3a7QIZM4",
+      "emailHtml": {
+        "demo": "<a href=\"https://youtube.com/shorts/HsG3a7QIZM4\"><img src=\"https://velvetandpixel.com/email-media/products/wheres-my-stuff/demo-thumbnail.jpg\" width=\"600\" height=\"300\" alt=\"Watch the Where’s My Stuff? Inventory demonstration on YouTube\" style=\"display:block;max-width:100%;height:auto;border:0;\" /></a>",
+        "googlePlayBadge": "<a href=\"https://play.google.com/store/apps/details?id=com.velvetandpixel.wheresmystuff\"><img src=\"https://velvetandpixel.com/email-media/global/google-play-badge.png\" width=\"180\" height=\"70\" alt=\"Get it on Google Play\" style=\"display:block;max-width:100%;height:auto;border:0;\" /></a>"
       }
     }
   },
@@ -1356,6 +1403,136 @@
       "bytes": 24732,
       "sha256": "c50206abf2c96106fd4a36a2aab34f674f556b24255f78573dcb871f620acbfb",
       "displayHeight": 127
+    },
+    {
+      "id": "wms-app-icon",
+      "path": "products/wheres-my-stuff/app-icon.png",
+      "alt": "Where’s My Stuff? Inventory neon-pink storage box app icon",
+      "description": "Canonical neon-pink storage box icon, optimized from the approved official icon without changing the artwork.",
+      "displayWidth": 128,
+      "scope": "wheres-my-stuff",
+      "clickUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/",
+      "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/app-icon.png",
+      "width": 256,
+      "height": 256,
+      "mimeType": "image/png",
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 38039,
+      "sha256": "10f5ea03729e7aaa8fc8ae126626a1de15bd8fd5770cfa0bfdbf4d1fc72dedc3",
+      "displayHeight": 128
+    },
+    {
+      "id": "wms-title-lockup",
+      "path": "products/wheres-my-stuff/title-lockup.png",
+      "alt": "Where’s My Stuff? Inventory",
+      "description": "Transparent product title rendered in the approved website Cormorant Garamond display typography. Use on a dark panel.",
+      "displayWidth": 300,
+      "scope": "wheres-my-stuff",
+      "clickUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/",
+      "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/title-lockup.png",
+      "width": 834,
+      "height": 253,
+      "mimeType": "image/png",
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 30720,
+      "sha256": "52c12668563231308593b51e4491a12684d58bbe0bfa8cedc18eadaf8115f2ee",
+      "displayHeight": 91
+    },
+    {
+      "id": "wms-banner",
+      "path": "products/wheres-my-stuff/banner.jpg",
+      "alt": "Where’s My Stuff? — photograph, organize and find your belongings",
+      "description": "Existing approved website promotional banner, resized without cropping or changing its composition.",
+      "displayWidth": 600,
+      "scope": "wheres-my-stuff",
+      "clickUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/",
+      "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/banner.jpg",
+      "width": 1200,
+      "height": 600,
+      "mimeType": "image/jpeg",
+      "format": "JPEG",
+      "transparent": false,
+      "bytes": 144358,
+      "sha256": "be967f794c27257fc572f941f6b8b62bf4ffebe8d6019985f9d2443db310c44b",
+      "displayHeight": 300
+    },
+    {
+      "id": "wms-demo-thumbnail",
+      "path": "products/wheres-my-stuff/demo-thumbnail.jpg",
+      "alt": "Watch the Where’s My Stuff? Inventory demonstration on YouTube",
+      "description": "Existing approved banner with a tasteful studio-pink play indicator; link to the official demonstration.",
+      "displayWidth": 600,
+      "scope": "wheres-my-stuff",
+      "clickUrl": "https://youtube.com/shorts/HsG3a7QIZM4",
+      "youtubeUrl": "https://youtube.com/shorts/HsG3a7QIZM4",
+      "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/demo-thumbnail.jpg",
+      "width": 1200,
+      "height": 600,
+      "mimeType": "image/jpeg",
+      "format": "JPEG",
+      "transparent": false,
+      "bytes": 128337,
+      "sha256": "085b1d6ae79e66485748f77dc0cbb62269381fd0d269cb735362af923bc5d5da",
+      "displayHeight": 300
+    },
+    {
+      "id": "wms-promo-01",
+      "path": "products/wheres-my-stuff/promos/01-find-your-stuff.jpg",
+      "alt": "Find your stuff: search saved belongings and see their storage paths",
+      "description": "Approved promotional screenshot showing inventory search and readable storage locations.",
+      "displayWidth": 360,
+      "scope": "wheres-my-stuff",
+      "clickUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/",
+      "classification": "promotional-screenshot",
+      "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/promos/01-find-your-stuff.jpg",
+      "width": 720,
+      "height": 1280,
+      "mimeType": "image/jpeg",
+      "format": "JPEG",
+      "transparent": false,
+      "bytes": 84259,
+      "sha256": "075e496e80c760b7014a4cb3e490810555320ef864998d775b56cbbc493532d4",
+      "displayHeight": 640
+    },
+    {
+      "id": "wms-promo-02",
+      "path": "products/wheres-my-stuff/promos/02-organize-your-places.jpg",
+      "alt": "Organize your places: nested rooms, shelves, drawers and boxes",
+      "description": "Approved promotional screenshot showing nested storage locations.",
+      "displayWidth": 360,
+      "scope": "wheres-my-stuff",
+      "clickUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/",
+      "classification": "promotional-screenshot",
+      "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/promos/02-organize-your-places.jpg",
+      "width": 720,
+      "height": 1280,
+      "mimeType": "image/jpeg",
+      "format": "JPEG",
+      "transparent": false,
+      "bytes": 84226,
+      "sha256": "483853867e3ecfb954f624a27a1eae2196f48ac26e416e75ec873ab6943bcfa7",
+      "displayHeight": 640
+    },
+    {
+      "id": "wms-promo-03",
+      "path": "products/wheres-my-stuff/promos/03-save-details.jpg",
+      "alt": "Remember the details: item photos, notes, tags, quantities and location",
+      "description": "Approved promotional screenshot showing the item details editor.",
+      "displayWidth": 360,
+      "scope": "wheres-my-stuff",
+      "clickUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/",
+      "classification": "promotional-screenshot",
+      "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/promos/03-save-details.jpg",
+      "width": 720,
+      "height": 1280,
+      "mimeType": "image/jpeg",
+      "format": "JPEG",
+      "transparent": false,
+      "bytes": 89643,
+      "sha256": "ff467dece83e7f2c1bee0039d00b443c318fa245634efeb0f6869aee05a7c53f",
+      "displayHeight": 640
     }
   ]
 }

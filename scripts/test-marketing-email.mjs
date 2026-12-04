@@ -60,8 +60,13 @@ for(const file of files){
     assert(result.html.includes(canonicalFooter)&&result.plainText.includes(canonicalFooterText),'Both categories default to the canonical footer');
     const noFooter=renderEmail(p,{footer:false});assert(!noFooter.html.includes(canonicalFooter));
     if(category==='utility')assert(!result.html.includes('See the difference.'));
-    const optional=structuredClone(p);optional.outputExamples=product.outputExamples.slice(0,1);optional.titleArtwork=product.titleArtwork;optional.websiteUrl=product.websiteUrl;
+    const optional=structuredClone(p);if(product.outputExamples?.length)optional.outputExamples=product.outputExamples.slice(0,1);optional.titleArtwork=product.titleArtwork;optional.websiteUrl=product.websiteUrl;
     assert(!renderEmail(optional).html.includes(p.googlePlayUrl));
+  }
+  if(product.slug==='wheres-my-stuff'){
+    assert(!Object.hasOwn(product,'outputExamples'));
+    assert(!/comparison-tattoo|comparison-automotive|Automotive example/.test(html));
+    assert(html.includes('30 free item records · One-time Pro unlock'));
   }
   if(product.release.status==='released'){
     assert(html.includes(product.googlePlayUrl));assert(plainText.includes(product.googlePlayUrl));

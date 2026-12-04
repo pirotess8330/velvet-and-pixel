@@ -7,7 +7,11 @@ import assert from 'node:assert/strict';
 import {renderEmail} from '../marketing/lib/render.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const widths=[280,320,390,600,768,1024,1440];
-const product=JSON.parse(fs.readFileSync('marketing/products/before-after-studio.json'));
+const slug=process.argv[2]||'before-after-studio';
+assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug),'Invalid product slug');
+const product=JSON.parse(fs.readFileSync(`marketing/products/${slug}.json`));
+const compareReference=slug==='before-after-studio';
+const categories=compareReference?['utility','game']:[product.category];
 const footer=fs.readFileSync('marketing/templates/shared-footer.html','utf8');
 const reference=fs.readFileSync('marketing/templates/utility-approved-reference.html','utf8').replace('<!-- Insert shared-footer.html here -->',footer);
 const referenceDoc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"></head><body style="margin:0;padding:0">'+reference+'</body></html>';
@@ -16,7 +20,7 @@ const documents={'/reference':referenceDoc,'/utility':renderEmail(product).html,
 const server=http.createServer((req,res)=>{const doc=documents[req.url];res.writeHead(doc?200:404,{'Content-Type':'text/html; charset=utf-8'});res.end(doc||'Not found');});
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base=`http://127.0.0.1:${server.address().port}`;
-const out=process.env.EMAIL_REVIEW_OUT||'.marketing-preview/browser-review';
+const out=process.env.EMAIL_REVIEW_OUT||`.marketing-preview/browser-review/${slug}`;
 assert(out.startsWith('.marketing-preview/')||path.isAbsolute(out),'Use ignored or private output');fs.mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox']});
 const report=[];
@@ -36,13 +40,13 @@ async function measure(page){return page.evaluate(()=>{
 });}
 try{
  for(const width of widths)for(const colorScheme of ['light','dark']){
-  const c=await context(width,colorScheme);const page=await c.newPage();await page.goto(base+'/reference');await page.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));const approved=await measure(page);
-  const approvedPixels=await page.screenshot({path:`${out}/reference-${width}-${colorScheme}.png`,fullPage:true});
-  for(const category of ['utility','game']){
+  const c=await context(width,colorScheme);const page=await c.newPage();let approved,approvedPixels;
+  if(compareReference){await page.goto(base+'/reference');await page.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));approved=await measure(page);approvedPixels=await page.screenshot({path:`${out}/reference-${width}-${colorScheme}.png`,fullPage:true});}
+  for(const category of categories){
    await page.goto(base+'/'+category);await page.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
    const m=await measure(page);assert(m.scroll<=width,category+' overflow at '+width);assert(m.innerWidth<=Math.min(width,600)+1,'Desktop expansion');
    for(const i of m.images){assert(i.naturalWidth>0,'Broken image');assert(i.x>=-1&&i.x+i.width<=width+1,'Image outside viewport');assert(Math.abs(i.height-i.width*i.naturalHeight/i.naturalWidth)<1,'Distorted artwork');}
-   if(category==='utility'){
+   if(compareReference&&category==='utility'){
     assert.equal(m.images.length,approved.images.length,'V5 image count');
     const differences=[];
     for(let n=0;n<m.images.length;n++)for(const key of ['x','y','width','height'])if(Math.abs(m.images[n][key]-approved.images[n][key])>1)differences.push({image:n,key,actual:m.images[n][key],approved:approved.images[n][key]});
@@ -50,15 +54,15 @@ try{
     assert.equal(differences.length,0,'V5 geometry differs at '+width+': '+JSON.stringify(differences));
    }
    const pixels=await page.screenshot({path:`${out}/${category}-${width}-${colorScheme}.png`,fullPage:true});
-   if(category==='utility')assert(pixels.equals(approvedPixels),'V5 pixels differ from approved reference at '+width+' '+colorScheme);
-   report.push({category,width,colorScheme,overflow:false,images:m.images.length,distortedImages:0,contentWidth:m.innerWidth,height:m.height,v5Geometry:category==='utility'?'matches approved reference':undefined});
+   if(compareReference&&category==='utility')assert(pixels.equals(approvedPixels),'V5 pixels differ from approved reference at '+width+' '+colorScheme);
+   report.push({category,width,colorScheme,overflow:false,images:m.images.length,distortedImages:0,contentWidth:m.innerWidth,height:m.height,v5Geometry:compareReference&&category==='utility'?'matches approved reference':undefined});
   }
   await c.close();
  }
- for(const width of widths)for(const category of ['utility','game']){
+ for(const width of widths)for(const category of categories){
   const c=await context(width,'dark',true);const page=await c.newPage();await page.goto(base+'/'+category);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  assert(await page.getByText('Choose your layout',{exact:true}).isVisible());assert(await page.getByRole('link',{name:'View on Google Play',exact:true}).isVisible());assert(await page.getByRole('link',{name:'Watch the demonstration on YouTube',exact:true}).isVisible());assert(await page.getByText('Your vision. Our expertise.',{exact:true}).isVisible());
+  assert(await page.getByText(product.features[0].heading,{exact:true}).isVisible());if(product.release.status==='released')assert(await page.getByRole('link',{name:'View on Google Play',exact:true}).isVisible());if(product.demonstration)assert(await page.getByRole('link',{name:'Watch the demonstration on YouTube',exact:true}).isVisible());assert(await page.getByText('Your vision. Our expertise.',{exact:true}).isVisible());
   report.push({category,width,imagesBlocked:true,overflow:false,liveCopyAndLinks:true});await c.close();
  }
- fs.writeFileSync(`${out}/report.json`,JSON.stringify(report,null,2));console.log(`PASS: ${report.length} browser cases; all seven widths, light/dark preference, image-blocked fallbacks, artwork proportions and 600px cap. Utility pixels match the approved V5 composition.`);
+ fs.writeFileSync(`${out}/report.json`,JSON.stringify(report,null,2));console.log(`PASS: ${report.length} browser cases; all seven widths, light/dark preference, image-blocked fallbacks, artwork proportions and 600px cap. ${compareReference?'Utility pixels match the approved V5 composition.':'Product uses the unchanged approved renderer and default footer.'}`);
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "assets": [
     {
       "id": "studio-wordmark",
@@ -623,6 +623,73 @@
       "displayWidth": 344,
       "scope": "before-after-studio",
       "background": "#111014"
+    },
+    {
+      "id": "wms-app-icon",
+      "path": "products/wheres-my-stuff/app-icon.png",
+      "alt": "Where\u2019s My Stuff? Inventory neon-pink storage box app icon",
+      "description": "Canonical neon-pink storage box icon, optimized from the approved official icon without changing the artwork.",
+      "displayWidth": 128,
+      "scope": "wheres-my-stuff",
+      "clickUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/"
+    },
+    {
+      "id": "wms-title-lockup",
+      "path": "products/wheres-my-stuff/title-lockup.png",
+      "alt": "Where\u2019s My Stuff? Inventory",
+      "description": "Transparent product title rendered in the approved website Cormorant Garamond display typography. Use on a dark panel.",
+      "displayWidth": 300,
+      "scope": "wheres-my-stuff",
+      "clickUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/"
+    },
+    {
+      "id": "wms-banner",
+      "path": "products/wheres-my-stuff/banner.jpg",
+      "alt": "Where\u2019s My Stuff? \u2014 photograph, organize and find your belongings",
+      "description": "Existing approved website promotional banner, resized without cropping or changing its composition.",
+      "displayWidth": 600,
+      "scope": "wheres-my-stuff",
+      "clickUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/"
+    },
+    {
+      "id": "wms-demo-thumbnail",
+      "path": "products/wheres-my-stuff/demo-thumbnail.jpg",
+      "alt": "Watch the Where\u2019s My Stuff? Inventory demonstration on YouTube",
+      "description": "Existing approved banner with a tasteful studio-pink play indicator; link to the official demonstration.",
+      "displayWidth": 600,
+      "scope": "wheres-my-stuff",
+      "clickUrl": "https://youtube.com/shorts/HsG3a7QIZM4",
+      "youtubeUrl": "https://youtube.com/shorts/HsG3a7QIZM4"
+    },
+    {
+      "id": "wms-promo-01",
+      "path": "products/wheres-my-stuff/promos/01-find-your-stuff.jpg",
+      "alt": "Find your stuff: search saved belongings and see their storage paths",
+      "description": "Approved promotional screenshot showing inventory search and readable storage locations.",
+      "displayWidth": 360,
+      "scope": "wheres-my-stuff",
+      "clickUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/",
+      "classification": "promotional-screenshot"
+    },
+    {
+      "id": "wms-promo-02",
+      "path": "products/wheres-my-stuff/promos/02-organize-your-places.jpg",
+      "alt": "Organize your places: nested rooms, shelves, drawers and boxes",
+      "description": "Approved promotional screenshot showing nested storage locations.",
+      "displayWidth": 360,
+      "scope": "wheres-my-stuff",
+      "clickUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/",
+      "classification": "promotional-screenshot"
+    },
+    {
+      "id": "wms-promo-03",
+      "path": "products/wheres-my-stuff/promos/03-save-details.jpg",
+      "alt": "Remember the details: item photos, notes, tags, quantities and location",
+      "description": "Approved promotional screenshot showing the item details editor.",
+      "displayWidth": 360,
+      "scope": "wheres-my-stuff",
+      "clickUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/",
+      "classification": "promotional-screenshot"
     }
   ],
   "products": {
@@ -840,6 +907,39 @@
         "comparisons": "Use the ready-to-embed JPEG panels for compact static emails. Separate transparent PNG pairs have identical360\u00d7540 canvases and framing.",
         "badge": "Reference the shared official badge, but do not display a Play installation CTA until public availability is confirmed and the product gains a verified googlePlayUrl.",
         "delivery": "No sending or automated delivery is enabled by this asset registration."
+      }
+    },
+    "wheres-my-stuff": {
+      "productSourcePath": "marketing/products/wheres-my-stuff.json",
+      "sharedAssets": {
+        "wordmark": "studio-wordmark",
+        "googlePlayBadge": "google-play-badge",
+        "serviceIcons": [
+          "service-custom-apps",
+          "service-games",
+          "service-websites",
+          "service-automation"
+        ]
+      },
+      "assets": [
+        "wms-app-icon",
+        "wms-title-lockup",
+        "wms-banner",
+        "wms-demo-thumbnail",
+        "wms-promo-01",
+        "wms-promo-02",
+        "wms-promo-03"
+      ],
+      "media": {
+        "appIcon": "wms-app-icon",
+        "titleArtwork": "wms-title-lockup",
+        "banner": "wms-banner",
+        "demoThumbnail": "wms-demo-thumbnail",
+        "promotionalScreenshots": [
+          "wms-promo-01",
+          "wms-promo-02",
+          "wms-promo-03"
+        ]
       }
     }
   }

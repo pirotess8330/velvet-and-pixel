@@ -1,5 +1,14 @@
 # Studio website project handoff
 
+## Where’s My Stuff? Inventory email registration — December 4, 2026
+
+Added canonical marketing/products/wheres-my-stuff.json with the owner-specified name, copy, three features,30-free-record/one-time-unlimited-Pro entitlement and current website/Play/demo links. Current product page and public Play listing returnHTTP200; listing confirms offline/no-account/no-ads/no-subscription facts and contains official demo ID HsG3a7QIZM4. YouTube public embedded response reports200/playabilityOK with the website referrer. Full stream progress is not independently claimed. No finished-output examples are registered or rendered.
+
+Added seven optimized product-only images under public/email-media/products/wheres-my-stuff and the existing canonical media catalog/index: actual Drive neon-pink storage-box icon, transparent title in approved website typography, reused website banner, play-marked landscape thumbnail, and three promos. The three website screenshots are byte-identical to canonical Drive files byMD5; originals and sharing remain unchanged. No global asset duplicates. All prior54 media records/URLs/bytes, approved template/reference/footer files and visible website HTML/CSS/JS remain unchanged.
+
+Unchanged V5 renderer/default HTML/plain footer works through npm run marketing:render -- wheres-my-stuff --out .marketing-preview. Generic tests no longer assume every product has comparison outputs; opt-in browser reviewer accepts a product slug while retaining Before & After’s baseline mode. Local build/check/static/media/schema/CLI/release checks pass for23pages/933references/61images/two utility manifests; Astro48files has zero diagnostics.21 browser cases across seven280–1440px widths cover light/dark preference and blocked images with no overflow, broken loaded images, distortion or desktop width above600px. Actual Gmail/Outlook rendering remainsUNVERIFIED; no messages sent or personalized/contact data committed. Publication and live image evidence will be recorded after the existing batched deployment.
+
+
 ## V5 email integration published and verified — December 3, 2026
 
 Source066fe64f1672a3bff1d0aa5a448ce43b8f246523 passed the existing single build/deploy workflow, run47229073315. Artifact15785663224,84235598bytes,SHA256da6b6209e60d74a43becd7a11d9ce68812d3d0cc8f843f665b7bad5758e6fecb. Existing website HTML/CSS/JS and all54 public asset records/URLs/bytes remain unchanged; live homepage/product bytes match the build. All54 direct hosted images and five canonical-footer legacy images pass anonymous image/MIME/hash checks. Approved reference/footer file hashes are unchanged.
