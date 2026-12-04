@@ -119,3 +119,40 @@ Outreach Manager must pass its private recipient-specific introduction as `openi
 Regression coverage checks additive opening + full canonical introduction, paragraph/line breaks, collaboration override/fallback, escaping, both categories, optional media, footer and pre-release gates. Browser review freezes only the historical introduction for V5 pixel comparison and separately renders the current product copy with personalization at all seven widths. Actual Gmail/Outlook tests remain separate from browser validation.
 
 December4 V6 acceptance:56 rendered browser cases pass, including14 personalized current-copy layouts. V5 pixel comparison uses frozen historical copy; the canonical product manifest retains approved V6 text. No footer/reference/media changes or emails sent.
+
+## Approved Where’s My Stuff? campaign integration — December 4, 2026
+
+The permanent product pitch is in `products/wheres-my-stuff.json`; personalized text never replaces it. Use the same `renderEmail` entry point, canonical footer and approved V5 templates. Campaign signature addresses stay in private campaign configuration, not product JSON or public generated emails.
+
+```js
+const {html, plainText} = renderEmail(product, {
+  media,
+  signatureEmail: campaign.signatureEmail,
+  variables: {
+    recipient_name: recipient.name,
+    company_name: recipient.company,
+    intro_paragraph: draft.intro_paragraph,
+    collaboration_paragraph: draft.collaboration_paragraph
+  }
+});
+```
+
+`variables` follows `consumer-variables.schema.json` (optional object, only the existing exact keys, strings or null). Existing `greeting`, `opening`, `collaboration` arguments remain supported and take precedence when non-null. `recipient_name` creates an escaped `Hello …,` greeting unless an explicit greeting is supplied. `company_name` is accepted as consumer context; it is not automatically inserted or used to invent personalized claims. `intro_paragraph` maps to additive `opening`; `collaboration_paragraph` maps to the optional invitation override. Blank paragraphs are omitted; blank collaboration falls back to the canonical invitation. Standard product copy remains intact in HTML and plain text. Generic previews may omit personalization; send-ready recipient-specific opening approval remains the private consumer’s responsibility.
+
+Optional existing link/media variables are consistency assertions against approved product data, not unrestricted URL overrides:
+
+| Variable | Canonical value |
+| --- | --- |
+| `product_url` | Released: `googlePlayUrl`; pre-launch: `websiteUrl` |
+| `website_url` | `websiteUrl` |
+| `trailer_url` | `demonstration.url` |
+| `logo_url` | `shared.wordmark.url` |
+| `artwork_url` | `banner.url` |
+
+Omit unavailable values. Nonblank mismatches are rejected to preserve verified assets and release gates; update approved manifests through their established workflow rather than bypassing it. Unknown/private fields are rejected by the consumer-variable schema. No second template format or renderer is introduced.
+
+`signatureEmail` is an optional transient plain mailbox address, validated before HTML escaping. It changes only the canonical shared footer’s visible email, mailto destination and plain-text counterpart; it does not set transport From/Reply-To or authorize delivery. Undefined/null/empty/whitespace retains the existing default contact. Custom footer pairs remain untouched and cannot be combined with a nonblank signature override; footer omission remains available for tests. Long addresses receive inline wrapping styles without changing footer typography, colors or spacing. The canonical footer source and approved reference are not duplicated or modified.
+
+Outreach Manager must pin this renderer revision, set its campaign signature privately, preserve multipart HTML/plain output and reapprove any changed rendered bytes. Shared contract and campaign-specific configuration are recorded in the existing private Outreach Manager PROJECT_HANDOFF. Actual Outreach runtime adoption and Gmail/Outlook forced-dark-mode/Word-engine behavior remain separate acceptance steps. No email sending is part of this integration.
+
+Acceptance:84browsercases pass (56Before&After/game,28Where’sMyStuff), including long campaign signature bounds at all seven widths; existing V5 pixel baseline and footer source unchanged. Build/schema/regression/release/static checks pass. Browser tests do not establish Gmail/Outlook runtime parity.

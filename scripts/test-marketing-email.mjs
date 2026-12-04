@@ -45,6 +45,29 @@ for(const file of files){
   assert.throws(()=>renderEmail(product,{footer:false,footerText:'orphan'}));
   const custom=renderEmail(product,{footer,footerText:'Independent plain footer'});
   assert(!custom.html.includes(canonicalFooter));assert(custom.plainText.includes('Independent plain footer'));
+  for(const category of ['utility','game']){
+    const p={...product,category};
+    const signatureEmail='long-campaign-address-for-mobile-wrapping@outreach.example.invalid';
+    const options={signatureEmail,variables:{recipient_name:'<Team> & friends',company_name:'Example',intro_paragraph:'Private <opening>.',collaboration_paragraph:'Private <collaboration>.',product_url:p.googlePlayUrl,website_url:p.websiteUrl,logo_url:p.shared.wordmark.url,artwork_url:p.banner?.url,trailer_url:p.demonstration?.url}};
+    for(const key of Object.keys(options.variables))if(options.variables[key]===undefined)delete options.variables[key];
+    const result=renderEmail(p,options);
+    assert(result.html.includes('Hello &lt;Team&gt; &amp; friends,'));
+    assert(result.html.includes('Private &lt;opening&gt;.')&&result.html.includes('Private &lt;collaboration&gt;.'));
+    assert(result.plainText.includes('Private <opening>.')&&result.plainText.includes('Private <collaboration>.'));
+    assert(result.html.includes('mailto:'+signatureEmail)&&result.plainText.includes(signatureEmail));
+    assert(!result.html.includes('velvetandpixel@gmail.com')&&!result.plainText.includes('velvetandpixel@gmail.com'));
+    assert(result.html.includes('word-break:break-all'));
+    assert(result.plainText.includes(p.introduction));
+    assert(result.html.indexOf('Private &lt;opening&gt;.')<result.html.indexOf(p.introduction.split('\n')[0].replaceAll('&','&amp;').replaceAll("'",'&#39;')));
+    for(const value of [undefined,null,'','  ']) assert.equal(renderEmail(p,{signatureEmail:value}).html,renderEmail(p).html);
+    for(const value of ['bad@example.invalid\r\nBcc: other@example.invalid','javascript:alert(1)','a%0abcc@example.invalid','a?subject=bad@example.invalid','<test>@example.invalid',{},'a@b']) assert.throws(()=>renderEmail(p,{signatureEmail:value}),/email address/);
+    assert.throws(()=>renderEmail(p,{variables:{intro_paragraph:{html:'unsafe'}}}));
+    assert.throws(()=>renderEmail(p,{variables:{product_url:'https://unapproved.example.invalid'}}));
+    assert.throws(()=>renderEmail(p,{variables:{unknown:'private'}}));
+    const blank=renderEmail(p,{variables:{intro_paragraph:'  ',collaboration_paragraph:''}});
+    assert.equal(blank.html,renderEmail(p).html);
+    assert(!renderEmail(p,{signatureEmail,footer:false}).html.includes(signatureEmail));
+  }
   const personalized=renderEmail(product,{greeting:'Hello <team> & friends,',opening:'A <script> is text.'});
   assert(personalized.html.includes('Hello &lt;team&gt; &amp; friends,'));
   assert(!personalized.html.includes('<script>'));

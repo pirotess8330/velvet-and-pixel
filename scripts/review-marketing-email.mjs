@@ -20,7 +20,7 @@ const game=structuredClone(product);game.category='game'; // Layout-only fixture
 const baseline=structuredClone(product);
 if(compareReference)baseline.introduction='Turn your own before and after photos into polished comparisons for your portfolio, website and social media. Choose a layout, add your branding and share your work.';
 const documents={'/reference':referenceDoc,'/utility':renderEmail(baseline).html,'/game':renderEmail(game).html};
-for(const category of categories){const p=structuredClone(product);p.category=category;p.introduction+='\n\nA second canonical product paragraph.';documents['/personalized-'+category]=renderEmail(p,{opening:'A recipient-specific opening.',collaboration:'A recipient-specific collaboration.'}).html;}
+for(const category of categories){const p=structuredClone(product);p.category=category;p.introduction+='\n\nA second canonical product paragraph.';documents['/personalized-'+category]=renderEmail(p,{signatureEmail:'long-campaign-address-for-mobile-wrapping@outreach.example.invalid',variables:{recipient_name:'Review team',intro_paragraph:'A recipient-specific opening.',collaboration_paragraph:'A recipient-specific collaboration.'}}).html;}
 const server=http.createServer((req,res)=>{const doc=documents[req.url];res.writeHead(doc?200:404,{'Content-Type':'text/html; charset=utf-8'});res.end(doc||'Not found');});
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base=`http://127.0.0.1:${server.address().port}`;
@@ -74,6 +74,8 @@ try{
   const c=await context(width,'dark');const page=await c.newPage();await page.goto(base+'/personalized-'+category);
   await page.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
   const m=await measure(page);assert(m.scroll<=width&&m.innerWidth<=600,'Personalized layout overflow');
+  const signature=page.locator('a[href="mailto:long-campaign-address-for-mobile-wrapping@outreach.example.invalid"]');assert(await signature.isVisible());
+  const bounds=await signature.boundingBox();assert(bounds.x>=0&&bounds.x+bounds.width<=width+1,'Signature exceeds viewport');
   const text=await page.locator('body').innerText();assert(text.indexOf('recipient-specific opening')<text.indexOf(product.introduction.split('\n')[0]));
   assert(text.includes('A second canonical product paragraph.')&&text.includes('A recipient-specific collaboration.'));
   await page.screenshot({path:`${out}/personalized-${category}-${width}.png`,fullPage:true});

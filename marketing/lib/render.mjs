@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {validateProduct} from './validate.mjs';
+import {validateProduct,validateConsumerVariables} from './validate.mjs';
 
 export const escapeHtml = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const safeFragment = html => {
@@ -8,32 +8,47 @@ const safeFragment = html => {
   return html;
 };
 
-function resolveFooter(footer, footerText) {
+function resolveFooter(footer, footerText, signatureEmail) {
   if (footer === false || footer === '') {
     assert(footerText === undefined || footerText === '', 'An omitted footer cannot have plain-text content');
     return {html:'',text:''};
   }
   if (footer === undefined) {
     assert(footerText === undefined, 'Override both footer HTML and plain text together');
-    return {
-      html:safeFragment(fs.readFileSync(new URL('../templates/shared-footer.html',import.meta.url),'utf8')),
-      text:fs.readFileSync(new URL('../templates/shared-footer.txt',import.meta.url),'utf8').trim()
-    };
+    let html=safeFragment(fs.readFileSync(new URL('../templates/shared-footer.html',import.meta.url),'utf8'));
+    let text=fs.readFileSync(new URL('../templates/shared-footer.txt',import.meta.url),'utf8').trim();
+    if(signatureEmail){
+      assert(html.includes('href="mailto:velvetandpixel@gmail.com" style="color:#4ccfc9">velvetandpixel@gmail.com') && text.includes('velvetandpixel@gmail.com'),'Canonical signature slot changed; update renderer before overriding');
+      html=html.replace('href="mailto:velvetandpixel@gmail.com" style="color:#4ccfc9">velvetandpixel@gmail.com',`href="mailto:${escapeHtml(signatureEmail)}" style="color:#4ccfc9;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-all;">${escapeHtml(signatureEmail)}`);
+      text=text.replace('velvetandpixel@gmail.com',signatureEmail);
+    }
+    return {html,text};
   }
   assert(typeof footer === 'string' && typeof footerText === 'string' && footerText.trim(), 'A custom footer requires corresponding footerText');
   return {html:safeFragment(footer),text:footerText.trim()};
 }
 
 // Public product data only. Personalized text and custom footer pairs remain private arguments.
-export function renderEmail(product, {footer, footerText, greeting, opening, collaboration, media} = {}) {
+export function renderEmail(product, {footer, footerText, greeting, opening, collaboration, signatureEmail, variables = {}, media} = {}) {
   validateProduct(product, media);
+  validateConsumerVariables(variables);
+  // Existing Outreach variables adapt into this renderer; canonical links/media stay authoritative.
+  greeting = greeting === undefined && variables.recipient_name?.trim() ? `Hello ${variables.recipient_name.trim()},` : greeting;
+  opening = opening ?? variables.intro_paragraph;
+  collaboration = collaboration ?? variables.collaboration_paragraph;
+  const canonical = {product_url:product.release.status === 'released' ? product.googlePlayUrl : product.websiteUrl,website_url:product.websiteUrl,trailer_url:product.demonstration?.url,logo_url:product.shared.wordmark.url,artwork_url:product.banner?.url};
+  for(const key of Object.keys(canonical)) if(variables[key]?.trim()) assert.equal(variables[key],canonical[key],`${key} must match the approved product manifest`);
+  assert(signatureEmail === undefined || signatureEmail === null || typeof signatureEmail === 'string','signatureEmail must be a plain email address');
+  signatureEmail = signatureEmail?.trim() || '';
+  if(signatureEmail) assert(signatureEmail.length<=254 && /^[A-Za-z0-9._+-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,}$/.test(signatureEmail),'signatureEmail must be a plain email address');
+  if(signatureEmail) assert(footer === undefined || footer === false || footer === '', 'signatureEmail applies to the canonical footer only');
   for (const value of [greeting,opening,collaboration]) assert(value === undefined || value === null || typeof value === 'string', 'Personalization must be plain text');
   const normalize = value => value?.replace(/\r\n?/g,'\n').trim() || '';
   const paragraphs = value => normalize(value).split(/\n[ \t]*\n+/).filter(Boolean);
   const lines = value => escapeHtml(value).replaceAll('\n','<br />');
   const openingCopy = normalize(opening);
   const introduction = normalize(product.introduction);
-  const sharedFooter = resolveFooter(footer,footerText);
+  const sharedFooter = resolveFooter(footer,footerText,signatureEmail);
   const e = escapeHtml, t = product.theme;
   const image = (a, width, href, centered=false) => {
     const w = Math.min(width,a.width), h = Math.round(w*a.height/a.width);

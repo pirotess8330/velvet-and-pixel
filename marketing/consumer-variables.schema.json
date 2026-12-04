@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "recipient_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "company_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "intro_paragraph": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "collaboration_paragraph": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "product_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "website_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "trailer_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "logo_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "artwork_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

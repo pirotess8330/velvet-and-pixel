@@ -26,3 +26,8 @@ export function validateProduct(product, media) {
   }
   return product;
 }
+
+const validateVariables = ajv.compile(JSON.parse(fs.readFileSync(new URL('../consumer-variables.schema.json',import.meta.url))));
+export function validateConsumerVariables(variables) {
+  assert(validateVariables(variables), ajv.errorsText(validateVariables.errors));
+}
