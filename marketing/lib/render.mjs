@@ -25,9 +25,14 @@ function resolveFooter(footer, footerText) {
 }
 
 // Public product data only. Personalized text and custom footer pairs remain private arguments.
-export function renderEmail(product, {footer, footerText, greeting, opening, media} = {}) {
+export function renderEmail(product, {footer, footerText, greeting, opening, collaboration, media} = {}) {
   validateProduct(product, media);
-  for (const value of [greeting,opening]) assert(value === undefined || value === null || typeof value === 'string', 'Personalization must be plain text');
+  for (const value of [greeting,opening,collaboration]) assert(value === undefined || value === null || typeof value === 'string', 'Personalization must be plain text');
+  const normalize = value => value?.replace(/\r\n?/g,'\n').trim() || '';
+  const paragraphs = value => normalize(value).split(/\n[ \t]*\n+/).filter(Boolean);
+  const lines = value => escapeHtml(value).replaceAll('\n','<br />');
+  const openingCopy = normalize(opening);
+  const introduction = normalize(product.introduction);
   const sharedFooter = resolveFooter(footer,footerText);
   const e = escapeHtml, t = product.theme;
   const image = (a, width, href, centered=false) => {
@@ -36,7 +41,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, med
     return href ? `<a href="${e(href)}">${tag}</a>` : tag;
   };
   const centered = (a,width,href) => image(a,width,href,true);
-  const paragraph = (s,color=t.text) => `<p style="margin:0 0 16px;color:${color};font-size:16px;line-height:1.6;overflow-wrap:anywhere;">${e(s)}</p>`;
+  const paragraph = (s,color=t.text) => `<p style="margin:0 0 16px;color:${color};font-size:16px;line-height:1.6;overflow-wrap:anywhere;">${lines(s)}</p>`;
   const row = html => `<tr><td style="padding:0 24px 24px;">${html}</td></tr>`;
   const link = (url,label) => `<a href="${e(url)}" style="color:${t.accent};text-decoration:underline;overflow-wrap:anywhere;">${e(label)}</a>`;
   const released = product.release.status === 'released';
@@ -45,6 +50,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, med
   const entitlementCopy = product.entitlements?.summary || [product.entitlements?.free,product.entitlements?.pro].filter(Boolean).join(' ');
   const sharedFooterRow = sharedFooter.html ? `<tr><td bgcolor="#17141b" style="background:#17141b;">${sharedFooter.html}</td></tr>` : '';
   const copy = product.emailCopy || {};
+  const invitation = normalize(collaboration) || normalize(copy.invitation);
   const productDestination = released ? product.googlePlayUrl : product.websiteUrl;
   const productCta = productDestination ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td bgcolor="${t.accent}" align="center"><a href="${e(productDestination)}" style="display:block;padding:14px;color:${t.ink};text-decoration:none;font-weight:bold;overflow-wrap:anywhere;">${e('Explore '+product.name)}</a></td></tr></table>` : '';
   const utilityGreeting = greeting === undefined ? 'Hi there,' : greeting;
@@ -62,29 +68,30 @@ export function renderEmail(product, {footer, footerText, greeting, opening, med
       wordmark:centered(product.shared.wordmark,180),appIcon:centered(product.appIcon,72),
       productTitle:product.titleArtwork ? centered(product.titleArtwork,300) : `<span style="font:normal 30px Georgia,serif">${e(product.name)}</span>`,
       bannerRow:product.banner ? `<tr><td>${centered(product.banner,600)}</td></tr>` : '',
-      personalizedCopy:(utilityGreeting?`<p style="margin:0 0 10px;overflow-wrap:anywhere;">${e(utilityGreeting)}</p>`:'')+`<p style="margin:0;overflow-wrap:anywhere;">${e(opening ?? product.introduction)}</p>`,
+      personalizedCopy:(utilityGreeting?`<p style="margin:0 0 10px;overflow-wrap:anywhere;">${e(utilityGreeting)}</p>`:'')+[...paragraphs(openingCopy),...paragraphs(introduction)].map((s,i,all)=>`<p style="margin:${i===all.length-1?'0':'0 0 10px'};overflow-wrap:anywhere;">${lines(s)}</p>`).join(''),
       primaryCtaRow:`<tr><td align="center" style="padding:0 18px 22px">${released ? (product.shared.googlePlayBadge ? centered(product.shared.googlePlayBadge,180,product.googlePlayUrl) : '')+(entitlementCopy?`<p style="font-size:12px;color:${t.muted}">${e(entitlementCopy)}</p>`:'')+`<a href="${e(product.googlePlayUrl)}" style="font-size:13px;color:${t.accent}">View on Google Play</a>` : `<p style="font-size:12px;color:${t.muted}">${e(product.release.label)}</p>`}</td></tr>`,
       showcaseRow:video||outputs ? `<tr><td style="padding:18px;border-top:1px solid #39313a"><h2 style="font:normal 26px Georgia,serif;margin:0 0 14px">See the difference.</h2>${video}${outputs}</td></tr>` : '',
       featureRows:product.features.map((f,i)=>`<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;margin-bottom:16px"><tr><td width="36%" valign="middle">${centered(f.screenshot,150)}</td><td valign="middle" style="padding-left:12px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;">${f.icon?centered(f.icon,36):''}<strong style="color:${i%2===0?t.accent:'#4ccfc9'};font-size:16px">${e(f.heading)}</strong><p>${e(f.description)}</p></td></tr></table>`).join(''),
       disclosures:product.disclosures?.map(s=>`<p style="font-size:11px;color:${t.muted}">${e(s)}</p>`).join('') || '',
-      invitation:copy.invitation?`<p style="font-size:14px;line-height:1.5;overflow-wrap:anywhere;">${e(copy.invitation)}</p>`:'',
+      invitation:paragraphs(invitation).map(s=>`<p style="font-size:14px;line-height:1.5;overflow-wrap:anywhere;">${lines(s)}</p>`).join(''),
       productCta,
       pressLink:product.pressKitUrl ? `<p style="font-size:14px">${link(product.pressKitUrl,'Browse press resources')}</p>` : '',
       sharedFooterRow
     };
   } else {
-    // Retain the existing game presentation; only shared-footer defaults are common.
+    // Retain game presentation while sharing additive-copy and invitation semantics.
     content = {
-      ...t,name:product.name,tagline:product.tagline,introduction:product.introduction,releaseLabel:product.release.label,
+      ...t,name:product.name,tagline:product.tagline,introduction:paragraphs(introduction).map(s=>`<p style="margin:0 0 12px;font-size:16px;line-height:1.6;">${lines(s)}</p>`).join(''),releaseLabel:product.release.label,
       wordmark:image(product.shared.wordmark,236,product.websiteUrl),appIcon:image(product.appIcon,72,product.websiteUrl),
       productTitle:product.titleArtwork?image(product.titleArtwork,344):e(product.name),
-      personalizedCopy:[greeting,opening].filter(Boolean).map(s=>paragraph(s)).join(''),
+      personalizedCopy:[greeting,openingCopy].flatMap(paragraphs).map(s=>paragraph(s)).join(''),
       primaryCta:released?(product.shared.googlePlayBadge?image(product.shared.googlePlayBadge,180,product.googlePlayUrl):'')+link(product.googlePlayUrl,'View on Google Play'):paragraph(product.release.label,t.accent),
       bannerRow:product.banner?row(image(product.banner,552,product.websiteUrl)):'',
       featureRows:product.features.map(f=>row((f.icon?image(f.icon,36):'')+`<h3 style="margin:0 0 8px;font:normal 23px/1.3 Georgia,serif;">${e(f.heading)}</h3>`+paragraph(f.description)+image(f.screenshot,280))).join(''),
       outputRows:examples.map(o=>row(`<h2 style="margin:0 0 12px;font:normal 24px/1.3 Georgia,serif;">${e(o.heading)}</h2>`+(o.description?paragraph(o.description):'')+image(o.image,552)+(o.disclosure?paragraph(o.disclosure,t.muted):''))).join(''),
       videoRow:product.demonstration?row(`<h2 style="margin:0 0 12px;font:normal 24px/1.3 Georgia,serif;">See it in motion</h2>`+image(product.demonstration.thumbnail,552,product.demonstration.url)+`<p style="margin:12px 0 0;font-size:16px;line-height:1.5;">${link(product.demonstration.url,'Watch the demonstration on YouTube')}</p>`):'',
       entitlementRow:product.entitlements?.free||product.entitlements?.pro?row(['free','pro'].filter(k=>product.entitlements[k]).map(key=>`<h2 style="margin:0 0 8px;font:normal 23px/1.3 Georgia,serif;">${key==='free'?'Start free':'Pro, one time'}</h2>`+paragraph(product.entitlements[key])).join('')):product.entitlements?.summary?row(paragraph(product.entitlements.summary)):'',
+      invitation:paragraphs(invitation).map(s=>paragraph(s)).join(''),
       resourceLinks:[product.websiteUrl?link(product.websiteUrl,'Explore the product website'):'',product.pressKitUrl?link(product.pressKitUrl,'Browse press resources'):''].filter(Boolean).map(s=>`<p style="margin:0 0 12px;">${s}</p>`).join(''),
       disclosures:product.disclosures?.map(s=>`<p style="margin:0 0 12px;">${e(s)}</p>`).join('')||'',
       sharedFooterRow
@@ -96,14 +103,14 @@ export function renderEmail(product, {footer, footerText, greeting, opening, med
   });
   assert(!/\{\{/.test(html),'Unresolved email token');
   const heading = product.category==='utility'?utilityGreeting:greeting;
-  const plainText = [heading,product.category==='game'?opening:null,product.name,product.tagline,opening&&product.category==='utility'?opening:product.introduction,product.release.label,
+  const plainText = [heading,product.category==='game'?openingCopy:null,product.name,product.tagline,product.category==='utility'?openingCopy:null,introduction,product.release.label,
     ...(product.category==='utility'&&entitlementCopy?[entitlementCopy]:[]),
     ...(released?[`Google Play: ${product.googlePlayUrl}`]:[]),
     ...(product.demonstration?[`Watch: ${product.demonstration.url}`]:[]),
     ...examples.flatMap(o=>[o.heading,o.disclosure]),
     ...product.features.map(f=>`${f.heading}: ${f.description}`),
     ...(product.category==='game'&&product.entitlements?[product.entitlements.free,product.entitlements.pro]:[]),
-    copy.invitation,product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text
+    invitation,product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text
   ].filter(Boolean).join('\n\n')+'\n';
   return {html,plainText};
 }

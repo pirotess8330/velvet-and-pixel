@@ -49,11 +49,12 @@ import { renderEmail } from './marketing/lib/render.mjs';
 const { html, plainText } = renderEmail(productManifest, {
   media: publicMediaManifest,
   greeting: 'Hello team,',
-  opening: 'A concise recipient-specific introduction.'
+  opening: 'A concise recipient-specific introduction.',
+  collaboration: 'An optional recipient-specific collaboration request.'
 });
 ```
 
-Load/validate public product JSON and the hosted image index before rendering. `media` validates every image URL, dimensions and MIME against the canonical inventory. Personalized strings are transient plain text, HTML-escaped by the renderer; never add them to the public manifest. Utility greeting defaults to `Hi there,`; `greeting:null` or `''` omits it. Utility opening defaults to the product introduction. Existing game introduction/personalization behavior is preserved.
+Load/validate public product JSON and the hosted image index before rendering. `media` validates every image URL, dimensions and MIME against the canonical inventory. Personalized strings are transient plain text, HTML-escaped by the renderer; never add them to the public manifest. Utility greeting defaults to `Hi there,`; `greeting:null` or `''` omits it. For both categories, the personalized opening is additive: opening first, followed by the complete canonical `product.introduction`, exactly once. Blank or omitted openings are allowed for generic previews; Outreach Manager must require a nonblank recipient-specific opening before campaign approval. Blank-line paragraph breaks and single line breaks in the introduction are preserved (CRLF is normalized). `collaboration` is optional transient plain text: a nonblank value replaces only the closing invitation; null, omitted, empty or whitespace-only values fall back to `product.emailCopy.invitation`. The same ordering, full introduction and collaboration fallback apply to plain text. No recipient-specific data belongs in product JSON.
 
 Default options load the canonical HTML and plain-text footer pair automatically for both categories. For tests, use `{footer:false}`. For an independent trusted override, pass `{footer: htmlFragment, footerText: matchingPlainText}`; a partial pair throws. The HTML fragment is inserted once, unchanged, in a full-width cell inside the bounded email container. The plain footer appears once at the end of `plainText`. No unresolved footer placeholder is emitted.
 
@@ -61,7 +62,7 @@ The private sender consumes these strings as UTF-8 multipart/alternative (plain 
 
 ## Approved utility composition
 
-Sequence: wordmark; app icon/title/tagline; banner; short personalized introduction; release-aware Play badge/entitlement; demo thumbnail; optional finished outputs and their disclosures; screenshot-led feature rows; invitation/product CTA; shared footer.
+Sequence: wordmark; app icon/title/tagline; banner; personalized opening followed by the standard product introduction; release-aware Play badge/entitlement; demo thumbnail; optional finished outputs and their disclosures; screenshot-led feature rows; invitation/product CTA; shared footer.
 
 The main table stays fluid at 100% with a 600px maximum. Features preserve the approved 36% image column and 150px image ceiling, alternating pink/teal headings and exact row spacing. Output examples retain their native proportions, with two side-by-side when present. No cropping, recreated typography or re-encoded media is introduced. Branding PNGs preserve the approved lettering; live text uses system Arial/Helvetica and Georgia.
 
@@ -108,3 +109,13 @@ Seven product-only images live under `public/email-media/products/wheres-my-stuf
 The public index at https://velvetandpixel.com/email-media/manifest.json includes all seven URLs, dimensions, MIME, descriptions and hashes. The canonical full copy/feature/entitlement manifest remains this repository’s product JSON. Browser review accepts an optional product slug: `node scripts/review-marketing-email.mjs wheres-my-stuff` with the existing Playwright/Chromium environment variables above. Omitting the slug still runs the Before & After reference/pixel-parity review. Other products run their own layout checks without comparing their different copy/artwork to the Before & After image baseline.
 
 Where’s My Stuff acceptance:21 browser cases at280/320/390/600/768/1024/1440px cover light/dark preference and image blocking, with no overflow, broken loaded images, distortion or expansion beyond600px. Actual Gmail/Outlook delivery/forced-dark-mode behavior remains untested; no email was sent.
+
+## V6 consumer contract — December 4, 2026
+
+The owner-approved Before & After Studio copy is in the existing product JSON (source `c2ac1d9`); do not replace either canonical paragraph when personalizing. The approved V5 layout, shared footer and existing media remain authoritative. No new copy or redesign is introduced by this renderer change.
+
+Outreach Manager must pass its private recipient-specific introduction as `opening` and its optional collaboration request as `collaboration`, never by mutating the product manifest. A nonblank opening is mandatory in the consumer's send-ready approval workflow; generic CLI fixtures intentionally remain unpersonalized. Refresh/pin the renderer revision, re-render and reapprove any changed draft artifacts. Do not silently change previously approved or scheduled email bytes. Consumer import/runtime acceptance is separate from the website-side regression tests. Sending remains outside this interface and is not authorized.
+
+Regression coverage checks additive opening + full canonical introduction, paragraph/line breaks, collaboration override/fallback, escaping, both categories, optional media, footer and pre-release gates. Browser review freezes only the historical introduction for V5 pixel comparison and separately renders the current product copy with personalization at all seven widths. Actual Gmail/Outlook tests remain separate from browser validation.
+
+December4 V6 acceptance:56 rendered browser cases pass, including14 personalized current-copy layouts. V5 pixel comparison uses frozen historical copy; the canonical product manifest retains approved V6 text. No footer/reference/media changes or emails sent.

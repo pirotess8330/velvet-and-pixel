@@ -16,7 +16,11 @@ const footer=fs.readFileSync('marketing/templates/shared-footer.html','utf8');
 const reference=fs.readFileSync('marketing/templates/utility-approved-reference.html','utf8').replace('<!-- Insert shared-footer.html here -->',footer);
 const referenceDoc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"></head><body style="margin:0;padding:0">'+reference+'</body></html>';
 const game=structuredClone(product);game.category='game'; // Layout-only fixture, never published as a product.
-const documents={'/reference':referenceDoc,'/utility':renderEmail(product).html,'/game':renderEmail(game).html};
+// Freeze only the historical copy for the unchanged V5 pixel-baseline check.
+const baseline=structuredClone(product);
+if(compareReference)baseline.introduction='Turn your own before and after photos into polished comparisons for your portfolio, website and social media. Choose a layout, add your branding and share your work.';
+const documents={'/reference':referenceDoc,'/utility':renderEmail(baseline).html,'/game':renderEmail(game).html};
+for(const category of categories){const p=structuredClone(product);p.category=category;p.introduction+='\n\nA second canonical product paragraph.';documents['/personalized-'+category]=renderEmail(p,{opening:'A recipient-specific opening.',collaboration:'A recipient-specific collaboration.'}).html;}
 const server=http.createServer((req,res)=>{const doc=documents[req.url];res.writeHead(doc?200:404,{'Content-Type':'text/html; charset=utf-8'});res.end(doc||'Not found');});
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base=`http://127.0.0.1:${server.address().port}`;
@@ -53,6 +57,8 @@ try{
     if(Math.abs(m.height-approved.height)>1)differences.push({pageHeight:m.height,approvedHeight:approved.height});
     assert.equal(differences.length,0,'V5 geometry differs at '+width+': '+JSON.stringify(differences));
    }
+   // Let decoded progressive JPEGs finish painting before pixel comparison.
+   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
    const pixels=await page.screenshot({path:`${out}/${category}-${width}-${colorScheme}.png`,fullPage:true});
    if(compareReference&&category==='utility')assert(pixels.equals(approvedPixels),'V5 pixels differ from approved reference at '+width+' '+colorScheme);
    report.push({category,width,colorScheme,overflow:false,images:m.images.length,distortedImages:0,contentWidth:m.innerWidth,height:m.height,v5Geometry:compareReference&&category==='utility'?'matches approved reference':undefined});
@@ -63,6 +69,15 @@ try{
   const c=await context(width,'dark',true);const page=await c.newPage();await page.goto(base+'/'+category);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert(await page.getByText(product.features[0].heading,{exact:true}).isVisible());if(product.release.status==='released')assert(await page.getByRole('link',{name:'View on Google Play',exact:true}).isVisible());if(product.demonstration)assert(await page.getByRole('link',{name:'Watch the demonstration on YouTube',exact:true}).isVisible());assert(await page.getByText('Your vision. Our expertise.',{exact:true}).isVisible());
   report.push({category,width,imagesBlocked:true,overflow:false,liveCopyAndLinks:true});await c.close();
+ }
+ for(const width of widths)for(const category of categories){
+  const c=await context(width,'dark');const page=await c.newPage();await page.goto(base+'/personalized-'+category);
+  await page.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));
+  const m=await measure(page);assert(m.scroll<=width&&m.innerWidth<=600,'Personalized layout overflow');
+  const text=await page.locator('body').innerText();assert(text.indexOf('recipient-specific opening')<text.indexOf(product.introduction.split('\n')[0]));
+  assert(text.includes('A second canonical product paragraph.')&&text.includes('A recipient-specific collaboration.'));
+  await page.screenshot({path:`${out}/personalized-${category}-${width}.png`,fullPage:true});
+  report.push({category,width,personalized:true,canonicalPitchRetained:true,overflow:false});await c.close();
  }
  fs.writeFileSync(`${out}/report.json`,JSON.stringify(report,null,2));console.log(`PASS: ${report.length} browser cases; all seven widths, light/dark preference, image-blocked fallbacks, artwork proportions and 600px cap. ${compareReference?'Utility pixels match the approved V5 composition.':'Product uses the unchanged approved renderer and default footer.'}`);
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

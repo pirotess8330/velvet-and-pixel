@@ -49,6 +49,34 @@ for(const file of files){
   assert(personalized.html.includes('Hello &lt;team&gt; &amp; friends,'));
   assert(!personalized.html.includes('<script>'));
   assert(personalized.plainText.includes('Hello <team> & friends,'));
+  for(const category of ['utility','game']){
+    const p=structuredClone(product);p.category=category;
+    p.introduction='Canonical first paragraph & pitch.\r\n\r\nCanonical second paragraph.\r\nA continued line.';
+    p.emailCopy={...p.emailCopy,invitation:'Canonical invitation.'};
+    for(const collaboration of [undefined,null,'','  \n ','A personal <collaboration>.']){
+      const result=renderEmail(p,{opening:'A recipient-specific <opening>.',collaboration});
+      for(const output of [result.html,result.plainText]){
+        assert(output.indexOf('recipient-specific')<output.indexOf('Canonical first'),'Opening must precede standard pitch');
+        assert.equal(output.split('Canonical first').length-1,1,'Personalization must retain standard pitch exactly once');
+        assert.equal(output.split('Canonical second').length-1,1);
+      }
+      assert(result.html.includes('pitch.</p><p '),'Canonical paragraph boundary must survive');
+      assert(result.html.includes('paragraph.<br />A continued line.'));
+      assert(result.plainText.includes('pitch.\n\nCanonical second paragraph.\nA continued line.'));
+      assert(result.html.includes('&lt;opening&gt;'));
+      if(collaboration?.trim()){
+        assert(result.html.includes('A personal &lt;collaboration&gt;.'));
+        assert(result.plainText.includes(collaboration));
+        assert(!result.html.includes('Canonical invitation.')&&!result.plainText.includes('Canonical invitation.'));
+      }else assert(result.html.includes('Canonical invitation.')&&result.plainText.includes('Canonical invitation.'));
+    }
+    for(const opening of [undefined,null,'','  ']){
+      const result=renderEmail(p,{opening});
+      assert(result.html.includes('Canonical first')&&result.plainText.includes('Canonical first'));
+    }
+    assert.throws(()=>renderEmail(p,{collaboration:{html:'unsafe'}}),/plain text/);
+    delete p.emailCopy;assert(!renderEmail(p).html.includes('undefined'));
+  }
   for(const category of ['utility','game']) for(const status of ['development','coming-soon','in-review']){
     const p=structuredClone(product);p.category=category;p.release={status,label:'Coming soon for Android'};
     for(const key of ['banner','titleArtwork','demonstration','entitlements','outputExamples','websiteUrl','pressKitUrl','screenshots','disclosures','emailCopy'])delete p[key];
