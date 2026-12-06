@@ -1,0 +1,156 @@
+{
+  "$schema": "../product-manifest.schema.json",
+  "schemaVersion": 1,
+  "name": "Cursed Gem Windows",
+  "slug": "cursed-gem-windows",
+  "category": "game",
+  "reviewStatus": "marketing-review",
+  "release": {
+    "status": "coming-soon",
+    "label": "Coming soon to Android"
+  },
+  "theme": {
+    "accent": "#d9bc78",
+    "background": "#0d0d17",
+    "panel": "#181622",
+    "text": "#f4edde",
+    "muted": "#c1b6c8",
+    "ink": "#171320"
+  },
+  "appIcon": {
+    "assetId": "cgw-app-icon",
+    "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/app-icon-v1.png",
+    "alt": "Cursed Gem Windows official app icon.",
+    "width": 512,
+    "height": 512,
+    "mimeType": "image/png"
+  },
+  "titleArtwork": {
+    "assetId": "cgw-wordmark",
+    "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/game-wordmark-v1.png",
+    "alt": "Cursed Gem Windows.",
+    "width": 1000,
+    "height": 300,
+    "mimeType": "image/png"
+  },
+  "banner": {
+    "assetId": "cgw-feature-graphic",
+    "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/feature-graphic-v1.jpg",
+    "alt": "Cursed Gem Windows — Find your light, with stained-glass artwork from multiple chapels.",
+    "width": 1024,
+    "height": 500,
+    "mimeType": "image/jpeg"
+  },
+  "tagline": "Restore what was lost.",
+  "introduction": "Sort luminous jewels and restore intricate stained-glass windows in Cursed Gem Windows, an atmospheric Android puzzle game set across nine fantasy chapels.\n\nExplore Peaceful and Challenge modes, discover collectible artwork, take on Grand Restorations and make the experience your own with gemstone, frame, palette and finish customization.",
+  "websiteUrl": "https://cursedgemwindows.velvetandpixel.com/",
+  "pressKitUrl": "https://cursedgemwindows.velvetandpixel.com/press/",
+  "features": [
+    {
+      "heading": "Follow the gems. Find the light.",
+      "description": "Sort jewels from light to dark and bring stained-glass windows back to life.",
+      "screenshot": {
+        "assetId": "cgw-gameplay-montage",
+        "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/gameplay-montage-v1.jpg",
+        "alt": "Three authentic gameplay screens: Candlelit Abbey, Emerald Abyss and Astral Basilica.",
+        "width": 1200,
+        "height": 850,
+        "mimeType": "image/jpeg"
+      }
+    },
+    {
+      "heading": "Restore something grand.",
+      "description": "Discover larger restoration projects, including the Candlelit Abbey Grand Restoration.",
+      "screenshot": {
+        "assetId": "cgw-restoration-abbey-comparison",
+        "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/restoration-abbey-comparison-v1.jpg",
+        "alt": "Candlelit Abbey Grand Restoration, before and completed.",
+        "width": 1000,
+        "height": 800,
+        "mimeType": "image/jpeg"
+      }
+    },
+    {
+      "heading": "Make every jewel your own.",
+      "description": "Explore ornamental settings, gemstone designs, color palettes and finishes.",
+      "screenshot": {
+        "assetId": "cgw-customization",
+        "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/customization-showcase-v1.jpg",
+        "alt": "Ornamental gemstone and frame customization showcase.",
+        "width": 1200,
+        "height": 800,
+        "mimeType": "image/jpeg"
+      }
+    }
+  ],
+  "demonstration": {
+    "url": "https://www.youtube.com/watch?v=mCbLhHf5xJU",
+    "thumbnail": {
+      "assetId": "cgw-trailer",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/official-trailer-play-v1.jpg",
+      "alt": "Play the official Cursed Gem Windows game trailer.",
+      "width": 1200,
+      "height": 675,
+      "mimeType": "image/jpeg"
+    },
+    "verifiedAt": "2026-12-03"
+  },
+  "emailCopy": {
+    "invitation": "Would you be interested in exploring Cursed Gem Windows or sharing it with your community?"
+  },
+  "disclosures": [
+    "Pre-release game preview. Public Google Play availability has not been verified."
+  ],
+  "shared": {
+    "wordmark": {
+      "assetId": "studio-wordmark",
+      "url": "https://velvetandpixel.com/email-media/global/velvet-and-pixel-wordmark.png",
+      "alt": "Velvet & Pixel",
+      "width": 788,
+      "height": 224,
+      "mimeType": "image/png"
+    },
+    "googlePlayBadge": {
+      "assetId": "google-play-badge",
+      "url": "https://velvetandpixel.com/email-media/global/google-play-badge.png",
+      "alt": "Get it on Google Play",
+      "width": 646,
+      "height": 250,
+      "mimeType": "image/png"
+    },
+    "serviceIcons": [
+      {
+        "assetId": "service-custom-apps",
+        "url": "https://velvetandpixel.com/email-media/global/icons/custom-apps.png",
+        "alt": "Custom applications",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png"
+      },
+      {
+        "assetId": "service-games",
+        "url": "https://velvetandpixel.com/email-media/global/icons/games.png",
+        "alt": "Games",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png"
+      },
+      {
+        "assetId": "service-websites",
+        "url": "https://velvetandpixel.com/email-media/global/icons/websites.png",
+        "alt": "Websites",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png"
+      },
+      {
+        "assetId": "service-automation",
+        "url": "https://velvetandpixel.com/email-media/global/icons/automation.png",
+        "alt": "Automation",
+        "width": 192,
+        "height": 192,
+        "mimeType": "image/png"
+      }
+    ]
+  }
+}

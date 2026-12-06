@@ -45,7 +45,7 @@ jobs:
           node-version: 24
       - name: Verify custom-domain DNS before switching Pages
         env:
-          VP_EDGE_MODE: ${{ vars.VP_EDGE_MODE }}
+          VP_EDGE_MODE: cloudflare-access
         run: node scripts/check-domain-dns.mjs
       - name: Verify the approved custom domain
         env:

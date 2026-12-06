@@ -405,3 +405,12 @@ readback verified. Sole administrator confirmed privately;bootstrapfolder/signat
 and audit checkout excluded from public source. No real Drive writes,Cloudflare
 activation,Outreach changes or sends. Remaining:Access/provider setup,actual importer
 mailto/style compatibility,CGWcanonicalmanifest and real-host/Drive acceptance.
+
+December6 follow-up: registered CGW canonical review draft from verified website
+facts/approved assets; six product manifests/seven presentations. Kept prelaunch
+and unchanged media URLs/bytes. OWNER_SETUP.md now gives the owner-only Access,
+secure token/account and TLS steps; Google authorization is optional later. Guarded
+edge mode is selected in the workflow source after integration variable API403;
+no GitHub UI step required. Importer fix handoff prepared privately,not applied to
+Outreach. Remaining deployment inputs are Cloudflare credentials and Access domain/
+AUD; no real DNS/Worker activation or sending performed.

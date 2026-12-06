@@ -409,3 +409,14 @@ readback verified. Sole administrator confirmed privately;bootstrapfolder/signat
 and audit checkout excluded from public source. No real Drive writes,Cloudflare
 activation,Outreach changes or sends. Remaining:Access/provider setup,actual importer
 mailto/style compatibility,CGWcanonicalmanifest and real-host/Drive acceptance.
+
+December6 follow-up: CGW's missing canonical manifest is now resolved as a
+marketing-review draft, using the verified live custom-domain site description
+and existing approved media. The prelaunch gate remains; no public Play URL/badge
+was introduced. Existing V4.2 approval is not superseded by this candidate.
+Seven canonical presentations now validate against six product manifests. Exact
+owner steps are in admin/marketing/OWNER_SETUP.md. The setup-status helper prints
+only missing input names,never secret values. A private importer handoff is ready;
+no commercial Outreach code changed. The integration could not set the repository
+variable (HTTP403),so the existing workflow now explicitly selects the guarded
+Cloudflare edge mode. No owner GitHub settings step,DNS change or Worker activation.

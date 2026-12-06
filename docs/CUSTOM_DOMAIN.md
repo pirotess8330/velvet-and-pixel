@@ -68,3 +68,10 @@ cloudflare-access, verifying Cloudflare ranges, unchanged public canonical and
 anonymous admin denial/login instead of blindly accepting proxy addresses. Leave
 this variable unset until activation. No DNS/settings changes were performed.
 See admin/marketing/README.md for complete owner setup and rollback boundaries.
+
+December6 owner follow-up: the existing Pages workflow now explicitly sets
+VP_EDGE_MODE=cloudflare-access for its guarded DNS check. The integration cannot
+edit repository variables (HTTP403),so no owner GitHub-settings step is required.
+Standalone checker default remains strict; Cloudflare addresses still require
+verified ranges,correct public canonical and an anonymous admin login/denial.
+This does not proxy DNS or activate the Worker.

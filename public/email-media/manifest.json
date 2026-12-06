@@ -83,8 +83,8 @@
     },
     "cursed-gem-windows": {
       "name": "Cursed Gem Windows",
-      "websiteUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/",
-      "pressKitUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/press/",
+      "websiteUrl": "https://cursedgemwindows.velvetandpixel.com/",
+      "pressKitUrl": "https://cursedgemwindows.velvetandpixel.com/press/",
       "youtubeUrl": "https://www.youtube.com/watch?v=mCbLhHf5xJU",
       "trailerUrl": "https://www.youtube.com/watch?v=mCbLhHf5xJU",
       "youtubeVideoId": "mCbLhHf5xJU",
@@ -243,6 +243,11 @@
         "badge": "Reference the shared official badge, but do not display a Play installation CTA until public availability is confirmed and the product gains a verified googlePlayUrl.",
         "delivery": "No sending or automated delivery is enabled by this asset registration.",
         "primaryBanner": "For V4.2 use cgw-feature-graphic, the official multi-chapel Google Play feature graphic, as the primary banner instead of the single-chapel Astral Basilica banner. Preserve all earlier assets for optional variants and old email URLs."
+      },
+      "productSourcePath": "marketing/products/cursed-gem-windows.json",
+      "release": {
+        "status": "coming-soon",
+        "label": "Coming soon to Android"
       },
       "manifestUrl": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/manifest.json",
       "assetUrlsUrl": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/asset-urls-v1.txt",

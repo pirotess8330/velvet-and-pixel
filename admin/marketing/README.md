@@ -85,8 +85,7 @@ optional-copy differences before claiming compatibility. No consumer code was ch
 
 WMS and Before & After have approved source manifests. SpinReel and Tattoo Flash
 copy remain marketing-review. Cursed Potion Lab has two canonical prelaunch variants.
-Cursed Gem Windows has public media but no `marketing/products/cursed-gem-windows.json`;
-its row reports registration required instead of inventing a product pitch/template.
+Cursed Gem Windows now has a canonical draft manifest using verified live-site copy and existing approved media. It uses the same game renderer, stays marketing-review/prelaunch, and does not replace the previously approved V4.2 campaign without review.
 
 ## Local commands
 
@@ -149,9 +148,8 @@ separate live acceptance. The existing lightweight npm test now builds the catal
 5. The exact apex Worker route requires Cloudflare-proxied apex web records.
    Preserve all four GitHub A record targets and email/MX/TXT records. Keep www's
    existing DNS-only GitHub alias. Use Full (strict) origin TLS, verified GitHub
-   certificate and the narrow Worker route; never Flexible TLS. Immediately before
-   enabling proxying, set the website repository Actions variable
-   `VP_EDGE_MODE=cloudflare-access`. The existing DNS checker stays strict by default;
+   certificate and the narrow Worker route; never Flexible TLS. The website workflow now explicitly sets
+   `VP_EDGE_MODE=cloudflare-access`; no repository variable setup is needed. The existing DNS checker stays strict by default;
    explicit mode verifies Cloudflare-owned IP ranges, the public site's canonical
    and an anonymous authentication/denial response at the admin route. It does not
    silently accept arbitrary DNS changes. No DNS, TLS or GitHub settings were changed
@@ -193,3 +191,5 @@ node admin/marketing/scripts/export.mjs wheres-my-stuff:default /private/setting
 Private settings use the same keyed map as PRIVATE_CAMPAIGNS_JSON. Output is the
 three exact filenames with restrictive local permissions. Import blockers remain
 reported in CAMPAIGN_CONFIG.json; the CLI never sends or writes Drive.
+
+Owner-only next steps are summarized in `OWNER_SETUP.md`; `node admin/marketing/scripts/setup-status.mjs` reports missing deployment inputs without exposing values.
