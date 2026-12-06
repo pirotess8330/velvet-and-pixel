@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>VP Campaign Asset Manager</title>
+    <link rel="stylesheet" href="/admin/marketing/app.css" />
+    <script src="/admin/marketing/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">VELVET & PIXEL · OWNER WORKSPACE</p>
+      <h1>Campaign Asset Manager</h1>
+      <p>
+        Canonical templates, public artwork and private campaign settings. No sending or contact
+        management.
+      </p>
+      <p id="identity">Checking owner session…</p>
+    </header>
+    <main>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <fieldset id="controls">
+        <legend class="sr-only">Campaign controls</legend>
+        <label class="selector"
+          >Product and campaign<select id="campaign">
+            <option>Loading products…</option>
+          </select></label
+        >
+        <section id="workspace" hidden>
+          <div class="product">
+            <img id="icon" alt="" width="56" height="56" />
+            <div>
+              <h2 id="name"></h2>
+              <p id="release"></p>
+            </div>
+          </div>
+          <p id="validation" class="validation" role="status"></p>
+          <details>
+            <summary>Source revisions and export validation</summary>
+            <dl id="revisions"></dl>
+            <p>
+              HTML retains recipient_name, intro_paragraph and collaboration_paragraph variables.
+              The full permanent product pitch is always included. Other supported canonical URL
+              bindings are fixed to approved destinations.
+            </p>
+            <p>
+              Browser previews do not certify Gmail/Outlook. An export is not authorization to send.
+              No current JSON campaign-file importer is present in the audited Outreach build;
+              configuration includes the matching manual field mapping.
+            </p>
+          </details>
+          <form id="settings">
+            <h3>Private campaign configuration</h3>
+            <label>Campaign name<input id="campaignName" maxlength="254" required /></label
+            ><label>Email subject<input id="subject" maxlength="160" required /></label
+            ><label
+              >Campaign footer contact<input
+                id="signatureEmail"
+                type="email"
+                placeholder="Default studio contact when blank"
+                maxlength="254" /></label
+            ><label
+              >Existing Drive campaign folder ID<input
+                id="folderId"
+                maxlength="150"
+                autocomplete="off"
+            /></label>
+            <p class="muted">
+              This changes the visible footer contact only. It does not configure From, Reply-To or
+              a mailbox. Folder mappings stay in private server storage.
+            </p>
+            <button type="submit" id="saveSettings">Save private settings</button>
+          </form>
+          <section aria-labelledby="export-heading">
+            <h3 id="export-heading">Review and export</h3>
+            <div class="actions">
+              <button id="generate" type="button">Generate canonical files</button
+              ><button id="narrow" type="button" aria-pressed="true">Mobile preview</button
+              ><button id="wide" type="button" aria-pressed="false">Desktop preview</button>
+            </div>
+            <p class="muted">
+              Personalization placeholders stay visible in this preview. No example recipient data
+              is substituted.
+            </p>
+            <div class="preview-scroll">
+              <iframe
+                id="preview"
+                sandbox=""
+                referrerpolicy="no-referrer"
+                title="Responsive campaign email preview"
+              ></iframe>
+            </div>
+            <div id="downloads" class="downloads"></div>
+            <details>
+              <summary>Plain-text export</summary>
+              <pre id="plain"></pre>
+            </details>
+          </section>
+          <section aria-labelledby="drive-heading">
+            <h3 id="drive-heading">Save to the existing Drive campaign folder</h3>
+            <p id="driveStatus"></p>
+            <button type="button" id="plan">Review Drive replacements</button>
+            <div id="confirmation" hidden>
+              <h4>Confirm these file changes</h4>
+              <ul id="planActions"></ul>
+              <p>
+                This replaces only the named production exports, preserves their existing file IDs
+                and sharing, and creates missing files. Original media is untouched. Drive saves are
+                not a three-file transaction; a partial save is reported for safe retry.
+              </p>
+              <label class="check"
+                ><input type="checkbox" id="confirmCheck" />I reviewed the destinations and approve
+                these replacements.</label
+              ><button type="button" id="commit" disabled>Confirm Save to Drive</button
+              ><button type="button" id="cancel">Cancel</button>
+            </div>
+            <ul id="savedFiles"></ul>
+          </section>
+        </section>
+      </fieldset>
+    </main>
+    <footer>Owner-only · No email sending, tracking, recipient research or contact lists</footer>
+  </body>
+</html>

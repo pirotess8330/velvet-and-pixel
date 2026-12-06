@@ -1,0 +1,175 @@
+// Canonical Node renderer runs at build time; Worker only assembles its vetted slots.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
+import { renderEmail } from '../../../marketing/lib/render.mjs';
+import { validateProduct } from '../../../marketing/lib/validate.mjs';
+const output = 'admin/marketing/.generated';
+fs.mkdirSync(output, { recursive: true });
+const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
+const inputs = [
+  'admin/marketing/scripts/build.mjs',
+  'admin/marketing/src/export.mjs',
+  'public/email-media/manifest.json',
+  'marketing/lib/render.mjs',
+  'marketing/lib/validate.mjs',
+  'marketing/product-manifest.schema.json',
+  'marketing/consumer-variables.schema.json',
+  ...fs
+    .readdirSync('marketing/templates')
+    .sort()
+    .map((n) => 'marketing/templates/' + n),
+];
+const revisions = Object.fromEntries(inputs.map((p) => [p, sha(fs.readFileSync(p))]));
+const media = JSON.parse(fs.readFileSync('public/email-media/manifest.json'));
+const sentinels = {
+  name: 'VP_EXPORT_NAME_992',
+  intro: 'VP_EXPORT_INTRO_992',
+  collaboration: 'VP_EXPORT_COLLAB_992',
+  signature: 'vp-export-signature@example.invalid',
+};
+let importer = null,
+  importerRevision = null;
+if (process.env.OUTREACH_SOURCE) {
+  const dir = path.resolve(process.env.OUTREACH_SOURCE);
+  importer = await import(pathToFileURL(path.join(dir, 'dist/server/custom-email-html.js')).href);
+  importerRevision = sha(fs.readFileSync(path.join(dir, 'dist/server/custom-email-html.js')));
+}
+const entries = [];
+for (const file of fs
+  .readdirSync('marketing/products')
+  .filter((n) => n.endsWith('.json'))
+  .sort()) {
+  const product = JSON.parse(fs.readFileSync('marketing/products/' + file));
+  validateProduct(product, media);
+  const variants = Object.keys(product.campaignVariants || {});
+  if (!variants.length) variants.push('default');
+  for (const variant of variants) {
+    const selected = variant === 'default' ? undefined : variant;
+    const result = renderEmail(product, {
+      media,
+      variant: selected,
+      greeting: 'Hello ' + sentinels.name + ',',
+      opening: sentinels.intro,
+      collaboration: sentinels.collaboration,
+      signatureEmail: sentinels.signature,
+    });
+    const tokens = {
+      [sentinels.name]: '{{recipient_name}}',
+      [sentinels.intro]: '{{intro_paragraph}}',
+      [sentinels.collaboration]: '{{collaboration_paragraph}}',
+    };
+    const convert = (s) => {
+      for (const [from, to] of Object.entries(tokens)) {
+        assert.equal(s.split(from).length, 2, 'Canonical slot must occur exactly once');
+        s = s.replaceAll(from, to);
+      }
+      return s;
+    };
+    const html = convert(result.html),
+      plainText = convert(result.plainText);
+    const campaign = product.campaignVariants?.[variant];
+    const links = {
+      product_url:
+        product.release.status === 'released' ? product.googlePlayUrl : product.websiteUrl,
+      website_url: product.websiteUrl,
+      trailer_url: product.demonstration?.url,
+      logo_url: product.shared.wordmark.url,
+      artwork_url: campaign?.banner?.url || product.banner?.url,
+    };
+    const validation = {
+      canonical: true,
+      importer: {
+        status: 'unverified',
+        message: 'Supply OUTREACH_SOURCE to audit the actual importer.',
+      },
+    };
+    if (importer) {
+      try {
+        const cleaned = importer.cleanEmailHtml(html, true);
+        validation.importer = {
+          status: cleaned === html ? 'passed' : 'changed',
+          message:
+            cleaned === html
+              ? 'Actual importer accepts the exact HTML.'
+              : 'Importer sanitizes the HTML; visual/behavioral parity needs approval.',
+          revision: importerRevision,
+        };
+      } catch (error) {
+        validation.importer = {
+          status: 'blocked',
+          message: error.message,
+          revision: importerRevision,
+        };
+      }
+    }
+    entries.push({
+      id: product.slug + ':' + variant,
+      slug: product.slug,
+      variant,
+      name: product.name,
+      category: product.category,
+      icon: product.appIcon,
+      reviewStatus: product.reviewStatus,
+      release: product.release,
+      manifestRevision: sha(fs.readFileSync('marketing/products/' + file)),
+      templateRevision: sha(JSON.stringify(revisions)),
+      html,
+      plainText,
+      signatureSlot: sentinels.signature,
+      links,
+      invitation: campaign?.emailCopy?.invitation || product.emailCopy?.invitation || '',
+      validation,
+    });
+  }
+}
+for (const [slug, p] of Object.entries(media.products))
+  if (!entries.some((e) => e.slug === slug))
+    entries.push({
+      id: slug + ':default',
+      slug,
+      variant: 'default',
+      name: p.name || slug,
+      icon: media.assets.find((a) => a.id === p.media?.appIcon),
+      manifestRevision: 'media-only:' + sha(JSON.stringify(p)),
+      release: {
+        label: p.releaseStatus?.marketingLabel || 'Canonical product registration required',
+      },
+      reviewStatus: 'unregistered',
+      validation: {
+        canonical: false,
+        importer: {
+          status: 'blocked',
+          message:
+            'Public media exists, but there is no canonical product manifest. Register/approve it before export.',
+        },
+      },
+    });
+const catalog = {
+  schemaVersion: 1,
+  revision: sha(JSON.stringify(entries) + JSON.stringify(revisions)),
+  revisions,
+  entries,
+};
+fs.writeFileSync(
+  output + '/catalog.mjs',
+  '// Generated by the canonical marketing renderer. Do not hand-edit or commit.\nexport default ' +
+    JSON.stringify(catalog) +
+    ';\n',
+);
+for (const name of ['ui.html', 'ui.js', 'ui.css'])
+  fs.writeFileSync(
+    output + '/' + name.replace('.', '-') + '.mjs',
+    'export default ' +
+      JSON.stringify(fs.readFileSync('admin/marketing/src/' + name, 'utf8')) +
+      ';\n',
+  );
+console.log(
+  'Built protected catalog:',
+  entries.length,
+  'campaign presentations; importer audit',
+  importer ? 'executed' : 'UNVERIFIED',
+);
+console.log(entries.map((e) => e.id + ': ' + e.validation.importer.status).join('\n'));

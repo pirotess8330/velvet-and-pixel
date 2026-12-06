@@ -1,0 +1,337 @@
+import assert from 'node:assert/strict';
+import { inCidr } from '../../../scripts/domain-edge.mjs';
+import { authorize, requireMutation } from '../src/auth.mjs';
+import { handle, CampaignState } from '../src/worker.mjs';
+import catalog from '../.generated/catalog.mjs';
+import { assemble, validSettings } from '../src/export.mjs';
+import { planDrive, writeDrive } from '../src/drive.mjs';
+const env = {
+  PUBLIC_ORIGIN: 'https://velvetandpixel.com',
+  ACCESS_TEAM_DOMAIN: 'vp-test.cloudflareaccess.com',
+  ACCESS_AUD: 'test-audience',
+  OWNER_EMAILS: 'owner@example.invalid',
+};
+const keys = await crypto.subtle.generateKey(
+  {
+    name: 'RSASSA-PKCS1-v1_5',
+    modulusLength: 2048,
+    publicExponent: new Uint8Array([1, 0, 1]),
+    hash: 'SHA-256',
+  },
+  true,
+  ['sign', 'verify'],
+);
+const jwk = { ...(await crypto.subtle.exportKey('jwk', keys.publicKey)), kid: 'test-key' };
+const b64 = (b) => Buffer.from(b).toString('base64url');
+async function token(overrides = {}) {
+  const head = b64(JSON.stringify({ alg: 'RS256', kid: jwk.kid }));
+  const body = b64(
+    JSON.stringify({
+      iss: 'https://' + env.ACCESS_TEAM_DOMAIN,
+      aud: [env.ACCESS_AUD],
+      sub: 'owner-subject',
+      email: 'owner@example.invalid',
+      iat: Math.floor(Date.now() / 1000),
+      exp: Math.floor(Date.now() / 1000) + 600,
+      ...overrides,
+    }),
+  );
+  return (
+    head +
+    '.' +
+    body +
+    '.' +
+    b64(
+      await crypto.subtle.sign(
+        'RSASSA-PKCS1-v1_5',
+        keys.privateKey,
+        Buffer.from(head + '.' + body),
+      ),
+    )
+  );
+}
+const fetcher = async () => Response.json({ keys: [jwk] });
+const jwt = await token();
+const req = (path = '', options = {}) =>
+  new Request(env.PUBLIC_ORIGIN + '/admin/marketing/' + path, {
+    ...options,
+    headers: { 'Cf-Access-Jwt-Assertion': jwt, ...options.headers },
+  });
+const map = new Map();
+const storage = {
+  get: async (k) => map.get(k),
+  put: async (k, v) => {
+    map.set(k, structuredClone(v));
+  },
+  delete: async (k) => map.delete(k),
+  list: async () => map,
+  setAlarm: async () => {},
+};
+const state = new CampaignState({ storage }, env);
+env.CAMPAIGN_STATE = { idFromName: (s) => s, get: () => state };
+assert.equal(
+  (await handle(new Request(env.PUBLIC_ORIGIN + '/admin/marketing/'), env, { fetcher })).status,
+  401,
+);
+assert.equal(
+  (
+    await handle(
+      req('app.js', {
+        headers: {
+          'Cf-Access-Jwt-Assertion': 'fake',
+          'Cf-Access-Authenticated-User-Email': env.OWNER_EMAILS,
+        },
+      }),
+      env,
+      { fetcher },
+    )
+  ).status,
+  401,
+);
+for (const path of ['', 'app.js', 'api/products', 'api/settings/wheres-my-stuff:default'])
+  assert.equal((await handle(req(path), env, { fetcher })).status, 200, path);
+assert.equal((await authorize(req(), env, fetcher)).sub, 'owner-subject');
+for (const overrides of [
+  { aud: ['wrong'] },
+  { iss: 'https://evil.example' },
+  { exp: 1 },
+  { nbf: 9999999999 },
+]) {
+  const signed = await token(overrides);
+  await assert.rejects(() =>
+    authorize(req('', { headers: { 'Cf-Access-Jwt-Assertion': signed } }), env, fetcher),
+  );
+}
+await assert.rejects(() =>
+  authorize(
+    req('', { headers: { 'Cf-Access-Jwt-Assertion': jwt.slice(0, -8) + 'tampered' } }),
+    env,
+    fetcher,
+  ),
+);
+const stranger = await token({ email: 'other@example.invalid' });
+await assert.rejects(
+  () => authorize(req('', { headers: { 'Cf-Access-Jwt-Assertion': stranger } }), env, fetcher),
+  (e) => e.status === 403,
+);
+assert.equal((await handle(req(), { ...env, ACCESS_AUD: '' }, { fetcher })).status, 503);
+const mutationHeaders = {
+  Origin: env.PUBLIC_ORIGIN,
+  'Content-Type': 'application/json',
+  'X-VP-Admin': '1',
+};
+assert.throws(() =>
+  requireMutation(
+    req('', { method: 'POST', headers: { ...mutationHeaders, Origin: 'https://evil.example' } }),
+    env.PUBLIC_ORIGIN,
+  ),
+);
+assert.equal(
+  (
+    await handle(
+      req('api/export/wheres-my-stuff:default', {
+        method: 'POST',
+        headers: { Origin: 'https://evil.example' },
+        body: '{}',
+      }),
+      env,
+      { fetcher },
+    )
+  ).status,
+  403,
+);
+const current = await state.settings('wheres-my-stuff:default');
+const value = {
+  campaignName: 'Inventory campaign',
+  subject: 'An inventory for your community',
+  signatureEmail: 'long-campaign-signature@outreach.example.invalid',
+  folderId: 'folder_1234567890',
+};
+await state.update('wheres-my-stuff:default', { revision: current.revision, value });
+await assert.rejects(
+  () => state.update('wheres-my-stuff:default', { revision: current.revision, value }),
+  (e) => e.status === 409,
+);
+const result = assemble(
+  catalog.entries.find((e) => e.slug === 'wheres-my-stuff'),
+  value,
+  catalog,
+);
+assert(result.files['OUTREACH_TEMPLATE.html'].includes('{{intro_paragraph}}'));
+assert(result.files['OUTREACH_TEMPLATE.html'].includes('remembering where everything went'));
+assert(result.files['OUTREACH_TEMPLATE.txt'].includes('{{collaboration_paragraph}}'));
+assert(!result.files['OUTREACH_TEMPLATE.html'].includes('vp-export-signature@example.invalid'));
+assert(result.files['OUTREACH_TEMPLATE.html'].includes(value.signatureEmail));
+assert(!result.ready, 'Known actual importer issue must block production-ready claim');
+await assert.rejects(
+  () => state.plan('wheres-my-stuff:default'),
+  (e) => e.status === 409,
+);
+const html = await handle(req(), env, { fetcher });
+assert.equal(html.headers.get('Cache-Control'), 'private, no-store');
+assert(html.headers.get('Content-Security-Policy').includes("frame-ancestors 'none'"));
+assert((await html.text()).includes('sandbox=""'));
+assert.throws(() =>
+  validSettings({ ...value, signatureEmail: 'x@example.invalid\r\nBcc: victim@example.invalid' }),
+);
+assert.throws(() => validSettings({ ...value, recipient: 'private' }));
+// Google Drive fixture: exact folder, duplicates, stale revisions, conditional replacement.
+const driveEnv = {
+  GOOGLE_CLIENT_ID: 'test-id',
+  GOOGLE_CLIENT_SECRET: 'test-secret',
+  GOOGLE_REFRESH_TOKEN: 'test-refresh',
+};
+let changed = false,
+  duplicates = false,
+  writes = [],
+  oauth = true;
+const files = {
+  'OUTREACH_TEMPLATE.html': '<p>approved fixture</p>',
+  'OUTREACH_TEMPLATE.txt': 'approved fixture',
+  'CAMPAIGN_CONFIG.json': '{}',
+};
+const mock = async (url, options = {}) => {
+  if (url.includes('oauth2.googleapis.com')) {
+    if (!oauth) return new Response('', { status: 400 });
+    return Response.json({
+      access_token: 'private-test-token',
+      scope: 'https://www.googleapis.com/auth/drive',
+    });
+  }
+  assert(options.headers.Authorization === 'Bearer private-test-token');
+  if (url.includes('upload/drive')) {
+    writes.push({ url, ...options });
+    return Response.json({
+      id: 'saved-' + writes.length,
+      name: 'saved',
+      webViewLink: 'https://drive.google.com/file/d/saved/view',
+    });
+  }
+  if (url.includes('files/folder_'))
+    return Response.json({
+      id: value.folderId,
+      mimeType: 'application/vnd.google-apps.folder',
+      capabilities: { canAddChildren: true },
+    });
+  if (url.includes('files?')) {
+    const row = {
+      id: 'existing-file',
+      name: 'OUTREACH_TEMPLATE.html',
+      version: changed ? '2' : '1',
+    };
+    return Response.json({ files: duplicates ? [row, { ...row, id: 'duplicate' }] : [row] });
+  }
+  if (url.includes('files/existing-file'))
+    return Response.json(
+      { id: 'existing-file', version: '1' },
+      { headers: { etag: '"original-etag"' } },
+    );
+  throw Error('Unexpected URL ' + url);
+};
+const plan = await planDrive(driveEnv, value.folderId, files, mock);
+assert.deepEqual(
+  plan.actions.map((a) => a.action),
+  ['replace', 'create', 'create'],
+);
+changed = true;
+await assert.rejects(
+  () => writeDrive(driveEnv, plan, files, () => {}, mock),
+  (e) => e.status === 409,
+);
+assert.equal(writes.length, 0);
+changed = false;
+await writeDrive(driveEnv, plan, files, () => {}, mock);
+assert.equal(writes.length, 3);
+assert.equal(writes[0].method, 'PATCH');
+assert.equal(writes[0].headers['If-Match'], '"original-etag"');
+assert(writes.slice(1).every((w) => w.method === 'POST' && w.body.includes(value.folderId)));
+duplicates = true;
+await assert.rejects(
+  () => planDrive(driveEnv, value.folderId, files, mock),
+  (e) => e.status === 409,
+);
+duplicates = false;
+oauth = false;
+await assert.rejects(
+  () => planDrive(driveEnv, value.folderId, files, mock),
+  (e) => e.status === 503,
+);
+console.log(
+  'PASS: owner JWT/issuer/audience/signature/expiry, origin-CSRF, private responses, settings conflicts, unchanged placeholders/pitch, import blockers, Drive plan/revisions/conditional writes/duplicate refusal and download fallback.',
+);
+
+assert(inCidr('104.16.20.1', '104.16.0.0/13'));
+assert(!inCidr('185.199.108.153', '104.16.0.0/13'));
+assert(!inCidr('999.1.1.1', '104.16.0.0/13'));
+console.log('PASS: explicit edge address validation rejects unrelated/invalid addresses.');
+
+// Exercise one-use confirmation and same-owner serialization with an explicitly
+// synthetic future-compatible importer fixture. The real audit stays blocked.
+const entry = catalog.entries.find((e) => e.slug === 'wheres-my-stuff');
+const auditedImporter = entry.validation.importer,
+  originalFetch = globalThis.fetch;
+try {
+  entry.validation.importer = { status: 'passed', message: 'Synthetic test fixture only' };
+  state.env = { ...env, ...driveEnv };
+  oauth = true;
+  duplicates = false;
+  changed = false;
+  globalThis.fetch = mock;
+  const confirmation = await state.plan(entry.id);
+  const outcomes = await Promise.allSettled([
+    state.save(entry.id, confirmation.planId),
+    state.save(entry.id, confirmation.planId),
+  ]);
+  assert.equal(outcomes.filter((o) => o.status === 'fulfilled').length, 1);
+  assert.equal(
+    outcomes.filter((o) => o.status === 'rejected' && o.reason.status === 409).length,
+    1,
+  );
+  const second = await state.plan(entry.id);
+  const currentSettings = await state.settings(entry.id);
+  await state.update(entry.id, {
+    revision: currentSettings.revision,
+    value: { ...value, subject: 'Changed after confirmation' },
+  });
+  await assert.rejects(
+    () => state.save(entry.id, second.planId),
+    (e) => e.status === 409,
+  );
+  const expires = await state.plan(entry.id);
+  map.get('plan:' + expires.planId).expires = 1;
+  await assert.rejects(
+    () => state.save(entry.id, expires.planId),
+    (e) => e.status === 409,
+  );
+  console.log(
+    'PASS: synthetic future-compatible Drive confirmation is single-use, serialized and invalidated by settings/expiry.',
+  );
+} finally {
+  entry.validation.importer = auditedImporter;
+  globalThis.fetch = originalFetch;
+}
+
+assert.equal((await handle(req(), { ...env, OWNER_EMAILS: ',' }, { fetcher })).status, 503);
+assert.equal(
+  (
+    await handle(
+      req(),
+      { ...env, OWNER_EMAILS: 'owner@example.invalid,other@example.invalid' },
+      { fetcher },
+    )
+  ).status,
+  503,
+);
+await assert.rejects(
+  () =>
+    planDrive(driveEnv, value.folderId, files, async (url, options) =>
+      url.includes('oauth2.googleapis.com')
+        ? Response.json({
+            access_token: 'limited',
+            scope: 'https://www.googleapis.com/auth/drive.file',
+          })
+        : mock(url, options),
+    ),
+  (e) => e.status === 503,
+);
+console.log('PASS: misconfigured/multiple owners and partial Drive visibility fail closed.');

@@ -223,3 +223,15 @@ Existing released status plus verifiedAt switches this slot to the official link
 Google Play badge. No release status was changed; no new schema/consumer variables,
 media or Outreach requirements. Plain text includes the prelaunch platform cue.
 All remaining V2 composition/copy/footer and the unset trailer remain unchanged.
+
+## Website-owned private Campaign Asset Manager
+
+Implementation and deployment guide: `admin/marketing/README.md`. It invokes this
+canonical renderer at build time and exports the exact existing personalization
+variables, permanent messaging and shared footer. It does not implement a second
+renderer or live inside Outreach Manager. Product discovery is automatic; private
+campaign/folder/signature settings stay in authenticated server storage. Generated
+admin artifacts are ignored and never copied into the public Pages deployment.
+Actual Outreach importer audit currently blocks production readiness: its sanitizer
+rejects the canonical footer mailto link, and no automatic campaign-JSON file importer
+exists. Review downloads work; production Drive replacement is gated. No sends.

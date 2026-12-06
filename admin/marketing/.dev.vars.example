@@ -1,0 +1,6 @@
+# Local server secrets only. Copy to ignored .dev.vars; never put real values here.
+ACCESS_TEAM_DOMAIN="your-team.cloudflareaccess.com"
+ACCESS_AUD="your-self-hosted-application-audience"
+OWNER_EMAILS="owner@example.invalid"
+PRIVATE_CAMPAIGNS_JSON="{}"
+# Optional: OWNER_SUB, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN

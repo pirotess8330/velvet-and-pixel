@@ -7,3 +7,6 @@ dist/
 
 # Private/local email render output; never commit recipients or outgoing messages.
 .marketing-preview/
+
+# Owner-only campaign settings, audit checkouts, and generated email review artifacts.
+.internal/

@@ -56,3 +56,15 @@ Keep the prior main commit and workflow deployment record. A rollback must coord
 - Node's environment proxy rejected its plain-HTTP probe; Python's independent trusted HTTP client verified all four redirects and every legacy image. No TLS verification was disabled.
 - The standalone Cursed Gem Windows site remains HTTP200 at its original GitHub address and canonical URL.
 - Remaining owner task: add/verify the new Search Console property and submit the live sitemap. Search indexing timing is controlled by Google.
+
+## Prepared private marketing edge (December 6, 2026)
+
+The Campaign Asset Manager is implemented as a separate authenticated Worker at
+/admin/marketing/, not a static GitHub Pages route. Activation requires owner-only
+Cloudflare Access, server secrets and a narrow Worker route. The apex route also
+requires proxying the existing web records; existing DNS-only defaults remain.
+The Pages DNS checker now supports explicit Actions variable VP_EDGE_MODE=
+cloudflare-access, verifying Cloudflare ranges, unchanged public canonical and
+anonymous admin denial/login instead of blindly accepting proxy addresses. Leave
+this variable unset until activation. No DNS/settings changes were performed.
+See admin/marketing/README.md for complete owner setup and rollback boundaries.

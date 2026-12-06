@@ -8,13 +8,16 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node scripts/check-site.mjs && node scripts/verify-email-media.mjs && node scripts/test-marketing-email.mjs && node scripts/verify-domain.mjs",
+    "test": "node scripts/check-site.mjs && node scripts/verify-email-media.mjs && node scripts/test-marketing-email.mjs && node scripts/verify-domain.mjs && node admin/marketing/scripts/build.mjs && node admin/marketing/test/security.mjs",
     "prebuild": "node scripts/build-email-media-manifest.mjs",
     "test:email-media": "node scripts/verify-email-media.mjs",
     "test:email-media:live": "node scripts/verify-email-media.mjs --live",
     "marketing:validate": "node scripts/test-marketing-email.mjs",
     "marketing:render": "node scripts/render-marketing-email.mjs",
-    "test:domain:live": "node scripts/verify-domain.mjs --live"
+    "test:domain:live": "node scripts/verify-domain.mjs --live",
+    "marketing:admin:build": "node admin/marketing/scripts/build.mjs",
+    "marketing:admin:test": "node admin/marketing/test/security.mjs",
+    "marketing:admin:review": "node admin/marketing/test/browser.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

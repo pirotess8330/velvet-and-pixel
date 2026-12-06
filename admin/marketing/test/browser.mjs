@@ -1,0 +1,175 @@
+// Local QA fixture only. Production Worker has no bypass and still verifies signed JWTs.
+import fs from 'node:fs';
+import http from 'node:http';
+import assert from 'node:assert/strict';
+import { handle, CampaignState } from '../src/worker.mjs';
+const { chromium } = await import(
+  process.env.PLAYWRIGHT_MODULE ||
+    '/workspace/cursed-gem-windows-website/node_modules/playwright/index.mjs'
+);
+const pair = await crypto.subtle.generateKey(
+  {
+    name: 'RSASSA-PKCS1-v1_5',
+    modulusLength: 2048,
+    publicExponent: new Uint8Array([1, 0, 1]),
+    hash: 'SHA-256',
+  },
+  true,
+  ['sign', 'verify'],
+);
+const key = { ...(await crypto.subtle.exportKey('jwk', pair.publicKey)), kid: 'browser-test-key' };
+const b = (s) => Buffer.from(s).toString('base64url');
+const head = b(JSON.stringify({ alg: 'RS256', kid: key.kid })),
+  payload = b(
+    JSON.stringify({
+      iss: 'https://browser-vp.cloudflareaccess.com',
+      aud: ['browser-test'],
+      sub: 'browser-owner',
+      email: 'owner@example.invalid',
+      exp: Math.floor(Date.now() / 1000) + 3600,
+    }),
+  );
+const jwt =
+  head +
+  '.' +
+  payload +
+  '.' +
+  b(
+    await crypto.subtle.sign(
+      'RSASSA-PKCS1-v1_5',
+      pair.privateKey,
+      Buffer.from(head + '.' + payload),
+    ),
+  );
+const env = {
+  PUBLIC_ORIGIN: 'https://velvetandpixel.com',
+  ACCESS_TEAM_DOMAIN: 'browser-vp.cloudflareaccess.com',
+  ACCESS_AUD: 'browser-test',
+  OWNER_EMAILS: 'owner@example.invalid',
+  PRIVATE_CAMPAIGNS_JSON: JSON.stringify({
+    'wheres-my-stuff:default': { signatureEmail: 'campaign@outreach.example.invalid' },
+  }),
+};
+const map = new Map(),
+  storage = {
+    get: async (k) => map.get(k),
+    put: async (k, v) => map.set(k, structuredClone(v)),
+    delete: async (k) => map.delete(k),
+    list: async () => map,
+    setAlarm: async () => {},
+  };
+const state = new CampaignState({ storage }, env);
+env.CAMPAIGN_STATE = { idFromName: (id) => id, get: () => state };
+let origin;
+const server = http.createServer(async (req, res) => {
+  try {
+    let body = '';
+    for await (const part of req) body += part;
+    const headers = new Headers(req.headers);
+    if (headers.get('origin') === origin) headers.set('origin', env.PUBLIC_ORIGIN);
+    const request = new Request(env.PUBLIC_ORIGIN + req.url, {
+      method: req.method,
+      headers,
+      ...(req.method === 'GET' ? {} : { body }),
+    });
+    const result = await handle(request, env, {
+      fetcher: async () => Response.json({ keys: [key] }),
+    });
+    res.writeHead(result.status, Object.fromEntries(result.headers));
+    res.end(Buffer.from(await result.arrayBuffer()));
+  } catch {
+    res.writeHead(500);
+    res.end('QA fixture failed');
+  }
+});
+await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+origin = 'http://127.0.0.1:' + server.address().port;
+const out = '/workspace/artifacts/marketing-campaign-manager';
+fs.mkdirSync(out, { recursive: true });
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
+  headless: true,
+  args: ['--no-sandbox'],
+});
+const report = [];
+try {
+  const unauth = await fetch(origin + '/admin/marketing/');
+  assert.equal(unauth.status, 401);
+  for (const width of [320, 390, 768, 1440]) {
+    const context = await browser.newContext({
+      viewport: { width, height: 1000 },
+      isMobile: width <= 390,
+      hasTouch: width <= 390,
+      extraHTTPHeaders: { 'Cf-Access-Jwt-Assertion': jwt },
+      acceptDownloads: true,
+    });
+    await context.route('**/email-media/**', async (route) => {
+      const suffix = new URL(route.request().url()).pathname.split('/email-media/')[1];
+      if (!suffix || suffix.includes('..')) return route.abort();
+      await route.fulfill({ path: process.cwd() + '/public/email-media/' + suffix });
+    });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(origin + '/admin/marketing/');
+    await page.getByRole('heading', { name: 'Where’s My Stuff? Inventory', exact: true }).waitFor();
+    assert.equal(await page.locator('#campaign option').count(), 7);
+    assert((await page.locator('#validation').innerText()).includes('NOT IMPORT-READY'));
+    assert(await page.locator('#plan').isDisabled());
+    if (width <= 390) await page.getByRole('button', { name: 'Generate canonical files' }).tap();
+    else await page.getByRole('button', { name: 'Generate canonical files' }).click();
+    await page.locator('#downloads a').first().waitFor();
+    assert.equal(await page.locator('#downloads a').count(), 3);
+    const frame = page.frameLocator('#preview');
+    await frame.locator('img').evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
+    assert(
+      await frame
+        .locator('body')
+        .evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      'Email preview CSS/width must work inside sandbox',
+    );
+    assert((await frame.locator('body').innerText()).includes('{{intro_paragraph}}'));
+    assert((await frame.locator('body').innerText()).includes('remembering where everything went'));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const downloading = page.waitForEvent('download');
+    await page.getByRole('link', { name: 'Download OUTREACH_TEMPLATE.html', exact: true }).click();
+    const download = await downloading;
+    assert.equal(download.suggestedFilename(), 'OUTREACH_TEMPLATE.html');
+    assert(fs.readFileSync(await download.path(), 'utf8').includes('{{recipient_name}}'));
+    await page.getByLabel('Email subject', { exact: true }).fill('Reviewed private subject');
+    await page.getByRole('button', { name: 'Save private settings' }).click();
+    await page.getByText('Private campaign settings saved. Generate fresh files.').waitFor();
+    await page.getByRole('button', { name: 'Generate canonical files' }).click();
+    await page.locator('#downloads a').first().waitFor();
+    await page.getByRole('button', { name: 'Desktop preview', exact: true }).click();
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.getByRole('button', { name: 'Mobile preview', exact: true }).click();
+    await page.screenshot({ path: out + '/admin-' + width + '.png', fullPage: true });
+    await page
+      .locator('.preview-scroll')
+      .screenshot({ path: out + '/email-preview-' + width + '.png' });
+    await page.locator('#campaign').selectOption('cursed-gem-windows:default');
+    await page.getByText('Canonical product registration required', { exact: true }).waitFor();
+    assert(await page.locator('#generate').isDisabled());
+    assert.deepEqual(errors, []);
+    report.push({
+      width,
+      overflow: false,
+      ownerAuthenticated: true,
+      placeholdersPreserved: true,
+      downloads: 3,
+      privateSettings: true,
+      driveFallback: true,
+      unregisteredProductBlocked: true,
+    });
+    await context.close();
+  }
+  fs.writeFileSync(out + '/report.json', JSON.stringify(report, null, 2));
+  console.log(
+    'PASS: Android-size320/390,tablet768,desktop1440 owner UI; private settings,3downloads,real canonical preview,placeholder retention,Drive fallback,no overflow/runtime errors. Screenshots:',
+    out,
+  );
+} finally {
+  await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+}

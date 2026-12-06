@@ -1,0 +1,87 @@
+export const FILES = ['OUTREACH_TEMPLATE.html', 'OUTREACH_TEMPLATE.txt', 'CAMPAIGN_CONFIG.json'];
+export const escapeHtml = (s) =>
+  String(s)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+export function validSettings(value) {
+  const allowed = ['campaignName', 'subject', 'signatureEmail', 'folderId'];
+  if (
+    !value ||
+    typeof value !== 'object' ||
+    Array.isArray(value) ||
+    Object.keys(value).some((k) => !allowed.includes(k))
+  )
+    throw Error('Unknown campaign setting.');
+  for (const k of allowed)
+    if (
+      typeof value[k] !== 'string' ||
+      value[k].length > (k === 'subject' ? 160 : 254) ||
+      /[\r\n\x00-\x1f]/.test(value[k])
+    )
+      throw Error('Invalid ' + k);
+  if (!value.campaignName.trim() || !value.subject.trim())
+    throw Error('Campaign name and subject are required.');
+  if (
+    value.signatureEmail &&
+    !/^[A-Za-z0-9._+-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,}$/.test(
+      value.signatureEmail,
+    )
+  )
+    throw Error('Use a plain campaign signature address.');
+  if (value.folderId && !/^[A-Za-z0-9_-]{10,150}$/.test(value.folderId))
+    throw Error('Invalid Drive folder ID.');
+  return Object.fromEntries(allowed.map((k) => [k, value[k].trim()]));
+}
+export async function digest(s) {
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))]
+    .map((n) => n.toString(16).padStart(2, '0'))
+    .join('');
+}
+export function assemble(entry, settings, catalog) {
+  if (!entry?.html)
+    throw Object.assign(Error('Canonical product manifest is required.'), { status: 409 });
+  const contact = settings.signatureEmail || 'velvetandpixel@gmail.com';
+  const html = entry.html.replaceAll(entry.signatureSlot, escapeHtml(contact));
+  const text = entry.plainText.replaceAll(entry.signatureSlot, contact);
+  const validation = {
+    ...entry.validation,
+    exportSize: { characters: html.length, limit: 20000, passed: html.length <= 20000 },
+  };
+  const ready =
+    entry.reviewStatus === 'approved' &&
+    validation.importer.status === 'passed' &&
+    validation.exportSize.passed;
+  const config = {
+    variables: { ...entry.links, collaboration_paragraph: entry.invitation },
+    releaseState: entry.release.status === 'released' ? 'released' : 'unreleased',
+    vpExport: {
+      version: 1,
+      product: entry.slug,
+      variant: entry.variant,
+      campaignName: settings.campaignName,
+      subject: settings.subject,
+      signatureEmail: contact,
+      catalogRevision: catalog.revision,
+      manifestRevision: entry.manifestRevision,
+      templateRevision: entry.templateRevision,
+      productionReady: ready,
+      validation,
+      importInstructions:
+        'Current Outreach: load HTML into Custom HTML, paste text into Message, set subject; V4 config uses variables/releaseState. No automatic CAMPAIGN_CONFIG.json importer exists in the audited source. Review before any use.',
+      personalization: ['recipient_name', 'intro_paragraph', 'collaboration_paragraph'],
+      optionalCollaborationDefault: entry.invitation,
+    },
+  };
+  return {
+    files: {
+      [FILES[0]]: html,
+      [FILES[1]]: text,
+      [FILES[2]]: JSON.stringify(config, null, 2) + '\n',
+    },
+    ready,
+    validation,
+  };
+}

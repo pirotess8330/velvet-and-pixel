@@ -343,3 +343,54 @@ handoff and CPLplaybook updated/readback. No emails sent or automated sending.
 Actual refreshed Gmail/Outlook rendering remains unverified. Canonical Pages
 workflow47310676536 succeeded;artifact15827473995,90374815bytes,SHA256
 a8d5b82248bc6fae7ed267d41b4e29d9c658af4a4afc9c58dfe72b05929ea78d.
+
+
+## December 6 — Private Marketing Campaign Asset Manager (implemented, activation pending)
+
+Website-owned Worker prepared for /admin/marketing/, separate from Outreach Manager.
+Public Astro/GitHub Pages site remains unchanged. Cloudflare Access signed JWTs are
+verified server-side (issuer,audience,RS256,expiry) with exactly one owner identity.
+Private campaign settings and one-use confirmed Drive plans use a SQLite Durable
+Object. Same-origin JSON mutations,no-store responses and sandboxed email previews.
+No static admin page or private generated files appear in the Pages artifact.
+
+Auto-discovers six canonical presentations plus one media-only CGW entry. The existing
+canonical Node renderer generates vetted artifacts at build time; no second renderer,
+template library or runtime schema compiler. Exports exact OUTREACH_TEMPLATE.html,
+OUTREACH_TEMPLATE.txt,CAMPAIGN_CONFIG.json with unchanged personalization variables,
+permanent product pitch,public media,canonical footer and private campaign signature.
+Private WMS bootstrap/individual fallback downloads prepared; no actual recipients.
+UI supports mobile/desktop preview,revision/source status,private settings and three
+individual downloads. Optional Drive workflow plans replacements,checks versions,
+requires confirmation,serializes owner writes,preserves existing file IDs/sharing,
+rejects duplicate/stale files and reports partial progress. Production replacements
+stay blocked until source approval/import validation pass. No Drive exports written.
+
+Current actual Outreach Site source was audited read-only at5088f7d7cdc8cd0b5320a8acf938b5ee0d1678dd;
+its GitHub repo is empty. All six canonical HTML exports fit the actual20k limit,
+retain exact supported variables,escape through its real engine and validate its
+V4 config. BLOCKER: actual sanitizer rejects the approved footer's mailto link.
+Footer is preserved; importer compatibility is BLOCKED,not claimed successful.
+No automatic CAMPAIGN_CONFIG file importer exists; manual field/config mapping is
+included. No Outreach application code/state was changed. CGW has approved media
+but lacks a canonical marketing product manifest,so export is explicitly blocked;
+SpinReel/Tattoo source copy remains marketing-review. WMS/BAS source approved.
+
+Security/regression tests pass for forged/expired/wrong-audience/owner JWTs,CSRF,
+private responses,settings conflicts,Drive duplicates/version checks/If-Match,
+limited-scope refusal,download fallback and synthetic one-use confirmations.
+Android-size mobile touch emulation320/390 and768/1440 browser checks pass canonical
+preview styling,placeholders,downloads,settings,no overflow/runtime errors.
+Actual Cloudflare login,real Drive writes,physical Android and email clients remain
+UNVERIFIED. Wrangler4.171.0 dry-run compiles a small Worker without new runtime deps.
+Canonical marketing templates/footer/media/products are unchanged.
+
+Deployment requires owner Cloudflare Access/AUD/secrets,Worker/DO activation and
+apex proxy routing. Existing DNS-only deployment checks stay strict by default;
+optional Actions variable VP_EDGE_MODE=cloudflare-access verifies CF ranges,
+unchanged public canonical and anonymous admin authentication/denial. No DNS,
+Cloudflare account,Access policy,GitHub settings or real Worker route changed here.
+Cloudflare CLI is not authenticated. Optional Drive needs owner-authorized server
+OAuth secrets and complete folder visibility; absent auth uses download fallback.
+See admin/marketing/README.md for exact setup,commands,scope and acceptance limits.
+No email sending,contact lists,research,scheduling or paid service provisioning.

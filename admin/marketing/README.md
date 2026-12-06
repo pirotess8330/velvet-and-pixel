@@ -1,0 +1,195 @@
+# Private VP Campaign Asset Manager
+
+Prepared route: `https://velvetandpixel.com/admin/marketing/`.
+This is a website-owned internal tool, separate from Outreach Manager. It is not
+live until the Cloudflare setup below is complete. No static administration page
+is emitted by Astro or published through GitHub Pages.
+
+## Architecture
+
+The public studio site stays on Astro/GitHub Pages. A narrowly routed Cloudflare
+Worker serves the admin UI and APIs. Every request, including JS/CSS, downloads
+and Drive operations, verifies a Cloudflare Access RS256 JWT against the configured
+team's JWKS, issuer, application audience, expiry and explicit owner email allowlist.
+The unauthenticated email header is never trusted. Optional OWNER_SUB pins the
+stable Access subject as well. Missing setup fails closed. workers.dev and preview
+URLs are disabled. This uses Access plus application-level owner authorization;
+a hidden URL or robots rule provides no authorization.
+
+Same-origin JSON mutations require Origin and a custom header, with no CORS grant.
+Responses are private/no-store. The preview is a sandboxed, script-free iframe;
+inline styles are permitted by CSP because canonical HTML email depends on them.
+Private settings and one-use, five-minute Drive confirmation plans live in a
+SQLite-backed Durable Object. Folder/subject/signature defaults are a Worker
+secret, never public product JSON. Exactly one owner address is required. The chosen administrator is recorded in the
+existing private handoff, not hard-coded into a public browser bundle.
+
+### One renderer, not a replacement
+
+`npm run marketing:admin:build` discovers `marketing/products/*.json` and invokes
+`marketing/lib/render.mjs` with vetted sentinel slots, exactly the build-time
+pattern already used by the audited Outreach native marketing preview. It includes
+the existing templates, permanent product text, media and canonical footer. The
+Worker only replaces the signature slot with the validated private campaign contact.
+The export adapter converts the three canonical personalization slots to the
+consumer's existing `{{recipient_name}}`, `{{intro_paragraph}}` and
+`{{collaboration_paragraph}}` tokens. It never substitutes sample recipients.
+Canonical URL bindings stay fixed; company_name remains optional context-only.
+No new consumer variables, footer implementation or runtime renderer is created.
+
+The generated catalog is ignored and served only through protected APIs. It records
+product/template/schema/media revisions. Runtime does not fetch GitHub, execute
+uploaded HTML, compile schemas or use eval. There are no added runtime dependencies.
+A manifest change requires an explicit rebuild/deployment; revision changes are
+shown in the UI. Public media-only products are discovered too, but cannot export
+until their canonical product manifest exists.
+
+## Functionality
+
+- Product/variant picker, icon, release status and revision details.
+- Private campaign name, subject, visible signature and existing Drive folder.
+- Optimistic settings revisions prevent stale tab overwrites.
+- Canonical responsive preview, mobile/desktop switch and plain-text review.
+- Individual `OUTREACH_TEMPLATE.html`, `OUTREACH_TEMPLATE.txt` and
+  `CAMPAIGN_CONFIG.json` downloads. All remain owner-private, not public site assets.
+- Source approval/import validation is prominent; a download is not send approval.
+- Drive plan lists creates/replacements; checkbox plus explicit confirmation needed.
+- Existing files are PATCHed in place with If-Match and retain IDs/sharing. Missing
+  files are created in the mapped folder. Duplicate names, changed revisions,
+  settings, content or expired/reused plans fail rather than overwriting blindly.
+- Writes are serialized per owner. Progress is recorded on each file; Google Drive
+  cannot make three file writes atomic. After a partial failure, a new plan safely
+  discovers already-created files instead of blindly creating another set.
+- Downloads work independently of Drive credentials. No media originals are changed.
+- No sending, contacts, research, scheduling or Outreach state changes.
+
+## Actual importer audit and acceptance limits
+
+The audit read the current private Outreach Site source, not its empty GitHub repo.
+Its custom HTML importer supports the exact simple double-brace variables and a
+20,000-character limit. The generated configs validate through its actual readV4Config.
+There is no automatic CAMPAIGN_CONFIG.json file importer: use subject/Message/
+Custom HTML fields and the existing V4 variables configuration, as described in
+`vpExport.importInstructions`. The config is a portable mapping, not a claim that
+an unimplemented one-click import exists. Transport From/Reply-To is not configured.
+
+**Current blocking defect:** its sanitizer permits HTTPS URLs only and rejects the
+approved footer's mailto link. Removing/changing that footer is not authorized.
+Actual parser/engine tests confirm this failure on all six canonical presentations.
+Imports that merely sanitize/rewrite HTML are also flagged for visual acceptance,
+not automatically declared equivalent. The tool exposes these results and marks
+productionReady=false. Production Drive replacement is blocked until canonical
+approval and importer validation pass; review downloads remain available. After
+the consumer defect is corrected, re-audit and review any remaining sanitation/
+optional-copy differences before claiming compatibility. No consumer code was changed.
+
+WMS and Before & After have approved source manifests. SpinReel and Tattoo Flash
+copy remain marketing-review. Cursed Potion Lab has two canonical prelaunch variants.
+Cursed Gem Windows has public media but no `marketing/products/cursed-gem-windows.json`;
+its row reports registration required instead of inventing a product pitch/template.
+
+## Local commands
+
+Run from the website checkout:
+
+```sh
+# Private checkout is read only; never copy it into tracked source.
+OUTREACH_SOURCE=/private/outreach-checkout npm run marketing:admin:build
+npm run marketing:admin:test
+OUTREACH_SOURCE=/private/outreach-checkout node admin/marketing/test/compatibility.mjs
+npm run marketing:admin:review
+npm run build
+npm test
+```
+
+Without OUTREACH_SOURCE, importer validation is UNVERIFIED and production Drive
+replacement stays blocked. Build-time audit imports only the actual parser/engine,
+not application delivery code. Generated modules under `.generated/`, private source,
+settings and review files are ignored. Never put secrets in a product manifest.
+
+Browser QA uses an ephemeral signed test JWT/JWKS and a loopback server. This is
+not a production login bypass; production has no test flag. It checks320/390/768/1440,
+placeholder retention, canonical CSS inside the sandbox, three downloads, config,
+no overflow/runtime errors and Drive fallback. Node tests cover forged/expired/wrong
+issuer/audience/owner JWTs, CSRF, settings conflicts, scope visibility, duplicate/stale
+Drive files and conditional replacement. Drive tests use a mock API, not owner files.
+The browser320/390 cases use mobile touch emulation. Actual Cloudflare login, real Drive writes, physical Android and Gmail/Outlook need
+separate live acceptance. The existing lightweight npm test now builds the catalog and runs these Node security tests; no new CI job was added. CI without private consumer source correctly records importer status UNVERIFIED.
+
+## One-time deployment setup
+
+1. In Cloudflare Zero Trust, create a **self-hosted Access application** for
+   `velvetandpixel.com/admin/marketing*`. Allow only the confirmed owner address,
+   using verified Google login or Access email OTP. Do not create a bypass/everyone
+   policy. Capture the team domain and this application's audience (AUD).
+2. Authenticate Wrangler to the existing Cloudflare account. From the website root,
+   set Worker secrets using the config below: ACCESS_TEAM_DOMAIN, ACCESS_AUD,
+   OWNER_EMAILS (one confirmed owner only), and PRIVATE_CAMPAIGNS_JSON. OWNER_SUB
+   is optional additional subject pinning. Do not commit `.dev.vars` or settings.
+3. PRIVATE_CAMPAIGNS_JSON is a map keyed by `product-slug:variant` (default variant
+   for utility products), with campaignName, subject, signatureEmail and folderId.
+   Existing Where's My Stuff? destination and campaign address are prepared in the
+   private handoff/bootstrap file. Defaults apply until the owner saves private
+   settings; later secret edits do not silently override saved campaign settings.
+4. Build/audit/test, then deploy the Worker using pinned Wrangler4.171.0:
+
+   ```sh
+   npx wrangler@4.171.0 login
+   npx wrangler@4.171.0 secret put ACCESS_TEAM_DOMAIN --config admin/marketing/wrangler.jsonc
+   npx wrangler@4.171.0 secret put ACCESS_AUD --config admin/marketing/wrangler.jsonc
+   npx wrangler@4.171.0 secret put OWNER_EMAILS --config admin/marketing/wrangler.jsonc
+   npx wrangler@4.171.0 secret put PRIVATE_CAMPAIGNS_JSON --config admin/marketing/wrangler.jsonc
+   npx wrangler@4.171.0 deploy --config admin/marketing/wrangler.jsonc
+   ```
+
+   Secrets are server-only. The SQLite Durable Object migration is declared in
+   wrangler.jsonc. Validate Cloudflare plan eligibility/quotas; no paid service is
+   selected or provisioned by this implementation. Public website deployment remains
+   the existing Pages workflow. The Worker route affects only the admin prefix.
+5. The exact apex Worker route requires Cloudflare-proxied apex web records.
+   Preserve all four GitHub A record targets and email/MX/TXT records. Keep www's
+   existing DNS-only GitHub alias. Use Full (strict) origin TLS, verified GitHub
+   certificate and the narrow Worker route; never Flexible TLS. Immediately before
+   enabling proxying, set the website repository Actions variable
+   `VP_EDGE_MODE=cloudflare-access`. The existing DNS checker stays strict by default;
+   explicit mode verifies Cloudflare-owned IP ranges, the public site's canonical
+   and an anonymous authentication/denial response at the admin route. It does not
+   silently accept arbitrary DNS changes. No DNS, TLS or GitHub settings were changed
+   by this implementation. Confirm public redirects/media/indexing still work.
+6. Verify logged-out access cannot read UI/API/files; wrong account is denied; the
+   owner can select WMS, save settings and download all three files. Verify no private
+   settings/Access token appears in the public Pages build. Then test real Android.
+
+A Worker custom-domain/subdomain deployment could avoid proxying the studio apex,
+but is an alternative owner decision, not something silently substituted here.
+
+### Optional Drive authorization
+
+Downloads need no Google credentials. To enable Drive, supply server-only Worker
+secrets GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and GOOGLE_REFRESH_TOKEN from an
+owner-authorized offline Google OAuth application. The replacement workflow must
+see **all existing files** in the selected campaign folder. It therefore requires
+Google's full Drive scope (`https://www.googleapis.com/auth/drive`) and checks the
+refreshed scope; drive.file-only visibility is refused because invisible prior
+exports could otherwise cause duplicate production files. The owner must consent
+to that scope. The code restricts writes to the configured campaign folder and three
+fixed filenames, but this does not narrow the underlying token's Google permissions.
+If that scope is not approved, use the complete download fallback.
+
+Do not reuse Codex's connector tokens, put tokens in a browser bundle or paste secrets
+into public config. Google auth errors return a safe download-fallback message.
+Before real replacement, resolve importer/approval blockers and exercise a disposable
+folder with create, confirmed replace, concurrent change, duplicate and partial-failure
+cases. Only then confirm production replacements in the existing app folder.
+
+### Owner-local download fallback before hosting setup
+
+The same Worker export assembler is available locally; this is not another renderer:
+
+```sh
+node admin/marketing/scripts/export.mjs wheres-my-stuff:default /private/settings.json /private/exports
+```
+
+Private settings use the same keyed map as PRIVATE_CAMPAIGNS_JSON. Output is the
+three exact filenames with restrictive local permissions. Import blockers remain
+reported in CAMPAIGN_CONFIG.json; the CLI never sends or writes Drive.
