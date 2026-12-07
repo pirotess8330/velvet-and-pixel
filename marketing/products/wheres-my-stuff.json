@@ -43,12 +43,12 @@
     "mimeType": "image/jpeg"
   },
   "tagline": "Know what you have. Know where it is.",
-  "introduction": "We developed Where’s My Stuff? around a frustratingly common problem: getting organized is one thing, but remembering where everything went is another. Whether it’s seasonal decorations, craft supplies, moving boxes or an entire garage full of belongings, our app makes it easy to create a searchable inventory of what you own and exactly where it’s stored. No ads, no subscriptions and no account required.",
+  "introduction": "Getting organized is one thing. Remembering where everything went six months later is another.\n\nThat’s why we created Where’s My Stuff? — a personal inventory app that makes your physical belongings digitally searchable. From seasonal decorations and craft supplies to moving boxes and entire storage rooms, photograph what you own, record where it lives, and find it again without opening a single box.\n\nSimple, private and practical. No ads, no subscriptions and no account required.",
   "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.wheresmystuff",
   "entitlements": {
     "free": "30 free item records.",
     "pro": "A one-time Pro purchase unlocks unlimited item records. No subscription, advertising or required account.",
-    "summary": "30 free item records · One-time Pro unlock"
+    "summary": "Free to get started. Organize up to 30 items, or unlock unlimited inventory with a single purchase."
   },
   "demonstration": {
     "url": "https://youtube.com/shorts/HsG3a7QIZM4",
@@ -64,8 +64,8 @@
   },
   "features": [
     {
-      "heading": "Find it fast",
-      "description": "Search your inventory to find exactly where your belongings are stored.",
+      "heading": "Stop searching. Start finding.",
+      "description": "Search for an item and see exactly where you put it. No more digging through drawers, opening storage boxes or relying on memory.",
       "screenshot": {
         "assetId": "wms-promo-01",
         "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/promos/01-find-your-stuff.jpg",
@@ -76,8 +76,8 @@
       }
     },
     {
-      "heading": "Organize your places",
-      "description": "Create nested storage locations for rooms, closets, shelves, drawers and boxes.",
+      "heading": "Organize the way you actually live.",
+      "description": "From a single craft drawer to an entire house, create storage locations within locations that reflect your real-world organization system.",
       "screenshot": {
         "assetId": "wms-promo-02",
         "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/promos/02-organize-your-places.jpg",
@@ -88,8 +88,8 @@
       }
     },
     {
-      "heading": "Remember the details",
-      "description": "Add photos, notes, tags and quantities. Your inventory works offline without an account.",
+      "heading": "More than just a list.",
+      "description": "Keep photos, notes, tags and quantities alongside your belongings. Your inventory stays available offline, without an account.",
       "screenshot": {
         "assetId": "wms-promo-03",
         "url": "https://velvetandpixel.com/email-media/products/wheres-my-stuff/promos/03-save-details.jpg",
@@ -101,7 +101,7 @@
     }
   ],
   "emailCopy": {
-    "invitation": "Would you be interested in trying Where’s My Stuff? or sharing it with your clients or community?"
+    "invitation": "As an independent software studio, we’re interested in connecting with people who understand the real-world challenges of organization. I’d love to hear what you think of Where’s My Stuff? and explore whether it could be a useful resource for the people you work with."
   },
   "websiteUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/",
   "shared": {
