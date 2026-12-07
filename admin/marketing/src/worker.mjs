@@ -58,6 +58,18 @@ export async function handle(request, env, { fetcher = fetch } = {}) {
     if (request.method !== 'GET') requireMutation(request, env.PUBLIC_ORIGIN);
     if (request.method === 'GET' && [base, base + '/'].includes(url.pathname))
       return response(html, 200, 'text/html');
+    if (request.method === 'GET' && url.pathname === base + '/manifest.webmanifest')
+      return response(JSON.stringify({
+        id: base + '/',
+        name: 'Velvet & Pixel Marketing',
+        short_name: 'VP Marketing',
+        start_url: base + '/',
+        scope: base + '/',
+        display: 'standalone',
+        background_color: '#171021',
+        theme_color: '#171021',
+        icons: [{ src: '/neon-logo-v2-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }],
+      }), 200, 'application/manifest+json');
     if (request.method === 'GET' && url.pathname === base + '/app.js')
       return response(script, 200, 'text/javascript');
     if (request.method === 'GET' && url.pathname === base + '/app.css')

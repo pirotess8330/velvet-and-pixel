@@ -364,3 +364,13 @@ await assert.rejects(
 );
 assert.equal(certRequests, 1);
 console.log('PASS: Worker-compatible certificate fetch refuses redirects and stays fail-closed.');
+
+const manifestResponse = await handle(req('manifest.webmanifest'), env, { fetcher });
+assert.equal(manifestResponse.status, 200);
+assert.match(manifestResponse.headers.get('Content-Type'), /application\/manifest\+json/);
+const appManifest = await manifestResponse.json();
+assert.equal(appManifest.start_url, '/admin/marketing/');
+assert.equal(appManifest.scope, '/admin/marketing/');
+assert.equal(appManifest.display, 'standalone');
+assert.equal((await handle(new Request(env.PUBLIC_ORIGIN + '/admin/marketing/manifest.webmanifest'), env, { fetcher })).status, 401);
+console.log('PASS: home-screen manifest launches the protected admin and requires authentication.');

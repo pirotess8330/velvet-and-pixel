@@ -193,3 +193,19 @@ three exact filenames with restrictive local permissions. Import blockers remain
 reported in CAMPAIGN_CONFIG.json; the CLI never sends or writes Drive.
 
 Owner-only next steps are summarized in `OWNER_SETUP.md`; `node admin/marketing/scripts/setup-status.mjs` reports missing deployment inputs without exposing values.
+
+## Phone home-screen shortcut
+
+In Android Chrome, open the authenticated `/admin/marketing/` page, then the
+three-dot menu → Add to Home screen (Install or Create shortcut, as offered).
+The manifest uses the existing canonical VP192px icon and launches only this
+protected workspace. It adds no offline cache or service worker; Access login
+still applies and an internet connection is required. Browser installation UI
+varies; this does not claim native-app or offline installation.
+
+First use: select Where’s My Stuff?, enter campaign name/subject and optional
+footer contact, Save private settings, then Generate canonical files. Toggle
+Mobile/Desktop preview and download the three named exports. Keep personalization
+placeholders; no recipient details belong here. Importer validation is separate
+from successful generation. Do not treat NOT IMPORT-READY as production approval.
+Drive requires separate server authorization and compatibility acceptance.
