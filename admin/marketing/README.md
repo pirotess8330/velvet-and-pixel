@@ -209,3 +209,15 @@ Mobile/Desktop preview and download the three named exports. Keep personalizatio
 placeholders; no recipient details belong here. Importer validation is separate
 from successful generation. Do not treat NOT IMPORT-READY as production approval.
 Drive requires separate server authorization and compatibility acceptance.
+
+### Plain text and disconnected Drive UI
+
+`OUTREACH_TEMPLATE.txt` is the actual plain-text download. “Preview plain-text
+email” expands the same contents on screen; it is not an import or another export.
+Android download completion is confirmed by Chrome Downloads, not by link visibility.
+When server Google credentials are absent, hide the entire Drive section and folder
+field rather than show a disabled replacement button. Drive remains unconfigured
+until a separate owner-authorized offline OAuth client/refresh token is installed
+as Cloudflare Worker secrets. Existing Codex Drive connector authorization cannot
+be transferred to this deployed application. Production save also retains importer
+compatibility and source approval gates; credentials alone do not clear them.

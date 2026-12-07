@@ -66,7 +66,7 @@
                 type="email"
                 placeholder="Default studio contact when blank"
                 maxlength="254" /></label
-            ><label
+            ><label id="driveFolder" hidden
               >Existing Drive campaign folder ID<input
                 id="folderId"
                 maxlength="150"
@@ -99,11 +99,12 @@
             </div>
             <div id="downloads" class="downloads"></div>
             <details>
-              <summary>Plain-text export</summary>
+              <summary>Preview plain-text email</summary>
+              <p>This is the same text included in the OUTREACH_TEMPLATE.txt download above.</p>
               <pre id="plain"></pre>
             </details>
           </section>
-          <section aria-labelledby="drive-heading">
+          <section id="driveSection" aria-labelledby="drive-heading" hidden>
             <h3 id="drive-heading">Save to the existing Drive campaign folder</h3>
             <p id="driveStatus"></p>
             <button type="button" id="plan">Review Drive replacements</button>

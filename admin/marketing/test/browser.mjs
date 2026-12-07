@@ -116,6 +116,8 @@ try {
     assert.equal(await page.locator('#campaign option').count(), 7);
     assert((await page.locator('#validation').innerText()).includes('NOT IMPORT-READY'));
     assert(await page.locator('#plan').isDisabled());
+    assert(await page.locator('#driveSection').isHidden());
+    assert(await page.locator('#driveFolder').isHidden());
     if (width <= 390) await page.getByRole('button', { name: 'Generate canonical files' }).tap();
     else await page.getByRole('button', { name: 'Generate canonical files' }).click();
     await page.locator('#downloads a').first().waitFor();
@@ -136,6 +138,14 @@ try {
     const download = await downloading;
     assert.equal(download.suggestedFilename(), 'OUTREACH_TEMPLATE.html');
     assert(fs.readFileSync(await download.path(), 'utf8').includes('{{recipient_name}}'));
+    await page.getByText('Preview plain-text email', { exact: true }).click();
+    assert(await page.locator('#plain').isVisible());
+    const textDownloading = page.waitForEvent('download');
+    await page.getByRole('link', { name: 'Download OUTREACH_TEMPLATE.txt', exact: true }).click();
+    const textDownload = await textDownloading;
+    assert.equal(textDownload.suggestedFilename(), 'OUTREACH_TEMPLATE.txt');
+    assert.equal(fs.readFileSync(await textDownload.path(), 'utf8'), await page.locator('#plain').textContent());
+    await page.getByText('Preview plain-text email', { exact: true }).click();
     await page.getByLabel('Email subject', { exact: true }).fill('Reviewed private subject');
     await page.getByRole('button', { name: 'Save private settings' }).click();
     await page.getByText('Private campaign settings saved. Generate fresh files.').waitFor();

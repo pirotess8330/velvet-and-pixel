@@ -204,6 +204,8 @@ action(async () => {
   const data = await api('products');
   entries = data.entries;
   $('identity').textContent = 'Signed in as ' + data.owner;
+  $('driveSection').hidden = !data.drive;
+  $('driveFolder').hidden = !data.drive;
   $('driveStatus').textContent = data.drive
     ? 'Drive credentials configured. Access and file revisions are checked before replacement.'
     : 'Drive authorization unavailable. Individual downloads remain available.';
