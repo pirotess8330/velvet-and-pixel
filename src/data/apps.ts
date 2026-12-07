@@ -125,7 +125,8 @@ export const apps: App[] = [
   {
     slug: "cursed-gem-windows",
     name: "Cursed Gem Windows",
-    status: "In Google Play review",
+    status: "Available on Google Play",
+    storeUrl: "https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedgemwindows",
     category: "Puzzle Game",
     categoryId: "games",
     platform: "Android",

@@ -6,8 +6,9 @@
   "category": "game",
   "reviewStatus": "marketing-review",
   "release": {
-    "status": "coming-soon",
-    "label": "Coming soon to Android"
+    "status": "released",
+    "label": "Available on Google Play for Android",
+    "verifiedAt": "2026-12-07"
   },
   "theme": {
     "accent": "#d9bc78",
@@ -152,5 +153,6 @@
         "mimeType": "image/png"
       }
     ]
-  }
+  },
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedgemwindows"
 }

@@ -211,9 +211,9 @@ const gameWebsitePage = await readFile(
   path.join(root, "apps/cursed-gem-windows/index.html"),
   "utf8",
 );
-assert.ok(gameWebsitePage.includes("In Google Play review"));
+assert.ok(gameWebsitePage.includes("Available on Google Play"));
 assert.ok(
-  !gameWebsitePage.includes(
+  gameWebsitePage.includes(
     "play.google.com/store/apps/details?id=com.velvetandpixel.cursedgemwindows",
   ),
 );
@@ -223,7 +223,7 @@ assert.ok(
   ),
 );
 console.log(
-  "Standalone website links are publication-gated; game review status and portfolio remain distinct.",
+  "Standalone website links are publication-gated; verified game availability and portfolio remain distinct.",
 );
 
 const windowsPolicy = await readFile(path.join(root, "privacy/cursed-gem-windows/index.html"), "utf8");

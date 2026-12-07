@@ -49,7 +49,7 @@ const { app } = Astro.props;
     <ProductWebsiteLink id={app.slug} />
     {app.storeUrl && (
       <a class="button app-store-link" href={app.storeUrl}>
-        Get it on Google Play <span aria-hidden="true">→</span>
+        {app.slug === "cursed-gem-windows" ? <img src={url("email-media/global/google-play-badge.png")} alt="Get it on Google Play" width="194" height="75" style="max-width:100%;height:auto" /> : <>Get it on Google Play <span aria-hidden="true">→</span></>}
       </a>
     )}
     {app.href ? (

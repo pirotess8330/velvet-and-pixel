@@ -94,13 +94,13 @@
         "v4-cinematic-product-showcase"
       ],
       "releaseStatus": {
-        "state": "pre-release",
-        "publicGooglePlayVerified": false,
-        "verifiedAt": "2026-12-03",
-        "verification": "Official website and press page returned HTTP200; public Google Play lookup returned HTTP404 in the anonymous en-US/US check. This does not establish availability in other regions or Console tracks.",
+        "state": "released",
+        "publicGooglePlayVerified": true,
+        "verifiedAt": "2026-12-07",
+        "verification": "Owner confirmed release; anonymous en-US/US Play request returned HTTP200 and Cursed Gem Windows: Color Sort title.",
         "publicWebsiteVerified": true,
-        "marketingLabel": "Upcoming Android game; public Play availability not verified.",
-        "allowGooglePlayCTA": false
+        "marketingLabel": "Available on Google Play for Android.",
+        "allowGooglePlayCTA": true
       },
       "sharedAssets": {
         "wordmark": "studio-wordmark",
@@ -246,13 +246,16 @@
       },
       "productSourcePath": "marketing/products/cursed-gem-windows.json",
       "release": {
-        "status": "coming-soon",
-        "label": "Coming soon to Android"
+        "status": "released",
+        "label": "Available on Google Play for Android",
+        "verifiedAt": "2026-12-07"
       },
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedgemwindows",
       "manifestUrl": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/manifest.json",
       "assetUrlsUrl": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/asset-urls-v1.txt",
       "emailHtml": {
-        "demo": "<a href=\"https://www.youtube.com/watch?v=mCbLhHf5xJU\"><img src=\"https://velvetandpixel.com/email-media/products/cursed-gem-windows/official-trailer-play-v1.jpg\" width=\"600\" height=\"338\" alt=\"Play the official Cursed Gem Windows game trailer.\" style=\"display:block;max-width:100%;height:auto;border:0;\" /></a>"
+        "demo": "<a href=\"https://www.youtube.com/watch?v=mCbLhHf5xJU\"><img src=\"https://velvetandpixel.com/email-media/products/cursed-gem-windows/official-trailer-play-v1.jpg\" width=\"600\" height=\"338\" alt=\"Play the official Cursed Gem Windows game trailer.\" style=\"display:block;max-width:100%;height:auto;border:0;\" /></a>",
+        "googlePlayBadge": "<a href=\"https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedgemwindows\"><img src=\"https://velvetandpixel.com/email-media/global/google-play-badge.png\" width=\"180\" height=\"70\" alt=\"Get it on Google Play\" style=\"display:block;max-width:100%;height:auto;border:0;\" /></a>"
       }
     },
     "wheres-my-stuff": {

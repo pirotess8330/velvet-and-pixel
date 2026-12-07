@@ -13,12 +13,12 @@ export const productWebsites: readonly ProductWebsite[] = [
   {
     id: "cursed-gem-windows",
     name: "Cursed Gem Windows",
-    url: "https://pirotess8330.github.io/cursed-gem-windows-website/",
+    url: "https://cursedgemwindows.velvetandpixel.com/",
     publication: "verified-live",
     verification: {
-      checkedAt: "2026-12-02",
+      checkedAt: "2026-12-07",
       httpStatus: 200,
-      finalUrl: "https://pirotess8330.github.io/cursed-gem-windows-website/",
+      finalUrl: "https://cursedgemwindows.velvetandpixel.com/",
     },
   },
 ];

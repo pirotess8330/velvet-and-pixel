@@ -181,3 +181,7 @@ Existing variant CLI writes paired HTML/plain text to private V2 outputs.
 56browser cases pass280–1440px/light-dark preference/blocked images/proportions/
 600px cap/additive personalization. Browser preferences do not emulate Gmail.
 Actual V2 Gmail/Outlook rendering and visual acceptance remain UNVERIFIED.
+
+## December 7 — Cursed Gem Windows available on Google Play
+
+Owner confirmation and anonymous en-US/US HTTP200 listing verify Android availability. Canonical product release status now released, verifiedAt2026-12-07, official package URL set. Generated central/product media manifests permit the canonical full-color Play badge. Media artwork/URLs unchanged; copy reviewStatus remains marketing-review (app release does not approve a campaign). Studio home/catalog card and product hero/closing actions now link to Play; official website links use the verified custom domain. No other product release gates or sending behavior changed.
