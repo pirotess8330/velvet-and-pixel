@@ -122,7 +122,12 @@ for(const file of files){
   if(product.slug==='wheres-my-stuff'){
     assert(!Object.hasOwn(product,'outputExamples'));
     assert(!/comparison-tattoo|comparison-automotive|Automotive example/.test(html));
-    assert(html.includes('30 free item records · One-time Pro unlock'));
+    assert(html.includes(product.entitlements.summary.replaceAll('&','&amp;').replaceAll("'",'&#39;')));
+    for (const text of [product.emailCopy.demoHeading, product.emailCopy.featuresHeading, product.emailCopy.primaryCta]) {
+      assert(html.includes(text.replaceAll('&','&amp;').replaceAll("'",'&#39;')));
+      assert(plainText.includes(text));
+    }
+    assert.equal(product.emailCopy.subject, 'A little less searching, a lot more organizing');
   }
   if(product.release.status==='released'){
     assert(html.includes(product.googlePlayUrl));assert(plainText.includes(product.googlePlayUrl));

@@ -101,7 +101,11 @@
     }
   ],
   "emailCopy": {
-    "invitation": "As an independent software studio, we’re interested in connecting with people who understand the real-world challenges of organization. I’d love to hear what you think of Where’s My Stuff? and explore whether it could be a useful resource for the people you work with."
+    "invitation": "As an independent software studio, we’re interested in connecting with people who understand the real-world challenges of organization. I’d love to hear what you think of Where’s My Stuff? and explore whether it could be a useful resource for the people you work with.",
+    "subject": "A little less searching, a lot more organizing",
+    "demoHeading": "See how simple it is.",
+    "featuresHeading": "Everything in its place.",
+    "primaryCta": "Try Where’s My Stuff? for free"
   },
   "websiteUrl": "https://velvetandpixel.com/apps/wheres-my-stuff/",
   "shared": {

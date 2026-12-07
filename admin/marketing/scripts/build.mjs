@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { renderEmail } from '../../../marketing/lib/render.mjs';
 import { validateProduct } from '../../../marketing/lib/validate.mjs';
@@ -30,12 +31,19 @@ const sentinels = {
   collaboration: 'VP_EXPORT_COLLAB_992',
   signature: 'vp-export-signature@example.invalid',
 };
+const auditPath = 'admin/marketing/importer-audit.json';
+const savedAudit = fs.existsSync(auditPath) ? JSON.parse(fs.readFileSync(auditPath)) : null;
+const auditEntries = {};
+let packageImporter = null, sourceCommit = null;
 let importer = null,
   importerRevision = null;
 if (process.env.OUTREACH_SOURCE) {
   const dir = path.resolve(process.env.OUTREACH_SOURCE);
   importer = await import(pathToFileURL(path.join(dir, 'dist/server/custom-email-html.js')).href);
   importerRevision = sha(fs.readFileSync(path.join(dir, 'dist/server/custom-email-html.js')));
+  sourceCommit = execFileSync('git', ['-C', dir, 'rev-parse', 'HEAD'], {encoding:'utf8'}).trim();
+  const packagePath = path.join(dir, 'dist/server/template-package.js');
+  if (fs.existsSync(packagePath)) packageImporter = await import(pathToFileURL(packagePath).href);
 }
 const entries = [];
 for (const file of fs
@@ -94,8 +102,9 @@ for (const file of fs
           message:
             cleaned === html
               ? 'Actual importer accepts the exact HTML.'
-              : 'Importer sanitizes the HTML; visual/behavioral parity needs approval.',
+              : 'Importer accepts the package but removes email styles/metadata; fidelity needs approval.',
           revision: importerRevision,
+          removedStyles: ['overflow-wrap','word-wrap','word-break','-webkit-text-size-adjust'].filter(p => html.includes(p + ':') && !cleaned.includes(p + ':')),
         };
       } catch (error) {
         validation.importer = {
@@ -105,11 +114,22 @@ for (const file of fs
         };
       }
     }
+    if (importer) {
+      validation.importer.packageImporter = Boolean(packageImporter?.readTemplatePackage);
+      validation.importer.sourceCommit = sourceCommit;
+      auditEntries[product.slug + ':' + variant] = { htmlSha256: sha(html), ...validation.importer };
+    } else {
+      const audited = savedAudit?.entries?.[product.slug + ':' + variant];
+      // Persist only conservative blockers; never turn readiness true from a saved report.
+      if (audited?.htmlSha256 === sha(html) && ['blocked','changed'].includes(audited.status))
+        validation.importer = { ...audited, evidence: 'Pinned audit of published consumer source; matching canonical HTML hash.' };
+    }
     entries.push({
       id: product.slug + ':' + variant,
       slug: product.slug,
       variant,
       name: product.name,
+      defaultSubject: product.emailCopy?.subject,
       category: product.category,
       icon: product.appIcon,
       reviewStatus: product.reviewStatus,
@@ -166,10 +186,12 @@ for (const name of ['ui.html', 'ui.js', 'ui.css'])
       JSON.stringify(fs.readFileSync('admin/marketing/src/' + name, 'utf8')) +
       ';\n',
   );
+if (importer && process.env.WRITE_IMPORTER_AUDIT === '1')
+  fs.writeFileSync(auditPath, JSON.stringify({version:1, auditedAt:'2026-12-07', entries:auditEntries}, null, 2) + '\n');
 console.log(
   'Built protected catalog:',
   entries.length,
   'campaign presentations; importer audit',
-  importer ? 'executed' : 'UNVERIFIED',
+  importer ? 'executed' : savedAudit ? 'pinned report (matching entries only)' : 'UNVERIFIED',
 );
 console.log(entries.map((e) => e.id + ': ' + e.validation.importer.status).join('\n'));

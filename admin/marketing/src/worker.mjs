@@ -143,7 +143,14 @@ export class CampaignState {
   async settings(id) {
     const entry = this.entry(id);
     const saved = await this.ctx.storage.get('settings:' + id);
-    if (saved) return saved;
+    if (saved) {
+      // Apply a newly approved subject once; retain private signature/folder settings.
+      // Subsequent owner edits remain editable after Save private settings.
+      if (entry.defaultSubject && saved.defaultSubject !== entry.defaultSubject)
+        return { ...saved, revision: saved.revision + '~copy-' + entry.manifestRevision.slice(0, 12),
+          defaultSubject: entry.defaultSubject, value: { ...saved.value, subject: entry.defaultSubject } };
+      return saved;
+    }
     let defaults = {};
     try {
       defaults = JSON.parse(this.env.PRIVATE_CAMPAIGNS_JSON || '{}')[id] || {};
@@ -156,6 +163,7 @@ export class CampaignState {
       signatureEmail: '',
       folderId: '',
       ...defaults,
+      ...(entry.defaultSubject ? { subject: entry.defaultSubject } : {}),
     });
     return { revision: 'initial', value };
   }
@@ -172,7 +180,7 @@ export class CampaignState {
       } catch (e) {
         throw error(e.message, 400);
       }
-      const saved = { revision: crypto.randomUUID(), value };
+      const saved = { revision: crypto.randomUUID(), value, ...(this.entry(id).defaultSubject ? { defaultSubject: this.entry(id).defaultSubject } : {}) };
       await this.ctx.storage.put('settings:' + id, saved);
       return saved;
     });

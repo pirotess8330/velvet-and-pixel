@@ -251,6 +251,30 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 700
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[^\\r\\n\\u0000-\\u001f]+$"
+        },
+        "demoHeading": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[^\\r\\n\\u0000-\\u001f]+$"
+        },
+        "featuresHeading": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[^\\r\\n\\u0000-\\u001f]+$"
+        },
+        "primaryCta": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[^\\r\\n\\u0000-\\u001f]+$"
         }
       }
     },

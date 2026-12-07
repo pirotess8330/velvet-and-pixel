@@ -11,6 +11,7 @@ const { renderTemplateText, templateVariables } = await import(
   pathToFileURL(root + '/draft-template.js')
 );
 const { cleanEmailHtml } = await import(pathToFileURL(root + '/custom-email-html.js'));
+const { readTemplatePackage } = await import(pathToFileURL(root + '/template-package.js'));
 const { readV4Config } = await import(pathToFileURL(root + '/email-v4.js'));
 let tested = 0;
 for (const entry of catalog.entries.filter((e) => e.html)) {
@@ -25,6 +26,9 @@ for (const entry of catalog.entries.filter((e) => e.html)) {
   );
   const config = JSON.parse(bundle.files['CAMPAIGN_CONFIG.json']);
   assert.doesNotThrow(() => readV4Config(JSON.stringify(config)));
+  assert.doesNotThrow(() => readTemplatePackage(JSON.stringify(config)));
+  assert(bundle.files['OUTREACH_TEMPLATE.txt'].trim());
+  assert.equal(config.vpExport.productionReady, false);
   const html = bundle.files['OUTREACH_TEMPLATE.html'];
   assert(html.length < 20000, 'Current custom HTML limit');
   assert.deepEqual(
@@ -41,21 +45,19 @@ for (const entry of catalog.entries.filter((e) => e.html)) {
   const personalized = renderTemplateText(html, values);
   assert(!personalized.includes('{{'));
   assert(personalized.includes('&lt;script&gt;') && !personalized.includes('<script>'));
-  assert.throws(
-    () => cleanEmailHtml(html, true),
-    /HTTPS addresses/,
-    'Audited importer rejects canonical mailto, not silently accepted',
-  );
-  assert.equal(entry.validation.importer.status, 'blocked');
+  const cleaned = cleanEmailHtml(html, true);
+  assert(cleaned.includes('mailto:campaign@outreach.example.invalid'), 'Current importer accepts canonical footer email links');
+  assert.notEqual(cleaned, html);
+  assert.equal(entry.validation.importer.status, 'changed');
+  assert(cleaned.includes('{{intro_paragraph}}') && cleaned.includes('{{collaboration_paragraph}}'));
+  assert(html.includes('overflow-wrap:anywhere') && !cleaned.includes('overflow-wrap:anywhere'), 'Record real sanitizer style loss');
   tested++;
 }
 const sourceConfig = fs.readFileSync(root + '/templates.js', 'utf8');
-assert(
-  !sourceConfig.includes('CAMPAIGN_CONFIG.json'),
-  'Re-audit new JSON importer if consumer adds it',
-);
+assert(sourceConfig.includes('readTemplatePackage(packageJson)'));
+assert(sourceConfig.includes('cleanEmailHtml(source,true)'));
 console.log(
   'PASS:',
   tested,
-  'canonical exports retain exact supported placeholders, fit importer size limit, escape through real engine and validate V4 config. BLOCKER CONFIRMED: actual sanitizer rejects canonical mailto footer; no automatic JSON campaign import.',
+  'canonical exports retain exact supported placeholders, fit importer size limit, escape through real engine and validate V4 config. Current package picker/config/sanitizer accepts files and mailto links; HTML is changed, including wrapping styles, so productionReady remains false pending fidelity acceptance.',
 );

@@ -87,7 +87,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
   const copy = product.emailCopy || {};
   const invitation = normalize(collaboration) || normalize(copy.invitation);
   const productDestination = released ? product.googlePlayUrl : product.websiteUrl;
-  const productCta = productDestination ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td bgcolor="${t.accent}" align="center"><a href="${e(productDestination)}" style="display:block;padding:14px;color:${t.ink};text-decoration:none;font-weight:bold;overflow-wrap:anywhere;">${e('Explore '+product.name)}</a></td></tr></table>` : '';
+  const productCta = productDestination ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td bgcolor="${t.accent}" align="center"><a href="${e(productDestination)}" style="display:block;padding:14px;color:${t.ink};text-decoration:none;font-weight:bold;overflow-wrap:anywhere;">${e(product.category === 'utility' && released ? (copy.primaryCta || 'Explore '+product.name) : 'Explore '+product.name)}</a></td></tr></table>` : '';
   const utilityGreeting = greeting === undefined ? 'Hi there,' : greeting;
   let content;
   if(product.category === 'utility') {
@@ -99,13 +99,13 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
     const video = product.demonstration ? `<a href="${e(product.demonstration.url)}">${centered(product.demonstration.thumbnail,564)}</a><p style="text-align:center"><a href="${e(product.demonstration.url)}" style="color:${t.accent};font-size:14px">Watch the demonstration on YouTube</a></p>` : '';
     const outputs = outputTable ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed">${outputTable}</table>`+exampleDisclosures.map(s=>`<p style="font-size:11px;color:${t.muted}">${e(s)}</p>`).join('') : '';
     content = {
-      ...t,name:product.name,tagline:product.tagline,
+      ...t,name:product.name,tagline:product.tagline,featuresHeading:copy.featuresHeading || 'Designed around your workflow.',
       wordmark:centered(product.shared.wordmark,180),appIcon:centered(product.appIcon,72),
       productTitle:product.titleArtwork ? centered(product.titleArtwork,300) : `<span style="font:normal 30px Georgia,serif">${e(product.name)}</span>`,
       bannerRow:product.banner ? `<tr><td>${centered(product.banner,600)}</td></tr>` : '',
       personalizedCopy:(utilityGreeting?`<p style="margin:0 0 10px;overflow-wrap:anywhere;">${e(utilityGreeting)}</p>`:'')+[...paragraphs(openingCopy),...paragraphs(introduction)].map((s,i,all)=>`<p style="margin:${i===all.length-1?'0':'0 0 10px'};overflow-wrap:anywhere;">${lines(s)}</p>`).join(''),
-      primaryCtaRow:`<tr><td align="center" style="padding:0 18px 22px">${released ? (product.shared.googlePlayBadge ? centered(product.shared.googlePlayBadge,180,product.googlePlayUrl) : '')+(entitlementCopy?`<p style="font-size:12px;color:${t.muted}">${e(entitlementCopy)}</p>`:'')+`<a href="${e(product.googlePlayUrl)}" style="font-size:13px;color:${t.accent}">View on Google Play</a>` : `<p style="font-size:12px;color:${t.muted}">${e(product.release.label)}</p>`}</td></tr>`,
-      showcaseRow:video||outputs ? `<tr><td style="padding:18px;border-top:1px solid #39313a"><h2 style="font:normal 26px Georgia,serif;margin:0 0 14px">See the difference.</h2>${video}${outputs}</td></tr>` : '',
+      primaryCtaRow:`<tr><td align="center" style="padding:0 18px 22px">${released ? (product.shared.googlePlayBadge ? centered(product.shared.googlePlayBadge,180,product.googlePlayUrl) : '')+(entitlementCopy?`<p style="font-size:12px;color:${t.muted}">${e(entitlementCopy)}</p>`:'')+`<a href="${e(product.googlePlayUrl)}" style="font-size:13px;color:${t.accent}">${e(copy.primaryCta || 'View on Google Play')}</a>` : `<p style="font-size:12px;color:${t.muted}">${e(product.release.label)}</p>`}</td></tr>`,
+      showcaseRow:video||outputs ? `<tr><td style="padding:18px;border-top:1px solid #39313a"><h2 style="font:normal 26px Georgia,serif;margin:0 0 14px">${e(copy.demoHeading || 'See the difference.')}</h2>${video}${outputs}</td></tr>` : '',
       featureRows:product.features.map((f,i)=>`<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;margin-bottom:16px"><tr><td width="36%" valign="middle">${centered(f.screenshot,150)}</td><td valign="middle" style="padding-left:12px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;">${f.icon?centered(f.icon,36):''}<strong style="color:${i%2===0?t.accent:'#4ccfc9'};font-size:16px">${e(f.heading)}</strong><p>${e(f.description)}</p></td></tr></table>`).join(''),
       disclosures:product.disclosures?.map(s=>`<p style="font-size:11px;color:${t.muted}">${e(s)}</p>`).join('') || '',
       invitation:paragraphs(invitation).map(s=>`<p style="font-size:14px;line-height:1.5;overflow-wrap:anywhere;">${lines(s)}</p>`).join(''),
@@ -181,9 +181,12 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
   const plainText = [heading,product.category==='game'?openingCopy:null,product.name,potionV2&&!released?'Coming soon to Android':null,product.tagline,campaign?.supportingMessage,product.category==='utility'?openingCopy:null,introduction,product.release.label,
     ...(product.category==='utility'&&entitlementCopy?[entitlementCopy]:[]),
     ...(released?[`Google Play: ${product.googlePlayUrl}`]:[]),
+    ...(product.category==='utility' && copy.primaryCta && released ? [copy.primaryCta] : []),
+    ...(product.category==='utility' && copy.demoHeading && product.demonstration ? [copy.demoHeading] : []),
     ...(product.demonstration?[`Watch: ${product.demonstration.url}`]:[]),
     ...examples.flatMap(o=>[o.heading,o.disclosure]),
     ...(campaign?.presentation==='creative-learning'?[campaign.guideHeading,campaign.guideCopy,campaign.companionHeading,campaign.companionCopy,campaign.learningDestination?.url]:[]),
+    ...(product.category==='utility' && copy.featuresHeading ? [copy.featuresHeading] : []),
     ...product.features.map(f=>`${f.heading}: ${f.description}`),
     ...(product.category==='game'&&product.entitlements?[product.entitlements.free,product.entitlements.pro]:[]),
     invitation,product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text

@@ -71,7 +71,7 @@ try{
  }
  for(const width of widths)for(const category of categories){
   const c=await context(width,'dark',true);const page=await c.newPage();await page.goto(base+'/'+category);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  assert(await page.getByText(product.features[0].heading,{exact:true}).isVisible());if(product.release.status==='released')assert(await page.getByRole('link',{name:'View on Google Play',exact:true}).isVisible());if(product.demonstration)assert(await page.getByRole('link',{name:'Watch the demonstration on YouTube',exact:true}).isVisible());assert(await page.getByText('Your vision. Our expertise.',{exact:true}).isVisible());
+  assert(await page.getByText(product.features[0].heading,{exact:true}).isVisible());if(product.release.status==='released')assert(await page.getByRole('link',{name:category==='utility'?(product.emailCopy?.primaryCta||'View on Google Play'):'View on Google Play',exact:true}).first().isVisible());if(product.demonstration)assert(await page.getByRole('link',{name:'Watch the demonstration on YouTube',exact:true}).isVisible());assert(await page.getByText('Your vision. Our expertise.',{exact:true}).isVisible());
   report.push({category,width,imagesBlocked:true,overflow:false,liveCopyAndLinks:true});await c.close();
  }
  for(const width of widths)for(const category of categories){

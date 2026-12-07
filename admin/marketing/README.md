@@ -1,8 +1,8 @@
 # Private VP Campaign Asset Manager
 
 Prepared route: `https://velvetandpixel.com/admin/marketing/`.
-This is a website-owned internal tool, separate from Outreach Manager. It is not
-live until the Cloudflare setup below is complete. No static administration page
+This is a live, website-owned internal tool, separate from Outreach Manager.
+Cloudflare deployment and owner login were completed December7; setup below is a reference. No static administration page
 is emitted by Astro or published through GitHub Pages.
 
 ## Architecture
@@ -68,24 +68,21 @@ until their canonical product manifest exists.
 The audit read the current private Outreach Site source, not its empty GitHub repo.
 Its custom HTML importer supports the exact simple double-brace variables and a
 20,000-character limit. The generated configs validate through its actual readV4Config.
-There is no automatic CAMPAIGN_CONFIG.json file importer: use subject/Message/
-Custom HTML fields and the existing V4 variables configuration, as described in
-`vpExport.importInstructions`. The config is a portable mapping, not a claim that
-an unimplemented one-click import exists. Transport From/Reply-To is not configured.
+The current published v125 provides a three-file package picker. Its actual
+readTemplatePackage validates this config; loading fills subject, HTML, plain text
+and JSON together. Transport From/Reply-To is still configured separately.
 
-**Current blocking defect:** its sanitizer permits HTTPS URLs only and rejects the
-approved footer's mailto link. Removing/changing that footer is not authorized.
-Actual parser/engine tests confirm this failure on all six canonical presentations.
-Imports that merely sanitize/rewrite HTML are also flagged for visual acceptance,
-not automatically declared equivalent. The tool exposes these results and marks
-productionReady=false. Production Drive replacement is blocked until canonical
-approval and importer validation pass; review downloads remain available. After
-the consumer defect is corrected, re-audit and review any remaining sanitation/
-optional-copy differences before claiming compatibility. No consumer code was changed.
+**Current fidelity defect:** the package and footer mailto are accepted, but
+cleanEmailHtml strips necessary signature wrapping and document/MSO metadata.
+Actual original-vs-sanitized browser tests reproduce354px document width at280/320px
+for WMS's campaign signature. The original export fits. Seven canonical presentations
+are marked changed, not blocked by the historical mailto defect or automatically
+accepted. productionReady=false stays truthful. No consumer code or live state
+was changed. Production Drive replacement remains gated; review downloads work.
 
 WMS and Before & After have approved source manifests. SpinReel and Tattoo Flash
 copy remain marketing-review. Cursed Potion Lab has two canonical prelaunch variants.
-Cursed Gem Windows now has a canonical draft manifest using verified live-site copy and existing approved media. It uses the same game renderer, stays marketing-review/prelaunch, and does not replace the previously approved V4.2 campaign without review.
+Cursed Gem Windows now has a canonical draft manifest using verified live-site copy and existing approved media. It uses the same game renderer, stays marketing-review (Android release independently verified December7), and does not replace the previously approved V4.2 campaign without review.
 
 ## Local commands
 
@@ -232,3 +229,21 @@ No service worker, offline responses or private browser persistence are added.
 Browser tests inspect CDP Page.getInstallabilityErrors in both isolated contexts
 and a disposable normal profile. Real Android WebAPK installation behind Cloudflare
 Access remains a separate live check; use a bookmark if Chrome still refuses it.
+
+## Current export copy and importer audit
+
+WMS product overrides come from `marketing/products/wheres-my-stuff.json` emailCopy.
+A newly approved default subject replaces the previous saved subject once, preserving
+private signature and Drive folder. Save after reviewing; future subject edits persist.
+The three downloads and exact personalization variables are unchanged.
+
+`importer-audit.json` contains only sanitized source hashes/status and canonical
+HTML hashes, not consumer source, credentials or campaign data. Builds without
+private source reuse only matching conservative changed/blocked reports; they can
+never grant passed/production-ready status from this report. Refresh it via
+`OUTREACH_SOURCE=<private checkout> WRITE_IMPORTER_AUDIT=1 npm run marketing:admin:build`.
+Run `OUTREACH_SOURCE=<same checkout> node admin/marketing/test/compatibility.mjs`.
+The current real package picker accepts all three files; save sanitization changes
+HTML and removes signature wrapping. A real280/320px overflow remains unresolved,
+so readiness remains false. The prior mailto rejection/no-package-import diagnosis
+is historical and superseded. No changes were made to Outreach Manager itself.

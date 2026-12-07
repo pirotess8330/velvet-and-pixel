@@ -143,7 +143,7 @@ try {
       'Email preview CSS/width must work inside sandbox',
     );
     assert((await frame.locator('body').innerText()).includes('{{intro_paragraph}}'));
-    assert((await frame.locator('body').innerText()).includes('remembering where everything went'));
+    assert((await frame.locator('body').innerText()).includes('Remembering where everything went six months later'));
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const downloading = page.waitForEvent('download');
     await page.getByRole('link', { name: 'Download OUTREACH_TEMPLATE.html', exact: true }).click();

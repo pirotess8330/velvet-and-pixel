@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "auditedAt": "2026-12-07",
+  "entries": {
+    "before-after-studio:default": {
+      "htmlSha256": "e87f221cacb8912b7b0beadcae312052f2b304641bb5b1da26be14a3e23b1947",
+      "status": "changed",
+      "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
+      "revision": "f6b9755d687a75c44022b8d44ca9a6193b920b662c6231dad6c8c175a5164135",
+      "removedStyles": [
+        "overflow-wrap",
+        "word-wrap",
+        "word-break",
+        "-webkit-text-size-adjust"
+      ],
+      "packageImporter": true,
+      "sourceCommit": "15b996df6655a57dc4d46c4d31c52a7d1a557ac7"
+    },
+    "cursed-gem-windows:default": {
+      "htmlSha256": "a7545a6c06e1ff0fd5860c2638c8195e0db36101747e02811cde1026d0d2c0bf",
+      "status": "changed",
+      "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
+      "revision": "f6b9755d687a75c44022b8d44ca9a6193b920b662c6231dad6c8c175a5164135",
+      "removedStyles": [
+        "overflow-wrap",
+        "word-wrap",
+        "word-break",
+        "-webkit-text-size-adjust"
+      ],
+      "packageImporter": true,
+      "sourceCommit": "15b996df6655a57dc4d46c4d31c52a7d1a557ac7"
+    },
+    "cursed-potion-lab:gaming": {
+      "htmlSha256": "44c795db764170482c83aa15889563f8273e802bdf7b8cb6ecf3f333f58a71fe",
+      "status": "changed",
+      "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
+      "revision": "f6b9755d687a75c44022b8d44ca9a6193b920b662c6231dad6c8c175a5164135",
+      "removedStyles": [
+        "overflow-wrap",
+        "word-wrap",
+        "word-break",
+        "-webkit-text-size-adjust"
+      ],
+      "packageImporter": true,
+      "sourceCommit": "15b996df6655a57dc4d46c4d31c52a7d1a557ac7"
+    },
+    "cursed-potion-lab:creative-learning": {
+      "htmlSha256": "e30dd47bfb69b1f62f2fd1900efd9756025a9d5ce2570423666f350f3f0a0789",
+      "status": "changed",
+      "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
+      "revision": "f6b9755d687a75c44022b8d44ca9a6193b920b662c6231dad6c8c175a5164135",
+      "removedStyles": [
+        "overflow-wrap",
+        "word-wrap",
+        "word-break",
+        "-webkit-text-size-adjust"
+      ],
+      "packageImporter": true,
+      "sourceCommit": "15b996df6655a57dc4d46c4d31c52a7d1a557ac7"
+    },
+    "spinreel:default": {
+      "htmlSha256": "91d555fec25d6063fb8597b06e7ec6f898250ef661e5ff3eb8d5ac7546b21289",
+      "status": "changed",
+      "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
+      "revision": "f6b9755d687a75c44022b8d44ca9a6193b920b662c6231dad6c8c175a5164135",
+      "removedStyles": [
+        "overflow-wrap",
+        "word-wrap",
+        "word-break",
+        "-webkit-text-size-adjust"
+      ],
+      "packageImporter": true,
+      "sourceCommit": "15b996df6655a57dc4d46c4d31c52a7d1a557ac7"
+    },
+    "tattoo-flash-sheet-maker:default": {
+      "htmlSha256": "edc017851a96370cbdf4cb142dd0471b7fb2e99d75888d722ff55c20232428ab",
+      "status": "changed",
+      "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
+      "revision": "f6b9755d687a75c44022b8d44ca9a6193b920b662c6231dad6c8c175a5164135",
+      "removedStyles": [
+        "overflow-wrap",
+        "word-wrap",
+        "word-break",
+        "-webkit-text-size-adjust"
+      ],
+      "packageImporter": true,
+      "sourceCommit": "15b996df6655a57dc4d46c4d31c52a7d1a557ac7"
+    },
+    "wheres-my-stuff:default": {
+      "htmlSha256": "5fba136a4a3b2920c284ee814a5f6d0d1e782805722310bf61edd59edc6557bc",
+      "status": "changed",
+      "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
+      "revision": "f6b9755d687a75c44022b8d44ca9a6193b920b662c6231dad6c8c175a5164135",
+      "removedStyles": [
+        "overflow-wrap",
+        "word-wrap",
+        "word-break",
+        "-webkit-text-size-adjust"
+      ],
+      "packageImporter": true,
+      "sourceCommit": "15b996df6655a57dc4d46c4d31c52a7d1a557ac7"
+    }
+  }
+}

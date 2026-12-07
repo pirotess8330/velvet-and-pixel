@@ -70,7 +70,9 @@ export function assemble(entry, settings, catalog) {
       productionReady: ready,
       validation,
       importInstructions:
-        'Current Outreach: load HTML into Custom HTML, paste text into Message, set subject; V4 config uses variables/releaseState. No automatic CAMPAIGN_CONFIG.json importer exists in the audited source. Review before any use.',
+        entry.validation.importer.packageImporter
+          ? 'Current Outreach supports its three-file package picker. Select HTML, plain-text and CAMPAIGN_CONFIG.json together. The importer sanitizes HTML on save; check the separate fidelity validation before production use. Review before use.'
+          : 'Load HTML into Custom HTML, paste text into Message and set subject; V4 config uses variables/releaseState. Package-picker availability is unverified in this build. Review before use.',
       personalization: ['recipient_name', 'intro_paragraph', 'collaboration_paragraph'],
       optionalCollaborationDefault: entry.invitation,
     },

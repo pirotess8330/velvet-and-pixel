@@ -3,7 +3,7 @@ import { inCidr } from '../../../scripts/domain-edge.mjs';
 import { authorize, requireMutation } from '../src/auth.mjs';
 import { handle, CampaignState } from '../src/worker.mjs';
 import catalog from '../.generated/catalog.mjs';
-import { assemble, validSettings } from '../src/export.mjs';
+import { assemble, validSettings, escapeHtml } from '../src/export.mjs';
 import { planDrive, writeDrive } from '../src/drive.mjs';
 const env = {
   PUBLIC_ORIGIN: 'https://velvetandpixel.com',
@@ -171,7 +171,7 @@ const result = assemble(
   catalog,
 );
 assert(result.files['OUTREACH_TEMPLATE.html'].includes('{{intro_paragraph}}'));
-assert(result.files['OUTREACH_TEMPLATE.html'].includes('remembering where everything went'));
+assert(result.files['OUTREACH_TEMPLATE.html'].includes('Remembering where everything went six months later'));
 assert(result.files['OUTREACH_TEMPLATE.txt'].includes('{{collaboration_paragraph}}'));
 assert(!result.files['OUTREACH_TEMPLATE.html'].includes('vp-export-signature@example.invalid'));
 assert(result.files['OUTREACH_TEMPLATE.html'].includes(value.signatureEmail));
@@ -374,3 +374,23 @@ assert.equal(appManifest.scope, '/admin/marketing/');
 assert.equal(appManifest.display, 'standalone');
 assert.equal((await handle(new Request(env.PUBLIC_ORIGIN + '/admin/marketing/manifest.webmanifest'), env, { fetcher })).status, 401);
 console.log('PASS: home-screen manifest launches the protected admin and requires authentication.');
+
+// Approved product defaults migrate only subject; private contact/folder stay intact.
+const entryDefaults = catalog.entries.find(e => e.id === 'wheres-my-stuff:default');
+assert.equal(entryDefaults.defaultSubject, 'A little less searching, a lot more organizing');
+const oldSettings = { revision: 'old-revision', value: { campaignName:'Private campaign', subject:'Old campaign subject', signatureEmail:'wheresmystuff@outreach.velvetandpixel.com', folderId:'existing_folder_123' } };
+const migratedValues = new Map([['settings:wheres-my-stuff:default', oldSettings]]);
+const migratedState = new CampaignState({storage:{ get:async k=>migratedValues.get(k), put:async(k,v)=>migratedValues.set(k,v) }},env);
+const migrated = await migratedState.settings('wheres-my-stuff:default');
+assert.equal(migrated.value.subject, entryDefaults.defaultSubject);
+assert.equal(migrated.value.signatureEmail, oldSettings.value.signatureEmail);
+assert.equal(migrated.value.folderId, oldSettings.value.folderId);
+assert.notEqual(migrated.revision, oldSettings.revision);
+await migratedState.update('wheres-my-stuff:default', {revision:migrated.revision, value:{...migrated.value,subject:'Owner-edited subject after migration'}});
+assert.equal((await migratedState.settings('wheres-my-stuff:default')).value.subject,'Owner-edited subject after migration');
+for(const text of ['See how simple it is.','Everything in its place.','Try Where’s My Stuff? for free']) {
+  assert(result.files['OUTREACH_TEMPLATE.txt'].includes(text));
+  assert(result.files['OUTREACH_TEMPLATE.html'].includes(escapeHtml(text)));
+}
+assert(!result.files['OUTREACH_TEMPLATE.html'].includes('pirotess8330.github.io/velvet-and-pixel/'));
+console.log('PASS: approved WMS subject migration preserves signature/folder and later owner edits; HTML/text copy overrides agree.');

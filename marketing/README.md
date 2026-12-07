@@ -232,6 +232,35 @@ variables, permanent messaging and shared footer. It does not implement a second
 renderer or live inside Outreach Manager. Product discovery is automatic; private
 campaign/folder/signature settings stay in authenticated server storage. Generated
 admin artifacts are ignored and never copied into the public Pages deployment.
-Actual Outreach importer audit currently blocks production readiness: its sanitizer
-rejects the canonical footer mailto link, and no automatic campaign-JSON file importer
-exists. Review downloads work; production Drive replacement is gated. No sends.
+Current published Outreach v125 supports three-file package import and canonical
+mailto links. Its sanitizer still removes wrapping styles and causes narrow-mobile
+overflow in the imported WMS email, so production readiness remains false. Review downloads work; production Drive replacement is gated. No sends.
+
+## Product copy/export overrides — December 7, 2026
+
+Optional `emailCopy.subject`, `demoHeading`, `featuresHeading` and `primaryCta`
+are plain-text product settings in the existing schema. Only Where’s My Stuff?
+sets them. Utility defaults remain “See the difference.”, “Designed around your
+workflow.” and the existing Explore/View on Google Play labels. Overrides are
+escaped in HTML and mirrored in plain text; release gates remain authoritative.
+The subject is an admin default, not a new recipient variable. Existing saved
+campaigns receive a newly approved product subject once while retaining private
+signature/folder settings; subsequent saved owner subject edits remain supported.
+
+Approved WMS copy from f06b112 is unchanged. Subject: A little less searching,
+a lot more organizing. Demo: See how simple it is. Features: Everything in its
+place. CTA: Try Where’s My Stuff? for free. Canonical shared footer URLs now use
+https://velvetandpixel.com/ with identical design/copy and one footer per output.
+No new Outreach variables or template format: recipient_name, company_name,
+intro_paragraph, collaboration_paragraph and existing canonical URL bindings remain.
+Recipient opening remains before and in addition to the complete product pitch.
+
+Actual published Outreach v125/source15b996df6655a57dc4d46c4d31c52a7d1a557ac7
+package picker loads all three generated files and sets subject/HTML/plain text/JSON
+correctly. Config readTemplatePackage/readV4Config accepts the sidecar. Mailto is
+now accepted. cleanEmailHtml still strips overflow-wrap/word-wrap/word-break and
+MSO/document metadata; imported WMS with its actual campaign signature expands
+to354px at280/320px widths. Canonical output passes all seven widths. Therefore
+productionReady remains false for a reproduced fidelity defect, not a forced flag
+or obsolete missing-importer claim. This is browser/importer-source validation;
+actual Gmail/Outlook delivery/rendering is not claimed and no email was sent.
