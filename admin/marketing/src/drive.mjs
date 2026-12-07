@@ -33,7 +33,7 @@ async function accessToken(env, fetcher) {
 async function call(fetcher, token, url, options = {}) {
   const r = await fetcher(url, {
     ...options,
-    redirect: 'error',
+    redirect: 'manual',
     headers: { ...options.headers, Authorization: 'Bearer ' + token },
     signal: AbortSignal.timeout(12000),
   });

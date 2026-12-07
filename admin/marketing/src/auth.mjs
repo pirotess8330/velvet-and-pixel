@@ -45,7 +45,9 @@ export async function authorize(request, env, fetcher = fetch) {
     let keys = cache.get(issuer);
     if (!keys || keys.until < Date.now() || !keys.keys.some((k) => k.kid === header.kid)) {
       const res = await fetcher(issuer + '/cdn-cgi/access/certs', {
-        redirect: 'error',
+        // Workers reject redirect:'error' without an opt-in compatibility flag.
+        // Manual never follows redirects; the status check below rejects 3xx.
+        redirect: 'manual',
         signal: AbortSignal.timeout(8000),
       });
       if (!res.ok) throw Error();

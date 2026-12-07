@@ -50,7 +50,10 @@ async function token(overrides = {}) {
     )
   );
 }
-const fetcher = async () => Response.json({ keys: [jwk] });
+const fetcher = async (_url, options) => {
+  assert.equal(options.redirect, 'manual');
+  return Response.json({ keys: [jwk] });
+};
 const jwt = await token();
 const req = (path = '', options = {}) =>
   new Request(env.PUBLIC_ORIGIN + '/admin/marketing/' + path, {
@@ -345,3 +348,19 @@ await assert.rejects(
   (e) => e.status === 503,
 );
 console.log('PASS: misconfigured/multiple owners and partial Drive visibility fail closed.');
+
+// A redirected certificate endpoint must never grant access or be followed.
+const redirectEnv = { ...env, ACCESS_TEAM_DOMAIN: 'redirect-test.cloudflareaccess.com' };
+const redirectJwt = await token({ iss: 'https://' + redirectEnv.ACCESS_TEAM_DOMAIN });
+let certRequests = 0;
+await assert.rejects(
+  () => authorize(req('', { headers: { 'Cf-Access-Jwt-Assertion': redirectJwt } }), redirectEnv,
+    async (_url, options) => {
+      certRequests++;
+      assert.equal(options.redirect, 'manual');
+      return new Response(null, { status: 302, headers: { Location: 'https://untrusted.example/' } });
+    }),
+  (e) => e.status === 401 && e.message.includes('signing-keys'),
+);
+assert.equal(certRequests, 1);
+console.log('PASS: Worker-compatible certificate fetch refuses redirects and stays fail-closed.');
