@@ -13,7 +13,7 @@ const headers = {
   'Referrer-Policy': 'no-referrer',
   'X-Frame-Options': 'DENY',
   'Content-Security-Policy':
-    "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src https: data:; frame-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+    "default-src 'none'; manifest-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
 };
 const response = (body, status = 200, type = 'application/json') =>
   new Response(type === 'application/json' ? JSON.stringify(body) : body, {
@@ -68,7 +68,10 @@ export async function handle(request, env, { fetcher = fetch } = {}) {
         display: 'standalone',
         background_color: '#171021',
         theme_color: '#171021',
-        icons: [{ src: '/neon-logo-v2-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }],
+        icons: [
+          { src: '/neon-logo-v2-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/marketing-icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+        ],
       }), 200, 'application/manifest+json');
     if (request.method === 'GET' && url.pathname === base + '/app.js')
       return response(script, 200, 'text/javascript');

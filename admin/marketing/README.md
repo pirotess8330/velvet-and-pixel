@@ -221,3 +221,14 @@ until a separate owner-authorized offline OAuth client/refresh token is installe
 as Cloudflare Worker secrets. Existing Codex Drive connector authorization cannot
 be transferred to this deployed application. Production save also retains importer
 compatibility and source approval gates; credentials alone do not clear them.
+
+### December 7 installation correction
+
+The first manifest was blocked by the admin CSP (`default-src none` without
+`manifest-src self`) and omitted the512px icon. Fixed explicit manifest permission
+and same-origin images; added512px PNG resized from the exact canonical192px
+VP icon (no redesign). The manifest remains authenticated and scoped to admin.
+No service worker, offline responses or private browser persistence are added.
+Browser tests inspect CDP Page.getInstallabilityErrors in both isolated contexts
+and a disposable normal profile. Real Android WebAPK installation behind Cloudflare
+Access remains a separate live check; use a bookmark if Chrome still refuses it.

@@ -63,6 +63,11 @@ env.CAMPAIGN_STATE = { idFromName: (id) => id, get: () => state };
 let origin;
 const server = http.createServer(async (req, res) => {
   try {
+    if (['/neon-logo-v2-192.png', '/marketing-icon-512.png', '/logo-icon-180.png'].includes(req.url)) {
+      res.writeHead(200, { 'Content-Type': 'image/png' });
+      res.end(fs.readFileSync(process.cwd() + '/public' + req.url));
+      return;
+    }
     let body = '';
     for await (const part of req) body += part;
     const headers = new Headers(req.headers);
@@ -108,11 +113,18 @@ try {
       if (!suffix || suffix.includes('..')) return route.abort();
       await route.fulfill({ path: process.cwd() + '/public/email-media/' + suffix });
     });
+    await context.route(/\/(neon-logo-v2-192|marketing-icon-512|logo-icon-180)\.png$/, async route => {
+      await route.fulfill({ path: process.cwd() + '/public/' + new URL(route.request().url()).pathname.split('/').pop() });
+    });
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(origin + '/admin/marketing/');
     await page.getByRole('heading', { name: 'Where’s My Stuff? Inventory', exact: true }).waitFor();
+    const cdp = await context.newCDPSession(page);
+    const installability = await cdp.send('Page.getInstallabilityErrors');
+    console.log('INSTALLABILITY', width, JSON.stringify(installability));
+    assert(installability.installabilityErrors.every(e => e.errorId === 'in-incognito'), 'Manifest/icon installation requirements must pass; isolated browser contexts cannot install.');
     assert.equal(await page.locator('#campaign option').count(), 7);
     assert((await page.locator('#validation').innerText()).includes('NOT IMPORT-READY'));
     assert(await page.locator('#plan').isDisabled());
@@ -176,6 +188,22 @@ try {
       cgwCanonicalDraftAvailable: true,
     });
     await context.close();
+  }
+  const profile = fs.mkdtempSync('/tmp/vp-install-check-');
+  const normal = await chromium.launchPersistentContext(profile, {
+    executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true,
+    args: ['--no-sandbox'], extraHTTPHeaders: { 'Cf-Access-Jwt-Assertion': jwt },
+  });
+  try {
+    const page = await normal.newPage();
+    await page.goto(origin + '/admin/marketing/');
+    const cdp = await normal.newCDPSession(page);
+    const diagnostic = await cdp.send('Page.getInstallabilityErrors');
+    assert.deepEqual(diagnostic.installabilityErrors, []);
+    console.log('PASS: normal-profile Chromium reports no installability errors.');
+  } finally {
+    await normal.close();
+    fs.rmSync(profile, { recursive: true, force: true });
   }
   fs.writeFileSync(out + '/report.json', JSON.stringify(report, null, 2));
   console.log(
