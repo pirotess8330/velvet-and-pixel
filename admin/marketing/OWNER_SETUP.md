@@ -8,11 +8,11 @@ In Cloudflare: **Zero Trust → Access → Applications → Add an application �
 
 - Name: **VP Marketing Admin**.
 - Hostname: **velvetandpixel.com**.
-- Protected path: **/admin/marketing**, including all subpaths.
-- Session: **1 hour**.
+- Protected path: **admin/marketing**, including all subpaths. The dashboard adds the slash.
+- Session: **6 hours** is acceptable; use an available duration.
 - Policy action: **Allow**.
 - Include: **Emails**, containing only the owner address confirmed in this conversation.
-- Login: **One-time PIN** is sufficient; a Google login integration is not required.
+- Login: use an identity provider actually enabled in the account; do not assume One-time PIN is configured.
 
 Save it. Send Codex these two **non-secret** values:
 
@@ -21,30 +21,26 @@ Save it. Send Codex these two **non-secret** values:
 
 Do not add an Everyone or Bypass rule. Do not change the DNS proxy yet.
 
-## 2. Provide secure deployment access
+## 2. Deploy through Cloudflare Workers Builds
 
-Create a custom Cloudflare API token restricted to the existing account and the
-**velvetandpixel.com** zone. Permissions:
+Connect the existing GitHub repository in Workers & Pages. This avoids requiring
+an API token in Codex. Project name: `vp-marketing-admin`; repository root: `/`.
 
-- Account → Workers Scripts → Edit.
-- Account → Account Settings → Read.
-- Zone → Workers Routes → Edit.
-- Zone → Zone → Read.
-- Zone → DNS → Edit (for the four existing apex web records only).
+- Build: `npm run marketing:admin:build`
+- Deploy: `npx wrangler@4.171.0 deploy --config admin/marketing/wrangler.jsonc`
+- Disable preview builds. Let Cloudflare manage its own build token.
 
-Add the token to this Codex environment's **secret settings** as
-`CLOUDFLARE_API_TOKEN`. Do not paste the token into chat, GitHub or a website form.
-Add the account ID as `CLOUDFLARE_ACCOUNT_ID`; it is not a secret. The account ID is
-shown in Cloudflare's account/domain overview.
+Set Worker runtime text variables `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` and
+`OWNER_EMAILS` to the verified application and sole owner. `keep_vars` preserves
+dashboard values on subsequent builds. No credentials belong in source or chat.
+Set SSL/TLS to Full (strict). After deployment and Access policy setup, proxy the
+four existing apex A records without changing targets or email records.
 
-If the environment secret UI is unavailable, tell Codex; do not put credentials in
-a public file. The alternative is owner-run Wrangler login/deployment from a trusted
-computer using the detailed commands in README.md.
-
-Set Cloudflare **SSL/TLS encryption mode → Full (strict)**. Tell Codex when ready.
-Codex can then install the application secrets, deploy the Worker, verify the Access
-gate and coordinate the apex proxy switch. Existing GitHub A record values and email
-records must be preserved. You do not need to edit product JSON or campaign templates.
+December 7 activation: owner build succeeded, runtime variables were entered,
+and anonymous live requests redirect to the expected Access application. Owner
+login currently reaches the Worker but token verification fails. Safe stage codes
+identify the failed check without exposing tokens or claims. Actual owner access
+is NOT accepted until this failure is resolved. Do not weaken verification.
 
 ## 3. Verify the first login after activation
 

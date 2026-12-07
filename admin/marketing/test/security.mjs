@@ -109,6 +109,16 @@ await assert.rejects(() =>
     fetcher,
   ),
 );
+for (const [overrides, code] of [
+  [{ aud: ['wrong'] }, 'audience-mismatch'],
+  [{ iss: 'https://evil.example' }, 'issuer-mismatch'],
+]) {
+  const signed = await token(overrides);
+  await assert.rejects(
+    () => authorize(req('', { headers: { 'Cf-Access-Jwt-Assertion': signed } }), env, fetcher),
+    (e) => e.status === 401 && e.message.includes(code) && !e.message.includes(signed),
+  );
+}
 const stranger = await token({ email: 'other@example.invalid' });
 await assert.rejects(
   () => authorize(req('', { headers: { 'Cf-Access-Jwt-Assertion': stranger } }), env, fetcher),

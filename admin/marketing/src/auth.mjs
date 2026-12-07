@@ -17,26 +17,31 @@ export async function authorize(request, env, fetcher = fetch) {
   const raw = request.headers.get('Cf-Access-Jwt-Assertion');
   if (!raw || raw.length > 16000)
     throw Object.assign(Error('Sign in through Cloudflare Access.'), { status: 401 });
+  let stage = 'token-format';
   try {
     const parts = raw.split('.');
     if (parts.length !== 3) throw Error();
     const header = json(parts[0]),
       claims = json(parts[1]);
+    stage = 'token-claims';
     const issuer = 'https://' + env.ACCESS_TEAM_DOMAIN,
       now = Math.floor(Date.now() / 1000);
     if (
       header.alg !== 'RS256' ||
       typeof header.kid !== 'string' ||
-      claims.iss !== issuer ||
       !claims.sub ||
       typeof claims.email !== 'string' ||
       !Number.isFinite(claims.exp) ||
       claims.exp <= now ||
       (claims.nbf !== undefined && (!Number.isFinite(claims.nbf) || claims.nbf > now + 30)) ||
-      (claims.iat !== undefined && (!Number.isFinite(claims.iat) || claims.iat > now + 30)) ||
-      !(Array.isArray(claims.aud) ? claims.aud : [claims.aud]).includes(env.ACCESS_AUD)
+      (claims.iat !== undefined && (!Number.isFinite(claims.iat) || claims.iat > now + 30))
     )
       throw Error();
+    stage = 'issuer-mismatch';
+    if (claims.iss !== issuer) throw Error();
+    stage = 'audience-mismatch';
+    if (!(Array.isArray(claims.aud) ? claims.aud : [claims.aud]).includes(env.ACCESS_AUD)) throw Error();
+    stage = 'signing-keys';
     let keys = cache.get(issuer);
     if (!keys || keys.until < Date.now() || !keys.keys.some((k) => k.kid === header.kid)) {
       const res = await fetcher(issuer + '/cdn-cgi/access/certs', {
@@ -51,6 +56,7 @@ export async function authorize(request, env, fetcher = fetch) {
     }
     const jwk = keys.keys.find((k) => k.kid === header.kid && k.kty === 'RSA');
     if (!jwk) throw Error();
+    stage = 'key-import';
     const key = await crypto.subtle.importKey(
       'jwk',
       jwk,
@@ -58,6 +64,7 @@ export async function authorize(request, env, fetcher = fetch) {
       false,
       ['verify'],
     );
+    stage = 'signature';
     if (
       !(await crypto.subtle.verify(
         'RSASSA-PKCS1-v1_5',
@@ -75,7 +82,7 @@ export async function authorize(request, env, fetcher = fetch) {
     return { sub: claims.sub, email: claims.email.toLowerCase() };
   } catch (error) {
     if (error.status === 403) throw error;
-    throw Object.assign(Error('Invalid or expired owner session.'), { status: 401 });
+    throw Object.assign(Error('Owner authentication failed (' + stage + '). No session data was exposed.'), { status: 401 });
   }
 }
 export function requireMutation(request, origin) {

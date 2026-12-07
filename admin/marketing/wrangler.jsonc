@@ -4,6 +4,7 @@
   "main": "src/worker.mjs",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
+  "keep_vars": true,
   "preview_urls": false,
   "routes": [
     { "pattern": "velvetandpixel.com/admin/marketing*", "zone_name": "velvetandpixel.com" },
