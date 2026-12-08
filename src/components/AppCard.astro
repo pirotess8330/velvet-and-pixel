@@ -8,6 +8,7 @@ interface Props {
   app: App;
 }
 const { app } = Astro.props;
+const headerPlayBadge = app.slug === "cursed-gem-windows" && app.storeUrl;
 ---
 
 <article class="app-card">
@@ -39,7 +40,11 @@ const { app } = Astro.props;
   <div class="card-content">
     <div class="meta">
       <span>{app.platform}</span>
-      <span class="status">{app.status}</span>
+      {headerPlayBadge ? (
+        <a class="card-play-badge" href={app.storeUrl} aria-label={`Get ${app.name} on Google Play`}>
+          <img src={url("email-media/global/google-play-badge.png")} alt="Get it on Google Play" width="646" height="250" />
+        </a>
+      ) : <span class="status">{app.status}</span>}
     </div>
     <div class="card-app-title">
       {app.icon && <AppIcon src={app.icon} app={app.slug} />}
@@ -47,9 +52,9 @@ const { app } = Astro.props;
     </div>
     <p>{app.description}</p>
     <ProductWebsiteLink id={app.slug} />
-    {app.storeUrl && (
+    {app.storeUrl && !headerPlayBadge && (
       <a class="button app-store-link" href={app.storeUrl}>
-        {app.slug === "cursed-gem-windows" ? <img src={url("email-media/global/google-play-badge.png")} alt="Get it on Google Play" width="194" height="75" style="max-width:100%;height:auto" /> : <>Get it on Google Play <span aria-hidden="true">→</span></>}
+        Get it on Google Play <span aria-hidden="true">→</span>
       </a>
     )}
     {app.href ? (
@@ -74,3 +79,8 @@ const { app } = Astro.props;
     )}
   </div>
 </article>
+
+<style>
+  .card-play-badge { display: inline-flex; align-items: center; width: 164px; max-width: 65%; min-height: 44px; padding: 0; background: transparent; border: 0; }
+  .card-play-badge img { display: block; width: 100%; height: auto; }
+</style>
