@@ -68,17 +68,18 @@ export interface App {
 }
 export const apps: App[] = [
   {
-    slug: "cursed-gem-mosaics",
-    name: "Cursed Gem Mosaics",
-    status: "Coming Soon",
-    category: "Jewel Placement Puzzle",
+    slug: "cursed-gem-windows",
+    name: "Cursed Gem Windows",
+    status: "Available on Google Play",
+    storeUrl: "https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedgemwindows",
+    category: "Puzzle Game",
     categoryId: "games",
     platform: "Android",
     description:
-      "Piece together a little magic. Fit luminous crystals into ornate mosaics across three Art Nouveau worlds.",
-    href: "apps/cursed-gem-mosaics/",
-    icon: mosaicsIcon,
-    artwork: mosaicsBanner,
+      "Arrange the gems. Restore the light. Explore nine gothic chapels and intricate Grand Restorations, with Peaceful and Challenge play.",
+    href: "apps/cursed-gem-windows/",
+    artwork: windowsBanner,
+    icon: windowsIcon,
   },
   {
     slug: "cursed-potion-lab",
@@ -123,18 +124,17 @@ export const apps: App[] = [
     icon: beforeAfterIcon,
   },
   {
-    slug: "cursed-gem-windows",
-    name: "Cursed Gem Windows",
-    status: "Available on Google Play",
-    storeUrl: "https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedgemwindows",
-    category: "Puzzle Game",
+    slug: "cursed-gem-mosaics",
+    name: "Cursed Gem Mosaics",
+    status: "Coming Soon",
+    category: "Jewel Placement Puzzle",
     categoryId: "games",
     platform: "Android",
     description:
-      "Arrange the gems. Restore the light. Explore nine gothic chapels and intricate Grand Restorations, with Peaceful and Challenge play.",
-    href: "apps/cursed-gem-windows/",
-    artwork: windowsBanner,
-    icon: windowsIcon,
+      "Piece together a little magic. Fit luminous crystals into ornate mosaics across three Art Nouveau worlds.",
+    href: "apps/cursed-gem-mosaics/",
+    icon: mosaicsIcon,
+    artwork: mosaicsBanner,
   },
   {
     slug: "tattoo-flash-sheet-maker",
