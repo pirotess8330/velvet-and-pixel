@@ -13,7 +13,7 @@ import {
   gameScreenshots,
   promotionalScreenshots,
 } from "../../data/cursed-gem-media";
-import banner from "../../assets/cursed-gem-windows/banner.webp";
+import banner from "../../assets/cursed-gem-windows/launch-banner-google-play.webp";
 const software = {
   "@context": "https://schema.org",
   "@type": "VideoGame",
@@ -33,7 +33,7 @@ const software = {
     thumbnailUrl: new URL(banner.src, Astro.site).href,
   },
   description:
-    "Restore stained-glass windows in a gothic gem puzzle game. Preview nine themed chapels and Grand Restorations with Peaceful and Challenge play.",
+    "Restore stained-glass windows in a gothic gem puzzle game. Explore four free chapels, five optional premium chapels and Grand Restorations with Peaceful and Challenge play.",
   image: new URL(banner.src, Astro.site).href,
   author: { "@type": "Organization", name: "Velvet & Pixel" },
 };
@@ -41,9 +41,9 @@ const software = {
 
 <Layout
   title="Cursed Gem Windows — Gothic Stained-Glass Puzzle Game"
-  description="Preview nine gothic chapels, luminous stained-glass puzzles and Grand Restorations in Cursed Gem Windows, an Android game available now on Google Play."
+  description="Explore four free chapels, five optional premium chapels and luminous stained-glass restorations in Cursed Gem Windows, available now on Google Play for Android."
   socialImage={banner.src}
-  socialImageAlt="Cursed Gem Windows: Find your light, with windows and jeweled settings from a selection of chapels"
+  socialImageAlt="Cursed Gem Windows: Find your light — four free chapels, five premium chapels and optional cosmetic upgrades; available on Google Play"
   structuredData={software}
 >
   <section class="wrap page-head game-intro">
@@ -73,7 +73,7 @@ const software = {
   <figure class="wrap game-banner">
     <Image
       src={banner}
-      alt="Find your light: Cursed Gem Windows promotional artwork combining stained-glass windows and jeweled settings from a selection of chapels."
+      alt="Find your light: Cursed Gem Windows launch banner with four free chapels, five premium chapels, optional cosmetic upgrades and the Google Play badge."
       widths={[640, 960, 1280, 1600]}
       sizes="(max-width: 760px) 90vw, 1200px"
       format="webp"
@@ -220,17 +220,17 @@ const software = {
         <p class="eyebrow">Explore</p>
         <h3>A chapel for every mood.</h3>
         <p>
-          Four free chapels and five optional premium chapels in the expanded
-          game, with 30 levels per chapel in Peaceful and Challenge modes.
+          Four free chapels and five optional premium chapels are available,
+          with 30 levels per chapel in Peaceful and Challenge modes.
         </p>
       </article>
       <article>
-        <p class="eyebrow">Grand Restorations / upcoming</p>
+        <p class="eyebrow">Grand Restorations</p>
         <h3>A whole sanctuary, piece by piece.</h3>
         <p>
           Work through puzzles to reveal larger installations in Candlelit Abbey
           and Moonlit Cathedral. Abbey is included; Moonlit is an optional
-          separate one-time purchase in the upcoming release.
+          separate one-time purchase.
         </p>
       </article>
       <article>

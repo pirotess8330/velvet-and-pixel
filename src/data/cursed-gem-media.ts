@@ -2,7 +2,6 @@ import windowCollection from "../assets/cursed-gem-windows/window-collection.web
 import gemCustomization from "../assets/cursed-gem-windows/gem-customization.webp";
 import promo0 from "../assets/cursed-gem-windows/01-follow-the-gems.png";
 import promo1 from "../assets/cursed-gem-windows/02-restore-the-glass.png";
-import promo2 from "../assets/cursed-gem-windows/03-find-your-chapel.png";
 import promo3 from "../assets/cursed-gem-windows/04-choose-your-challenge.png";
 import promo4 from "../assets/cursed-gem-windows/05-make-it-yours.png";
 import obsidianRestored from "../assets/cursed-gem-windows/obsidian-restored.webp";
@@ -35,19 +34,19 @@ export const chapelShowcases = [
   {
     image: emeraldShowcase,
     title: "Emerald Abyss",
-    detail: "Upcoming premium chapel",
+    detail: "Optional premium chapel",
     alt: "Emerald Abyss promotional artwork with forest-green stained glass, ancient roots and ornate emerald jewels.",
   },
   {
     image: astralShowcase,
     title: "Astral Basilica",
-    detail: "Upcoming premium chapel",
+    detail: "Optional premium chapel",
     alt: "Astral Basilica promotional artwork with golden and violet celestial stained glass and luminous opal jewels.",
   },
   {
     image: cascadeShowcase,
     title: "Cathedral of Cascades",
-    detail: "Upcoming premium chapel",
+    detail: "Optional premium chapel",
     alt: "Cathedral of Cascades promotional artwork with blue water-inspired stained glass, silver settings and aquamarine jewels.",
   },
   {
@@ -162,11 +161,6 @@ export const promotionalScreenshots = [
     alt: "Piece by piece. Beauty returns. A restored golden stained-glass window.",
   },
   {
-    image: promo2,
-    title: "Find your kind of magic",
-    alt: "Find your kind of magic. The chapel selection and game menu.",
-  },
-  {
     image: promo3,
     title: "Your pace. Your challenge",
     alt: "Your pace. Your challenge. A pink gem puzzle illustrating Peaceful and Challenge play.",
@@ -179,7 +173,7 @@ export const promotionalScreenshots = [
   {
     image: sortLight,
     title: "Follow the gems. Find the light",
-    alt: "Follow the gems. Find the light. Arrange a chapel gem puzzle from light to dark in this expansion-preview screenshot.",
+    alt: "Follow the gems. Find the light. Arrange a chapel gem puzzle from light to dark in this gameplay screenshot.",
   },
   {
     image: emeraldPromo,
