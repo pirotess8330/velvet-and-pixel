@@ -37,7 +37,7 @@ const headerPlayBadge = app.slug === "cursed-gem-windows" && app.storeUrl;
     )}
     {!app.artwork && <span class="art-caption">{app.category}</span>}
   </div>
-  <div class="card-content">
+  <div class:list={["card-content", { "has-header-play": headerPlayBadge }]} >
     <div class="meta">
       <span>{app.platform}</span>
       {headerPlayBadge ? (
@@ -83,4 +83,5 @@ const headerPlayBadge = app.slug === "cursed-gem-windows" && app.storeUrl;
 <style>
   .card-play-badge { display: inline-flex; align-items: center; width: 164px; max-width: 65%; min-height: 44px; padding: 0; background: transparent; border: 0; }
   .card-play-badge img { display: block; width: 100%; height: auto; }
+  .has-header-play :global(.product-website-link) { display: flex; width: fit-content; margin-bottom: 16px; }
 </style>
