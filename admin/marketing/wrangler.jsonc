@@ -12,6 +12,6 @@
   ],
   "durable_objects": { "bindings": [{ "name": "CAMPAIGN_STATE", "class_name": "CampaignState" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CampaignState"] }],
-  "vars": { "PUBLIC_ORIGIN": "https://velvetandpixel.com", "GAME_SITE_REDIRECT_ENABLED": "false" },
+  "vars": { "PUBLIC_ORIGIN": "https://velvetandpixel.com", "GAME_SITE_REDIRECT_ENABLED": "true" },
   "observability": { "enabled": false },
 }

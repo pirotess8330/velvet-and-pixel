@@ -21,13 +21,13 @@ export const productWebsites: readonly ProductWebsite[] = [
   {
     id: "cursed-gem-windows",
     name: "Gothic Gem Windows",
-    url: "https://cursedgemwindows.velvetandpixel.com/",
+    url: "https://gothicgemwindows.velvetandpixel.com/",
     publication: "verified-live",
-    migration: { targetUrl: "https://gothicgemwindows.velvetandpixel.com/", status: "pending-dns", legacyUrl: "https://cursedgemwindows.velvetandpixel.com/" },
+    migration: { targetUrl: "https://gothicgemwindows.velvetandpixel.com/", status: "complete", legacyUrl: "https://cursedgemwindows.velvetandpixel.com/" },
     verification: {
-      checkedAt: "2026-12-07",
+      checkedAt: "2026-12-09",
       httpStatus: 200,
-      finalUrl: "https://cursedgemwindows.velvetandpixel.com/",
+      finalUrl: "https://gothicgemwindows.velvetandpixel.com/",
     },
   },
 ];

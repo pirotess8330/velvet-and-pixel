@@ -237,7 +237,7 @@
       "displayWidth": 96,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
     },
     {
       "id": "cgw-wordmark",
@@ -248,7 +248,7 @@
       "displayWidth": 480,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
     },
     {
       "id": "cgw-gold-divider",
@@ -259,7 +259,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
     },
     {
       "id": "cgw-hero",
@@ -270,7 +270,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
     },
     {
       "id": "cgw-hero-candlelit-abbey",
@@ -282,7 +282,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/candlelit-abbey/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/candlelit-abbey/"
     },
     {
       "id": "cgw-hero-emerald-abyss",
@@ -294,7 +294,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/emerald-abyss/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/emerald-abyss/"
     },
     {
       "id": "cgw-hero-astral-basilica",
@@ -306,7 +306,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/astral-basilica/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/astral-basilica/"
     },
     {
       "id": "cgw-chapel-candlelit-abbey",
@@ -318,7 +318,7 @@
       "displayWidth": 300,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/candlelit-abbey/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/candlelit-abbey/"
     },
     {
       "id": "cgw-chapel-moonlit-cathedral",
@@ -330,7 +330,7 @@
       "displayWidth": 300,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/moonlit-cathedral/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/moonlit-cathedral/"
     },
     {
       "id": "cgw-chapel-overgrown-chapel",
@@ -342,7 +342,7 @@
       "displayWidth": 300,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/overgrown-chapel/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/overgrown-chapel/"
     },
     {
       "id": "cgw-chapel-blooming-cloister",
@@ -354,7 +354,7 @@
       "displayWidth": 300,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/blooming-cloister/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/blooming-cloister/"
     },
     {
       "id": "cgw-chapel-crimson-vespers",
@@ -366,7 +366,7 @@
       "displayWidth": 300,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/crimson-vespers/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/crimson-vespers/"
     },
     {
       "id": "cgw-chapel-obsidian-organum",
@@ -378,7 +378,7 @@
       "displayWidth": 300,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/obsidian-organum/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/obsidian-organum/"
     },
     {
       "id": "cgw-chapel-emerald-abyss",
@@ -390,7 +390,7 @@
       "displayWidth": 300,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/emerald-abyss/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/emerald-abyss/"
     },
     {
       "id": "cgw-chapel-astral-basilica",
@@ -402,7 +402,7 @@
       "displayWidth": 300,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/astral-basilica/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/astral-basilica/"
     },
     {
       "id": "cgw-chapel-cathedral-of-cascades",
@@ -414,7 +414,7 @@
       "displayWidth": 300,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/cathedral-of-cascades/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/cathedral-of-cascades/"
     },
     {
       "id": "cgw-gameplay-candlelit-abbey",
@@ -426,7 +426,7 @@
       "displayWidth": 240,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/candlelit-abbey/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/candlelit-abbey/"
     },
     {
       "id": "cgw-gameplay-emerald-abyss",
@@ -438,7 +438,7 @@
       "displayWidth": 240,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/emerald-abyss/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/emerald-abyss/"
     },
     {
       "id": "cgw-gameplay-astral-basilica",
@@ -450,7 +450,7 @@
       "displayWidth": 240,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/astral-basilica/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/astral-basilica/"
     },
     {
       "id": "cgw-gameplay-moonlit-cathedral",
@@ -462,7 +462,7 @@
       "displayWidth": 240,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/moonlit-cathedral/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/moonlit-cathedral/"
     },
     {
       "id": "cgw-gameplay-montage",
@@ -473,7 +473,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
     },
     {
       "id": "cgw-restoration-abbey-before",
@@ -488,7 +488,7 @@
       "displayWidth": 180,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/candlelit-abbey/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/candlelit-abbey/"
     },
     {
       "id": "cgw-restoration-abbey-after",
@@ -503,7 +503,7 @@
       "displayWidth": 180,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/candlelit-abbey/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/candlelit-abbey/"
     },
     {
       "id": "cgw-restoration-abbey-comparison",
@@ -515,7 +515,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/candlelit-abbey/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/candlelit-abbey/"
     },
     {
       "id": "cgw-restoration-moonlit-before",
@@ -530,7 +530,7 @@
       "displayWidth": 180,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/moonlit-cathedral/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/moonlit-cathedral/"
     },
     {
       "id": "cgw-restoration-moonlit-after",
@@ -545,7 +545,7 @@
       "displayWidth": 180,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/moonlit-cathedral/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/moonlit-cathedral/"
     },
     {
       "id": "cgw-restoration-moonlit-comparison",
@@ -557,7 +557,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/moonlit-cathedral/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/moonlit-cathedral/"
     },
     {
       "id": "cgw-grand-showcase",
@@ -568,7 +568,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
     },
     {
       "id": "cgw-customization",
@@ -579,7 +579,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
     },
     {
       "id": "cgw-trailer",
@@ -601,7 +601,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
     },
     {
       "id": "cgw-astral-restoration-banner",
@@ -613,7 +613,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/chapels/astral-basilica/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/chapels/astral-basilica/"
     },
     {
       "id": "bas-title-lockup",
@@ -700,7 +700,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
     },
     {
       "id": "spinreel-app-icon",
@@ -1187,7 +1187,7 @@
       "displayWidth": 480,
       "scope": "cursed-gem-windows",
       "version": 2,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
     },
     {
       "id": "cgw-chapel-hero-v2",
@@ -1198,7 +1198,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 2,
-      "clickUrl": "https://cursedgemwindows.velvetandpixel.com/"
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
     }
   ],
   "products": {
@@ -1260,7 +1260,7 @@
     "cursed-gem-windows": {
       "name": "Gothic Gem Windows",
       "websiteUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/",
-      "pressKitUrl": "https://cursedgemwindows.velvetandpixel.com/press/",
+      "pressKitUrl": "https://gothicgemwindows.velvetandpixel.com/press/",
       "youtubeUrl": "https://www.youtube.com/watch?v=mCbLhHf5xJU",
       "trailerUrl": "https://www.youtube.com/watch?v=mCbLhHf5xJU",
       "youtubeVideoId": "mCbLhHf5xJU",
@@ -1429,7 +1429,7 @@
         "formerName": "Cursed Gem Windows",
         "stableProductId": "cursed-gem-windows",
         "targetWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/",
-        "migrationStatus": "pending-dns",
+        "migrationStatus": "complete",
         "newWordmarkId": "cgw-wordmark-v2",
         "interimBannerId": "cgw-chapel-hero-v2",
         "historicalFeatureGraphicId": "cgw-feature-graphic",

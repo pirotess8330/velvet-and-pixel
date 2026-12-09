@@ -14,7 +14,7 @@
       "sourceCommit": "f2c81abe54b0f8a202d2d8dc93575d1b6f46395c"
     },
     "cursed-gem-windows:default": {
-      "htmlSha256": "7366fddc43dd983ef77bf0bd4816863637502d792fcd8695ed16b6f11afddfe0",
+      "htmlSha256": "72809641d04d1731b71fc02b1df52e91143ff5f70197600cfbca3dc26a12a6cf",
       "status": "changed",
       "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
       "revision": "074c8576610e3e7ed6f4f0c9cf8999c66de4c28203bb750a06ebaacce112cfee",
