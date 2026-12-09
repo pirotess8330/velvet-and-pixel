@@ -2,6 +2,7 @@
 import { Image, getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import AppIcon from "./AppIcon.astro";
+import ProductWebsiteLink from "./ProductWebsiteLink.astro";
 import Layout from "../layouts/Layout.astro";
 import { apps, url } from "../data/apps";
 interface Props {
@@ -63,6 +64,7 @@ const software = {
     </div>
     <p class="intro">{tagline}</p>
     <p>{introduction}</p>
+    <ProductWebsiteLink id={slug} />
     <p class="availability">
       In development for Android. These previews show the current development
       game; a Google Play link will appear here when it is publicly available.
