@@ -15,8 +15,8 @@ export const productWebsites: readonly ProductWebsite[] = [
     id: "cursed-potion-lab",
     name: "Enchanted Potion Lab",
     url: "https://potionlab.velvetandpixel.com/",
-    publication: "awaiting-publication",
-    verification: { checkedAt: "2026-12-09", httpStatus: 404, finalUrl: "https://potionlab.velvetandpixel.com/" },
+    publication: "verified-live",
+    verification: { checkedAt: "2026-12-09", httpStatus: 200, finalUrl: "https://potionlab.velvetandpixel.com/" },
   },
   {
     id: "cursed-gem-windows",

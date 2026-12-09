@@ -439,7 +439,7 @@ console.log('PASS: centralized editable identity/defaults, full title and planne
 const potionEntry = catalog.entries.find(e=>e.id==='cursed-potion-lab:gaming');
 assert.equal(potionEntry.name,'Enchanted Potion Lab');
 assert.equal(potionEntry.productConfig.canonicalWebsiteUrl,'https://potionlab.velvetandpixel.com/');
-assert.equal(potionEntry.productConfig.websitePublication,'awaiting-publication');
+assert.equal(potionEntry.productConfig.websitePublication,'verified-live');
 for(const variant of ['gaming','creative-learning']){
  const item=catalog.entries.find(e=>e.id==='cursed-potion-lab:'+variant);
  const pack=assemble(item,{campaignName:item.name,subject:item.productConfig.defaults.subject,signatureEmail:'',folderId:''},catalog);
@@ -455,4 +455,4 @@ const newPotionSettings=await oldPotionState.settings('cursed-potion-lab:gaming'
 assert.equal(newPotionSettings.value.campaignName,'Enchanted Potion Lab');
 assert.equal(newPotionSettings.value.subject,'Enchanted Potion Lab — Velvet & Pixel');
 assert.equal(newPotionSettings.value.folderId,'existing_folder_123');
-console.log('PASS: Enchanted identity, two unchanged export variants, canonical unpublished destination, old defaults and Drive folder compatibility, unset trailer and unreleased gate.');
+console.log('PASS: Enchanted identity, two unchanged export variants, verified canonical destination, old defaults and Drive folder compatibility, unset trailer and unreleased gate.');

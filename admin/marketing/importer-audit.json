@@ -25,7 +25,7 @@
       "sourceCommit": "f2c81abe54b0f8a202d2d8dc93575d1b6f46395c"
     },
     "cursed-potion-lab:gaming": {
-      "htmlSha256": "2a2675d8192742b60f15846cd6d1a921f75ac24ee0f76babc503a5e173f3961d",
+      "htmlSha256": "f9714348e00ac91d7444d57a6c0918e9d6210806a0a8c363d073ede5e178348c",
       "status": "changed",
       "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
       "revision": "074c8576610e3e7ed6f4f0c9cf8999c66de4c28203bb750a06ebaacce112cfee",
@@ -36,7 +36,7 @@
       "sourceCommit": "f2c81abe54b0f8a202d2d8dc93575d1b6f46395c"
     },
     "cursed-potion-lab:creative-learning": {
-      "htmlSha256": "87b1e6e1778da1ed475808eeb66dad50b9dcc459babe5ce7f7b0f1635101e69e",
+      "htmlSha256": "3a7c8bd7d5fbe9b7b5c0a3ef70bd8b7e7eafe0104b3b60b83cd10cfca62be189",
       "status": "changed",
       "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
       "revision": "074c8576610e3e7ed6f4f0c9cf8999c66de4c28203bb750a06ebaacce112cfee",

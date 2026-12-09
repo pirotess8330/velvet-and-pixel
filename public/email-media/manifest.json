@@ -500,14 +500,14 @@
         "formerName": "Cursed Potion Lab",
         "stableProductId": "cursed-potion-lab",
         "targetWebsiteUrl": "https://potionlab.velvetandpixel.com/",
-        "publicationStatus": "awaiting-publication",
+        "publicationStatus": "verified-live",
         "replacementArtwork": "awaiting approved Marketing delivery; historical branded artwork retained"
       },
       "release": {
         "status": "development",
         "label": "In release preparation for Android"
       },
-      "websiteUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/",
+      "websiteUrl": "https://potionlab.velvetandpixel.com/",
       "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedpotionlab",
       "manifestUrl": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/manifest.json",
       "assetUrlsUrl": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/asset-urls-v1.txt",

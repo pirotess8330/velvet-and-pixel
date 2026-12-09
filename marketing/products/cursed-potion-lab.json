@@ -85,7 +85,7 @@
   "emailCopy": {
     "invitation": "Would you be interested in exploring Enchanted Potion Lab or sharing it with your community?"
   },
-  "websiteUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/",
+  "websiteUrl": "https://potionlab.velvetandpixel.com/",
   "shared": {
     "wordmark": {
       "url": "https://velvetandpixel.com/email-media/global/velvet-and-pixel-wordmark.png",
@@ -283,6 +283,10 @@
       ],
       "emailCopy": {
         "invitation": "Would you be interested in exploring Enchanted Potion Lab or sharing its creative observation activities with the families, teachers or readers in your community?"
+      },
+      "learningDestination": {
+        "url": "https://potionlab.velvetandpixel.com/learning-through-magic/",
+        "verifiedAt": "2026-12-09"
       }
     }
   },
@@ -290,5 +294,6 @@
   "developer": "Velvet & Pixel",
   "formerNames": [
     "Cursed Potion Lab"
-  ]
+  ],
+  "pressKitUrl": "https://potionlab.velvetandpixel.com/press/"
 }
