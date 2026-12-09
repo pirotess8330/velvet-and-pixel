@@ -48,6 +48,14 @@ async function readJson(request) {
 export async function handle(request, env, { fetcher = fetch } = {}) {
   try {
     const url = new URL(request.url);
+    // Public legacy game host only. Authentication below still protects every admin route.
+    if (url.hostname === 'cursedgemwindows.velvetandpixel.com') {
+      if (env.GAME_SITE_REDIRECT_ENABLED !== 'true') return fetcher(request);
+      const target = new URL('https://gothicgemwindows.velvetandpixel.com/');
+      target.pathname = url.pathname;
+      target.search = url.search;
+      return new Response(null, {status:301, headers:{Location:target.href,'Cache-Control':'public, max-age=3600'}});
+    }
     if (!env.PUBLIC_ORIGIN || url.origin !== env.PUBLIC_ORIGIN)
       throw error('Invalid administration origin.', 403);
     if (url.pathname !== base && !url.pathname.startsWith(base + '/'))
@@ -144,6 +152,14 @@ export class CampaignState {
     const entry = this.entry(id);
     const saved = await this.ctx.storage.get('settings:' + id);
     if (saved) {
+      const formerNames = entry.formerNames || [];
+      const oldName = formerNames.includes(saved.value.campaignName);
+      const oldSubject = formerNames.some(name => saved.value.subject === name || saved.value.subject === name + ' — Velvet & Pixel');
+      if (oldName || oldSubject) return {...saved,
+        revision: saved.revision + '~identity-' + entry.manifestRevision.slice(0,12),
+        value: {...saved.value,
+          ...(oldName ? {campaignName:entry.name} : {}),
+          ...(oldSubject ? {subject:entry.defaultSubject || entry.name + ' — Velvet & Pixel'} : {})}};
       // Apply a newly approved subject once; retain private signature/folder settings.
       // Subsequent owner edits remain editable after Save private settings.
       if (entry.defaultSubject && saved.defaultSubject !== entry.defaultSubject)

@@ -37,3 +37,5 @@ cgw-trailer	https://velvetandpixel.com/email-media/products/cursed-gem-windows/o
 cgw-gold-architecture	https://velvetandpixel.com/email-media/products/cursed-gem-windows/gold-architectural-tracery-v1.png
 cgw-astral-restoration-banner	https://velvetandpixel.com/email-media/products/cursed-gem-windows/astral-restoration-banner-v1.jpg
 cgw-feature-graphic	https://velvetandpixel.com/email-media/products/cursed-gem-windows/feature-graphic-v1.jpg
+cgw-wordmark-v2	https://velvetandpixel.com/email-media/products/cursed-gem-windows/game-wordmark-v2.png
+cgw-chapel-hero-v2	https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapel-hero-v2.jpg

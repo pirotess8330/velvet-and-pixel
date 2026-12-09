@@ -8,9 +8,10 @@
   "preview_urls": false,
   "routes": [
     { "pattern": "velvetandpixel.com/admin/marketing*", "zone_name": "velvetandpixel.com" },
+    { "pattern": "cursedgemwindows.velvetandpixel.com/*", "zone_name": "velvetandpixel.com" },
   ],
   "durable_objects": { "bindings": [{ "name": "CAMPAIGN_STATE", "class_name": "CampaignState" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CampaignState"] }],
-  "vars": { "PUBLIC_ORIGIN": "https://velvetandpixel.com" },
+  "vars": { "PUBLIC_ORIGIN": "https://velvetandpixel.com", "GAME_SITE_REDIRECT_ENABLED": "false" },
   "observability": { "enabled": false },
 }

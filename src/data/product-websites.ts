@@ -7,14 +7,16 @@ export interface ProductWebsite {
   name: string;
   url: string;
   publication: "awaiting-publication" | "verified-live";
+  migration?: { targetUrl: string; status: "pending-dns" | "complete"; legacyUrl: string };
   verification: { checkedAt: string; httpStatus: number; finalUrl: string };
 }
 export const productWebsites: readonly ProductWebsite[] = [
   {
     id: "cursed-gem-windows",
-    name: "Cursed Gem Windows",
+    name: "Gothic Gem Windows",
     url: "https://cursedgemwindows.velvetandpixel.com/",
     publication: "verified-live",
+    migration: { targetUrl: "https://gothicgemwindows.velvetandpixel.com/", status: "pending-dns", legacyUrl: "https://cursedgemwindows.velvetandpixel.com/" },
     verification: {
       checkedAt: "2026-12-07",
       httpStatus: 200,

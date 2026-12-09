@@ -13,11 +13,12 @@ import {
   gameScreenshots,
   promotionalScreenshots,
 } from "../../data/cursed-gem-media";
-import banner from "../../assets/cursed-gem-windows/launch-banner-google-play.webp";
+import banner from "../../assets/cursed-gem-windows/gothic-hero-v2.webp";
 const software = {
   "@context": "https://schema.org",
   "@type": "VideoGame",
-  name: "Cursed Gem Windows",
+  name: "Gothic Gem Windows: Color Sort",
+  alternateName: ["Gothic Gem Windows", "Cursed Gem Windows"],
   url: new URL(url("apps/cursed-gem-windows/"), Astro.site).href,
   operatingSystem: "Android",
   downloadUrl: "https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedgemwindows",
@@ -26,7 +27,7 @@ const software = {
   trailer: {
     "@type": "VideoObject",
     name: officialTrailer.title,
-    description: "The official whole-game trailer for Cursed Gem Windows.",
+    description: "The official whole-game trailer for Gothic Gem Windows.",
     url: officialTrailer.url,
     embedUrl: officialTrailer.embedUrl,
     duration: officialTrailer.duration,
@@ -40,10 +41,10 @@ const software = {
 ---
 
 <Layout
-  title="Cursed Gem Windows — Gothic Stained-Glass Puzzle Game"
-  description="Explore four free chapels, five optional premium chapels and luminous stained-glass restorations in Cursed Gem Windows, available now on Google Play for Android."
+  title="Gothic Gem Windows — Gothic Stained-Glass Puzzle Game"
+  description="Explore four free chapels, five optional premium chapels and luminous stained-glass restorations in Gothic Gem Windows, available now on Google Play for Android."
   socialImage={banner.src}
-  socialImageAlt="Cursed Gem Windows: Find your light — four free chapels, five premium chapels and optional cosmetic upgrades; available on Google Play"
+  socialImageAlt="Candlelit Abbey, a chapel in Gothic Gem Windows"
   structuredData={software}
 >
   <section class="wrap page-head game-intro">
@@ -57,7 +58,7 @@ const software = {
         <em>Windows.</em>
       </h1>
     </div>
-    <p class="intro">Arrange the gems. Restore the light.</p>
+    <p class="intro">Find your light.</p>
     <p>
       Step into a world of candlelit chapels, jeweled glass, and windows waiting
       to shine again. Bring order to the gems, restore intricate stained-glass
@@ -73,14 +74,14 @@ const software = {
   <figure class="wrap game-banner">
     <Image
       src={banner}
-      alt="Find your light: Cursed Gem Windows launch banner with four free chapels, five premium chapels, optional cosmetic upgrades and the Google Play badge."
+      alt="Candlelit Abbey, with luminous stained glass and warm candlelight in Gothic Gem Windows."
       widths={[640, 960, 1280, 1600]}
       sizes="(max-width: 760px) 90vw, 1200px"
       format="webp"
       loading="eager"
     />
     <figcaption>
-      Find your light · Promotional artwork featuring a selection of chapels.
+      Find your light · Candlelit Abbey artwork.
       Not a gameplay screenshot.
     </figcaption>
   </figure>
@@ -89,7 +90,7 @@ const software = {
     <h2 id="promo-title">Follow the gems. Find the light.</h2>
     <p>
       Explore the game’s chapels and restoration artwork in these enhanced
-      screenshots. Select one to view it full size.
+      screenshots. Some captures show the former title, Cursed Gem Windows. Select one to view it full size.
     </p>
     <div class="screenshots game-promos">
       {promotionalScreenshots.map(({ image, title, alt }) => (
@@ -114,11 +115,11 @@ const software = {
   </section>
   <section class="wrap section demo-section" aria-labelledby="demo-title">
     <p class="eyebrow">See the light return</p>
-    <h2 id="demo-title">Cursed Gem Windows in motion.</h2>
+    <h2 id="demo-title">Gothic Gem Windows in motion.</h2>
     <AppVideo
       href={officialTrailer.url}
       kind="trailer"
-      appName="Cursed Gem Windows"
+      appName="Gothic Gem Windows"
       poster={banner}
     />
   </section>
@@ -255,7 +256,7 @@ const software = {
       </a>
       <a
         class="text-link"
-        href="mailto:velvetandpixel@gmail.com?subject=Cursed%20Gem%20Windows%20enquiry"
+        href="mailto:velvetandpixel@gmail.com?subject=Gothic%20Gem%20Windows%20enquiry"
       >
         Ask the studio →
       </a>

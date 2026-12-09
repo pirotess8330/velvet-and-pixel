@@ -394,3 +394,31 @@ for(const text of ['See how simple it is.','Everything in its place.','Try Where
 }
 assert(!result.files['OUTREACH_TEMPLATE.html'].includes('pirotess8330.github.io/velvet-and-pixel/'));
 console.log('PASS: approved WMS subject migration preserves signature/folder and later owner edits; HTML/text copy overrides agree.');
+
+for (const suffix of ['/','/chapels/astral-basilica/','/press/?source=email&x=1','//untrusted.example/path']) {
+  const legacy = new Request('https://cursedgemwindows.velvetandpixel.com' + suffix);
+  const moved = await handle(legacy,{...env,GAME_SITE_REDIRECT_ENABLED:'true'},{fetcher});
+  assert.equal(moved.status,301);
+  const target = new URL(moved.headers.get('Location'));
+  assert.equal(target.origin,'https://gothicgemwindows.velvetandpixel.com');
+  assert.equal(target.pathname,new URL(legacy.url).pathname);
+  assert.equal(target.search,new URL(legacy.url).search);
+}
+let passthrough = false;
+const unchanged = await handle(new Request('https://cursedgemwindows.velvetandpixel.com/chapels/'),env,{fetcher:async()=>{passthrough=true;return new Response('Legacy public site');}});
+assert(passthrough && (await unchanged.text())==='Legacy public site');
+assert.equal((await handle(new Request(env.PUBLIC_ORIGIN+'/admin/marketing/'),{...env,GAME_SITE_REDIRECT_ENABLED:'true'},{fetcher})).status,401);
+console.log('PASS: staged public game redirect preserves paths/query and cannot bypass private admin or redirect to an injected host.');
+
+const rebranded = catalog.entries.find(e=>e.id==='cursed-gem-windows:default');
+assert.equal(rebranded.name,'Gothic Gem Windows');
+assert.equal(rebranded.links.product_url,'https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedgemwindows');
+const oldIdentity = {revision:'old-brand',value:{campaignName:'Cursed Gem Windows',subject:'Cursed Gem Windows — Velvet & Pixel',signatureEmail:'legacy-campaign@example.invalid',folderId:'existing_folder_123'}};
+const identityMap = new Map([['settings:cursed-gem-windows:default',oldIdentity]]);
+const identityState = new CampaignState({storage:{get:async k=>identityMap.get(k),put:async(k,v)=>identityMap.set(k,v)}},env);
+const currentIdentity = await identityState.settings('cursed-gem-windows:default');
+assert.equal(currentIdentity.value.campaignName,'Gothic Gem Windows');
+assert.equal(currentIdentity.value.subject,'Gothic Gem Windows — Velvet & Pixel');
+assert.equal(currentIdentity.value.signatureEmail,oldIdentity.value.signatureEmail);
+assert.equal(currentIdentity.value.folderId,oldIdentity.value.folderId);
+console.log('PASS: rebrand retains stable product/package IDs and private signature/folder while migrating exact legacy default names.');

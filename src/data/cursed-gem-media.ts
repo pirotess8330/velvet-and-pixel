@@ -91,7 +91,7 @@ export const gameScreenshots = [
   {
     image: windowCollection,
     title: "A collection of restored light",
-    alt: "Cursed Gem Windows Window Collection screen with colorful restored stained-glass windows from different chapels.",
+    alt: "Gothic Gem Windows Window Collection screen with colorful restored stained-glass windows from different chapels.",
   },
   {
     image: gemCustomization,
@@ -207,6 +207,6 @@ export const officialTrailer = {
   url: "https://www.youtube.com/watch?v=mCbLhHf5xJU",
   embedUrl: "https://www.youtube-nocookie.com/embed/mCbLhHf5xJU",
   title:
-    "Cursed Gem Windows: Color Sort | Official Game Trailer – Find Your Light",
+    "Gothic Gem Windows: Color Sort | Official Game Trailer – Find Your Light",
   duration: "PT1M10S",
 };

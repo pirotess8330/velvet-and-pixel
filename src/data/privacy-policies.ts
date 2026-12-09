@@ -2,7 +2,7 @@
 export const privacyPolicies = [
   { name: "Before & After Studio", path: "privacy/before-after-studio/" },
   { name: "Cursed Gem Mosaics", path: "privacy/cursed-gem-mosaics/" },
-  { name: "Cursed Gem Windows", path: "privacy/cursed-gem-windows/" },
+  { name: "Gothic Gem Windows", path: "privacy/cursed-gem-windows/" },
   { name: "Website SEO & Index Checker", path: "privacy/indexpilot/" },
   { name: "Social HQ", path: "privacy/social-media-manager/" },
   { name: "SpinReel Photo Video Maker", path: "spinreel/privacy/" },

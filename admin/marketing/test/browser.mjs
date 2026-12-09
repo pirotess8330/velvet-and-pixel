@@ -171,7 +171,7 @@ try {
       .locator('.preview-scroll')
       .screenshot({ path: out + '/email-preview-' + width + '.png' });
     await page.locator('#campaign').selectOption('cursed-gem-windows:default');
-    await page.getByRole('heading', {name:'Cursed Gem Windows',exact:true}).waitFor();
+    await page.getByRole('heading', {name:'Gothic Gem Windows',exact:true}).waitFor();
     assert(!(await page.locator('#generate').isDisabled()));
     await page.getByRole('button',{name:'Generate canonical files'}).click();
     await page.locator('#downloads a').first().waitFor();

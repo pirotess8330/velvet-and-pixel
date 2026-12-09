@@ -129,6 +129,7 @@ for (const file of fs
       slug: product.slug,
       variant,
       name: product.name,
+      formerNames: product.formerNames || [],
       defaultSubject: product.emailCopy?.subject,
       category: product.category,
       icon: product.appIcon,

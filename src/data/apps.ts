@@ -9,7 +9,7 @@ import spinIcon from "../assets/spinreel/icon.png";
 import spinBanner from "../assets/spinreel/banner.png";
 
 import windowsIcon from "../assets/cursed-gem-windows/celestial-moon-icon.png";
-import windowsBanner from "../assets/cursed-gem-windows/launch-banner-google-play.webp";
+import windowsBanner from "../assets/cursed-gem-windows/gothic-hero-v2.webp";
 
 import flashIcon from "../assets/tattoo-flash-sheet-maker/icon.png";
 import flashBanner from "../assets/tattoo-flash-sheet-maker/banner.png";
@@ -69,14 +69,14 @@ export interface App {
 export const apps: App[] = [
   {
     slug: "cursed-gem-windows",
-    name: "Cursed Gem Windows",
+    name: "Gothic Gem Windows",
     status: "Available on Google Play",
     storeUrl: "https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedgemwindows",
     category: "Puzzle Game",
     categoryId: "games",
     platform: "Android",
     description:
-      "Arrange the gems. Restore the light. Explore nine gothic chapels and intricate Grand Restorations, with Peaceful and Challenge play.",
+      "Find your light. Explore nine gothic chapels and intricate Grand Restorations, with Peaceful and Challenge play.",
     href: "apps/cursed-gem-windows/",
     artwork: windowsBanner,
     icon: windowsIcon,

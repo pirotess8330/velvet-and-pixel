@@ -420,3 +420,16 @@ only missing input names,never secret values. A private importer handoff is read
 no commercial Outreach code changed. The integration could not set the repository
 variable (HTTP403),so the existing workflow now explicitly selects the guarded
 Cloudflare edge mode. No owner GitHub settings step,DNS change or Worker activation.
+
+
+## December 9, 2026 — Gothic Gem Windows catalog migration
+
+Approved identity: Gothic Gem Windows / Gothic Gem Windows: Color Sort; Find your light. Stable slug, package, product manifest path and public email-media directory remain cursed-gem-windows. Cursed Potion Lab and Cursed Gem Mosaics are unchanged. Existing card design, ordering, Play badge, chapel art and shared email footer are preserved.
+
+Target website: https://gothicgemwindows.velvetandpixel.com/; press /press/. New hostname DNS is absent, so active links intentionally retain the working cursedgemwindows.velvetandpixel.com origin. Registry migration metadata records the approved target. Complete DNS/Pages/HTTPS before changing active URLs. The existing Cloudflare Worker includes a tested fixed-host, path/query-preserving 301 route for the old hostname, staged disabled until the new site is verified. Proxy the old hostname through Cloudflare only when enabling it.
+
+New publication-ready derivatives: cgw-wordmark-v2 (existing approved vector font, name-only edit) and cgw-chapel-hero-v2 (existing title-free Candlelit Abbey composition). Public paths: /email-media/products/cursed-gem-windows/game-wordmark-v2.png and chapel-hero-v2.jpg. All 106 previous email-media image files retain their bytes and URLs. Newly branded cinematic banner, social composition and press key art await marketing delivery; historical art is clearly identified rather than overwritten.
+
+The canonical marketing product now uses the new name and versioned title/hero, retaining the original package, release gate and trailer destination. formerNames is optional schema metadata; no new Outreach Manager variables or shared template/footer changes. Exact old default campaign names/subjects migrate to the new identity; custom private settings remain intact. Changed game exports require renewed importer/marketing approval; productionReady is not forced.
+
+Checks: Astro check/build, static/media validation, marketing renderer regressions and owner-auth/redirect security tests pass. Search Console migration remains an owner-console step after DNS activation.
