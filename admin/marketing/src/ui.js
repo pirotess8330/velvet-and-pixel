@@ -25,7 +25,7 @@ function warning() {
   if (!selected.validation.canonical) return selected.validation.importer.message;
   return selected.validation.importer.status === 'passed'
     ? 'Importer check passed. Review the final email before use.'
-    : 'NOT IMPORT-READY: ' +
+    : (selected.validation.importer.status === 'changed' ? 'Package accepted; HTML fidelity review required: ' : 'Importer verification required: ') +
         selected.validation.importer.message +
         (selected.reviewStatus === 'approved'
           ? ''
@@ -58,6 +58,9 @@ async function select() {
   settings = await api('settings/' + selected.id);
   $('workspace').hidden = false;
   $('name').textContent = selected.name;
+  const identity = selected.productConfig;
+  $('identity').textContent = identity ? identity.fullTitle + ' · ' + identity.developer + (identity.migration?.status === 'pending-dns' ? ' · New domain pending DNS; exports retain the working website URL.' : '') : '';
+  $('identity').hidden = !identity;
   $('icon').hidden = !selected.icon;
   if (selected.icon) $('icon').src = selected.icon.url;
   $('release').textContent = selected.validation.canonical

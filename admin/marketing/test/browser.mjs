@@ -126,7 +126,7 @@ try {
     console.log('INSTALLABILITY', width, JSON.stringify(installability));
     assert(installability.installabilityErrors.every(e => e.errorId === 'in-incognito'), 'Manifest/icon installation requirements must pass; isolated browser contexts cannot install.');
     assert.equal(await page.locator('#campaign option').count(), 7);
-    assert((await page.locator('#validation').innerText()).includes('NOT IMPORT-READY'));
+    assert((await page.locator('#validation').innerText()).includes('HTML fidelity review required'));
     assert(await page.locator('#plan').isDisabled());
     assert(await page.locator('#driveSection').isHidden());
     assert(await page.locator('#driveFolder').isHidden());
@@ -175,7 +175,7 @@ try {
     assert(!(await page.locator('#generate').isDisabled()));
     await page.getByRole('button',{name:'Generate canonical files'}).click();
     await page.locator('#downloads a').first().waitFor();
-    assert((await page.locator('#validation').innerText()).includes('NOT IMPORT-READY'));
+    assert((await page.locator('#validation').innerText()).includes('HTML fidelity review required'));
     assert.deepEqual(errors, []);
     report.push({
       width,

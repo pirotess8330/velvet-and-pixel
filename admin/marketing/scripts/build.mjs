@@ -7,6 +7,8 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { renderEmail } from '../../../marketing/lib/render.mjs';
 import { validateProduct } from '../../../marketing/lib/validate.mjs';
+import { getProductWebsite } from '../../../src/data/product-websites.ts';
+import { productConfiguration } from '../../../marketing/lib/product-config.mjs';
 const output = 'admin/marketing/.generated';
 fs.mkdirSync(output, { recursive: true });
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
@@ -15,6 +17,8 @@ const inputs = [
   'admin/marketing/src/export.mjs',
   'public/email-media/manifest.json',
   'marketing/lib/render.mjs',
+  'marketing/lib/product-config.mjs',
+  'src/data/product-websites.ts',
   'marketing/lib/validate.mjs',
   'marketing/product-manifest.schema.json',
   'marketing/consumer-variables.schema.json',
@@ -52,6 +56,7 @@ for (const file of fs
   .sort()) {
   const product = JSON.parse(fs.readFileSync('marketing/products/' + file));
   validateProduct(product, media);
+  const productConfig = productConfiguration(product, getProductWebsite(product.slug));
   const variants = Object.keys(product.campaignVariants || {});
   if (!variants.length) variants.push('default');
   for (const variant of variants) {
@@ -81,11 +86,11 @@ for (const file of fs
     const campaign = product.campaignVariants?.[variant];
     const links = {
       product_url:
-        product.release.status === 'released' ? product.googlePlayUrl : product.websiteUrl,
-      website_url: product.websiteUrl,
-      trailer_url: product.demonstration?.url,
+        product.release.status === 'released' ? productConfig.googlePlayUrl : productConfig.websiteUrl,
+      website_url: productConfig.websiteUrl,
+      trailer_url: productConfig.trailerUrl,
       logo_url: product.shared.wordmark.url,
-      artwork_url: campaign?.banner?.url || product.banner?.url,
+      artwork_url: campaign?.banner?.url || productConfig.artwork?.url,
     };
     const validation = {
       canonical: true,
@@ -128,7 +133,8 @@ for (const file of fs
       id: product.slug + ':' + variant,
       slug: product.slug,
       variant,
-      name: product.name,
+      name: productConfig.displayName,
+      productConfig,
       formerNames: product.formerNames || [],
       defaultSubject: product.emailCopy?.subject,
       category: product.category,
@@ -188,7 +194,7 @@ for (const name of ['ui.html', 'ui.js', 'ui.css'])
       ';\n',
   );
 if (importer && process.env.WRITE_IMPORTER_AUDIT === '1')
-  fs.writeFileSync(auditPath, JSON.stringify({version:1, auditedAt:'2026-12-07', entries:auditEntries}, null, 2) + '\n');
+  fs.writeFileSync(auditPath, JSON.stringify({version:1, auditedAt:new Date().toISOString().slice(0,10), entries:auditEntries}, null, 2) + '\n');
 console.log(
   'Built protected catalog:',
   entries.length,

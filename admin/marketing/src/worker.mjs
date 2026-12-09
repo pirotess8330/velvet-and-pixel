@@ -175,7 +175,7 @@ export class CampaignState {
     }
     const value = validSettings({
       campaignName: entry.name,
-      subject: entry.name + ' — Velvet & Pixel',
+      subject: entry.productConfig?.defaults.subject || entry.name + ' — Velvet & Pixel',
       signatureEmail: '',
       folderId: '',
       ...defaults,

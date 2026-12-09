@@ -50,7 +50,13 @@ for (const entry of catalog.entries.filter((e) => e.html)) {
   assert.notEqual(cleaned, html);
   assert.equal(entry.validation.importer.status, 'changed');
   assert(cleaned.includes('{{intro_paragraph}}') && cleaned.includes('{{collaboration_paragraph}}'));
-  assert(html.includes('overflow-wrap:anywhere') && !cleaned.includes('overflow-wrap:anywhere'), 'Record real sanitizer style loss');
+  assert(html.includes('overflow-wrap:anywhere') && cleaned.includes('overflow-wrap:anywhere'), 'Current importer preserves supported signature wrapping');
+  assert(cleaned.includes('word-wrap:break-word') && cleaned.includes('word-break:break-all'));
+  if(entry.slug === 'cursed-gem-windows'){
+    assert(html.includes('Gothic Gem Windows') && bundle.files['OUTREACH_TEMPLATE.txt'].includes('Find your light.'));
+    assert.equal(config.vpExport.product,'cursed-gem-windows');
+    assert.equal(config.variables.product_url,'https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedgemwindows');
+  }
   tested++;
 }
 const sourceConfig = fs.readFileSync(root + '/templates.js', 'utf8');
@@ -59,5 +65,5 @@ assert(sourceConfig.includes('cleanEmailHtml(source,true)'));
 console.log(
   'PASS:',
   tested,
-  'canonical exports retain exact supported placeholders, fit importer size limit, escape through real engine and validate V4 config. Current package picker/config/sanitizer accepts files and mailto links; HTML is changed, including wrapping styles, so productionReady remains false pending fidelity acceptance.',
+  'canonical exports retain exact supported placeholders, fit importer size limit, escape through real engine and validate V4 config. Current package picker/config/sanitizer accepts files and mailto links; HTML is changed, document/MSO metadata; signature wrapping is now retained. productionReady remains false pending fidelity and marketing acceptance.',
 );

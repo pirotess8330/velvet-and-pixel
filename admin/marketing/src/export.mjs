@@ -1,4 +1,5 @@
-export const FILES = ['OUTREACH_TEMPLATE.html', 'OUTREACH_TEMPLATE.txt', 'CAMPAIGN_CONFIG.json'];
+export { EXPORT_FILES as FILES } from '../../../marketing/lib/product-config.mjs';
+import { EXPORT_FILES as FILES } from '../../../marketing/lib/product-config.mjs';
 export const escapeHtml = (s) =>
   String(s)
     .replaceAll('&', '&amp;')

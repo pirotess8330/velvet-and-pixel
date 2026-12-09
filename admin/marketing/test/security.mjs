@@ -422,3 +422,16 @@ assert.equal(currentIdentity.value.subject,'Gothic Gem Windows — Velvet & Pixe
 assert.equal(currentIdentity.value.signatureEmail,oldIdentity.value.signatureEmail);
 assert.equal(currentIdentity.value.folderId,oldIdentity.value.folderId);
 console.log('PASS: rebrand retains stable product/package IDs and private signature/folder while migrating exact legacy default names.');
+
+// Renames use manifest identity while package filenames and consumer variables stay stable.
+const { productConfiguration, EXPORT_FILES } = await import('../../../marketing/lib/product-config.mjs');
+const identityProduct = JSON.parse((await import('node:fs')).readFileSync('marketing/products/cursed-gem-windows.json'));
+const identityConfig = productConfiguration(identityProduct);
+assert.equal(identityConfig.id, 'cursed-gem-windows');
+assert.equal(identityConfig.fullTitle, 'Gothic Gem Windows: Color Sort');
+assert.equal(identityConfig.developer, 'Velvet & Pixel');
+assert.deepEqual(EXPORT_FILES, ['OUTREACH_TEMPLATE.html','OUTREACH_TEMPLATE.txt','CAMPAIGN_CONFIG.json']);
+assert.equal(productConfiguration({...identityProduct, name:'Future name', fullTitle:undefined, emailCopy:{}}).defaults.subject, 'Future name — Velvet & Pixel');
+assert.equal(rebranded.productConfig.fullTitle, identityConfig.fullTitle);
+assert.equal(rebranded.productConfig.migration.targetUrl,'https://gothicgemwindows.velvetandpixel.com/');
+console.log('PASS: centralized editable identity/defaults, full title and planned domain preserve stable IDs/export names and legacy manifest fallbacks.');
