@@ -9,6 +9,8 @@ export function productConfiguration(product, destination) {
     developer: product.developer || 'Velvet & Pixel',
     tagline: product.tagline,
     websiteUrl: product.websiteUrl,
+    canonicalWebsiteUrl: destination?.url || product.websiteUrl,
+    ...(destination ? {websitePublication: destination.publication} : {}),
     pressKitUrl: product.pressKitUrl,
     googlePlayUrl: product.googlePlayUrl,
     trailerUrl: product.demonstration?.url,

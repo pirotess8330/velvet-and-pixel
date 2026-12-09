@@ -1,7 +1,7 @@
 {
   "$schema": "../product-manifest.schema.json",
   "schemaVersion": 1,
-  "name": "Cursed Potion Lab",
+  "name": "Enchanted Potion Lab",
   "slug": "cursed-potion-lab",
   "category": "game",
   "reviewStatus": "marketing-review",
@@ -20,7 +20,7 @@
   "appIcon": {
     "assetId": "cpl-email-app-icon",
     "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-app-icon-v1.png",
-    "alt": "Cursed Potion Lab turquoise and violet potion icon",
+    "alt": "Enchanted Potion Lab turquoise and violet potion icon",
     "width": 256,
     "height": 256,
     "mimeType": "image/png"
@@ -28,7 +28,7 @@
   "titleArtwork": {
     "assetId": "cpl-email-title-lockup",
     "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-title-lockup-v1.png",
-    "alt": "Cursed Potion Lab",
+    "alt": "Historical Cursed Potion Lab wordmark; Enchanted Potion Lab replacement pending",
     "width": 1200,
     "height": 170,
     "mimeType": "image/png"
@@ -36,13 +36,13 @@
   "banner": {
     "assetId": "cpl-email-hero",
     "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-hero-v1.jpg",
-    "alt": "Cursed Potion Lab: Mix a little mischief,with a luminous potion and Pip in the gothic laboratory",
+    "alt": "Historical Cursed Potion Lab promotional artwork; Enchanted Potion Lab replacement pending",
     "width": 1200,
     "height": 600,
     "mimeType": "image/jpeg"
   },
-  "tagline": "Mix a little mischief.",
-  "introduction": "Pour. Stir. Discover. Step into a whimsical gothic laboratory, mix luminous ingredients, meet curious companions and collect potion discoveries in an illustrated grimoire.\n\nA little magic. A little mischief. A whole lot of wonder. Three laboratories, favorite bottles and decorative keepsakes invite you to make the workbench your own.",
+  "tagline": "Pour. Stir. Discover.",
+  "introduction": "Pour. Stir. Discover. Enchanted Potion Lab invites you into a whimsical gothic laboratory to mix luminous ingredients, meet curious companions and collect potion discoveries in an illustrated grimoire.\n\nA little magic. A little mischief. A whole lot of wonder. Three laboratories, favorite bottles and decorative keepsakes invite you to make the workbench your own.",
   "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedpotionlab",
   "features": [
     {
@@ -83,7 +83,7 @@
     }
   ],
   "emailCopy": {
-    "invitation": "Would you be interested in exploring Cursed Potion Lab or sharing it with your community?"
+    "invitation": "Would you be interested in exploring Enchanted Potion Lab or sharing it with your community?"
   },
   "websiteUrl": "https://velvetandpixel.com/apps/cursed-potion-lab/",
   "shared": {
@@ -197,7 +197,8 @@
     }
   ],
   "disclosures": [
-    "In-development game imagery. Final release details and optional content are still being prepared."
+    "In-development game imagery. Final release details and optional content are still being prepared.",
+    "Historical development imagery may show the former Cursed Potion Lab title; approved replacement branding is pending."
   ],
   "campaignVariants": {
     "gaming": {
@@ -217,7 +218,7 @@
       },
       "tagline": "Little experiments. Big discoveries.",
       "supportingMessage": "Imagine. Experiment. Discover.",
-      "introduction": "A little laboratory for curious minds. Cursed Potion Lab invites players to pour, stir and notice what changes: a green surprise, a little more color, a sprinkle of sparkle.\n\nExplore creative questions together, make a prediction and describe what you discover. These optional shared activities follow the game’s artistic rules; they are an opportunity for curiosity and imagination, not a formal curriculum.",
+      "introduction": "A little laboratory for curious minds. Enchanted Potion Lab invites players to pour, stir and notice what changes: a green surprise, a little more color, a sprinkle of sparkle.\n\nExplore creative questions together, make a prediction and describe what you discover. These optional shared activities follow the game’s artistic rules; they are an opportunity for curiosity and imagination, not a formal curriculum.",
       "banner": {
         "assetId": "cpl-education-learning-hero",
         "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-hero-v1.jpg",
@@ -281,8 +282,13 @@
         }
       ],
       "emailCopy": {
-        "invitation": "Would you be interested in exploring Cursed Potion Lab or sharing its creative observation activities with the families, teachers or readers in your community?"
+        "invitation": "Would you be interested in exploring Enchanted Potion Lab or sharing its creative observation activities with the families, teachers or readers in your community?"
       }
     }
-  }
+  },
+  "fullTitle": "Enchanted Potion Lab",
+  "developer": "Velvet & Pixel",
+  "formerNames": [
+    "Cursed Potion Lab"
+  ]
 }

@@ -83,13 +83,13 @@ export const apps: App[] = [
   },
   {
     slug: "cursed-potion-lab",
-    name: "Cursed Potion Lab",
+    name: "Enchanted Potion Lab",
     status: "Coming Soon",
     category: "Potion Mixing & Discovery",
     categoryId: "games",
     platform: "Android",
     description:
-      "Mix a little mischief. Pour luminous liquids, stir in sparkling ingredients, and discover curious potions—with some unusual company.",
+      "Pour. Stir. Discover. Pour luminous liquids, stir in sparkling ingredients, and discover curious potions—with some unusual company.",
     href: "apps/cursed-potion-lab/",
     icon: potionsIcon,
     artwork: potionsBanner,

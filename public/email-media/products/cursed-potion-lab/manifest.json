@@ -76,7 +76,15 @@
           "cpl-education-pip-celebrate"
         ]
       },
-      "name": "Cursed Potion Lab",
+      "name": "Enchanted Potion Lab",
+      "branding": {
+        "name": "Enchanted Potion Lab",
+        "formerName": "Cursed Potion Lab",
+        "stableProductId": "cursed-potion-lab",
+        "targetWebsiteUrl": "https://potionlab.velvetandpixel.com/",
+        "publicationStatus": "awaiting-publication",
+        "replacementArtwork": "awaiting approved Marketing delivery; historical branded artwork retained"
+      },
       "release": {
         "status": "development",
         "label": "In release preparation for Android"
@@ -216,8 +224,8 @@
     {
       "id": "cpl-app-icon",
       "path": "products/cursed-potion-lab/app-icon-v1.png",
-      "alt": "Cursed Potion Lab app icon",
-      "description": "Cursed Potion Lab app icon",
+      "alt": "Enchanted Potion Lab turquoise and violet potion icon",
+      "description": "Canonical unchanged potion app icon; reused for Enchanted Potion Lab.",
       "displayWidth": 128,
       "scope": "cursed-potion-lab",
       "version": 1,
@@ -236,8 +244,8 @@
     {
       "id": "cpl-title-lockup",
       "path": "products/cursed-potion-lab/title-lockup-v1.png",
-      "alt": "Cursed Potion Lab",
-      "description": "Cursed Potion Lab",
+      "alt": "Historical branding: Cursed Potion Lab; Enchanted Potion Lab replacement pending.",
+      "description": "Historical branding: Cursed Potion Lab; Enchanted Potion Lab replacement pending.",
       "displayWidth": 344,
       "scope": "cursed-potion-lab",
       "version": 1,
@@ -256,8 +264,8 @@
     {
       "id": "cpl-banner",
       "path": "products/cursed-potion-lab/banner-v1.jpg",
-      "alt": "Cursed Potion Lab official illustrated promotional banner",
-      "description": "Cursed Potion Lab official illustrated promotional banner",
+      "alt": "Historical branding: Cursed Potion Lab official illustrated promotional banner; Enchanted Potion Lab replacement pending.",
+      "description": "Historical branding: Cursed Potion Lab official illustrated promotional banner; Enchanted Potion Lab replacement pending.",
       "displayWidth": 600,
       "scope": "cursed-potion-lab",
       "version": 1,
@@ -554,8 +562,8 @@
     {
       "id": "cpl-email-hero",
       "path": "products/cursed-potion-lab/cpl-hero-v1.jpg",
-      "alt": "Cursed Potion Lab: Mix a little mischief,with a luminous potion and Pip in the gothic laboratory",
-      "description": "Cursed Potion Lab: Mix a little mischief,with a luminous potion and Pip in the gothic laboratory",
+      "alt": "Historical branding: Cursed Potion Lab: Mix a little mischief,with a luminous potion and Pip in the gothic laboratory; Enchanted Potion Lab replacement pending.",
+      "description": "Historical branding: Cursed Potion Lab: Mix a little mischief,with a luminous potion and Pip in the gothic laboratory; Enchanted Potion Lab replacement pending.",
       "displayWidth": 600,
       "scope": "cursed-potion-lab",
       "version": 1,
@@ -574,8 +582,8 @@
     {
       "id": "cpl-email-app-icon",
       "path": "products/cursed-potion-lab/cpl-app-icon-v1.png",
-      "alt": "Cursed Potion Lab turquoise and violet potion icon",
-      "description": "Cursed Potion Lab turquoise and violet potion icon",
+      "alt": "Enchanted Potion Lab turquoise and violet potion icon",
+      "description": "Canonical unchanged potion app icon; reused for Enchanted Potion Lab.",
       "displayWidth": 128,
       "scope": "cursed-potion-lab",
       "version": 1,
@@ -594,8 +602,8 @@
     {
       "id": "cpl-email-title-lockup",
       "path": "products/cursed-potion-lab/cpl-title-lockup-v1.png",
-      "alt": "Cursed Potion Lab",
-      "description": "Cursed Potion Lab",
+      "alt": "Historical branding: Cursed Potion Lab; Enchanted Potion Lab replacement pending.",
+      "description": "Historical branding: Cursed Potion Lab; Enchanted Potion Lab replacement pending.",
       "displayWidth": 344,
       "scope": "cursed-potion-lab",
       "version": 1,

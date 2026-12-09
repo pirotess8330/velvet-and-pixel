@@ -59,7 +59,7 @@ async function select() {
   $('workspace').hidden = false;
   $('name').textContent = selected.name;
   const identity = selected.productConfig;
-  $('identity').textContent = identity ? identity.fullTitle + ' · ' + identity.developer + (identity.migration?.status === 'pending-dns' ? ' · New domain pending DNS; exports retain the working website URL.' : '') : '';
+  $('identity').textContent = identity ? identity.fullTitle + ' · ' + identity.developer + (identity.websitePublication === 'awaiting-publication' ? ' · Dedicated website not yet published; exports retain the verified studio product page.' : identity.migration?.status === 'pending-dns' ? ' · New domain pending DNS; exports retain the working website URL.' : '') : '';
   $('identity').hidden = !identity;
   $('icon').hidden = !selected.icon;
   if (selected.icon) $('icon').src = selected.icon.url;

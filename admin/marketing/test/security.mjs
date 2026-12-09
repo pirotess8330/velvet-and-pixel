@@ -435,3 +435,24 @@ assert.equal(productConfiguration({...identityProduct, name:'Future name', fullT
 assert.equal(rebranded.productConfig.fullTitle, identityConfig.fullTitle);
 assert.equal(rebranded.productConfig.migration.targetUrl,'https://gothicgemwindows.velvetandpixel.com/');
 console.log('PASS: centralized editable identity/defaults, full title and planned domain preserve stable IDs/export names and legacy manifest fallbacks.');
+
+const potionEntry = catalog.entries.find(e=>e.id==='cursed-potion-lab:gaming');
+assert.equal(potionEntry.name,'Enchanted Potion Lab');
+assert.equal(potionEntry.productConfig.canonicalWebsiteUrl,'https://potionlab.velvetandpixel.com/');
+assert.equal(potionEntry.productConfig.websitePublication,'awaiting-publication');
+for(const variant of ['gaming','creative-learning']){
+ const item=catalog.entries.find(e=>e.id==='cursed-potion-lab:'+variant);
+ const pack=assemble(item,{campaignName:item.name,subject:item.productConfig.defaults.subject,signatureEmail:'',folderId:''},catalog);
+ assert.deepEqual(Object.keys(pack.files),EXPORT_FILES);
+ assert(pack.files[EXPORT_FILES[0]].includes('Enchanted Potion Lab'));
+ assert(pack.files[EXPORT_FILES[1]].includes('Enchanted Potion Lab'));
+ assert(!pack.files[EXPORT_FILES[0]].includes('youtube.com'));
+ assert(!pack.ready);
+ assert.equal(JSON.parse(pack.files[EXPORT_FILES[2]]).releaseState,'unreleased');
+}
+const oldPotionState = new CampaignState({storage:{get:async()=>({revision:'old-potion',value:{campaignName:'Cursed Potion Lab',subject:'Cursed Potion Lab — Velvet & Pixel',signatureEmail:'campaign@example.invalid',folderId:'existing_folder_123'}})}},env);
+const newPotionSettings=await oldPotionState.settings('cursed-potion-lab:gaming');
+assert.equal(newPotionSettings.value.campaignName,'Enchanted Potion Lab');
+assert.equal(newPotionSettings.value.subject,'Enchanted Potion Lab — Velvet & Pixel');
+assert.equal(newPotionSettings.value.folderId,'existing_folder_123');
+console.log('PASS: Enchanted identity, two unchanged export variants, canonical unpublished destination, old defaults and Drive folder compatibility, unset trailer and unreleased gate.');
