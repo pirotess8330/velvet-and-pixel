@@ -9,7 +9,7 @@ import spinIcon from "../assets/spinreel/icon.png";
 import spinBanner from "../assets/spinreel/banner.png";
 
 import windowsIcon from "../assets/cursed-gem-windows/celestial-moon-icon.png";
-import windowsBanner from "../assets/cursed-gem-windows/gothic-hero-v2.webp";
+import windowsBanner from "../assets/cursed-gem-windows/banner-ggw-v2.webp";
 
 import flashIcon from "../assets/tattoo-flash-sheet-maker/icon.png";
 import flashBanner from "../assets/tattoo-flash-sheet-maker/banner.png";

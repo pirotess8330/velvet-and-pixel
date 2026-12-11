@@ -4,9 +4,9 @@ import alignment from "../assets/before-after-studio/alignment.jpg";
 import layouts from "../assets/before-after-studio/layouts.jpg";
 import branding from "../assets/before-after-studio/branding.jpg";
 import website from "../assets/portfolio/website-product.png";
-import gameWebsiteDesktop from "../assets/portfolio/cursed-gem-website-desktop.webp";
-import gameWebsiteMobile from "../assets/portfolio/cursed-gem-website-mobile.webp";
-import gameWebsiteRestoration from "../assets/portfolio/cursed-gem-website-restoration.webp";
+import gameWebsiteDesktop from "../assets/portfolio/gothic-gem-website-desktop-v2.webp";
+import gameWebsiteMobile from "../assets/portfolio/gothic-gem-website-mobile-v2.webp";
+import gameWebsiteRestoration from "../assets/portfolio/gothic-gem-website-restoration-v2.webp";
 import ProductWebsiteLink from "./ProductWebsiteLink.astro";
 import { getProductWebsite, isPublicWebsite } from "../data/product-websites";
 const gameWebsiteLive = isPublicWebsite(
@@ -31,7 +31,7 @@ import { url } from "../data/apps";
       <figure>
         <Image
           src={gameWebsiteDesktop}
-          alt="Historical production build, captured under the former Cursed Gem Windows title: candlelit chapel hero, antique-gold navigation and editorial headline on desktop."
+          alt="Gothic Gem Windows production build: candlelit chapel hero, antique-gold navigation and editorial headline on desktop."
           widths={[400, 700, 1100]}
           sizes="(max-width: 760px) 90vw, 550px"
           format="webp"
@@ -65,7 +65,7 @@ import { url } from "../data/apps";
       </div>
       <p class="fine">
         {gameWebsiteLive
-          ? "Authentic production-site captures, taken before the Gothic Gem Windows name change."
+          ? "Authentic production-build captures with Gothic Gem Windows branding."
           : "Authentic website captures from the production build. Public launch pending."}
       </p>
     </div>

@@ -235,3 +235,10 @@ assert.ok(gameWebsitePage.includes("https://www.youtube.com/watch?v=mCbLhHf5xJU"
 assert.ok(gameWebsitePage.includes("https://www.youtube-nocookie.com/embed/mCbLhHf5xJU"));
 assert.ok(gameWebsitePage.includes("Watch the official trailer on YouTube"));
 assert.ok(!gameWebsitePage.includes("93B7MufBgNo"));
+
+// Catch visible headings split across source lines, which simple name replacement misses.
+{
+ const html=await readFile('dist/apps/cursed-gem-windows/index.html','utf8');
+ const heading=html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+ assert(heading?.includes('Gothic Gem') && !heading.includes('Cursed Gem'),'Visible Gothic product heading must use the current brand');
+}

@@ -27,19 +27,19 @@
     "mimeType": "image/png"
   },
   "titleArtwork": {
-    "assetId": "cgw-wordmark-v2",
-    "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/game-wordmark-v2.png",
-    "alt": "Gothic Gem Windows wordmark.",
+    "assetId": "cgw-wordmark-ggw-batch-v2",
+    "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/game-wordmark-ggw-batch-v2.png",
+    "alt": "Gothic Gem Windows.",
     "width": 1000,
     "height": 300,
     "mimeType": "image/png"
   },
   "banner": {
-    "assetId": "cgw-chapel-hero-v2",
-    "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapel-hero-v2.jpg",
-    "alt": "Candlelit Abbey, with illuminated stained glass and warm candlelight from Gothic Gem Windows.",
-    "width": 1200,
-    "height": 675,
+    "assetId": "cgw-feature-graphic-ggw-batch-v2",
+    "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/feature-graphic-ggw-batch-v2.jpg",
+    "alt": "Gothic Gem Windows — Find your light, with stained-glass artwork from multiple chapels.",
+    "width": 1024,
+    "height": 500,
     "mimeType": "image/jpeg"
   },
   "tagline": "Find your light.",
@@ -87,9 +87,9 @@
   "demonstration": {
     "url": "https://www.youtube.com/watch?v=mCbLhHf5xJU",
     "thumbnail": {
-      "assetId": "cgw-chapel-hero-v2",
-      "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapel-hero-v2.jpg",
-      "alt": "Candlelit Abbey, with illuminated stained glass and warm candlelight from Gothic Gem Windows.",
+      "assetId": "cgw-trailer-ggw-batch-v2",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/official-trailer-play-ggw-batch-v2.jpg",
+      "alt": "Play the official Gothic Gem Windows game trailer.",
       "width": 1200,
       "height": 675,
       "mimeType": "image/jpeg"
@@ -100,7 +100,7 @@
     "invitation": "Would you be interested in exploring Gothic Gem Windows or sharing it with your community?"
   },
   "disclosures": [
-    "Some gameplay captures and trailer footage show the former title, Cursed Gem Windows."
+    "Updated Gothic Gem Windows imagery. The linked YouTube trailer is an earlier upload and may show the former title."
   ],
   "shared": {
     "wordmark": {

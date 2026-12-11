@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-11",
   "assets": [
     {
       "id": "studio-wordmark",
@@ -1199,6 +1199,195 @@
       "scope": "cursed-gem-windows",
       "version": 2,
       "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "cgw-wordmark-ggw-batch-v2",
+      "alt": "Gothic Gem Windows.",
+      "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
+      "intendedEmailPlacement": "header wordmark",
+      "path": "products/cursed-gem-windows/game-wordmark-ggw-batch-v2.png",
+      "displayWidth": 480,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "cgw-hero-candlelit-abbey-ggw-batch-v2",
+      "alt": "Candlelit Abbey atmospheric chapel artwork.",
+      "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
+      "intendedEmailPlacement": "chapel-specific lead hero",
+      "chapelSlug": "candlelit-abbey",
+      "path": "products/cursed-gem-windows/hero-candlelit-abbey-ggw-batch-v2.jpg",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "cgw-hero-emerald-abyss-ggw-batch-v2",
+      "alt": "Emerald Abyss atmospheric chapel artwork.",
+      "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
+      "intendedEmailPlacement": "chapel-specific lead hero",
+      "chapelSlug": "emerald-abyss",
+      "path": "products/cursed-gem-windows/hero-emerald-abyss-ggw-batch-v2.jpg",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "cgw-hero-astral-basilica-ggw-batch-v2",
+      "alt": "Astral Basilica atmospheric chapel artwork.",
+      "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
+      "intendedEmailPlacement": "chapel-specific lead hero",
+      "chapelSlug": "astral-basilica",
+      "path": "products/cursed-gem-windows/hero-astral-basilica-ggw-batch-v2.jpg",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "cgw-chapel-candlelit-abbey-ggw-batch-v2",
+      "alt": "Candlelit Abbey chapel showcase.",
+      "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "candlelit-abbey",
+      "path": "products/cursed-gem-windows/chapel-candlelit-abbey-ggw-batch-v2.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "cgw-chapel-moonlit-cathedral-ggw-batch-v2",
+      "alt": "Moonlit Cathedral chapel showcase.",
+      "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "moonlit-cathedral",
+      "path": "products/cursed-gem-windows/chapel-moonlit-cathedral-ggw-batch-v2.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "cgw-chapel-overgrown-chapel-ggw-batch-v2",
+      "alt": "Overgrown Chapel chapel showcase.",
+      "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "overgrown-chapel",
+      "path": "products/cursed-gem-windows/chapel-overgrown-chapel-ggw-batch-v2.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "cgw-chapel-blooming-cloister-ggw-batch-v2",
+      "alt": "Blooming Cloister chapel showcase.",
+      "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "blooming-cloister",
+      "path": "products/cursed-gem-windows/chapel-blooming-cloister-ggw-batch-v2.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "cgw-chapel-crimson-vespers-ggw-batch-v2",
+      "alt": "Crimson Vespers chapel showcase.",
+      "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "crimson-vespers",
+      "path": "products/cursed-gem-windows/chapel-crimson-vespers-ggw-batch-v2.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "cgw-chapel-obsidian-organum-ggw-batch-v2",
+      "alt": "Obsidian Organum chapel showcase.",
+      "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "obsidian-organum",
+      "path": "products/cursed-gem-windows/chapel-obsidian-organum-ggw-batch-v2.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "cgw-chapel-emerald-abyss-ggw-batch-v2",
+      "alt": "Emerald Abyss chapel showcase.",
+      "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "emerald-abyss",
+      "path": "products/cursed-gem-windows/chapel-emerald-abyss-ggw-batch-v2.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "cgw-chapel-astral-basilica-ggw-batch-v2",
+      "alt": "Astral Basilica chapel showcase.",
+      "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "astral-basilica",
+      "path": "products/cursed-gem-windows/chapel-astral-basilica-ggw-batch-v2.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "cgw-chapel-cathedral-of-cascades-ggw-batch-v2",
+      "alt": "Cathedral of Cascades chapel showcase.",
+      "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
+      "intendedEmailPlacement": "chapel card",
+      "chapelSlug": "cathedral-of-cascades",
+      "path": "products/cursed-gem-windows/chapel-cathedral-of-cascades-ggw-batch-v2.jpg",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "cgw-trailer-ggw-batch-v2",
+      "alt": "Play the official Gothic Gem Windows game trailer.",
+      "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
+      "intendedEmailPlacement": "video click-through",
+      "path": "products/cursed-gem-windows/official-trailer-play-ggw-batch-v2.jpg",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "cgw-astral-restoration-banner-ggw-batch-v2",
+      "alt": "Gothic Gem Windows opalescent glass and gemstone banner.",
+      "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
+      "intendedEmailPlacement": "alternate hero",
+      "chapelSlug": "astral-basilica",
+      "path": "products/cursed-gem-windows/astral-restoration-banner-ggw-batch-v2.jpg",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "cgw-feature-graphic-ggw-batch-v2",
+      "path": "products/cursed-gem-windows/feature-graphic-ggw-batch-v2.jpg",
+      "alt": "Gothic Gem Windows — Find your light, with stained-glass artwork from multiple chapels.",
+      "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
+      "intendedEmailPlacement": "primary V4.2 cinematic email banner",
+      "displayWidth": 600,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
     }
   ],
   "products": {
@@ -1323,65 +1512,81 @@
         "cgw-astral-restoration-banner",
         "cgw-feature-graphic",
         "cgw-wordmark-v2",
-        "cgw-chapel-hero-v2"
+        "cgw-chapel-hero-v2",
+        "cgw-wordmark-ggw-batch-v2",
+        "cgw-hero-candlelit-abbey-ggw-batch-v2",
+        "cgw-hero-emerald-abyss-ggw-batch-v2",
+        "cgw-hero-astral-basilica-ggw-batch-v2",
+        "cgw-chapel-candlelit-abbey-ggw-batch-v2",
+        "cgw-chapel-moonlit-cathedral-ggw-batch-v2",
+        "cgw-chapel-overgrown-chapel-ggw-batch-v2",
+        "cgw-chapel-blooming-cloister-ggw-batch-v2",
+        "cgw-chapel-crimson-vespers-ggw-batch-v2",
+        "cgw-chapel-obsidian-organum-ggw-batch-v2",
+        "cgw-chapel-emerald-abyss-ggw-batch-v2",
+        "cgw-chapel-astral-basilica-ggw-batch-v2",
+        "cgw-chapel-cathedral-of-cascades-ggw-batch-v2",
+        "cgw-trailer-ggw-batch-v2",
+        "cgw-astral-restoration-banner-ggw-batch-v2",
+        "cgw-feature-graphic-ggw-batch-v2"
       ],
       "media": {
         "appIcon": "cgw-app-icon",
-        "gameWordmark": "cgw-wordmark-v2",
-        "banner": "cgw-chapel-hero-v2",
+        "gameWordmark": "cgw-wordmark-ggw-batch-v2",
+        "banner": "cgw-feature-graphic-ggw-batch-v2",
         "chapelHeroes": {
-          "candlelit-abbey": "cgw-hero-candlelit-abbey",
-          "emerald-abyss": "cgw-hero-emerald-abyss",
-          "astral-basilica": "cgw-hero-astral-basilica"
+          "candlelit-abbey": "cgw-hero-candlelit-abbey-ggw-batch-v2",
+          "emerald-abyss": "cgw-hero-emerald-abyss-ggw-batch-v2",
+          "astral-basilica": "cgw-hero-astral-basilica-ggw-batch-v2"
         },
         "chapelThumbnails": {
-          "candlelit-abbey": "cgw-chapel-candlelit-abbey",
-          "moonlit-cathedral": "cgw-chapel-moonlit-cathedral",
-          "overgrown-chapel": "cgw-chapel-overgrown-chapel",
-          "blooming-cloister": "cgw-chapel-blooming-cloister",
-          "crimson-vespers": "cgw-chapel-crimson-vespers",
-          "obsidian-organum": "cgw-chapel-obsidian-organum",
-          "emerald-abyss": "cgw-chapel-emerald-abyss",
-          "astral-basilica": "cgw-chapel-astral-basilica",
-          "cathedral-of-cascades": "cgw-chapel-cathedral-of-cascades"
+          "candlelit-abbey": "cgw-chapel-candlelit-abbey-ggw-batch-v2",
+          "moonlit-cathedral": "cgw-chapel-moonlit-cathedral-ggw-batch-v2",
+          "overgrown-chapel": "cgw-chapel-overgrown-chapel-ggw-batch-v2",
+          "blooming-cloister": "cgw-chapel-blooming-cloister-ggw-batch-v2",
+          "crimson-vespers": "cgw-chapel-crimson-vespers-ggw-batch-v2",
+          "obsidian-organum": "cgw-chapel-obsidian-organum-ggw-batch-v2",
+          "emerald-abyss": "cgw-chapel-emerald-abyss-ggw-batch-v2",
+          "astral-basilica": "cgw-chapel-astral-basilica-ggw-batch-v2",
+          "cathedral-of-cascades": "cgw-chapel-cathedral-of-cascades-ggw-batch-v2"
         },
         "chapels": {
           "candlelit-abbey": {
-            "thumbnail": "cgw-chapel-candlelit-abbey",
-            "hero": "cgw-hero-candlelit-abbey",
+            "thumbnail": "cgw-chapel-candlelit-abbey-ggw-batch-v2",
+            "hero": "cgw-hero-candlelit-abbey-ggw-batch-v2",
             "gameplay": "cgw-gameplay-candlelit-abbey"
           },
           "moonlit-cathedral": {
-            "thumbnail": "cgw-chapel-moonlit-cathedral",
+            "thumbnail": "cgw-chapel-moonlit-cathedral-ggw-batch-v2",
             "gameplay": "cgw-gameplay-moonlit-cathedral"
           },
           "overgrown-chapel": {
-            "thumbnail": "cgw-chapel-overgrown-chapel"
+            "thumbnail": "cgw-chapel-overgrown-chapel-ggw-batch-v2"
           },
           "blooming-cloister": {
-            "thumbnail": "cgw-chapel-blooming-cloister"
+            "thumbnail": "cgw-chapel-blooming-cloister-ggw-batch-v2"
           },
           "crimson-vespers": {
-            "thumbnail": "cgw-chapel-crimson-vespers"
+            "thumbnail": "cgw-chapel-crimson-vespers-ggw-batch-v2"
           },
           "obsidian-organum": {
-            "thumbnail": "cgw-chapel-obsidian-organum"
+            "thumbnail": "cgw-chapel-obsidian-organum-ggw-batch-v2"
           },
           "emerald-abyss": {
-            "thumbnail": "cgw-chapel-emerald-abyss",
-            "hero": "cgw-hero-emerald-abyss",
+            "thumbnail": "cgw-chapel-emerald-abyss-ggw-batch-v2",
+            "hero": "cgw-hero-emerald-abyss-ggw-batch-v2",
             "gameplay": "cgw-gameplay-emerald-abyss"
           },
           "astral-basilica": {
-            "thumbnail": "cgw-chapel-astral-basilica",
-            "hero": "cgw-hero-astral-basilica",
+            "thumbnail": "cgw-chapel-astral-basilica-ggw-batch-v2",
+            "hero": "cgw-hero-astral-basilica-ggw-batch-v2",
             "gameplay": "cgw-gameplay-astral-basilica"
           },
           "cathedral-of-cascades": {
-            "thumbnail": "cgw-chapel-cathedral-of-cascades"
+            "thumbnail": "cgw-chapel-cathedral-of-cascades-ggw-batch-v2"
           }
         },
-        "demoThumbnail": "cgw-chapel-hero-v2",
+        "demoThumbnail": "cgw-trailer-ggw-batch-v2",
         "gameplayMontage": "cgw-gameplay-montage",
         "screenshots": [
           "cgw-gameplay-candlelit-abbey",
@@ -1411,8 +1616,8 @@
           "cgw-gold-divider",
           "cgw-gold-architecture"
         ],
-        "alternateBanner": "cgw-astral-restoration-banner",
-        "featureGraphic": "cgw-feature-graphic"
+        "alternateBanner": "cgw-astral-restoration-banner-ggw-batch-v2",
+        "featureGraphic": "cgw-feature-graphic-ggw-batch-v2"
       },
       "emailGuidance": {
         "layout": "600–640px table-based V4 template; use explicit width/height and inline responsive image styling, descriptive alt text, text-link fallbacks and no remote fonts/scripts.",
@@ -1430,10 +1635,10 @@
         "stableProductId": "cursed-gem-windows",
         "targetWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/",
         "migrationStatus": "complete",
-        "newWordmarkId": "cgw-wordmark-v2",
-        "interimBannerId": "cgw-chapel-hero-v2",
+        "newWordmarkId": "cgw-wordmark-ggw-batch-v2",
         "historicalFeatureGraphicId": "cgw-feature-graphic",
-        "renamedBannerSocialAndKeyArt": "awaiting marketing delivery"
+        "renamedBannerSocialAndKeyArt": "Integrated approved December11 mechanical replacement delivery; title-free key art unchanged.",
+        "bannerId": "cgw-feature-graphic-ggw-batch-v2"
       }
     },
     "wheres-my-stuff": {

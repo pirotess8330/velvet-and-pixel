@@ -13,7 +13,7 @@ import {
   gameScreenshots,
   promotionalScreenshots,
 } from "../../data/cursed-gem-media";
-import banner from "../../assets/cursed-gem-windows/gothic-hero-v2.webp";
+import banner from "../../assets/cursed-gem-windows/banner-ggw-v2.webp";
 const software = {
   "@context": "https://schema.org",
   "@type": "VideoGame",
@@ -44,7 +44,7 @@ const software = {
   title="Gothic Gem Windows — Gothic Stained-Glass Puzzle Game"
   description="Explore four free chapels, five optional premium chapels and luminous stained-glass restorations in Gothic Gem Windows, available now on Google Play for Android."
   socialImage={banner.src}
-  socialImageAlt="Candlelit Abbey, a chapel in Gothic Gem Windows"
+  socialImageAlt="Gothic Gem Windows promotional banner with stained-glass chapels and jewel artwork"
   structuredData={software}
 >
   <section class="wrap page-head game-intro">
@@ -53,7 +53,7 @@ const software = {
     <div class="product-title">
       <AppIcon src={icon} app="cursed-gem-windows" variant="product" />
       <h1>
-        Cursed Gem
+        Gothic Gem
         <br />
         <em>Windows.</em>
       </h1>
@@ -74,14 +74,14 @@ const software = {
   <figure class="wrap game-banner">
     <Image
       src={banner}
-      alt="Candlelit Abbey, with luminous stained glass and warm candlelight in Gothic Gem Windows."
+      alt="Gothic Gem Windows promotional banner with stained-glass chapels and jewel artwork."
       widths={[640, 960, 1280, 1600]}
       sizes="(max-width: 760px) 90vw, 1200px"
       format="webp"
       loading="eager"
     />
     <figcaption>
-      Find your light · Candlelit Abbey artwork.
+      Find your light · Official promotional artwork.
       Not a gameplay screenshot.
     </figcaption>
   </figure>
@@ -90,7 +90,7 @@ const software = {
     <h2 id="promo-title">Follow the gems. Find the light.</h2>
     <p>
       Explore the game’s chapels and restoration artwork in these enhanced
-      screenshots. Some captures show the former title, Cursed Gem Windows. Select one to view it full size.
+      screenshots. Interface details may reflect earlier builds. Select one to view it full size.
     </p>
     <div class="screenshots game-promos">
       {promotionalScreenshots.map(({ image, title, alt }) => (
@@ -116,6 +116,7 @@ const software = {
   <section class="wrap section demo-section" aria-labelledby="demo-title">
     <p class="eyebrow">See the light return</p>
     <h2 id="demo-title">Gothic Gem Windows in motion.</h2>
+    <p class="fine">The linked YouTube trailer is an earlier upload and may show the former Cursed Gem Windows title.</p>
     <AppVideo
       href={officialTrailer.url}
       kind="trailer"
