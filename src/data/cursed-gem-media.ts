@@ -204,9 +204,9 @@ export const promotionalScreenshots = [
 
 // Owner-selected official whole-game trailer. Website playback is a YouTube watch link.
 export const officialTrailer = {
-  url: "https://www.youtube.com/watch?v=mCbLhHf5xJU",
-  embedUrl: "https://www.youtube-nocookie.com/embed/mCbLhHf5xJU",
+  url: "https://www.youtube.com/watch?v=VG_yh284hEc",
+  embedUrl: "https://www.youtube-nocookie.com/embed/VG_yh284hEc",
   title:
-    "Gothic Gem Windows: Color Sort | Official Game Trailer – Find Your Light",
-  duration: "PT1M10S",
+    "Gothic Gem Windows: Color Sort | Official Gameplay Trailer",
+  duration: undefined // Do not carry the previous upload’s unverified duration into new metadata.,
 };

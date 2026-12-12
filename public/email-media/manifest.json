@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "baseUrl": "https://velvetandpixel.com/email-media/",
   "manifestUrl": "https://velvetandpixel.com/email-media/manifest.json",
   "usage": {
@@ -85,9 +85,9 @@
       "name": "Gothic Gem Windows",
       "websiteUrl": "https://gothicgemwindows.velvetandpixel.com/",
       "pressKitUrl": "https://gothicgemwindows.velvetandpixel.com/press/",
-      "youtubeUrl": "https://www.youtube.com/watch?v=mCbLhHf5xJU",
-      "trailerUrl": "https://www.youtube.com/watch?v=mCbLhHf5xJU",
-      "youtubeVideoId": "mCbLhHf5xJU",
+      "youtubeUrl": "https://www.youtube.com/watch?v=VG_yh284hEc",
+      "trailerUrl": "https://www.youtube.com/watch?v=VG_yh284hEc",
+      "youtubeVideoId": "VG_yh284hEc",
       "manifestPath": "products/cursed-gem-windows/manifest.json",
       "assetUrlsPath": "products/cursed-gem-windows/asset-urls-v1.txt",
       "templateCompatibility": [
@@ -284,7 +284,7 @@
       "manifestUrl": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/manifest.json",
       "assetUrlsUrl": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/asset-urls-v1.txt",
       "emailHtml": {
-        "demo": "<a href=\"https://www.youtube.com/watch?v=mCbLhHf5xJU\"><img src=\"https://velvetandpixel.com/email-media/products/cursed-gem-windows/official-trailer-play-ggw-batch-v2.jpg\" width=\"600\" height=\"338\" alt=\"Play the official Gothic Gem Windows game trailer.\" style=\"display:block;max-width:100%;height:auto;border:0;\" /></a>",
+        "demo": "<a href=\"https://www.youtube.com/watch?v=VG_yh284hEc\"><img src=\"https://velvetandpixel.com/email-media/products/cursed-gem-windows/official-trailer-play-ggw-batch-v2.jpg\" width=\"600\" height=\"338\" alt=\"Play the official Gothic Gem Windows game trailer.\" style=\"display:block;max-width:100%;height:auto;border:0;\" /></a>",
         "googlePlayBadge": "<a href=\"https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedgemwindows\"><img src=\"https://velvetandpixel.com/email-media/global/google-play-badge.png\" width=\"180\" height=\"70\" alt=\"Get it on Google Play\" style=\"display:block;max-width:100%;height:auto;border:0;\" /></a>"
       }
     },
@@ -1569,7 +1569,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://www.youtube.com/watch?v=mCbLhHf5xJU",
+      "clickUrl": "https://www.youtube.com/watch?v=VG_yh284hEc",
       "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/official-trailer-play-v1.jpg",
       "width": 1200,
       "height": 675,
@@ -2982,7 +2982,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 2,
-      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/",
+      "clickUrl": "https://www.youtube.com/watch?v=VG_yh284hEc",
       "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/official-trailer-play-ggw-batch-v2.jpg",
       "width": 1200,
       "height": 675,

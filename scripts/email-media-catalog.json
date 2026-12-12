@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "assets": [
     {
       "id": "studio-wordmark",
@@ -590,7 +590,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 1,
-      "clickUrl": "https://www.youtube.com/watch?v=mCbLhHf5xJU"
+      "clickUrl": "https://www.youtube.com/watch?v=VG_yh284hEc"
     },
     {
       "id": "cgw-gold-architecture",
@@ -1364,7 +1364,7 @@
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
       "version": 2,
-      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+      "clickUrl": "https://www.youtube.com/watch?v=VG_yh284hEc"
     },
     {
       "id": "cgw-astral-restoration-banner-ggw-batch-v2",
@@ -1450,9 +1450,9 @@
       "name": "Gothic Gem Windows",
       "websiteUrl": "https://pirotess8330.github.io/cursed-gem-windows-website/",
       "pressKitUrl": "https://gothicgemwindows.velvetandpixel.com/press/",
-      "youtubeUrl": "https://www.youtube.com/watch?v=mCbLhHf5xJU",
-      "trailerUrl": "https://www.youtube.com/watch?v=mCbLhHf5xJU",
-      "youtubeVideoId": "mCbLhHf5xJU",
+      "youtubeUrl": "https://www.youtube.com/watch?v=VG_yh284hEc",
+      "trailerUrl": "https://www.youtube.com/watch?v=VG_yh284hEc",
+      "youtubeVideoId": "VG_yh284hEc",
       "manifestPath": "products/cursed-gem-windows/manifest.json",
       "assetUrlsPath": "products/cursed-gem-windows/asset-urls-v1.txt",
       "templateCompatibility": [

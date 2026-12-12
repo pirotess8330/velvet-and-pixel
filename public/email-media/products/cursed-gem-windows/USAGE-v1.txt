@@ -22,7 +22,7 @@ JPEG and an optional customization panel. PNG comparison pairs preserve identica
 Wordmarks and transparent guide windows need a dark solid background.
 
 The trailer image includes a play indicator. Wrap it in this normal link:
-https://www.youtube.com/watch?v=mCbLhHf5xJU
+https://www.youtube.com/watch?v=VG_yh284hEc
 The image itself does not play a video. Do not embed players, scripts or remote fonts.
 
 For chapel variants use products.cursed-gem-windows.media.chapels or chapelThumbnails.

@@ -231,8 +231,8 @@ for (const text of ["Firebase Authentication", "Cloud Firestore", "complimentary
   assert.ok(windowsPolicy.includes(text), `Missing current game policy disclosure: ${text}`);
 assert.ok(!windowsPolicy.includes("The app has no Velvet &amp; Pixel account"));
 
-assert.ok(gameWebsitePage.includes("https://www.youtube.com/watch?v=mCbLhHf5xJU"));
-assert.ok(gameWebsitePage.includes("https://www.youtube-nocookie.com/embed/mCbLhHf5xJU"));
+assert.ok(gameWebsitePage.includes("https://www.youtube.com/watch?v=VG_yh284hEc"));
+assert.ok(gameWebsitePage.includes("https://www.youtube-nocookie.com/embed/VG_yh284hEc"));
 assert.ok(gameWebsitePage.includes("Watch the official trailer on YouTube"));
 assert.ok(!gameWebsitePage.includes("93B7MufBgNo"));
 
