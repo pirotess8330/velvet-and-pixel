@@ -18,7 +18,7 @@ import mosaicsBanner from "../assets/cursed-gem-mosaics/banner.webp";
 import mosaicsIcon from "../assets/cursed-gem-mosaics/icon.png";
 import potionsBanner from "../assets/cursed-potion-lab/banner.webp";
 import potionsWordmark from "../assets/epl-wordmark-v1.png";
-import potionsIcon from "../assets/cursed-potion-lab/icon.png";
+import potionsIcon from "../assets/cursed-potion-lab/epl-app-icon-v2.png";
 
 import stencilIcon from "../assets/tattoo-stencil-maker/icon.png";
 

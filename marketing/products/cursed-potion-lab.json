@@ -18,11 +18,11 @@
     "ink": "#111422"
   },
   "appIcon": {
-    "assetId": "cpl-email-app-icon",
-    "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-app-icon-v1.png",
-    "alt": "Enchanted Potion Lab turquoise and violet potion icon",
-    "width": 256,
-    "height": 256,
+    "assetId": "epl-app-icon-v2",
+    "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-app-icon-v2.png",
+    "alt": "Enchanted Potion Lab jeweled turquoise potion bottle icon",
+    "width": 512,
+    "height": 512,
     "mimeType": "image/png"
   },
   "titleArtwork": {

@@ -505,10 +505,11 @@
         "epl-printable-16-parent-and-teacher-guide",
         "epl-printable-17-certified-potion-explorer",
         "epl-printable-collection-preview",
-        "epl-title-wordmark-v1"
+        "epl-title-wordmark-v1",
+        "epl-app-icon-v2"
       ],
       "media": {
-        "appIcon": "cpl-email-app-icon",
+        "appIcon": "epl-app-icon-v2",
         "titleArtwork": "epl-title-wordmark-v1",
         "banner": "cpl-email-hero",
         "screenshots": [
@@ -3456,6 +3457,26 @@
       "bytes": 1319672,
       "sha256": "d90de969503bdaeb3d0c1e1ed40f79d2a1d5ce2bd9a01cc16dcf13918195ad26",
       "displayHeight": 115
+    },
+    {
+      "id": "epl-app-icon-v2",
+      "path": "products/cursed-potion-lab/epl-app-icon-v2.png",
+      "alt": "Enchanted Potion Lab jeweled turquoise potion bottle icon",
+      "description": "Official canonical Play Store icon supplied through the game’s approved store-assets directory. Unmodified source PNG.",
+      "displayWidth": 128,
+      "scope": "cursed-potion-lab",
+      "version": 2,
+      "intendedEmailPlacement": "canonical product identity",
+      "clickUrl": "https://potionlab.velvetandpixel.com/",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-app-icon-v2.png",
+      "width": 512,
+      "height": 512,
+      "mimeType": "image/png",
+      "format": "PNG",
+      "transparent": false,
+      "bytes": 215733,
+      "sha256": "d9ef854d6b6199549da42666e83b23b28d6727fb36123880179e248ce71f2d23",
+      "displayHeight": 128
     }
   ]
 }

@@ -49,3 +49,4 @@ epl-printable-16-parent-and-teacher-guide	https://velvetandpixel.com/email-media
 epl-printable-17-certified-potion-explorer	https://velvetandpixel.com/email-media/products/cursed-potion-lab/printable-17-certified-potion-explorer-v1.jpg
 epl-printable-collection-preview	https://velvetandpixel.com/email-media/products/cursed-potion-lab/printable-collection-preview-v1.jpg
 epl-title-wordmark-v1	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-wordmark-v1.png
+epl-app-icon-v2	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-app-icon-v2.png

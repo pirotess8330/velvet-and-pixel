@@ -1616,6 +1616,17 @@
       "background": "#100d19",
       "intendedEmailPlacement": "canonical product title artwork",
       "version": 1
+    },
+    {
+      "id": "epl-app-icon-v2",
+      "path": "products/cursed-potion-lab/epl-app-icon-v2.png",
+      "alt": "Enchanted Potion Lab jeweled turquoise potion bottle icon",
+      "description": "Official canonical Play Store icon supplied through the game’s approved store-assets directory. Unmodified source PNG.",
+      "displayWidth": 128,
+      "scope": "cursed-potion-lab",
+      "version": 2,
+      "intendedEmailPlacement": "canonical product identity",
+      "clickUrl": "https://potionlab.velvetandpixel.com/"
     }
   ],
   "products": {
@@ -2040,10 +2051,11 @@
         "epl-printable-16-parent-and-teacher-guide",
         "epl-printable-17-certified-potion-explorer",
         "epl-printable-collection-preview",
-        "epl-title-wordmark-v1"
+        "epl-title-wordmark-v1",
+        "epl-app-icon-v2"
       ],
       "media": {
-        "appIcon": "cpl-email-app-icon",
+        "appIcon": "epl-app-icon-v2",
         "titleArtwork": "epl-title-wordmark-v1",
         "banner": "cpl-email-hero",
         "screenshots": [
