@@ -8,7 +8,7 @@ const safeFragment = html => {
   return html;
 };
 
-function resolveFooter(footer, footerText, signatureEmail) {
+function resolveFooter(footer, footerText, signatureEmail, customDevelopment) {
   if (footer === false || footer === '') {
     assert(footerText === undefined || footerText === '', 'An omitted footer cannot have plain-text content');
     return {html:'',text:''};
@@ -21,6 +21,10 @@ function resolveFooter(footer, footerText, signatureEmail) {
       assert(html.includes('href="mailto:velvetandpixel@gmail.com" style="color:#4ccfc9">velvetandpixel@gmail.com') && text.includes('velvetandpixel@gmail.com'),'Canonical signature slot changed; update renderer before overriding');
       html=html.replace('href="mailto:velvetandpixel@gmail.com" style="color:#4ccfc9">velvetandpixel@gmail.com',`href="mailto:${escapeHtml(signatureEmail)}" style="color:#4ccfc9;overflow-wrap:anywhere;word-wrap:break-word;word-break:break-all;">${escapeHtml(signatureEmail)}`);
       text=text.replace('velvetandpixel@gmail.com',signatureEmail);
+    }
+    if(customDevelopment?.placement === 'shared-footer'){
+      html=html.replace('Your vision. Our expertise.',escapeHtml(customDevelopment.heading)).replace('Have an idea for your own game, application or website? We can bring it to life.',escapeHtml(customDevelopment.description).replaceAll('\n','<br />'));
+      text=text.replace('Your vision. Our expertise.',customDevelopment.heading).replace('Have an idea for your own game, application or website? We can bring it to life.',customDevelopment.description);
     }
     return {html,text};
   }
@@ -73,7 +77,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
   const lines = value => escapeHtml(value).replaceAll('\n','<br />');
   const openingCopy = normalize(opening);
   const introduction = normalize(product.introduction);
-  const sharedFooter = resolveFooter(footer,footerText,signatureEmail);
+  const sharedFooter = resolveFooter(footer,footerText,signatureEmail,campaign?.customDevelopment);
   const e = escapeHtml, t = product.theme;
   const image = (a, width, href, centered=false) => {
     const w = Math.min(width,a.width), h = Math.round(w*a.height/a.width);
@@ -87,7 +91,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
   const released = product.release.status === 'released';
   const examples = product.outputExamples || [];
   const exampleDisclosures = examples.map(o=>o.disclosure).filter(Boolean);
-  const entitlementCopy = product.entitlements?.summary || [product.entitlements?.free,product.entitlements?.pro].filter(Boolean).join(' ');
+  const entitlementCopy = (campaign?.emailCopy?.entitlementSummary || product.entitlements?.summary) || [product.entitlements?.free,product.entitlements?.pro].filter(Boolean).join(' ');
   const sharedFooterRow = sharedFooter.html ? `<tr><td bgcolor="#17141b" style="background:#17141b;">${sharedFooter.html}</td></tr>` : '';
   const copy = product.emailCopy || {};
   const invitation = normalize(collaboration) || normalize(copy.invitation);
@@ -103,18 +107,21 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
     }
     const video = product.demonstration ? `<a href="${e(product.demonstration.url)}">${centered(product.demonstration.thumbnail,564)}</a><p style="text-align:center"><a href="${e(product.demonstration.url)}" style="color:${t.accent};font-size:14px">Watch the demonstration on YouTube</a></p>` : '';
     const outputs = outputTable ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed">${outputTable}</table>`+exampleDisclosures.map(s=>`<p style="font-size:11px;color:${t.muted}">${e(s)}</p>`).join('') : '';
+    const layout=campaign?.utilityLayout;
+    const afterOutputs=layout?.outputsAfterFeatures ? `<h2 style="font:normal 25px Georgia,serif">${e(layout.outputHeading || 'Finished examples')}</h2>`+examples.map(o=>centered(o.image,layout.outputWidth || 400)+`<p style="font-size:12px;color:${t.muted};text-align:center">${e(layout.outputDisclosure || o.disclosure || '')}</p>`).join('') : '';
     content = {
       ...t,name:product.name,tagline:product.tagline,featuresHeading:copy.featuresHeading || 'Designed around your workflow.',
       wordmark:centered(product.shared.wordmark,180),appIcon:centered(product.appIcon,72),
       productTitle:product.titleArtwork ? centered(product.titleArtwork,300) : `<span style="font:normal 30px Georgia,serif">${e(product.name)}</span>`,
       bannerRow:product.banner ? `<tr><td>${centered(product.banner,600)}</td></tr>` : '',
       personalizedCopy:(utilityGreeting?`<p style="margin:0 0 10px;overflow-wrap:anywhere;">${e(utilityGreeting)}</p>`:'')+[...paragraphs(openingCopy),...paragraphs(introduction)].map((s,i,all)=>`<p style="margin:${i===all.length-1?'0':'0 0 10px'};overflow-wrap:anywhere;">${lines(s)}</p>`).join(''),
-      primaryCtaRow:`<tr><td align="center" style="padding:0 18px 22px">${released ? (product.shared.googlePlayBadge ? centered(product.shared.googlePlayBadge,180,product.googlePlayUrl) : '')+(entitlementCopy?`<p style="font-size:12px;color:${t.muted}">${e(entitlementCopy)}</p>`:'')+`<a href="${e(product.googlePlayUrl)}" style="font-size:13px;color:${t.accent}">${e(copy.primaryCta || 'View on Google Play')}</a>` : `<p style="font-size:12px;color:${t.muted}">${e(product.release.label)}</p>`}</td></tr>`,
-      showcaseRow:video||outputs ? `<tr><td style="padding:18px;border-top:1px solid #39313a"><h2 style="font:normal 26px Georgia,serif;margin:0 0 14px">${e(copy.demoHeading || 'See the difference.')}</h2>${video}${outputs}</td></tr>` : '',
+      primaryCtaRow:`<tr><td align="center" style="padding:0 18px 22px">${released ? (product.shared.googlePlayBadge ? centered(product.shared.googlePlayBadge,180,product.googlePlayUrl) : '')+(entitlementCopy?`<p style="font-size:12px;color:${t.muted}">${e(entitlementCopy)}</p>`:'')+`<a href="${e(product.googlePlayUrl)}" style="font-size:13px;color:${t.accent}">${e(copy.playLinkLabel || copy.primaryCta || 'View on Google Play')}</a>` : `<p style="font-size:12px;color:${t.muted}">${e(product.release.label)}</p>`}</td></tr>`,
+      showcaseRow:video||(!layout?.outputsAfterFeatures && outputs) ? `<tr><td style="padding:18px;border-top:1px solid #39313a"><h2 style="font:normal 26px Georgia,serif;margin:0 0 14px">${e(copy.demoHeading || 'See the difference.')}</h2>${video}${layout?.outputsAfterFeatures?'':outputs}</td></tr>` : '',
       featureRows:product.features.map((f,i)=>`<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;margin-bottom:16px"><tr><td width="36%" valign="middle">${centered(f.screenshot,150)}</td><td valign="middle" style="padding-left:12px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;">${f.icon?centered(f.icon,36):''}<strong style="color:${i%2===0?t.accent:'#4ccfc9'};font-size:16px">${e(f.heading)}</strong><p>${e(f.description)}</p></td></tr></table>`).join(''),
       disclosures:product.disclosures?.map(s=>`<p style="font-size:11px;color:${t.muted}">${e(s)}</p>`).join('') || '',
       invitation:paragraphs(invitation).map(s=>`<p style="font-size:14px;line-height:1.5;overflow-wrap:anywhere;">${lines(s)}</p>`).join('')+(campaign?.signoff ? paragraph(campaign.signoff) : ''),
-      customDevelopmentRow:campaign?.customDevelopment ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;table-layout:fixed;margin:20px 0;border-top:2px solid ${t.accent}"><tr><td bgcolor="${t.background}" style="padding:18px;overflow-wrap:anywhere"><h2 style="font:normal 25px Georgia,serif;color:${t.accent};margin:0 0 16px">${e(campaign.customDevelopment.heading)}</h2>${paragraphs(campaign.customDevelopment.description).map(s=>paragraph(s)).join('')}</td></tr></table>` : '',
+      outputRows:afterOutputs,
+      customDevelopmentRow:campaign?.customDevelopment && campaign.customDevelopment.placement !== 'shared-footer' ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;table-layout:fixed;margin:20px 0;border-top:2px solid ${t.accent}"><tr><td bgcolor="${t.background}" style="padding:18px;overflow-wrap:anywhere"><h2 style="font:normal 25px Georgia,serif;color:${t.accent};margin:0 0 16px">${e(campaign.customDevelopment.heading)}</h2>${paragraphs(campaign.customDevelopment.description).map(s=>paragraph(s)).join('')}</td></tr></table>` : '',
       productCta,
       pressLink:product.pressKitUrl ? `<p style="font-size:14px">${link(product.pressKitUrl,'Browse press resources')}</p>` : '',
       sharedFooterRow
@@ -195,8 +202,18 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
     ...(product.category==='utility' && copy.featuresHeading ? [copy.featuresHeading] : []),
     ...product.features.map(f=>`${f.heading}: ${f.description}`),
     ...(product.category==='game'&&product.entitlements?[product.entitlements.free,product.entitlements.pro]:[]),
-    ...(campaign?.customDevelopment?[campaign.customDevelopment.heading,campaign.customDevelopment.description]:[]),invitation,campaign?.signoff,product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text
+    ...(campaign?.customDevelopment && campaign.customDevelopment.placement !== 'shared-footer'?[campaign.customDevelopment.heading,campaign.customDevelopment.description]:[]),invitation,campaign?.signoff,product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text
   ].filter(Boolean).join('\n\n')+'\n';
+  if(product.category==='utility' && campaign?.utilityLayout?.outputsAfterFeatures){
+    const utilityText=[heading,product.name,product.tagline,openingCopy,introduction,
+      ...(released?[`Google Play: ${product.googlePlayUrl}`]:[product.release.label]),entitlementCopy,
+      ...(product.demonstration?[copy.demoHeading || 'See the difference.',`Watch: ${product.demonstration.url}`]:[]),
+      copy.featuresHeading || 'Designed around your workflow.',...product.features.map(f=>`${f.heading}: ${f.description}`),
+      campaign.utilityLayout.outputHeading,...examples.flatMap(o=>[o.heading,o.image.url,campaign.utilityLayout.outputDisclosure || o.disclosure]),
+      invitation,...(released?[copy.primaryCta || 'Explore '+product.name,product.googlePlayUrl]:[]),
+      product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text].filter(Boolean).join('\n\n')+'\n';
+    return {html,plainText:utilityText};
+  }
   if(campaign?.presentation==='creative-learning'){
     const educationalText=[product.name,!released?'Coming soon to Android':null,product.tagline,campaign.supportingMessage,heading,openingCopy,introduction,campaign.guideHeading,campaign.guideCopy,
       ...product.features.map(f=>`${f.heading}: ${f.description}`),'A sprinkle of something unexpected.',campaign.companionHeading,campaign.companionCopy,

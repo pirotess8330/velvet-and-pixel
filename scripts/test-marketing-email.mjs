@@ -223,13 +223,16 @@ console.log('PASS: default/omitted/paired override CLI footer modes, no unresolv
   assert(r.html.includes('&lt;Artist&gt;') && r.html.includes('Private &lt;opening&gt;'));
   assert(r.html.indexOf('Private &lt;opening&gt;')<r.html.indexOf('Heartbreaker Tattoo'));
   assert(r.plainText.includes(v.introduction));
-  for(const s of ['15 years','DreamWorks Animation','Spokane, Washington',v.customDevelopment.heading,v.customDevelopment.description,'stencil maker'])assert(r.plainText.includes(s),s);
+  for(const s of ['15 years','DreamWorks Animation','Spokane, Washington',v.customDevelopment.heading,v.customDevelopment.description])assert(r.plainText.includes(s),s);
   assert(r.html.includes('Private &lt;invitation&gt;'));
   assert(!r.plainText.includes(v.emailCopy.invitation));
-  assert.equal(r.html.split(canonicalFooter).length-1,1);
-  assert.equal(r.plainText.split(canonicalFooterText).length-1,1);
+  assert.equal(r.html.split('INDEPENDENT CREATIVE SOFTWARE DEVELOPMENT').length-1,1);
+  assert.equal(r.plainText.split('INDEPENDENT CREATIVE SOFTWARE DEVELOPMENT').length-1,1);
+  assert.equal(r.html.split(v.customDevelopment.heading.replaceAll("'",'&#39;')).length-1,1);
+  assert.equal(r.plainText.split(v.customDevelopment.heading).length-1,1);
+  assert(r.html.indexOf(v.features[2].screenshot.url)<r.html.indexOf(p.outputExamples[0].image.url));
   assert(r.html.includes(p.outputExamples[0].image.url));
-  const fallback=renderEmail(p,{variant,collaboration:'   '});assert(fallback.plainText.includes(v.emailCopy.invitation));
+  const fallback=renderEmail(p,{variant,collaboration:'   '});assert(fallback.plainText.includes(v.emailCopy.invitation));assert(fallback.plainText.includes('stencil maker'));
   const attack=structuredClone(p);attack.campaignVariants[variant].customDevelopment.description='<script>not code</script>';
   assert(renderEmail(attack,{variant}).html.includes('&lt;script&gt;not code&lt;/script&gt;'));
  }

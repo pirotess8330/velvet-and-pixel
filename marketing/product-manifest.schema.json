@@ -275,6 +275,16 @@
           "minLength": 1,
           "maxLength": 120,
           "pattern": "^[^\\r\\n\\u0000-\\u001f]+$"
+        },
+        "entitlementSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "playLinkLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
         }
       }
     },
@@ -383,6 +393,16 @@
                 "minLength": 1,
                 "maxLength": 120,
                 "pattern": "^[^\\r\\n\\u0000-\\u001f]+$"
+              },
+              "entitlementSummary": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
+              },
+              "playLinkLabel": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 150
               }
             }
           },
@@ -482,6 +502,34 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 4000
+              },
+              "placement": {
+                "enum": [
+                  "content",
+                  "shared-footer"
+                ]
+              }
+            }
+          },
+          "utilityLayout": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "outputsAfterFeatures": {
+                "type": "boolean"
+              },
+              "outputHeading": {
+                "type": "string",
+                "maxLength": 150
+              },
+              "outputWidth": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 564
+              },
+              "outputDisclosure": {
+                "type": "string",
+                "maxLength": 500
               }
             }
           }
