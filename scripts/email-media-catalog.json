@@ -1759,6 +1759,26 @@
       "version": 149,
       "intendedEmailPlacement": "optional authentic development screenshot, preserve full portrait proportions",
       "clickUrl": "https://potionlab.velvetandpixel.com/"
+    },
+    {
+      "id": "ggw-app-icon-v3",
+      "path": "products/cursed-gem-windows/ggw-app-icon-v3.png",
+      "alt": "Gothic Gem Windows multicolored jewel in an ornate gothic frame",
+      "description": "Owner-requested canonical product icon. Approved original 512x512 PNG preserved without artwork regeneration.",
+      "displayWidth": 128,
+      "scope": "cursed-gem-windows",
+      "version": 3,
+      "intendedEmailPlacement": "canonical product identity"
+    },
+    {
+      "id": "ggm-app-icon-v1",
+      "path": "products/cursed-gem-mosaics/ggm-app-icon-v1.png",
+      "alt": "Gilded Gem Mosaics jeweled blue butterfly icon",
+      "description": "Owner-requested canonical product icon. Approved original 512x512 PNG preserved without artwork regeneration.",
+      "displayWidth": 128,
+      "scope": "cursed-gem-mosaics",
+      "version": 1,
+      "intendedEmailPlacement": "canonical product identity"
     }
   ],
   "products": {
@@ -1899,10 +1919,11 @@
         "cgw-chapel-cathedral-of-cascades-ggw-batch-v2",
         "cgw-trailer-ggw-batch-v2",
         "cgw-astral-restoration-banner-ggw-batch-v2",
-        "cgw-feature-graphic-ggw-batch-v2"
+        "cgw-feature-graphic-ggw-batch-v2",
+        "ggw-app-icon-v3"
       ],
       "media": {
-        "appIcon": "cgw-app-icon",
+        "appIcon": "ggw-app-icon-v3",
         "gameWordmark": "cgw-wordmark-ggw-batch-v2",
         "banner": "cgw-feature-graphic-ggw-batch-v2",
         "chapelHeroes": {

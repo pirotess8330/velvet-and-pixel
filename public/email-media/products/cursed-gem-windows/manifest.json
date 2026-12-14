@@ -94,10 +94,11 @@
         "cgw-chapel-cathedral-of-cascades-ggw-batch-v2",
         "cgw-trailer-ggw-batch-v2",
         "cgw-astral-restoration-banner-ggw-batch-v2",
-        "cgw-feature-graphic-ggw-batch-v2"
+        "cgw-feature-graphic-ggw-batch-v2",
+        "ggw-app-icon-v3"
       ],
       "media": {
-        "appIcon": "cgw-app-icon",
+        "appIcon": "ggw-app-icon-v3",
         "gameWordmark": "cgw-wordmark-ggw-batch-v2",
         "banner": "cgw-feature-graphic-ggw-batch-v2",
         "chapelHeroes": {
@@ -1412,6 +1413,25 @@
       "bytes": 273537,
       "sha256": "f65a4a8c7e9075aa3e310144084f9f4cd00aed69ca8fc00a6c9a3139109208c9",
       "displayHeight": 293
+    },
+    {
+      "id": "ggw-app-icon-v3",
+      "path": "products/cursed-gem-windows/ggw-app-icon-v3.png",
+      "alt": "Gothic Gem Windows multicolored jewel in an ornate gothic frame",
+      "description": "Owner-requested canonical product icon. Approved original 512x512 PNG preserved without artwork regeneration.",
+      "displayWidth": 128,
+      "scope": "cursed-gem-windows",
+      "version": 3,
+      "intendedEmailPlacement": "canonical product identity",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-gem-windows/ggw-app-icon-v3.png",
+      "width": 512,
+      "height": 512,
+      "mimeType": "image/png",
+      "format": "PNG",
+      "transparent": false,
+      "bytes": 531041,
+      "sha256": "b4dac90242b40036c0b53b9761c6171401cfcbc6b4c723d5bf2f61e2127c1bfa",
+      "displayHeight": 128
     }
   ],
   "parentManifestUrl": "https://velvetandpixel.com/email-media/manifest.json"

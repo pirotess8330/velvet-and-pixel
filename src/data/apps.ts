@@ -8,14 +8,14 @@ import stuffIcon from "../assets/wheres-my-stuff/icon.png";
 import spinIcon from "../assets/spinreel/icon.png";
 import spinBanner from "../assets/spinreel/banner.png";
 
-import windowsIcon from "../assets/cursed-gem-windows/celestial-moon-icon.png";
+import windowsIcon from "../assets/cursed-gem-windows/ggw-app-icon-v3.png";
 import windowsBanner from "../assets/cursed-gem-windows/banner-ggw-v2.webp";
 
 import flashIcon from "../assets/tattoo-flash-sheet-maker/icon.png";
 import flashBanner from "../assets/tattoo-flash-sheet-maker/banner.png";
 
 import mosaicsBanner from "../assets/cursed-gem-mosaics/banner.webp";
-import mosaicsIcon from "../assets/cursed-gem-mosaics/icon.png";
+import mosaicsIcon from "../assets/cursed-gem-mosaics/ggm-app-icon-v1.png";
 import potionsBanner from "../assets/cursed-potion-lab/epl-gaming-banner-v2.png";
 import potionsWordmark from "../assets/epl-wordmark-v1.png";
 import potionsIcon from "../assets/cursed-potion-lab/epl-app-icon-v3.png";
@@ -128,7 +128,7 @@ export const apps: App[] = [
   },
   {
     slug: "cursed-gem-mosaics",
-    name: "Cursed Gem Mosaics",
+    name: "Gilded Gem Mosaics",
     status: "Coming Soon",
     category: "Jewel Placement Puzzle",
     categoryId: "games",

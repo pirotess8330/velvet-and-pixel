@@ -1,7 +1,7 @@
 // Keep policy titles aligned with their published pages; policy URLs stay stable.
 export const privacyPolicies = [
   { name: "Before & After Studio", path: "privacy/before-after-studio/" },
-  { name: "Cursed Gem Mosaics", path: "privacy/cursed-gem-mosaics/" },
+  { name: "Gilded Gem Mosaics", path: "privacy/cursed-gem-mosaics/" },
   { name: "Gothic Gem Windows", path: "privacy/cursed-gem-windows/" },
   { name: "Website SEO & Index Checker", path: "privacy/indexpilot/" },
   { name: "Social HQ", path: "privacy/social-media-manager/" },

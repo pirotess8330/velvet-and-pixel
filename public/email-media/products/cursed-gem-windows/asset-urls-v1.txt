@@ -55,3 +55,4 @@ cgw-chapel-cathedral-of-cascades-ggw-batch-v2	https://velvetandpixel.com/email-m
 cgw-trailer-ggw-batch-v2	https://velvetandpixel.com/email-media/products/cursed-gem-windows/official-trailer-play-ggw-batch-v2.jpg
 cgw-astral-restoration-banner-ggw-batch-v2	https://velvetandpixel.com/email-media/products/cursed-gem-windows/astral-restoration-banner-ggw-batch-v2.jpg
 cgw-feature-graphic-ggw-batch-v2	https://velvetandpixel.com/email-media/products/cursed-gem-windows/feature-graphic-ggw-batch-v2.jpg
+ggw-app-icon-v3	https://velvetandpixel.com/email-media/products/cursed-gem-windows/ggw-app-icon-v3.png
