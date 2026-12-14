@@ -504,11 +504,12 @@
         "epl-printable-15-design-a-potion-label",
         "epl-printable-16-parent-and-teacher-guide",
         "epl-printable-17-certified-potion-explorer",
-        "epl-printable-collection-preview"
+        "epl-printable-collection-preview",
+        "epl-title-wordmark-v1"
       ],
       "media": {
         "appIcon": "cpl-email-app-icon",
-        "titleArtwork": "cpl-email-title-lockup",
+        "titleArtwork": "epl-title-wordmark-v1",
         "banner": "cpl-email-hero",
         "screenshots": [
           "cpl-email-mixing-showcase",
@@ -3434,6 +3435,27 @@
       "bytes": 824166,
       "sha256": "a1da46072c02f6d8a3410d34e03025f2b6cfe160df3be2e8b5592a6e1ec8a70f",
       "displayHeight": 920
+    },
+    {
+      "id": "epl-title-wordmark-v1",
+      "path": "products/cursed-potion-lab/epl-wordmark-v1.png",
+      "alt": "Enchanted Potion Lab gold wordmark",
+      "description": "Owner-supplied official transparent Enchanted Potion Lab title artwork. Exact source pixels/proportions retained.",
+      "displayWidth": 344,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/",
+      "background": "#100d19",
+      "intendedEmailPlacement": "canonical product title artwork",
+      "version": 1,
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-wordmark-v1.png",
+      "width": 2172,
+      "height": 724,
+      "mimeType": "image/png",
+      "format": "PNG",
+      "transparent": true,
+      "bytes": 1319672,
+      "sha256": "d90de969503bdaeb3d0c1e1ed40f79d2a1d5ce2bd9a01cc16dcf13918195ad26",
+      "displayHeight": 115
     }
   ]
 }

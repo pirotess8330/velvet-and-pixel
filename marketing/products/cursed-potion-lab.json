@@ -26,11 +26,11 @@
     "mimeType": "image/png"
   },
   "titleArtwork": {
-    "assetId": "cpl-email-title-lockup",
-    "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-title-lockup-v1.png",
-    "alt": "Historical Cursed Potion Lab wordmark; Enchanted Potion Lab replacement pending",
-    "width": 1200,
-    "height": 170,
+    "assetId": "epl-title-wordmark-v1",
+    "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-wordmark-v1.png",
+    "alt": "Enchanted Potion Lab gold wordmark",
+    "width": 2172,
+    "height": 724,
     "mimeType": "image/png"
   },
   "banner": {

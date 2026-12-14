@@ -17,6 +17,7 @@ import flashBanner from "../assets/tattoo-flash-sheet-maker/banner.png";
 import mosaicsBanner from "../assets/cursed-gem-mosaics/banner.webp";
 import mosaicsIcon from "../assets/cursed-gem-mosaics/icon.png";
 import potionsBanner from "../assets/cursed-potion-lab/banner.webp";
+import potionsWordmark from "../assets/epl-wordmark-v1.png";
 import potionsIcon from "../assets/cursed-potion-lab/icon.png";
 
 import stencilIcon from "../assets/tattoo-stencil-maker/icon.png";
@@ -64,6 +65,7 @@ export interface App {
   storeUrl?: string;
   artwork?: ImageMetadata;
   icon?: ImageMetadata;
+  wordmark?: ImageMetadata;
   screenshots?: { src: string; alt: string }[];
 }
 export const apps: App[] = [
@@ -84,6 +86,7 @@ export const apps: App[] = [
   {
     slug: "cursed-potion-lab",
     name: "Enchanted Potion Lab",
+    wordmark: potionsWordmark,
     status: "Coming Soon",
     category: "Potion Mixing & Discovery",
     categoryId: "games",

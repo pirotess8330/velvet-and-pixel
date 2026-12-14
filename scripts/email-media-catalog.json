@@ -1604,6 +1604,18 @@
       "background": "#ffffff",
       "intendedEmailPlacement": "optional collection overview",
       "version": 1
+    },
+    {
+      "id": "epl-title-wordmark-v1",
+      "path": "products/cursed-potion-lab/epl-wordmark-v1.png",
+      "alt": "Enchanted Potion Lab gold wordmark",
+      "description": "Owner-supplied official transparent Enchanted Potion Lab title artwork. Exact source pixels/proportions retained.",
+      "displayWidth": 344,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/",
+      "background": "#100d19",
+      "intendedEmailPlacement": "canonical product title artwork",
+      "version": 1
     }
   ],
   "products": {
@@ -2027,11 +2039,12 @@
         "epl-printable-15-design-a-potion-label",
         "epl-printable-16-parent-and-teacher-guide",
         "epl-printable-17-certified-potion-explorer",
-        "epl-printable-collection-preview"
+        "epl-printable-collection-preview",
+        "epl-title-wordmark-v1"
       ],
       "media": {
         "appIcon": "cpl-email-app-icon",
-        "titleArtwork": "cpl-email-title-lockup",
+        "titleArtwork": "epl-title-wordmark-v1",
         "banner": "cpl-email-hero",
         "screenshots": [
           "cpl-email-mixing-showcase",

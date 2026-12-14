@@ -60,7 +60,7 @@ const software = {
     <span class="status">Coming Soon</span>
     <div class="product-title">
       {app.icon && <AppIcon src={app.icon} app={slug} variant="product" />}
-      <h1>{app.name}</h1>
+      <h1>{app.wordmark ? <Image src={app.wordmark} alt={app.name} width={1000} widths={[480,1000]} sizes="(max-width:760px) 70vw, 600px" format="webp" class="product-wordmark" loading="eager"/> : app.name}</h1>
     </div>
     <p class="intro">{tagline}</p>
     <p>{introduction}</p>
@@ -175,3 +175,5 @@ const software = {
     border: 1px solid var(--line);
   }
 </style>
+
+<style>.product-title h1 :global(.product-wordmark){display:block;width:100%;max-width:600px;height:auto;object-fit:contain}</style>

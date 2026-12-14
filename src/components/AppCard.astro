@@ -48,7 +48,7 @@ const headerPlayBadge = app.slug === "cursed-gem-windows" && app.storeUrl;
     </div>
     <div class="card-app-title">
       {app.icon && <AppIcon src={app.icon} app={app.slug} />}
-      <h3>{app.name}</h3>
+      <h3>{app.wordmark ? <Image src={app.wordmark} alt={app.name} width={720} widths={[360,720]} sizes="(max-width:760px) 65vw, 360px" format="webp" class="product-wordmark" loading="lazy"/> : app.name}</h3>
     </div>
     <p>{app.description}</p>
     <ProductWebsiteLink id={app.slug} />
@@ -81,6 +81,8 @@ const headerPlayBadge = app.slug === "cursed-gem-windows" && app.storeUrl;
 </article>
 
 <style>
+  h3 :global(.product-wordmark){display:block;width:100%;max-width:360px;height:auto;object-fit:contain}
+
   .card-play-badge { display: inline-flex; align-items: center; width: 164px; max-width: 65%; min-height: 44px; padding: 0; background: transparent; border: 0; }
   .card-play-badge img { display: block; width: 100%; height: auto; }
   .has-header-play :global(.product-website-link) { display: flex; width: fit-content; margin-bottom: 16px; }
