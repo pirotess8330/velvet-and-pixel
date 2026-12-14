@@ -456,3 +456,31 @@ assert.equal(newPotionSettings.value.campaignName,'Enchanted Potion Lab');
 assert.equal(newPotionSettings.value.subject,'Enchanted Potion Lab — Velvet & Pixel');
 assert.equal(newPotionSettings.value.folderId,'existing_folder_123');
 console.log('PASS: Enchanted identity, two unchanged export variants, verified canonical destination, old defaults and Drive folder compatibility, unset trailer and unreleased gate.');
+
+// Variant state preserves the old default record and sender without sharing export folders.
+{
+ const artist=catalog.entries.find(e=>e.slug==='tattoo-flash-sheet-maker' && e.variant==='artist-to-artist');
+ const industry=catalog.entries.find(e=>e.slug==='tattoo-flash-sheet-maker' && e.variant==='industry-media');
+ assert.equal(artist.id,'tattoo-flash-sheet-maker:default');assert(artist.isDefaultVariant);
+ const stored=new Map([['settings:'+artist.id,{revision:'preserved',value:{campaignName:'Owner campaign',subject:'Owner subject',signatureEmail:'designated@outreach.example.invalid',folderId:'artist_folder_12345'}}]]);
+ const state=new CampaignState({storage:{get:async k=>stored.get(k),put:async(k,v)=>stored.set(k,v)}},env);
+ assert.equal((await state.settings(artist.id)).value.subject,'Owner subject');
+ const defaults=await state.settings(industry.id);assert.equal(defaults.value.signatureEmail,'designated@outreach.example.invalid');assert.equal(defaults.value.folderId,'');
+ await assert.rejects(()=>state.update(industry.id,{revision:defaults.revision,value:{...defaults.value,folderId:'artist_folder_12345'}}),/separate existing Drive folder/);
+ assert.equal(stored.size,1);
+ for(const e of [artist,industry]){
+  const out=assemble(e,{campaignName:e.name,subject:e.productConfig.defaults.subject,signatureEmail:'designated@outreach.example.invalid',folderId:''},catalog);
+  assert.deepEqual(Object.keys(out.files),EXPORT_FILES);assert(!out.ready);assert.equal(out.archive.directory,e.variant);
+  assert.equal(out.archive.filename,'tattoo-flash-sheet-maker-'+e.variant+'.zip');
+  assert(out.files['OUTREACH_TEMPLATE.txt'].includes('designated@outreach.example.invalid'));
+ }
+ console.log('PASS: utility variant legacy state/sender preserved, folder collision refused, separate optional ZIP directories, exactly three unchanged importer files and approval gate.');
+}
+
+{
+ const anonymous=await handle(new Request(env.PUBLIC_ORIGIN+'/admin/marketing/api/archive/tattoo-flash-sheet-maker:default?revision=initial'),env);assert.equal(anonymous.status,401);
+ const state=new CampaignState({storage:{get:async()=>undefined}},env);
+ const stale=await state.fetch(new Request('https://private/archive/tattoo-flash-sheet-maker:default?revision=stale'));assert.equal(stale.status,409);
+ const response=await state.fetch(new Request('https://private/archive/tattoo-flash-sheet-maker:default?revision=initial'));assert.equal(response.status,200);assert.equal(response.headers.get('Content-Type'),'application/zip');assert(response.headers.get('Cache-Control').includes('no-store'));assert(response.headers.get('Content-Disposition').includes('artist-to-artist.zip'));
+ console.log('PASS: variant archive requires owner authentication, refuses stale revisions, and downloads with private/no-store headers.');
+}

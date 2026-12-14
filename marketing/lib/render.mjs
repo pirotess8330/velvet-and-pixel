@@ -30,21 +30,26 @@ function resolveFooter(footer, footerText, signatureEmail) {
 
 // Presentation overrides cannot change product identity, release or shared assets.
 export function resolveCampaign(product, variant) {
+  variant = variant || product.defaultCampaignVariant;
   if (!variant) return {product, campaign:null};
   const campaign=product.campaignVariants && Object.hasOwn(product.campaignVariants,variant) ? product.campaignVariants[variant] : undefined;
   assert(campaign, `Unknown campaign variant: ${variant}`);
-  assert.equal(product.category,'game','Campaign variants require a game product');
+  assert.equal(product.category, campaign.presentation === 'utility' ? 'utility' : 'game', 'Variant presentation must match product category');
   if(campaign.learningDestination){
     const host=new URL(campaign.learningDestination.url).hostname;
     assert(!/(?:localhost|\.chatgpt\.site|\.local)$/.test(host) && !/^[\d.]+$/.test(host),'Learning destination must be a verified public website');
   }
   const effective={...product};
-  for(const key of ['theme','tagline','introduction','banner','features','emailCopy']) if(campaign[key]) effective[key]=campaign[key];
+  for(const key of ['theme','tagline','introduction','banner','features']) if(campaign[key]) effective[key]=campaign[key];
+  if(campaign.emailCopy) effective.emailCopy={...product.emailCopy,...campaign.emailCopy};
   delete effective.campaignVariants;
+  delete effective.defaultCampaignVariant;
   return {product:effective,campaign};
 }
 
 // Public product data only. Personalized text and custom footer pairs remain private arguments.
+export const campaignGreeting = (campaign,name) => campaign?.greeting ? (name ? campaign.greeting.replace(/[!,.?]$/, '') + ', ' + name + '!' : campaign.greeting) : (name ? `Hello ${name},` : 'Hi there,');
+
 export function renderEmail(product, {footer, footerText, greeting, opening, collaboration, signatureEmail, variables = {}, media, variant} = {}) {
   validateProduct(product, media);
   const resolved=resolveCampaign(product,variant);
@@ -53,7 +58,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
   validateProduct(product,media);
   validateConsumerVariables(variables);
   // Existing Outreach variables adapt into this renderer; canonical links/media stay authoritative.
-  greeting = greeting === undefined && variables.recipient_name?.trim() ? `Hello ${variables.recipient_name.trim()},` : greeting;
+  greeting = greeting === undefined && variables.recipient_name?.trim() ? campaignGreeting(campaign, variables.recipient_name.trim()) : greeting;
   opening = opening ?? variables.intro_paragraph;
   collaboration = collaboration ?? variables.collaboration_paragraph;
   const canonical = {product_url:product.release.status === 'released' ? product.googlePlayUrl : product.websiteUrl,website_url:product.websiteUrl,trailer_url:product.demonstration?.url,logo_url:product.shared.wordmark.url,artwork_url:product.banner?.url};
@@ -88,7 +93,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
   const invitation = normalize(collaboration) || normalize(copy.invitation);
   const productDestination = released ? product.googlePlayUrl : product.websiteUrl;
   const productCta = productDestination ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td bgcolor="${t.accent}" align="center"><a href="${e(productDestination)}" style="display:block;padding:14px;color:${t.ink};text-decoration:none;font-weight:bold;overflow-wrap:anywhere;">${e(product.category === 'utility' && released ? (copy.primaryCta || 'Explore '+product.name) : 'Explore '+product.name)}</a></td></tr></table>` : '';
-  const utilityGreeting = greeting === undefined ? 'Hi there,' : greeting;
+  const utilityGreeting = greeting === undefined ? campaignGreeting(campaign) : greeting;
   let content;
   if(product.category === 'utility') {
     let outputTable = '';
@@ -108,7 +113,8 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
       showcaseRow:video||outputs ? `<tr><td style="padding:18px;border-top:1px solid #39313a"><h2 style="font:normal 26px Georgia,serif;margin:0 0 14px">${e(copy.demoHeading || 'See the difference.')}</h2>${video}${outputs}</td></tr>` : '',
       featureRows:product.features.map((f,i)=>`<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;margin-bottom:16px"><tr><td width="36%" valign="middle">${centered(f.screenshot,150)}</td><td valign="middle" style="padding-left:12px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;">${f.icon?centered(f.icon,36):''}<strong style="color:${i%2===0?t.accent:'#4ccfc9'};font-size:16px">${e(f.heading)}</strong><p>${e(f.description)}</p></td></tr></table>`).join(''),
       disclosures:product.disclosures?.map(s=>`<p style="font-size:11px;color:${t.muted}">${e(s)}</p>`).join('') || '',
-      invitation:paragraphs(invitation).map(s=>`<p style="font-size:14px;line-height:1.5;overflow-wrap:anywhere;">${lines(s)}</p>`).join(''),
+      invitation:paragraphs(invitation).map(s=>`<p style="font-size:14px;line-height:1.5;overflow-wrap:anywhere;">${lines(s)}</p>`).join('')+(campaign?.signoff ? paragraph(campaign.signoff) : ''),
+      customDevelopmentRow:campaign?.customDevelopment ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="width:100%;table-layout:fixed;margin:20px 0;border-top:2px solid ${t.accent}"><tr><td bgcolor="${t.background}" style="padding:18px;overflow-wrap:anywhere"><h2 style="font:normal 25px Georgia,serif;color:${t.accent};margin:0 0 16px">${e(campaign.customDevelopment.heading)}</h2>${paragraphs(campaign.customDevelopment.description).map(s=>paragraph(s)).join('')}</td></tr></table>` : '',
       productCta,
       pressLink:product.pressKitUrl ? `<p style="font-size:14px">${link(product.pressKitUrl,'Browse press resources')}</p>` : '',
       sharedFooterRow
@@ -189,7 +195,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
     ...(product.category==='utility' && copy.featuresHeading ? [copy.featuresHeading] : []),
     ...product.features.map(f=>`${f.heading}: ${f.description}`),
     ...(product.category==='game'&&product.entitlements?[product.entitlements.free,product.entitlements.pro]:[]),
-    invitation,product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text
+    ...(campaign?.customDevelopment?[campaign.customDevelopment.heading,campaign.customDevelopment.description]:[]),invitation,campaign?.signoff,product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text
   ].filter(Boolean).join('\n\n')+'\n';
   if(campaign?.presentation==='creative-learning'){
     const educationalText=[product.name,!released?'Coming soon to Android':null,product.tagline,campaign.supportingMessage,heading,openingCopy,introduction,campaign.guideHeading,campaign.guideCopy,

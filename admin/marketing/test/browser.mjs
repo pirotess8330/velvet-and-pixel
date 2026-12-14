@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import assert from 'node:assert/strict';
 import { handle, CampaignState } from '../src/worker.mjs';
+import catalog from '../.generated/catalog.mjs';
 const { chromium } = await import(
   process.env.PLAYWRIGHT_MODULE ||
     '/workspace/cursed-gem-windows-website/node_modules/playwright/index.mjs'
@@ -125,7 +126,8 @@ try {
     const installability = await cdp.send('Page.getInstallabilityErrors');
     console.log('INSTALLABILITY', width, JSON.stringify(installability));
     assert(installability.installabilityErrors.every(e => e.errorId === 'in-incognito'), 'Manifest/icon installation requirements must pass; isolated browser contexts cannot install.');
-    assert.equal(await page.locator('#campaign option').count(), 7);
+    assert.equal(await page.locator('#campaign option').count(), catalog.entries.length);
+    assert.equal(await page.locator('[id=identity]').count(),1);
     assert((await page.locator('#validation').innerText()).includes('HTML fidelity review required'));
     assert(await page.locator('#plan').isDisabled());
     assert(await page.locator('#driveSection').isHidden());
@@ -176,6 +178,21 @@ try {
     await page.getByRole('button',{name:'Generate canonical files'}).click();
     await page.locator('#downloads a').first().waitFor();
     assert((await page.locator('#validation').innerText()).includes('HTML fidelity review required'));
+    for(const [id,variant,label] of [['tattoo-flash-sheet-maker:default','artist-to-artist','Artist to Artist'],['tattoo-flash-sheet-maker:industry-media','industry-media','Industry & Media']]){
+      const loaded=page.waitForResponse(r=>r.url().includes('/settings/'+id));
+      await page.locator('#campaign').selectOption(id);await loaded;
+      await page.waitForFunction(()=>!document.querySelector('#controls').disabled);
+      assert((await page.locator('#campaign option:checked').innerText()).includes(label));
+      if(variant==='artist-to-artist')assert((await page.locator('#campaign option:checked').innerText()).includes('default'));
+      await page.getByRole('button',{name:'Generate canonical files'}).click();await page.locator('#downloads a').first().waitFor();
+      assert.equal(await page.locator('#downloads a').count(),4);
+      assert((await frame.locator('body').innerText()).includes(variant==='artist-to-artist'?"Let's talk about owning your own shit.":'Building better technology for the tattoo industry.'));
+      await page.waitForFunction(()=>!document.querySelector('#controls').disabled);
+      const zipLink=page.getByRole('link',{name:'Download variant folder (.zip) — '+label,exact:true});
+      const zipResponse=await context.request.get(new URL(await zipLink.getAttribute('href'),origin).href);assert.equal(zipResponse.status(),200);assert(zipResponse.headers()['content-disposition'].includes('tattoo-flash-sheet-maker-'+variant+'.zip'));fs.writeFileSync(out+'/'+variant+'-'+width+'.zip',await zipResponse.body());
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      if([390,1440].includes(width))await page.screenshot({path:out+'/tfsm-'+variant+'-'+width+'.png',fullPage:true});
+    }
     assert.deepEqual(errors, []);
     report.push({
       width,
@@ -192,6 +209,7 @@ try {
   const profile = fs.mkdtempSync('/tmp/vp-install-check-');
   const normal = await chromium.launchPersistentContext(profile, {
     executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true,
+    viewport:{width:390,height:844},isMobile:true,hasTouch:true,acceptDownloads:true,
     args: ['--no-sandbox'], extraHTTPHeaders: { 'Cf-Access-Jwt-Assertion': jwt },
   });
   try {
@@ -201,6 +219,12 @@ try {
     const diagnostic = await cdp.send('Page.getInstallabilityErrors');
     assert.deepEqual(diagnostic.installabilityErrors, []);
     console.log('PASS: normal-profile Chromium reports no installability errors.');
+    for(const [id,variant,label] of [['tattoo-flash-sheet-maker:default','artist-to-artist','Artist to Artist'],['tattoo-flash-sheet-maker:industry-media','industry-media','Industry & Media']]){
+      const loaded=page.waitForResponse(r=>r.url().includes('/settings/'+id));await page.locator('#campaign').selectOption(id);await loaded;await page.waitForFunction(()=>!document.querySelector('#controls').disabled);
+      await page.getByRole('button',{name:'Generate canonical files'}).tap();await page.getByRole('link',{name:'Download variant folder (.zip) — '+label,exact:true}).waitFor();await page.waitForFunction(()=>!document.querySelector('#controls').disabled);
+      const ready=page.waitForEvent('download');await page.getByRole('link',{name:'Download variant folder (.zip) — '+label,exact:true}).tap();const d=await ready;assert.equal(d.suggestedFilename(),'tattoo-flash-sheet-maker-'+variant+'.zip');await d.saveAs(out+'/'+variant+'-mobile-download.zip');
+    }
+    console.log('PASS: normal Android-size browser downloads both separate variant ZIP packages.');
   } finally {
     await normal.close();
     fs.rmSync(profile, { recursive: true, force: true });

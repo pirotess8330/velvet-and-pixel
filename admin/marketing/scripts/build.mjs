@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { renderEmail } from '../../../marketing/lib/render.mjs';
+import { renderEmail, campaignGreeting } from '../../../marketing/lib/render.mjs';
 import { validateProduct } from '../../../marketing/lib/validate.mjs';
 import { getProductWebsite } from '../../../src/data/product-websites.ts';
 import { productConfiguration } from '../../../marketing/lib/product-config.mjs';
@@ -15,6 +15,7 @@ const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const inputs = [
   'admin/marketing/scripts/build.mjs',
   'admin/marketing/src/export.mjs',
+  'admin/marketing/src/package-zip.mjs',
   'public/email-media/manifest.json',
   'marketing/lib/render.mjs',
   'marketing/lib/product-config.mjs',
@@ -57,14 +58,17 @@ for (const file of fs
   const product = JSON.parse(fs.readFileSync('marketing/products/' + file));
   validateProduct(product, media);
   const productConfig = productConfiguration(product, getProductWebsite(product.slug));
-  const variants = Object.keys(product.campaignVariants || {});
+  const variants = Object.keys(product.campaignVariants || {}).sort((a,b) => Number(b === product.defaultCampaignVariant) - Number(a === product.defaultCampaignVariant));
   if (!variants.length) variants.push('default');
   for (const variant of variants) {
     const selected = variant === 'default' ? undefined : variant;
+    const campaign = product.campaignVariants?.[variant];
+    const isDefaultVariant = variant === product.defaultCampaignVariant;
+    const variantConfig = campaign ? productConfiguration({...product,emailCopy:{...product.emailCopy,...campaign.emailCopy}}, getProductWebsite(product.slug)) : productConfig;
     const result = renderEmail(product, {
       media,
       variant: selected,
-      greeting: 'Hello ' + sentinels.name + ',',
+      greeting: campaignGreeting(campaign,sentinels.name),
       opening: sentinels.intro,
       collaboration: sentinels.collaboration,
       signatureEmail: sentinels.signature,
@@ -83,7 +87,6 @@ for (const file of fs
     };
     const html = convert(result.html),
       plainText = convert(result.plainText);
-    const campaign = product.campaignVariants?.[variant];
     const links = {
       product_url:
         product.release.status === 'released' ? productConfig.googlePlayUrl : productConfig.websiteUrl,
@@ -130,16 +133,20 @@ for (const file of fs
         validation.importer = { ...audited, evidence: 'Pinned audit of published consumer source; matching canonical HTML hash.' };
     }
     entries.push({
-      id: product.slug + ':' + variant,
+      id: product.slug + ':' + (isDefaultVariant ? 'default' : variant),
+      variantLabel: campaign?.label,
+      isDefaultVariant,
+      exportDirectory: product.defaultCampaignVariant ? variant : undefined,
+      settingsParentId: product.defaultCampaignVariant && !isDefaultVariant ? product.slug + ':default' : undefined,
       slug: product.slug,
       variant,
       name: productConfig.displayName,
-      productConfig,
+      productConfig: variantConfig,
       formerNames: product.formerNames || [],
       defaultSubject: product.emailCopy?.subject,
       category: product.category,
       icon: product.appIcon,
-      reviewStatus: product.reviewStatus,
+      reviewStatus: campaign?.reviewStatus === 'marketing-review' ? 'marketing-review' : product.reviewStatus,
       release: product.release,
       manifestRevision: sha(fs.readFileSync('marketing/products/' + file)),
       templateRevision: sha(JSON.stringify(revisions)),

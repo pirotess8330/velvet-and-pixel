@@ -19,6 +19,7 @@ export function imageReferences(value) {
 
 export function validateProduct(product, media) {
   assert(validate(product), ajv.errorsText(validate.errors, {separator:'\n'}));
+  if (product.defaultCampaignVariant) assert(Object.hasOwn(product.campaignVariants || {}, product.defaultCampaignVariant), 'Default variant must exist');
   if (media) for (const image of imageReferences(product)) {
     const asset = media.assets.find(a => a.id === image.assetId);
     assert(asset, `Unknown asset ${image.assetId}`);

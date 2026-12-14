@@ -59,8 +59,8 @@ async function select() {
   $('workspace').hidden = false;
   $('name').textContent = selected.name;
   const identity = selected.productConfig;
-  $('identity').textContent = identity ? identity.fullTitle + ' · ' + identity.developer + (identity.websitePublication === 'awaiting-publication' ? ' · Dedicated website not yet published; exports retain the verified studio product page.' : identity.migration?.status === 'pending-dns' ? ' · New domain pending DNS; exports retain the working website URL.' : '') : '';
-  $('identity').hidden = !identity;
+  $('productIdentity').textContent = identity ? identity.fullTitle + ' · ' + identity.developer + (identity.websitePublication === 'awaiting-publication' ? ' · Dedicated website not yet published; exports retain the verified studio product page.' : identity.migration?.status === 'pending-dns' ? ' · New domain pending DNS; exports retain the working website URL.' : '') : '';
+  $('productIdentity').hidden = !identity;
   $('icon').hidden = !selected.icon;
   if (selected.icon) $('icon').src = selected.icon.url;
   $('release').textContent = selected.validation.canonical
@@ -103,6 +103,9 @@ async function generate() {
     a.download = name;
     a.textContent = 'Download ' + name;
     $('downloads').append(a);
+  }
+  if(bundle.archive){
+    const a=document.createElement('a');a.href=base+'/api/archive/'+selected.id+'?revision='+encodeURIComponent(settings.revision);a.textContent='Download variant folder (.zip) — '+(selected.variantLabel || selected.variant);$('downloads').append(a);
   }
   notice(
     bundle.ready
@@ -219,7 +222,7 @@ action(async () => {
       o.value = e.id;
       o.textContent =
         e.name +
-        (e.variant === 'default' ? '' : ' · ' + e.variant) +
+        (e.variant === 'default' ? '' : ' · ' + (e.variantLabel || e.variant) + (e.isDefaultVariant ? ' — default' : '')) +
         (e.validation.canonical ? '' : ' · registration needed');
       return o;
     }),

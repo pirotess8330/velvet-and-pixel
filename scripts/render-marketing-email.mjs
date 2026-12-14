@@ -19,7 +19,9 @@ assert(!['marketing','public','src','docs'].some(d=>out===path.resolve(d)||out.s
 if(out===process.cwd()||out.startsWith(process.cwd()+path.sep))assert.equal(spawnSync('git',['check-ignore','-q','--no-index','--',path.join(out,`${slug}.html`)]).status,0,'Output inside the repository must be git-ignored; use .marketing-preview or a private external directory');
 const product=JSON.parse(fs.readFileSync(`marketing/products/${slug}.json`));
 const footerOptions=options['--no-footer']?{footer:false}:options['--footer']?{footer:fs.readFileSync(options['--footer'],'utf8'),footerText:fs.readFileSync(options['--footer-text'],'utf8')}:{};
-const result=renderEmail(product,{...footerOptions,variant:options['--variant'],media:JSON.parse(fs.readFileSync('public/email-media/manifest.json'))});
-fs.mkdirSync(out,{recursive:true,mode:0o700});
-for(const [ext,body]of [['html',result.html],['txt',result.plainText]])fs.writeFileSync(path.join(out,`${slug}${options['--variant']?'-'+options['--variant']:''}.${ext}`),body,{mode:0o600});
-console.log(`Rendered HTML and plain text: ${out}/${slug}${options['--variant']?'-'+options['--variant']:''}.{html,txt}. No email sent.`);
+const selectedVariant=options['--variant'] || product.defaultCampaignVariant;
+const result=renderEmail(product,{...footerOptions,variant:selectedVariant,media:JSON.parse(fs.readFileSync('public/email-media/manifest.json'))});
+const destination=product.defaultCampaignVariant ? path.join(out,selectedVariant) : out;
+fs.mkdirSync(destination,{recursive:true,mode:0o700});
+for(const [ext,body]of [['html',result.html],['txt',result.plainText]])fs.writeFileSync(path.join(destination,`${slug}${options['--variant']?'-'+options['--variant']:''}.${ext}`),body,{mode:0o600});
+console.log(`Rendered HTML and plain text: ${destination}/${slug}${options['--variant']?'-'+options['--variant']:''}.{html,txt}. No email sent.`);

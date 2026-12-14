@@ -169,5 +169,42 @@
       },
       "disclosure": "Actual exported flash sheet supplied by the owner. Artwork prices shown are design labels, not the app purchase price."
     }
-  ]
+  ],
+  "defaultCampaignVariant": "artist-to-artist",
+  "campaignVariants": {
+    "artist-to-artist": {
+      "label": "Artist to Artist",
+      "presentation": "utility",
+      "reviewStatus": "marketing-review",
+      "greeting": "Hey, what's up!",
+      "tagline": "Made by tattoo artists, for tattoo artists.",
+      "introduction": "We're Heartbreaker Tattoo, a tattoo shop out in Spokane, Washington. One of our owners, Ilia, spent 15 years working in software development at DreamWorks Animation before becoming a tattoo artist and studio owner. She's building apps again to solve the everyday headaches we deal with as tattoo artists.\n\nWe do a ton of flash events, and putting together flash sheets, organizing designs, adding prices and keeping track of what's available was more of a pain in the ass than it needed to be. So we built our own app.\n\nImport your own artwork, organize your flash, build custom sheets, add pricing and track available, reserved or sold designs. Available on Android with a free version and optional one-time Pro upgrade. No ads or subscriptions.\n\nTry it on Google Play",
+      "customDevelopment": {
+        "heading": "Let's talk about owning your own shit.",
+        "description": "Give it a shot and let us know what you think. We're also working on a tattoo stencil maker because, frankly, we haven't been particularly impressed with the ones we've tried.\n\nBetween third-party booking platforms, website subscriptions and software that wasn't designed by anyone who's worked in a tattoo shop, we're paying for things that could work a hell of a lot better. If you've ever wanted your own custom website, booking system, studio management tools or branded app, we'd love to help. You can have technology built around your shop, with ownership and hosting arrangements that work for you."
+      },
+      "emailCopy": {
+        "subject": "Tattoo shop to tattoo shop — we made something you might dig",
+        "invitation": "Custom websites · Branded apps · Booking systems · Studio software"
+      },
+      "signoff": "And if there's an app you wish existed, tell us about it. Tattoo shop to tattoo shop, let's make this industry a little easier to work in. Much love from Spokane!"
+    },
+    "industry-media": {
+      "label": "Industry & Media",
+      "presentation": "utility",
+      "reviewStatus": "marketing-review",
+      "greeting": "Hey there!",
+      "tagline": "Made by tattoo artists, for tattoo artists.",
+      "introduction": "We're the team behind Heartbreaker Tattoo in Spokane, Washington, and Velvet & Pixel, an independent software studio building practical tools for the tattoo industry. Our co-owner Ilia spent 15 years in software development at DreamWorks Animation before becoming a tattoo artist and studio owner.\n\nTattoo Flash Sheet Maker grew directly out of our experience organizing flash events. It helps artists manage original artwork, create priced flash sheets and track design availability without relying on multiple disconnected tools.\n\nImport your own artwork, organize your flash, build custom sheets, add pricing and track available, reserved or sold designs. Available on Android with a free version and optional one-time Pro upgrade. No ads or subscriptions.\n\nTry it on Google Play",
+      "customDevelopment": {
+        "heading": "Building better technology for the tattoo industry.",
+        "description": "We're also developing additional tattoo-specific utilities, including a stencil maker.\n\nWe believe tattoo professionals should have more control over the technology that runs their businesses. From independent websites and custom booking systems to branded apps and studio management software, we want to help artists and studios build solutions they can own rather than continually depend on third-party platforms."
+      },
+      "emailCopy": {
+        "subject": "From the tattoo studio to software development — Velvet & Pixel",
+        "invitation": "Custom websites · Branded apps · Booking systems · Studio software"
+      },
+      "signoff": "We'd love to connect through education, media coverage, product collaborations or feedback. If you'd be interested in featuring our work, testing the app or discussing a potential collaboration, we'd love to hear from you."
+    }
+  }
 }

@@ -4,6 +4,7 @@ import script from '../.generated/ui-js.mjs';
 import css from '../.generated/ui-css.mjs';
 import { authorize, requireMutation } from './auth.mjs';
 import { assemble, validSettings } from './export.mjs';
+import { packageZip } from './package-zip.mjs';
 import { driveAvailable, planDrive, writeDrive } from './drive.mjs';
 const base = '/admin/marketing';
 const headers = {
@@ -93,7 +94,7 @@ export async function handle(request, env, { fetcher = fetch } = {}) {
         entries: catalog.entries.map(({ html, plainText, signatureSlot, ...entry }) => entry),
       });
     const match = new RegExp(
-      '^' + base + '/api/(settings|export|drive-plan|drive-save)/([a-z0-9-]+:[a-z0-9-]+)$',
+      '^' + base + '/api/(settings|export|archive|drive-plan|drive-save)/([a-z0-9-]+:[a-z0-9-]+)$',
     ).exec(url.pathname);
     if (!match) throw error('Not found.', 404);
     const entry = catalog.entries.find((e) => e.id === match[2]);
@@ -103,6 +104,7 @@ export async function handle(request, env, { fetcher = fetch } = {}) {
     const operation = match[1];
     if (
       (operation === 'settings' && ['GET', 'PUT'].includes(request.method)) ||
+      (operation === 'archive' && request.method === 'GET') ||
       (operation !== 'settings' && request.method === 'POST')
     ) {
       const body = request.method === 'GET' ? undefined : await readJson(request);
@@ -113,7 +115,7 @@ export async function handle(request, env, { fetcher = fetch } = {}) {
       if (operation === 'drive-save' && Object.keys(body).some((k) => k !== 'planId'))
         throw error('Invalid Drive confirmation.', 400);
       return stub.fetch(
-        new Request('https://private/' + operation + '/' + entry.id, {
+        new Request('https://private/' + operation + '/' + entry.id + (operation === 'archive' ? url.search : ''), {
           method: request.method,
           ...(body === undefined ? {} : { body: JSON.stringify(body) }),
         }),
@@ -173,15 +175,28 @@ export class CampaignState {
     } catch {
       throw error('Private campaign defaults are invalid.', 503);
     }
+    let inheritedSignature = '';
+    if (entry.settingsParentId) {
+      const parent = await this.settings(entry.settingsParentId);
+      inheritedSignature = parent.value.signatureEmail;
+    }
     const value = validSettings({
       campaignName: entry.name,
       subject: entry.productConfig?.defaults.subject || entry.name + ' — Velvet & Pixel',
-      signatureEmail: '',
+      signatureEmail: inheritedSignature,
       folderId: '',
       ...defaults,
       ...(entry.defaultSubject ? { subject: entry.defaultSubject } : {}),
     });
     return { revision: 'initial', value };
+  }
+  async distinctFolder(id,value) {
+    const entry=this.entry(id);
+    if(!entry.exportDirectory || !value.folderId)return;
+    for(const peer of catalog.entries.filter(e=>e.slug===entry.slug && e.id!==id)){
+      const other=await this.settings(peer.id);
+      if(other.value.folderId===value.folderId)throw error('Choose a separate existing Drive folder for each copy variant.',409);
+    }
   }
   async update(id, body) {
     return this.lock(async () => {
@@ -196,6 +211,7 @@ export class CampaignState {
       } catch (e) {
         throw error(e.message, 400);
       }
+      await this.distinctFolder(id,value);
       const saved = { revision: crypto.randomUUID(), value, ...(this.entry(id).defaultSubject ? { defaultSubject: this.entry(id).defaultSubject } : {}) };
       await this.ctx.storage.put('settings:' + id, saved);
       return saved;
@@ -207,6 +223,14 @@ export class CampaignState {
       this.entry(id);
       if (operation === 'settings' && request.method === 'GET')
         return response(await this.settings(id));
+      if(operation === 'archive' && request.method === 'GET'){
+        const settings=await this.settings(id);
+        if(new URL(request.url).searchParams.get('revision')!==settings.revision)throw error('Campaign settings changed. Generate fresh files.',409);
+        const bundle=assemble(this.entry(id),settings.value,catalog);
+        if(!bundle.archive)throw error('Variant package not available.',404);
+        const bytes=packageZip(bundle.files,bundle.archive.directory);
+        return new Response(bytes,{headers:{...headers,'Content-Type':'application/zip','Content-Disposition':'attachment; filename="'+bundle.archive.filename+'"'}});
+      }
       const body = await readJson(request);
       if (operation === 'settings' && request.method === 'PUT')
         return response(await this.update(id, body));
@@ -237,6 +261,7 @@ export class CampaignState {
         );
       if (!settings.value.folderId)
         throw error('Set this campaign’s existing Drive folder first.', 400);
+      await this.distinctFolder(id,settings.value);
       const plan = await planDrive(this.env, settings.value.folderId, bundle.files);
       const planId = crypto.randomUUID();
       await this.ctx.storage.put('plan:' + planId, {

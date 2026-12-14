@@ -14,6 +14,7 @@ const media=JSON.parse(fs.readFileSync('public/email-media/manifest.json'));
 const files=fs.readdirSync('marketing/products').filter(f=>f.endsWith('.json'));
 for(const file of files){
   const product=JSON.parse(fs.readFileSync(`marketing/products/${file}`));
+  delete product.defaultCampaignVariant; // Base-product invariants; selected-variant behavior has its own regression tests.
   validateProduct(product,media);
   if(product.category==='game'){
     const rendered=renderEmail(product,{media});
@@ -208,4 +209,30 @@ console.log('PASS: default/omitted/paired override CLI footer modes, no unresolv
   assert(live.html.includes(`href="${p.googlePlayUrl}"`));
  }
  console.log('PASS: both platform indicators precede hero; official linked badge requires verified release date.');
+}
+
+// Copy variants share one registration, V5 markup, media and canonical footer.
+{
+ const p=JSON.parse(fs.readFileSync('marketing/products/tattoo-flash-sheet-maker.json'));
+ assert.equal(p.defaultCampaignVariant,'artist-to-artist');
+ assert.deepEqual(Object.keys(p.campaignVariants),['artist-to-artist','industry-media']);
+ assert(renderEmail(p).plainText.startsWith("Hey, what's up!"));
+ for(const variant of Object.keys(p.campaignVariants)){
+  const v=p.campaignVariants[variant];
+  const r=renderEmail(p,{variant,variables:{recipient_name:'<Artist>',intro_paragraph:'Private <opening>',collaboration_paragraph:'Private <invitation>'}});
+  assert(r.html.includes('&lt;Artist&gt;') && r.html.includes('Private &lt;opening&gt;'));
+  assert(r.html.indexOf('Private &lt;opening&gt;')<r.html.indexOf('Heartbreaker Tattoo'));
+  assert(r.plainText.includes(v.introduction));
+  for(const s of ['15 years','DreamWorks Animation','Spokane, Washington',v.customDevelopment.heading,v.customDevelopment.description,'stencil maker'])assert(r.plainText.includes(s),s);
+  assert(r.html.includes('Private &lt;invitation&gt;'));
+  assert(!r.plainText.includes(v.emailCopy.invitation));
+  assert.equal(r.html.split(canonicalFooter).length-1,1);
+  assert.equal(r.plainText.split(canonicalFooterText).length-1,1);
+  assert(r.html.includes(p.outputExamples[0].image.url));
+  const fallback=renderEmail(p,{variant,collaboration:'   '});assert(fallback.plainText.includes(v.emailCopy.invitation));
+  const attack=structuredClone(p);attack.campaignVariants[variant].customDevelopment.description='<script>not code</script>';
+  assert(renderEmail(attack,{variant}).html.includes('&lt;script&gt;not code&lt;/script&gt;'));
+ }
+ const bad=structuredClone(p);bad.defaultCampaignVariant='missing';assert.throws(()=>validateProduct(bad));
+ console.log('PASS: both utility copy variants, default artist greeting, additive personalization, custom development, upcoming stencil copy, escaping and one shared footer.');
 }

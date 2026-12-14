@@ -78,13 +78,10 @@ export function assemble(entry, settings, catalog) {
       optionalCollaborationDefault: entry.invitation,
     },
   };
-  return {
-    files: {
+  const files = {
       [FILES[0]]: html,
       [FILES[1]]: text,
       [FILES[2]]: JSON.stringify(config, null, 2) + '\n',
-    },
-    ready,
-    validation,
   };
+  return {files,ready,validation,...(entry.exportDirectory ? {archive:{filename:entry.slug+'-'+entry.exportDirectory+'.zip',directory:entry.exportDirectory}} : {})};
 }
