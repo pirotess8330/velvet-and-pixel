@@ -1649,6 +1649,17 @@
       "version": 2,
       "intendedEmailPlacement": "creative-learning hero",
       "clickUrl": "https://potionlab.velvetandpixel.com/"
+    },
+    {
+      "id": "epl-app-icon-v3",
+      "path": "products/cursed-potion-lab/epl-app-icon-v3.png",
+      "alt": "Enchanted Potion Lab icon featuring Pip with a glowing turquoise and purple potion",
+      "description": "Owner-approved final Google Play icon. Original 512x512 RGB PNG preserved without pixel changes.",
+      "displayWidth": 128,
+      "scope": "cursed-potion-lab",
+      "version": 3,
+      "intendedEmailPlacement": "canonical product identity",
+      "clickUrl": "https://potionlab.velvetandpixel.com/"
     }
   ],
   "products": {
@@ -2076,10 +2087,11 @@
         "epl-title-wordmark-v1",
         "epl-app-icon-v2",
         "epl-gaming-banner-v2",
-        "epl-education-banner-v2"
+        "epl-education-banner-v2",
+        "epl-app-icon-v3"
       ],
       "media": {
-        "appIcon": "epl-app-icon-v2",
+        "appIcon": "epl-app-icon-v3",
         "titleArtwork": "epl-title-wordmark-v1",
         "banner": "epl-gaming-banner-v2",
         "screenshots": [

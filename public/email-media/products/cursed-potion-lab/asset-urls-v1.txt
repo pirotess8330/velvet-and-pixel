@@ -52,3 +52,4 @@ epl-title-wordmark-v1	https://velvetandpixel.com/email-media/products/cursed-pot
 epl-app-icon-v2	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-app-icon-v2.png
 epl-gaming-banner-v2	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-gaming-banner-v2.jpg
 epl-education-banner-v2	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-education-banner-v2.jpg
+epl-app-icon-v3	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-app-icon-v3.png

@@ -74,10 +74,11 @@
         "epl-title-wordmark-v1",
         "epl-app-icon-v2",
         "epl-gaming-banner-v2",
-        "epl-education-banner-v2"
+        "epl-education-banner-v2",
+        "epl-app-icon-v3"
       ],
       "media": {
-        "appIcon": "epl-app-icon-v2",
+        "appIcon": "epl-app-icon-v3",
         "titleArtwork": "epl-title-wordmark-v1",
         "banner": "epl-gaming-banner-v2",
         "screenshots": [
@@ -1218,6 +1219,26 @@
       "bytes": 369598,
       "sha256": "d6373da857d7c635bade66118954caa5efc222853847cb0df45c3c9332212c0a",
       "displayHeight": 338
+    },
+    {
+      "id": "epl-app-icon-v3",
+      "path": "products/cursed-potion-lab/epl-app-icon-v3.png",
+      "alt": "Enchanted Potion Lab icon featuring Pip with a glowing turquoise and purple potion",
+      "description": "Owner-approved final Google Play icon. Original 512x512 RGB PNG preserved without pixel changes.",
+      "displayWidth": 128,
+      "scope": "cursed-potion-lab",
+      "version": 3,
+      "intendedEmailPlacement": "canonical product identity",
+      "clickUrl": "https://potionlab.velvetandpixel.com/",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-app-icon-v3.png",
+      "width": 512,
+      "height": 512,
+      "mimeType": "image/png",
+      "format": "PNG",
+      "transparent": false,
+      "bytes": 550252,
+      "sha256": "29298c4d66bf7624269bdb8752b3daeb4db215a5fb61658cf431f22a84257e52",
+      "displayHeight": 128
     }
   ],
   "parentManifestUrl": "https://velvetandpixel.com/email-media/manifest.json"
