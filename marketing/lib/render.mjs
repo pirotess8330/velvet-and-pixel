@@ -45,7 +45,7 @@ export function resolveCampaign(product, variant) {
 }
 
 // Public product data only. Personalized text and custom footer pairs remain private arguments.
-export function renderEmail(product, {footer, footerText, greeting, opening, collaboration, signatureEmail, variables = {}, media, variant} = {}) {
+export function renderEmail(product, {footer, footerText, greeting, opening, collaboration, signatureEmail, variables = {}, media, variant, attachments = []} = {}) {
   validateProduct(product, media);
   const resolved=resolveCampaign(product,variant);
   product=resolved.product;
@@ -86,6 +86,15 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
   const sharedFooterRow = sharedFooter.html ? `<tr><td bgcolor="#17141b" style="background:#17141b;">${sharedFooter.html}</td></tr>` : '';
   const copy = product.emailCopy || {};
   const invitation = normalize(collaboration) || normalize(copy.invitation);
+  const resource=campaign?.printableResources || product.printableResources;
+  assert(Array.isArray(attachments),'attachments must be an array of supplied file metadata');
+  const attached=resource?.attachment && attachments.some(a=>a.filename===resource.attachment.filename && a.mimeType===resource.attachment.mimeType && a.bytes===resource.attachment.bytes);
+  const resourceText=resource ? [resource.heading,resource.description,`${resource.pageCount} printable pages`,resource.ctaLabel+': '+resource.destination,...(attached?[`Attached PDF: ${resource.attachment.filename}`]:[])].join('\n\n') : '';
+  let resourceRow='';
+  if(resource){
+    let previews='';for(let i=0;i<resource.previews.length;i+=2){const pair=resource.previews.slice(i,i+2);previews+=`<tr>${pair.map(p=>`<td width="${pair.length===1?'100':'50'}%" valign="top" style="padding:6px;overflow-wrap:anywhere">${centered(p.image,250,resource.destination)}<p style="font:14px/1.4 Arial,Helvetica,sans-serif;color:${t.text};margin:10px 0">${e(p.heading)}</p></td>`).join('')}</tr>`;}
+    resourceRow=row(`<h2 style="font:normal 26px/1.3 Georgia,serif;margin:12px 0;color:${t.text}">${e(resource.heading)}</h2>`+paragraph(resource.description)+`<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;width:100%">${previews}</table>`+`<p style="font-size:14px;color:${t.muted}">${resource.pageCount} printable pages</p>`+`<p style="font-size:16px;line-height:1.5">${link(resource.destination,resource.ctaLabel)}</p>`+(attached?paragraph('Attached PDF: '+resource.attachment.filename):''));
+  }
   const productDestination = released ? product.googlePlayUrl : product.websiteUrl;
   const productCta = productDestination ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td bgcolor="${t.accent}" align="center"><a href="${e(productDestination)}" style="display:block;padding:14px;color:${t.ink};text-decoration:none;font-weight:bold;overflow-wrap:anywhere;">${e(product.category === 'utility' && released ? (copy.primaryCta || 'Explore '+product.name) : 'Explore '+product.name)}</a></td></tr></table>` : '';
   const utilityGreeting = greeting === undefined ? 'Hi there,' : greeting;
@@ -139,7 +148,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
       content.wordmark=`<table role="presentation" width="100%" cellspacing="0" cellpadding="12" bgcolor="#281724"><tr><td>${content.wordmark}</td></tr></table>`;
       content.educationalBody=
         row(image(product.banner,552))+row(`<h1 style="font:normal 30px/1.2 Georgia,serif;margin:0 0 12px;">${e(product.tagline)}</h1>`+paragraph(campaign.supportingMessage,t.accent))+
-        row(content.personalizedCopy+paragraphs(introduction).map(s=>paragraph(s)).join(''))+
+        row(content.personalizedCopy+paragraphs(introduction).map(s=>paragraph(s)).join(''))+resourceRow+
         row(h(campaign.guideHeading)+image(campaign.guideArtwork,552)+paragraph(campaign.guideCopy))+
         content.featureRows+
         row(h('A sprinkle of something unexpected.')+image(campaign.ingredientArtwork,552))+
@@ -164,12 +173,14 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
     // Banner follows compact platform information; no icon/title stack or trailer fallback.
     content.educationalBody=platformRow+(product.banner?`<tr><td>${image(product.banner,600)}</td></tr>`:row(paragraph(product.name)))+
       `<tr><td style="padding:18px 24px 8px;">${content.personalizedCopy}${content.introduction}</td></tr>`+
+      resourceRow+
       (education?plate(campaign.guideArtwork,campaign.guideHeading,campaign.guideCopy):'')+
       product.features.map(f=>plate(f.screenshot,f.heading,f.description)).join('')+
       (education?row(image(campaign.ingredientArtwork,552))+plate(campaign.companionArtwork,campaign.companionHeading,campaign.companionCopy):'')+
-      // The owner has no current trailer: never replace it with historical footage.
-      row(content.invitation+content.primaryCta+(education&&campaign.learningDestination?link(campaign.learningDestination.url,'Explore Learning Through Magic'):'')+content.resourceLinks+content.disclosures);
+      // Optional verified destination only; unset video remains completely omitted.
+      content.videoRow+row(content.invitation+content.primaryCta+(education&&campaign.learningDestination?link(campaign.learningDestination.url,'Explore Learning Through Magic'):'')+content.resourceLinks+content.disclosures);
   }
+  content.printableResourcesRow=potionV2?'':resourceRow;
   let template=fs.readFileSync(new URL(`../templates/${product.category}-product.html`,import.meta.url),'utf8');
   if(potionV2){template=template.replace('<title>{{name}}</title>','<title>{{name}}</title>\n<meta name="color-scheme" content="dark">\n<meta name="supported-color-schemes" content="dark">').replace('border-collapse:collapse;table-layout:fixed;', 'border-collapse:collapse;table-layout:fixed;background-color:{{panel}};color:{{text}};').replace('padding:16px 0;','padding:0;').replace('<tr><td style="padding:24px;">{{{wordmark}}}</td></tr>','<tr><td align="center" style="padding:12px 16px;">{{{wordmark}}}</td></tr>');}
   if(potionV2 || campaign?.presentation==='creative-learning') template=template.replace(/<!-- VP_GAME_DEFAULT_START -->[\s\S]*?<!-- VP_GAME_DEFAULT_END -->/,'');
@@ -178,7 +189,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
   });
   assert(!/\{\{/.test(html),'Unresolved email token');
   const heading = product.category==='utility'?utilityGreeting:greeting;
-  const plainText = [heading,product.category==='game'?openingCopy:null,product.name,potionV2&&!released?'Coming soon to Android':null,product.tagline,campaign?.supportingMessage,product.category==='utility'?openingCopy:null,introduction,product.release.label,
+  const plainText = [heading,product.category==='game'?openingCopy:null,product.name,potionV2&&!released?'Coming soon to Android':null,product.tagline,campaign?.supportingMessage,product.category==='utility'?openingCopy:null,introduction,resourceText,product.release.label,
     ...(product.category==='utility'&&entitlementCopy?[entitlementCopy]:[]),
     ...(released?[`Google Play: ${product.googlePlayUrl}`]:[]),
     ...(product.category==='utility' && copy.primaryCta && released ? [copy.primaryCta] : []),
@@ -192,7 +203,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
     invitation,product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text
   ].filter(Boolean).join('\n\n')+'\n';
   if(campaign?.presentation==='creative-learning'){
-    const educationalText=[product.name,!released?'Coming soon to Android':null,product.tagline,campaign.supportingMessage,heading,openingCopy,introduction,campaign.guideHeading,campaign.guideCopy,
+    const educationalText=[product.name,!released?'Coming soon to Android':null,product.tagline,campaign.supportingMessage,heading,openingCopy,introduction,resourceText,campaign.guideHeading,campaign.guideCopy,
       ...product.features.map(f=>`${f.heading}: ${f.description}`),'A sprinkle of something unexpected.',campaign.companionHeading,campaign.companionCopy,
       ...(product.demonstration?[`Watch: ${product.demonstration.url}`]:[]),invitation,campaign.learningDestination?.url,product.release.label,
       ...(released?[`Google Play: ${product.googlePlayUrl}`]:[]),product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text].filter(Boolean).join('\n\n')+'\n';

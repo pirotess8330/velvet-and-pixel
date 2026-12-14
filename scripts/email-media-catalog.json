@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-14",
   "assets": [
     {
       "id": "studio-wordmark",
@@ -1388,6 +1388,222 @@
       "scope": "cursed-gem-windows",
       "version": 2,
       "clickUrl": "https://gothicgemwindows.velvetandpixel.com/"
+    },
+    {
+      "id": "epl-printable-01-cover",
+      "path": "products/cursed-potion-lab/printable-01-cover-v1.jpg",
+      "alt": "Cover — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 1.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/01-cover-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-02-meet-pip",
+      "path": "products/cursed-potion-lab/printable-02-meet-pip-v1.jpg",
+      "alt": "Meet Pip — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 2.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/02-meet-pip-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-03-design-a-potion",
+      "path": "products/cursed-potion-lab/printable-03-design-a-potion-v1.jpg",
+      "alt": "Design a Potion — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 3.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/03-design-a-potion-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-04-ingredient-shelf",
+      "path": "products/cursed-potion-lab/printable-04-ingredient-shelf-v1.jpg",
+      "alt": "Ingredient Shelf — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 4.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/04-ingredient-shelf-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-05-design-your-own-potions",
+      "path": "products/cursed-potion-lab/printable-05-design-your-own-potions-v1.jpg",
+      "alt": "Design Your Own Potions — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 5.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/05-design-your-own-potions-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-06-design-your-magical-companion",
+      "path": "products/cursed-potion-lab/printable-06-design-your-magical-companion-v1.jpg",
+      "alt": "Design Your Magical Companion — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 6.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/06-design-your-magical-companion-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-07-mix-and-discover",
+      "path": "products/cursed-potion-lab/printable-07-mix-and-discover-v1.jpg",
+      "alt": "Mix and Discover — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 7.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/07-mix-and-discover-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-08-rainbow-of-potions",
+      "path": "products/cursed-potion-lab/printable-08-rainbow-of-potions-v1.jpg",
+      "alt": "Rainbow of Potions — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 8.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/08-rainbow-of-potions-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-09-moonlight-or-sunshine",
+      "path": "products/cursed-potion-lab/printable-09-moonlight-or-sunshine-v1.jpg",
+      "alt": "Moonlight or Sunshine — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 9.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/09-moonlight-or-sunshine-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-10-a-little-more-a-little-less",
+      "path": "products/cursed-potion-lab/printable-10-a-little-more-a-little-less-v1.jpg",
+      "alt": "A Little More A Little Less — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 10.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/10-a-little-more-a-little-less-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-11-all-that-glitters",
+      "path": "products/cursed-potion-lab/printable-11-all-that-glitters-v1.jpg",
+      "alt": "All That Glitters — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 11.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/11-all-that-glitters-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-12-pattern-magic",
+      "path": "products/cursed-potion-lab/printable-12-pattern-magic-v1.jpg",
+      "alt": "Pattern Magic — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 12.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/12-pattern-magic-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-13-potion-ingredients",
+      "path": "products/cursed-potion-lab/printable-13-potion-ingredients-v1.jpg",
+      "alt": "Potion Ingredients — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 13.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/13-potion-ingredients-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-14-discovery-journal",
+      "path": "products/cursed-potion-lab/printable-14-discovery-journal-v1.jpg",
+      "alt": "Discovery Journal — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 14.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/14-discovery-journal-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-15-design-a-potion-label",
+      "path": "products/cursed-potion-lab/printable-15-design-a-potion-label-v1.jpg",
+      "alt": "Design a Potion Label — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 15.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/15-design-a-potion-label-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-16-parent-and-teacher-guide",
+      "path": "products/cursed-potion-lab/printable-16-parent-and-teacher-guide-v1.jpg",
+      "alt": "Parent and Teacher Guide — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 16.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/16-parent-and-teacher-guide-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-17-certified-potion-explorer",
+      "path": "products/cursed-potion-lab/printable-17-certified-potion-explorer-v1.jpg",
+      "alt": "Certified Potion Explorer — actual illustrated Enchanted Potion Lab printable page",
+      "description": "Uncropped thumbnail rendered directly from approved printable page 17.",
+      "displayWidth": 280,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/resources/printables/17-certified-potion-explorer-v1.pdf",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional creative-learning printable resource gallery",
+      "version": 1
+    },
+    {
+      "id": "epl-printable-collection-preview",
+      "path": "products/cursed-potion-lab/printable-collection-preview-v1.jpg",
+      "alt": "Actual approved 17-page activity collection preview",
+      "description": "Proportional optimized derivative of the approved collection preview.",
+      "displayWidth": 552,
+      "scope": "cursed-potion-lab",
+      "clickUrl": "https://potionlab.velvetandpixel.com/learning-through-magic/#free-printables",
+      "background": "#ffffff",
+      "intendedEmailPlacement": "optional collection overview",
+      "version": 1
     }
   ],
   "products": {
@@ -1793,7 +2009,25 @@
         "cpl-education-learning-ingredients",
         "cpl-education-pip-rest",
         "cpl-education-pip-greet",
-        "cpl-education-pip-celebrate"
+        "cpl-education-pip-celebrate",
+        "epl-printable-01-cover",
+        "epl-printable-02-meet-pip",
+        "epl-printable-03-design-a-potion",
+        "epl-printable-04-ingredient-shelf",
+        "epl-printable-05-design-your-own-potions",
+        "epl-printable-06-design-your-magical-companion",
+        "epl-printable-07-mix-and-discover",
+        "epl-printable-08-rainbow-of-potions",
+        "epl-printable-09-moonlight-or-sunshine",
+        "epl-printable-10-a-little-more-a-little-less",
+        "epl-printable-11-all-that-glitters",
+        "epl-printable-12-pattern-magic",
+        "epl-printable-13-potion-ingredients",
+        "epl-printable-14-discovery-journal",
+        "epl-printable-15-design-a-potion-label",
+        "epl-printable-16-parent-and-teacher-guide",
+        "epl-printable-17-certified-potion-explorer",
+        "epl-printable-collection-preview"
       ],
       "media": {
         "appIcon": "cpl-email-app-icon",
@@ -1825,6 +2059,11 @@
         "targetWebsiteUrl": "https://potionlab.velvetandpixel.com/",
         "publicationStatus": "verified-live",
         "replacementArtwork": "awaiting approved Marketing delivery; historical branded artwork retained"
+      },
+      "printableResources": {
+        "manifestUrl": "https://potionlab.velvetandpixel.com/resources/printables/manifest-v1.json",
+        "learningUrl": "https://potionlab.velvetandpixel.com/learning-through-magic/#free-printables",
+        "pageCount": 17
       }
     }
   }

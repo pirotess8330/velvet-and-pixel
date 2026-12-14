@@ -287,6 +287,59 @@
       "learningDestination": {
         "url": "https://potionlab.velvetandpixel.com/learning-through-magic/",
         "verifiedAt": "2026-12-09"
+      },
+      "printableResources": {
+        "heading": "Free printable magic — 17 pages",
+        "description": "Explore color, patterns, symmetry, visual textures, creativity and imagination with Pip. These illustrated activities stand alone: no game installation, registration or purchase is required. Traditional art-color examples are separate from the game’s artistic digital blends.",
+        "pageCount": 17,
+        "destination": "https://potionlab.velvetandpixel.com/learning-through-magic/#free-printables",
+        "ctaLabel": "Explore the free printable activities",
+        "previews": [
+          {
+            "heading": "The activity book",
+            "image": {
+              "assetId": "epl-printable-01-cover",
+              "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/printable-01-cover-v1.jpg",
+              "alt": "Cover — actual illustrated Enchanted Potion Lab printable page",
+              "width": 640,
+              "height": 829,
+              "mimeType": "image/jpeg"
+            }
+          },
+          {
+            "heading": "Mix & Discover",
+            "image": {
+              "assetId": "epl-printable-07-mix-and-discover",
+              "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/printable-07-mix-and-discover-v1.jpg",
+              "alt": "Mix and Discover — actual illustrated Enchanted Potion Lab printable page",
+              "width": 640,
+              "height": 829,
+              "mimeType": "image/jpeg"
+            }
+          },
+          {
+            "heading": "All That Glitters",
+            "image": {
+              "assetId": "epl-printable-11-all-that-glitters",
+              "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/printable-11-all-that-glitters-v1.jpg",
+              "alt": "All That Glitters — actual illustrated Enchanted Potion Lab printable page",
+              "width": 640,
+              "height": 829,
+              "mimeType": "image/jpeg"
+            }
+          },
+          {
+            "heading": "Color Pip",
+            "image": {
+              "assetId": "epl-printable-02-meet-pip",
+              "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/printable-02-meet-pip-v1.jpg",
+              "alt": "Meet Pip — actual illustrated Enchanted Potion Lab printable page",
+              "width": 640,
+              "height": 829,
+              "mimeType": "image/jpeg"
+            }
+          }
+        ]
       }
     }
   },

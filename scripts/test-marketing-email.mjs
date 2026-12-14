@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {validateProduct,imageReferences} from '../marketing/lib/validate.mjs';
-import {renderEmail} from '../marketing/lib/render.mjs';
+import {renderEmail,escapeHtml} from '../marketing/lib/render.mjs';
 import {spawnSync} from 'node:child_process';
 const canonicalFooter=fs.readFileSync('marketing/templates/shared-footer.html','utf8');
 const canonicalFooterText=fs.readFileSync('marketing/templates/shared-footer.txt','utf8').trim();
@@ -208,4 +208,25 @@ console.log('PASS: default/omitted/paired override CLI footer modes, no unresolv
   assert(live.html.includes(`href="${p.googlePlayUrl}"`));
  }
  console.log('PASS: both platform indicators precede hero; official linked badge requires verified release date.');
+}
+
+// Optional reusable printables, configured only for the creative-learning presentation.
+{
+ const p=JSON.parse(fs.readFileSync('marketing/products/cursed-potion-lab.json'));
+ const resource=p.campaignVariants['creative-learning'].printableResources;
+ assert.equal(resource.pageCount,17);assert.equal(resource.previews.length,4);
+ const r=renderEmail(p,{variant:'creative-learning',variables:{recipient_name:'<Family>',intro_paragraph:'Private <hello>',collaboration_paragraph:'Private <invitation>'}});
+ assert(r.html.includes('Private &lt;hello&gt;'));assert(r.html.indexOf('Private &lt;hello&gt;')<r.html.indexOf(resource.heading));
+ assert(r.html.indexOf(resource.heading)<r.html.indexOf(p.campaignVariants['creative-learning'].guideArtwork.url));
+ for(const art of resource.previews){assert(r.html.includes(art.image.url));assert(r.html.includes(escapeHtml(art.image.alt)));}
+ assert(r.plainText.includes(resource.heading)&&r.plainText.includes(resource.destination));assert(!r.html.includes('Attached PDF:'));
+ const game=renderEmail(p,{variant:'gaming'});assert(!game.html.includes(resource.heading)&&!game.plainText.includes(resource.heading));
+ const a=structuredClone(p);a.campaignVariants['creative-learning'].printableResources.attachment={filename:'activities.pdf',mimeType:'application/pdf',bytes:123};
+ assert(!renderEmail(a,{variant:'creative-learning'}).html.includes('Attached PDF:'));
+ const attached=renderEmail(a,{variant:'creative-learning',attachments:[{filename:'activities.pdf',mimeType:'application/pdf',bytes:123}]});assert(attached.html.includes('Attached PDF: activities.pdf')&&attached.plainText.includes('Attached PDF: activities.pdf'));
+ const released=structuredClone(p);released.release={status:'released',label:'Available on Google Play',verifiedAt:'2026-12-14'};
+ for(const variant of ['gaming','creative-learning']){const html=renderEmail(released,{variant}).html;assert(html.includes(p.shared.googlePlayBadge.url));assert(!html.includes('Coming soon to Android'));assert(!html.includes('Watch the demonstration'));}
+ const video=structuredClone(p);video.demonstration={url:'https://www.youtube.com/watch?v=verified-fixture',verifiedAt:'2026-12-14',thumbnail:p.banner};
+ assert(renderEmail(video,{variant:'gaming'}).html.includes('Watch the demonstration on YouTube'));assert(!renderEmail(p,{variant:'gaming'}).html.includes('Watch the demonstration on YouTube'));
+ console.log('PASS: optional 17-page showcase order/media/plain-text parity, additive escaped copy, attachment evidence, unchanged gaming omission and existing release/video gates.');
 }

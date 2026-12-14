@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "auditedAt": "2026-12-12",
+  "auditedAt": "2026-12-14",
   "entries": {
     "before-after-studio:default": {
       "htmlSha256": "e87f221cacb8912b7b0beadcae312052f2b304641bb5b1da26be14a3e23b1947",
@@ -11,7 +11,7 @@
         "-webkit-text-size-adjust"
       ],
       "packageImporter": true,
-      "sourceCommit": "bb45564e6f6da93a0eced39529ec1942d805d497"
+      "sourceCommit": "60f4dd727c959ba3d999648a77195139a94e8de0"
     },
     "cursed-gem-windows:default": {
       "htmlSha256": "f901b48d165cfb6dcba5946a536c3b887adcc315e934f338e9e940466fd4cc3d",
@@ -22,7 +22,7 @@
         "-webkit-text-size-adjust"
       ],
       "packageImporter": true,
-      "sourceCommit": "bb45564e6f6da93a0eced39529ec1942d805d497"
+      "sourceCommit": "60f4dd727c959ba3d999648a77195139a94e8de0"
     },
     "cursed-potion-lab:gaming": {
       "htmlSha256": "f9714348e00ac91d7444d57a6c0918e9d6210806a0a8c363d073ede5e178348c",
@@ -33,10 +33,10 @@
         "-webkit-text-size-adjust"
       ],
       "packageImporter": true,
-      "sourceCommit": "bb45564e6f6da93a0eced39529ec1942d805d497"
+      "sourceCommit": "60f4dd727c959ba3d999648a77195139a94e8de0"
     },
     "cursed-potion-lab:creative-learning": {
-      "htmlSha256": "3a7c8bd7d5fbe9b7b5c0a3ef70bd8b7e7eafe0104b3b60b83cd10cfca62be189",
+      "htmlSha256": "ee700efb64a6b6603e65be35b5a46585776d0503217d489518e76652709e80b2",
       "status": "changed",
       "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
       "revision": "074c8576610e3e7ed6f4f0c9cf8999c66de4c28203bb750a06ebaacce112cfee",
@@ -44,7 +44,7 @@
         "-webkit-text-size-adjust"
       ],
       "packageImporter": true,
-      "sourceCommit": "bb45564e6f6da93a0eced39529ec1942d805d497"
+      "sourceCommit": "60f4dd727c959ba3d999648a77195139a94e8de0"
     },
     "spinreel:default": {
       "htmlSha256": "91d555fec25d6063fb8597b06e7ec6f898250ef661e5ff3eb8d5ac7546b21289",
@@ -55,7 +55,7 @@
         "-webkit-text-size-adjust"
       ],
       "packageImporter": true,
-      "sourceCommit": "bb45564e6f6da93a0eced39529ec1942d805d497"
+      "sourceCommit": "60f4dd727c959ba3d999648a77195139a94e8de0"
     },
     "tattoo-flash-sheet-maker:default": {
       "htmlSha256": "edc017851a96370cbdf4cb142dd0471b7fb2e99d75888d722ff55c20232428ab",
@@ -66,7 +66,7 @@
         "-webkit-text-size-adjust"
       ],
       "packageImporter": true,
-      "sourceCommit": "bb45564e6f6da93a0eced39529ec1942d805d497"
+      "sourceCommit": "60f4dd727c959ba3d999648a77195139a94e8de0"
     },
     "wheres-my-stuff:default": {
       "htmlSha256": "5fba136a4a3b2920c284ee814a5f6d0d1e782805722310bf61edd59edc6557bc",
@@ -77,7 +77,7 @@
         "-webkit-text-size-adjust"
       ],
       "packageImporter": true,
-      "sourceCommit": "bb45564e6f6da93a0eced39529ec1942d805d497"
+      "sourceCommit": "60f4dd727c959ba3d999648a77195139a94e8de0"
     }
   }
 }
