@@ -55,19 +55,18 @@ const software = {
   socialImageAlt={bannerAlt}
   structuredData={software}
 >
-  <section class="wrap page-head product-head">
+  <section class:list={["wrap", "page-head", "product-head", {"potion-product-head":slug==='cursed-potion-lab'}]}>
     <p class="eyebrow">Games / Android</p>
-    <span class="status">Coming Soon</span>
+    <span class="status">{slug==='cursed-potion-lab'?'In release preparation · Android':'Coming Soon'}</span>
     <div class="product-title">
       {app.icon && <AppIcon src={app.icon} app={slug} variant="product" />}
       <h1>{app.wordmark ? <Image src={app.wordmark} alt={app.name} width={1000} widths={[480,1000]} sizes="(max-width:760px) 70vw, 600px" format="webp" class="product-wordmark" loading="eager"/> : app.name}</h1>
     </div>
     <p class="intro">{tagline}</p>
     <p>{introduction}</p>
-    <ProductWebsiteLink id={slug} />
+    <ProductWebsiteLink id={slug} prominent={slug==='cursed-potion-lab'} />
     <p class="availability">
-      In development for Android. These previews show the current development
-      game; a Google Play link will appear here when it is publicly available.
+      {slug==='cursed-potion-lab'?'In release preparation for Android. A download link will appear after public availability is verified.':'In development for Android. These previews show the current development game; a Google Play link will appear here when it is publicly available.'}
     </p>
   </section>
   <figure class="wrap game-banner">
@@ -80,13 +79,13 @@ const software = {
       loading="eager"
     />
     <figcaption>
-      Owner-supplied promotional artwork and actual development-game captures.
+      {slug==='cursed-potion-lab'?'Approved illustrative key art — not a gameplay screenshot.':'Owner-supplied promotional artwork and actual development-game captures.'}
     </figcaption>
   </figure>
   <section class="wrap section" aria-labelledby="screens-title">
     <p class="eyebrow">A closer look</p>
     <h2 id="screens-title">{tagline}</h2>
-    <p>Select a screenshot to explore it full size.</p>
+    <p>{slug==='cursed-potion-lab'?'Historical development captures. Current renamed screenshots are being prepared; these do not depict a final release.':'Select a screenshot to explore it full size.'}</p>
     <div class="screenshots">
       {screenshots.map(({ image, title, alt }) => (
         <figure class="app-screenshot">

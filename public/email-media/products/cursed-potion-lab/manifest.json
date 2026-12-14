@@ -72,12 +72,14 @@
         "epl-printable-17-certified-potion-explorer",
         "epl-printable-collection-preview",
         "epl-title-wordmark-v1",
-        "epl-app-icon-v2"
+        "epl-app-icon-v2",
+        "epl-gaming-banner-v2",
+        "epl-education-banner-v2"
       ],
       "media": {
         "appIcon": "epl-app-icon-v2",
         "titleArtwork": "epl-title-wordmark-v1",
-        "banner": "cpl-email-hero",
+        "banner": "epl-gaming-banner-v2",
         "screenshots": [
           "cpl-email-mixing-showcase",
           "cpl-email-companions",
@@ -1176,6 +1178,46 @@
       "bytes": 215733,
       "sha256": "d9ef854d6b6199549da42666e83b23b28d6727fb36123880179e248ce71f2d23",
       "displayHeight": 128
+    },
+    {
+      "id": "epl-gaming-banner-v2",
+      "path": "products/cursed-potion-lab/epl-gaming-banner-v2.jpg",
+      "alt": "Enchanted Potion Lab: Pour. Stir. Discover. Illustrated gaming key art.",
+      "description": "Proportional derivative of the owner-approved master; illustrative key art, not an actual gameplay screenshot.",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 2,
+      "intendedEmailPlacement": "gaming hero",
+      "clickUrl": "https://potionlab.velvetandpixel.com/",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-gaming-banner-v2.jpg",
+      "width": 1200,
+      "height": 600,
+      "mimeType": "image/jpeg",
+      "format": "JPEG",
+      "transparent": false,
+      "bytes": 287533,
+      "sha256": "63401455c24fd21a7a86fc86e52385ff9f9509f9407f5dbeec9e6a324c4e0872",
+      "displayHeight": 300
+    },
+    {
+      "id": "epl-education-banner-v2",
+      "path": "products/cursed-potion-lab/epl-education-banner-v2.jpg",
+      "alt": "Enchanted Potion Lab: Little experiments. Big discoveries. Approved corrected educational key art.",
+      "description": "Proportional derivative of the owner-approved master; illustrative key art, not an actual gameplay screenshot.",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 2,
+      "intendedEmailPlacement": "creative-learning hero",
+      "clickUrl": "https://potionlab.velvetandpixel.com/",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-education-banner-v2.jpg",
+      "width": 1200,
+      "height": 675,
+      "mimeType": "image/jpeg",
+      "format": "JPEG",
+      "transparent": false,
+      "bytes": 369598,
+      "sha256": "d6373da857d7c635bade66118954caa5efc222853847cb0df45c3c9332212c0a",
+      "displayHeight": 338
     }
   ],
   "parentManifestUrl": "https://velvetandpixel.com/email-media/manifest.json"

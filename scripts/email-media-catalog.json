@@ -1627,6 +1627,28 @@
       "version": 2,
       "intendedEmailPlacement": "canonical product identity",
       "clickUrl": "https://potionlab.velvetandpixel.com/"
+    },
+    {
+      "id": "epl-gaming-banner-v2",
+      "path": "products/cursed-potion-lab/epl-gaming-banner-v2.jpg",
+      "alt": "Enchanted Potion Lab: Pour. Stir. Discover. Illustrated gaming key art.",
+      "description": "Proportional derivative of the owner-approved master; illustrative key art, not an actual gameplay screenshot.",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 2,
+      "intendedEmailPlacement": "gaming hero",
+      "clickUrl": "https://potionlab.velvetandpixel.com/"
+    },
+    {
+      "id": "epl-education-banner-v2",
+      "path": "products/cursed-potion-lab/epl-education-banner-v2.jpg",
+      "alt": "Enchanted Potion Lab: Little experiments. Big discoveries. Approved corrected educational key art.",
+      "description": "Proportional derivative of the owner-approved master; illustrative key art, not an actual gameplay screenshot.",
+      "displayWidth": 600,
+      "scope": "cursed-potion-lab",
+      "version": 2,
+      "intendedEmailPlacement": "creative-learning hero",
+      "clickUrl": "https://potionlab.velvetandpixel.com/"
     }
   ],
   "products": {
@@ -2052,12 +2074,14 @@
         "epl-printable-17-certified-potion-explorer",
         "epl-printable-collection-preview",
         "epl-title-wordmark-v1",
-        "epl-app-icon-v2"
+        "epl-app-icon-v2",
+        "epl-gaming-banner-v2",
+        "epl-education-banner-v2"
       ],
       "media": {
         "appIcon": "epl-app-icon-v2",
         "titleArtwork": "epl-title-wordmark-v1",
-        "banner": "cpl-email-hero",
+        "banner": "epl-gaming-banner-v2",
         "screenshots": [
           "cpl-email-mixing-showcase",
           "cpl-email-companions",

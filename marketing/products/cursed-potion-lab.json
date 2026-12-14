@@ -34,9 +34,9 @@
     "mimeType": "image/png"
   },
   "banner": {
-    "assetId": "cpl-email-hero",
-    "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-hero-v1.jpg",
-    "alt": "Historical Cursed Potion Lab promotional artwork; Enchanted Potion Lab replacement pending",
+    "assetId": "epl-gaming-banner-v2",
+    "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-gaming-banner-v2.jpg",
+    "alt": "Enchanted Potion Lab: Pour. Stir. Discover. Illustrated gaming key art.",
     "width": 1200,
     "height": 600,
     "mimeType": "image/jpeg"
@@ -220,11 +220,11 @@
       "supportingMessage": "Imagine. Experiment. Discover.",
       "introduction": "A little laboratory for curious minds. Enchanted Potion Lab invites players to pour, stir and notice what changes: a green surprise, a little more color, a sprinkle of sparkle.\n\nExplore creative questions together, make a prediction and describe what you discover. These optional shared activities follow the game’s artistic rules; they are an opportunity for curiosity and imagination, not a formal curriculum.",
       "banner": {
-        "assetId": "cpl-education-learning-hero",
-        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-hero-v1.jpg",
-        "alt": "Little experiments. Big discoveries. Pip and colorful ingredients beside the warm Moonlit Apothecary",
+        "assetId": "epl-education-banner-v2",
+        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-education-banner-v2.jpg",
+        "alt": "Enchanted Potion Lab: Little experiments. Big discoveries. Approved corrected educational key art.",
         "width": 1200,
-        "height": 600,
+        "height": 675,
         "mimeType": "image/jpeg"
       },
       "guideArtwork": {

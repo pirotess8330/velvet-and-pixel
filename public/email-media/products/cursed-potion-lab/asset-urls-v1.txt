@@ -50,3 +50,5 @@ epl-printable-17-certified-potion-explorer	https://velvetandpixel.com/email-medi
 epl-printable-collection-preview	https://velvetandpixel.com/email-media/products/cursed-potion-lab/printable-collection-preview-v1.jpg
 epl-title-wordmark-v1	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-wordmark-v1.png
 epl-app-icon-v2	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-app-icon-v2.png
+epl-gaming-banner-v2	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-gaming-banner-v2.jpg
+epl-education-banner-v2	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-education-banner-v2.jpg
