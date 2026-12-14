@@ -1660,6 +1660,105 @@
       "version": 3,
       "intendedEmailPlacement": "canonical product identity",
       "clickUrl": "https://potionlab.velvetandpixel.com/"
+    },
+    {
+      "id": "epl-desktop-color-v149",
+      "path": "products/cursed-potion-lab/epl-desktop-color-v149.jpg",
+      "alt": "Turquoise and golden colors inside an unfinished potion in the authentic Enchanted Potion Lab desktop renderer.",
+      "description": "Authentic v0.0.149 Linux desktop renderer capture. Native letterboxing preserved, no UI repaint or phone fabrication. Not an Android device or release acceptance claim.",
+      "displayWidth": 360,
+      "scope": "cursed-potion-lab",
+      "version": 149,
+      "intendedEmailPlacement": "optional authentic development screenshot, preserve full portrait proportions",
+      "clickUrl": "https://potionlab.velvetandpixel.com/"
+    },
+    {
+      "id": "epl-desktop-customization-v149",
+      "path": "products/cursed-potion-lab/epl-desktop-customization-v149.jpg",
+      "alt": "A bottle displayed on the laboratory shelf in an authentic Enchanted Potion Lab desktop capture.",
+      "description": "Authentic v0.0.149 Linux desktop renderer capture. Native letterboxing preserved, no UI repaint or phone fabrication. Not an Android device or release acceptance claim.",
+      "displayWidth": 360,
+      "scope": "cursed-potion-lab",
+      "version": 149,
+      "intendedEmailPlacement": "optional authentic development screenshot, preserve full portrait proportions",
+      "clickUrl": "https://potionlab.velvetandpixel.com/"
+    },
+    {
+      "id": "epl-desktop-grimoire-v149",
+      "path": "products/cursed-potion-lab/epl-desktop-grimoire-v149.jpg",
+      "alt": "An open illustrated grimoire with discovered potions and an undiscovered silhouette, captured in the desktop renderer.",
+      "description": "Authentic v0.0.149 Linux desktop renderer capture. Native letterboxing preserved, no UI repaint or phone fabrication. Not an Android device or release acceptance claim.",
+      "displayWidth": 360,
+      "scope": "cursed-potion-lab",
+      "version": 149,
+      "intendedEmailPlacement": "optional authentic development screenshot, preserve full portrait proportions",
+      "clickUrl": "https://potionlab.velvetandpixel.com/"
+    },
+    {
+      "id": "epl-desktop-companion-v149",
+      "path": "products/cursed-potion-lab/epl-desktop-companion-v149.jpg",
+      "alt": "Pip beside the flask in the authentic Enchanted Potion Lab desktop renderer.",
+      "description": "Authentic v0.0.149 Linux desktop renderer capture. Native letterboxing preserved, no UI repaint or phone fabrication. Not an Android device or release acceptance claim.",
+      "displayWidth": 360,
+      "scope": "cursed-potion-lab",
+      "version": 149,
+      "intendedEmailPlacement": "optional authentic development screenshot, preserve full portrait proportions",
+      "clickUrl": "https://potionlab.velvetandpixel.com/"
+    },
+    {
+      "id": "epl-desktop-mixing-v149",
+      "path": "products/cursed-potion-lab/epl-desktop-mixing-v149.jpg",
+      "alt": "A luminous turquoise mixture in the authentic Enchanted Potion Lab desktop renderer.",
+      "description": "Authentic v0.0.149 Linux desktop renderer capture. Native letterboxing preserved, no UI repaint or phone fabrication. Not an Android device or release acceptance claim.",
+      "displayWidth": 360,
+      "scope": "cursed-potion-lab",
+      "version": 149,
+      "intendedEmailPlacement": "optional authentic development screenshot, preserve full portrait proportions",
+      "clickUrl": "https://potionlab.velvetandpixel.com/"
+    },
+    {
+      "id": "epl-desktop-effects-v149",
+      "path": "products/cursed-potion-lab/epl-desktop-effects-v149.jpg",
+      "alt": "Sparkles inside the flask in an authentic Enchanted Potion Lab desktop capture.",
+      "description": "Authentic v0.0.149 Linux desktop renderer capture. Native letterboxing preserved, no UI repaint or phone fabrication. Not an Android device or release acceptance claim.",
+      "displayWidth": 360,
+      "scope": "cursed-potion-lab",
+      "version": 149,
+      "intendedEmailPlacement": "optional authentic development screenshot, preserve full portrait proportions",
+      "clickUrl": "https://potionlab.velvetandpixel.com/"
+    },
+    {
+      "id": "epl-desktop-nocturne-v149",
+      "path": "products/cursed-potion-lab/epl-desktop-nocturne-v149.jpg",
+      "alt": "Velvet Nocturne laboratory with the approved Enchanted Potion Lab wordmark, captured in the desktop renderer.",
+      "description": "Authentic v0.0.149 Linux desktop renderer capture. Native letterboxing preserved, no UI repaint or phone fabrication. Not an Android device or release acceptance claim.",
+      "displayWidth": 360,
+      "scope": "cursed-potion-lab",
+      "version": 149,
+      "intendedEmailPlacement": "optional authentic development screenshot, preserve full portrait proportions",
+      "clickUrl": "https://potionlab.velvetandpixel.com/"
+    },
+    {
+      "id": "epl-desktop-apothecary-v149",
+      "path": "products/cursed-potion-lab/epl-desktop-apothecary-v149.jpg",
+      "alt": "Moonlit Apothecary laboratory with Pip and the approved Enchanted Potion Lab wordmark, captured in the desktop renderer.",
+      "description": "Authentic v0.0.149 Linux desktop renderer capture. Native letterboxing preserved, no UI repaint or phone fabrication. Not an Android device or release acceptance claim.",
+      "displayWidth": 360,
+      "scope": "cursed-potion-lab",
+      "version": 149,
+      "intendedEmailPlacement": "optional authentic development screenshot, preserve full portrait proportions",
+      "clickUrl": "https://potionlab.velvetandpixel.com/"
+    },
+    {
+      "id": "epl-desktop-sparkworks-v149",
+      "path": "products/cursed-potion-lab/epl-desktop-sparkworks-v149.jpg",
+      "alt": "The Sparkworks laboratory with the approved Enchanted Potion Lab wordmark, captured in the desktop renderer.",
+      "description": "Authentic v0.0.149 Linux desktop renderer capture. Native letterboxing preserved, no UI repaint or phone fabrication. Not an Android device or release acceptance claim.",
+      "displayWidth": 360,
+      "scope": "cursed-potion-lab",
+      "version": 149,
+      "intendedEmailPlacement": "optional authentic development screenshot, preserve full portrait proportions",
+      "clickUrl": "https://potionlab.velvetandpixel.com/"
     }
   ],
   "products": {
@@ -2088,7 +2187,16 @@
         "epl-app-icon-v2",
         "epl-gaming-banner-v2",
         "epl-education-banner-v2",
-        "epl-app-icon-v3"
+        "epl-app-icon-v3",
+        "epl-desktop-color-v149",
+        "epl-desktop-customization-v149",
+        "epl-desktop-grimoire-v149",
+        "epl-desktop-companion-v149",
+        "epl-desktop-mixing-v149",
+        "epl-desktop-effects-v149",
+        "epl-desktop-nocturne-v149",
+        "epl-desktop-apothecary-v149",
+        "epl-desktop-sparkworks-v149"
       ],
       "media": {
         "appIcon": "epl-app-icon-v3",

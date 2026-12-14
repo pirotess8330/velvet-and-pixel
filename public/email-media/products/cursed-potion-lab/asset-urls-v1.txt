@@ -53,3 +53,12 @@ epl-app-icon-v2	https://velvetandpixel.com/email-media/products/cursed-potion-la
 epl-gaming-banner-v2	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-gaming-banner-v2.jpg
 epl-education-banner-v2	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-education-banner-v2.jpg
 epl-app-icon-v3	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-app-icon-v3.png
+epl-desktop-color-v149	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-desktop-color-v149.jpg
+epl-desktop-customization-v149	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-desktop-customization-v149.jpg
+epl-desktop-grimoire-v149	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-desktop-grimoire-v149.jpg
+epl-desktop-companion-v149	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-desktop-companion-v149.jpg
+epl-desktop-mixing-v149	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-desktop-mixing-v149.jpg
+epl-desktop-effects-v149	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-desktop-effects-v149.jpg
+epl-desktop-nocturne-v149	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-desktop-nocturne-v149.jpg
+epl-desktop-apothecary-v149	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-desktop-apothecary-v149.jpg
+epl-desktop-sparkworks-v149	https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-desktop-sparkworks-v149.jpg
