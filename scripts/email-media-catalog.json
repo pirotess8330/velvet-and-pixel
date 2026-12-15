@@ -84,7 +84,7 @@
     {
       "id": "bas-banner",
       "path": "products/before-after-studio/banner.jpg",
-      "alt": "Before & After Studio — create beautiful before-and-after photo comparisons",
+      "alt": "Before & After Studio \u2014 create beautiful before-and-after photo comparisons",
       "description": "Approved branded banner with original studio typography and real app interface.",
       "displayWidth": 600,
       "scope": "before-after-studio",
@@ -311,7 +311,7 @@
     {
       "id": "cgw-chapel-candlelit-abbey",
       "alt": "Candlelit Abbey chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "candlelit-abbey",
       "path": "products/cursed-gem-windows/chapel-candlelit-abbey-v1.jpg",
@@ -323,7 +323,7 @@
     {
       "id": "cgw-chapel-moonlit-cathedral",
       "alt": "Moonlit Cathedral chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "moonlit-cathedral",
       "path": "products/cursed-gem-windows/chapel-moonlit-cathedral-v1.jpg",
@@ -335,7 +335,7 @@
     {
       "id": "cgw-chapel-overgrown-chapel",
       "alt": "Overgrown Chapel chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "overgrown-chapel",
       "path": "products/cursed-gem-windows/chapel-overgrown-chapel-v1.jpg",
@@ -347,7 +347,7 @@
     {
       "id": "cgw-chapel-blooming-cloister",
       "alt": "Blooming Cloister chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "blooming-cloister",
       "path": "products/cursed-gem-windows/chapel-blooming-cloister-v1.jpg",
@@ -359,7 +359,7 @@
     {
       "id": "cgw-chapel-crimson-vespers",
       "alt": "Crimson Vespers chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "crimson-vespers",
       "path": "products/cursed-gem-windows/chapel-crimson-vespers-v1.jpg",
@@ -371,7 +371,7 @@
     {
       "id": "cgw-chapel-obsidian-organum",
       "alt": "Obsidian Organum chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "obsidian-organum",
       "path": "products/cursed-gem-windows/chapel-obsidian-organum-v1.jpg",
@@ -383,7 +383,7 @@
     {
       "id": "cgw-chapel-emerald-abyss",
       "alt": "Emerald Abyss chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "emerald-abyss",
       "path": "products/cursed-gem-windows/chapel-emerald-abyss-v1.jpg",
@@ -395,7 +395,7 @@
     {
       "id": "cgw-chapel-astral-basilica",
       "alt": "Astral Basilica chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "astral-basilica",
       "path": "products/cursed-gem-windows/chapel-astral-basilica-v1.jpg",
@@ -407,7 +407,7 @@
     {
       "id": "cgw-chapel-cathedral-of-cascades",
       "alt": "Cathedral of Cascades chapel showcase.",
-      "description": "Consistent 600×338 approved promotional thumbnail; proportional fit retains the full artwork.",
+      "description": "Consistent 600\u00d7338 approved promotional thumbnail; proportional fit retains the full artwork.",
       "intendedEmailPlacement": "chapel card",
       "chapelSlug": "cathedral-of-cascades",
       "path": "products/cursed-gem-windows/chapel-cathedral-of-cascades-v1.jpg",
@@ -478,7 +478,7 @@
     {
       "id": "cgw-restoration-abbey-before",
       "alt": "Candlelit Abbey unrestored Grand Restoration.",
-      "description": "Aligned transparent 360×540 canvas; same framing and artwork position for this before/after pair.",
+      "description": "Aligned transparent 360\u00d7540 canvas; same framing and artwork position for this before/after pair.",
       "intendedEmailPlacement": "restoration comparison before",
       "chapelSlug": "candlelit-abbey",
       "comparisonGroup": "grand-abbey",
@@ -493,7 +493,7 @@
     {
       "id": "cgw-restoration-abbey-after",
       "alt": "Candlelit Abbey completed Grand Restoration.",
-      "description": "Aligned transparent 360×540 canvas; same framing and artwork position for this before/after pair.",
+      "description": "Aligned transparent 360\u00d7540 canvas; same framing and artwork position for this before/after pair.",
       "intendedEmailPlacement": "restoration comparison after",
       "chapelSlug": "candlelit-abbey",
       "comparisonGroup": "grand-abbey",
@@ -520,7 +520,7 @@
     {
       "id": "cgw-restoration-moonlit-before",
       "alt": "Moonlit Cathedral unrestored Grand Restoration.",
-      "description": "Aligned transparent 360×540 canvas; same framing and artwork position for this before/after pair.",
+      "description": "Aligned transparent 360\u00d7540 canvas; same framing and artwork position for this before/after pair.",
       "intendedEmailPlacement": "restoration comparison before",
       "chapelSlug": "moonlit-cathedral",
       "comparisonGroup": "grand-moonlit",
@@ -535,7 +535,7 @@
     {
       "id": "cgw-restoration-moonlit-after",
       "alt": "Moonlit Cathedral completed Grand Restoration.",
-      "description": "Aligned transparent 360×540 canvas; same framing and artwork position for this before/after pair.",
+      "description": "Aligned transparent 360\u00d7540 canvas; same framing and artwork position for this before/after pair.",
       "intendedEmailPlacement": "restoration comparison after",
       "chapelSlug": "moonlit-cathedral",
       "comparisonGroup": "grand-moonlit",
@@ -627,7 +627,7 @@
     {
       "id": "wms-app-icon",
       "path": "products/wheres-my-stuff/app-icon.png",
-      "alt": "Where’s My Stuff? Inventory neon-pink storage box app icon",
+      "alt": "Where\u2019s My Stuff? Inventory neon-pink storage box app icon",
       "description": "Canonical neon-pink storage box icon, optimized from the approved official icon without changing the artwork.",
       "displayWidth": 128,
       "scope": "wheres-my-stuff",
@@ -636,7 +636,7 @@
     {
       "id": "wms-title-lockup",
       "path": "products/wheres-my-stuff/title-lockup.png",
-      "alt": "Where’s My Stuff? Inventory",
+      "alt": "Where\u2019s My Stuff? Inventory",
       "description": "Transparent product title rendered in the approved website Cormorant Garamond display typography. Use on a dark panel.",
       "displayWidth": 300,
       "scope": "wheres-my-stuff",
@@ -645,7 +645,7 @@
     {
       "id": "wms-banner",
       "path": "products/wheres-my-stuff/banner.jpg",
-      "alt": "Where’s My Stuff? — photograph, organize and find your belongings",
+      "alt": "Where\u2019s My Stuff? \u2014 photograph, organize and find your belongings",
       "description": "Existing approved website promotional banner, resized without cropping or changing its composition.",
       "displayWidth": 600,
       "scope": "wheres-my-stuff",
@@ -654,7 +654,7 @@
     {
       "id": "wms-demo-thumbnail",
       "path": "products/wheres-my-stuff/demo-thumbnail.jpg",
-      "alt": "Watch the Where’s My Stuff? Inventory demonstration on YouTube",
+      "alt": "Watch the Where\u2019s My Stuff? Inventory demonstration on YouTube",
       "description": "Existing approved banner with a tasteful studio-pink play indicator; link to the official demonstration.",
       "displayWidth": 600,
       "scope": "wheres-my-stuff",
@@ -694,8 +694,8 @@
     {
       "id": "cgw-feature-graphic",
       "path": "products/cursed-gem-windows/feature-graphic-v1.jpg",
-      "alt": "Cursed Gem Windows — Find your light, with stained-glass artwork from multiple chapels.",
-      "description": "Owner-approved official Google Play feature graphic, preserving the complete multi-chapel composition and colors; optimized JPEG at native1024×500. Historical pre-rebrand asset; keep existing URL and bytes.",
+      "alt": "Cursed Gem Windows \u2014 Find your light, with stained-glass artwork from multiple chapels.",
+      "description": "Owner-approved official Google Play feature graphic, preserving the complete multi-chapel composition and colors; optimized JPEG at native1024\u00d7500. Historical pre-rebrand asset; keep existing URL and bytes.",
       "intendedEmailPlacement": "primary V4.2 cinematic email banner",
       "displayWidth": 600,
       "scope": "cursed-gem-windows",
@@ -716,8 +716,8 @@
     {
       "id": "spinreel-banner",
       "path": "products/spinreel/banner-v1.jpg",
-      "alt": "SpinReel Photo Video Maker — approved promotional banner",
-      "description": "SpinReel Photo Video Maker — approved promotional banner",
+      "alt": "SpinReel Photo Video Maker \u2014 approved promotional banner",
+      "description": "SpinReel Photo Video Maker \u2014 approved promotional banner",
       "displayWidth": 600,
       "scope": "spinreel",
       "clickUrl": "https://velvetandpixel.com/apps/spinreel/",
@@ -1381,7 +1381,7 @@
     {
       "id": "cgw-feature-graphic-ggw-batch-v2",
       "path": "products/cursed-gem-windows/feature-graphic-ggw-batch-v2.jpg",
-      "alt": "Gothic Gem Windows — Find your light, with stained-glass artwork from multiple chapels.",
+      "alt": "Gothic Gem Windows \u2014 Find your light, with stained-glass artwork from multiple chapels.",
       "description": "Approved Gothic Gem Windows branding, using original artwork with a localized name replacement.",
       "intendedEmailPlacement": "primary V4.2 cinematic email banner",
       "displayWidth": 600,
@@ -1392,7 +1392,7 @@
     {
       "id": "epl-printable-01-cover",
       "path": "products/cursed-potion-lab/printable-01-cover-v1.jpg",
-      "alt": "Cover — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "Cover \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 1.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1404,7 +1404,7 @@
     {
       "id": "epl-printable-02-meet-pip",
       "path": "products/cursed-potion-lab/printable-02-meet-pip-v1.jpg",
-      "alt": "Meet Pip — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "Meet Pip \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 2.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1416,7 +1416,7 @@
     {
       "id": "epl-printable-03-design-a-potion",
       "path": "products/cursed-potion-lab/printable-03-design-a-potion-v1.jpg",
-      "alt": "Design a Potion — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "Design a Potion \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 3.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1428,7 +1428,7 @@
     {
       "id": "epl-printable-04-ingredient-shelf",
       "path": "products/cursed-potion-lab/printable-04-ingredient-shelf-v1.jpg",
-      "alt": "Ingredient Shelf — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "Ingredient Shelf \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 4.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1440,7 +1440,7 @@
     {
       "id": "epl-printable-05-design-your-own-potions",
       "path": "products/cursed-potion-lab/printable-05-design-your-own-potions-v1.jpg",
-      "alt": "Design Your Own Potions — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "Design Your Own Potions \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 5.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1452,7 +1452,7 @@
     {
       "id": "epl-printable-06-design-your-magical-companion",
       "path": "products/cursed-potion-lab/printable-06-design-your-magical-companion-v1.jpg",
-      "alt": "Design Your Magical Companion — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "Design Your Magical Companion \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 6.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1464,7 +1464,7 @@
     {
       "id": "epl-printable-07-mix-and-discover",
       "path": "products/cursed-potion-lab/printable-07-mix-and-discover-v1.jpg",
-      "alt": "Mix and Discover — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "Mix and Discover \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 7.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1476,7 +1476,7 @@
     {
       "id": "epl-printable-08-rainbow-of-potions",
       "path": "products/cursed-potion-lab/printable-08-rainbow-of-potions-v1.jpg",
-      "alt": "Rainbow of Potions — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "Rainbow of Potions \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 8.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1488,7 +1488,7 @@
     {
       "id": "epl-printable-09-moonlight-or-sunshine",
       "path": "products/cursed-potion-lab/printable-09-moonlight-or-sunshine-v1.jpg",
-      "alt": "Moonlight or Sunshine — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "Moonlight or Sunshine \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 9.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1500,7 +1500,7 @@
     {
       "id": "epl-printable-10-a-little-more-a-little-less",
       "path": "products/cursed-potion-lab/printable-10-a-little-more-a-little-less-v1.jpg",
-      "alt": "A Little More A Little Less — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "A Little More A Little Less \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 10.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1512,7 +1512,7 @@
     {
       "id": "epl-printable-11-all-that-glitters",
       "path": "products/cursed-potion-lab/printable-11-all-that-glitters-v1.jpg",
-      "alt": "All That Glitters — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "All That Glitters \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 11.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1524,7 +1524,7 @@
     {
       "id": "epl-printable-12-pattern-magic",
       "path": "products/cursed-potion-lab/printable-12-pattern-magic-v1.jpg",
-      "alt": "Pattern Magic — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "Pattern Magic \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 12.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1536,7 +1536,7 @@
     {
       "id": "epl-printable-13-potion-ingredients",
       "path": "products/cursed-potion-lab/printable-13-potion-ingredients-v1.jpg",
-      "alt": "Potion Ingredients — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "Potion Ingredients \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 13.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1548,7 +1548,7 @@
     {
       "id": "epl-printable-14-discovery-journal",
       "path": "products/cursed-potion-lab/printable-14-discovery-journal-v1.jpg",
-      "alt": "Discovery Journal — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "Discovery Journal \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 14.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1560,7 +1560,7 @@
     {
       "id": "epl-printable-15-design-a-potion-label",
       "path": "products/cursed-potion-lab/printable-15-design-a-potion-label-v1.jpg",
-      "alt": "Design a Potion Label — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "Design a Potion Label \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 15.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1572,7 +1572,7 @@
     {
       "id": "epl-printable-16-parent-and-teacher-guide",
       "path": "products/cursed-potion-lab/printable-16-parent-and-teacher-guide-v1.jpg",
-      "alt": "Parent and Teacher Guide — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "Parent and Teacher Guide \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 16.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1584,7 +1584,7 @@
     {
       "id": "epl-printable-17-certified-potion-explorer",
       "path": "products/cursed-potion-lab/printable-17-certified-potion-explorer-v1.jpg",
-      "alt": "Certified Potion Explorer — actual illustrated Enchanted Potion Lab printable page",
+      "alt": "Certified Potion Explorer \u2014 actual illustrated Enchanted Potion Lab printable page",
       "description": "Uncropped thumbnail rendered directly from approved printable page 17.",
       "displayWidth": 280,
       "scope": "cursed-potion-lab",
@@ -1621,7 +1621,7 @@
       "id": "epl-app-icon-v2",
       "path": "products/cursed-potion-lab/epl-app-icon-v2.png",
       "alt": "Enchanted Potion Lab jeweled turquoise potion bottle icon",
-      "description": "Official canonical Play Store icon supplied through the game’s approved store-assets directory. Unmodified source PNG.",
+      "description": "Official canonical Play Store icon supplied through the game\u2019s approved store-assets directory. Unmodified source PNG.",
       "displayWidth": 128,
       "scope": "cursed-potion-lab",
       "version": 2,
@@ -1779,6 +1779,222 @@
       "scope": "cursed-gem-mosaics",
       "version": 1,
       "intendedEmailPlacement": "canonical product identity"
+    },
+    {
+      "id": "cgw-candlelit-abbey-round-window-v1",
+      "path": "products/cursed-gem-windows/chapels/candlelit-abbey/round-window-v1.jpg",
+      "alt": "Candlelit Abbey first round restoration window, fully restored in its authentic environment.",
+      "description": "Proportional email derivative of approved first round restoration artwork; full original composition retained. Not Grand Restoration art.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "candlelit-abbey",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=candlelit-abbey"
+    },
+    {
+      "id": "cgw-moonlit-cathedral-round-window-v1",
+      "path": "products/cursed-gem-windows/chapels/moonlit-cathedral/round-window-v1.jpg",
+      "alt": "Moonlit Cathedral first round restoration window, fully restored in its authentic environment.",
+      "description": "Proportional email derivative of approved first round restoration artwork; full original composition retained. Not Grand Restoration art.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "moonlit-cathedral",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=moonlit-cathedral"
+    },
+    {
+      "id": "cgw-overgrown-chapel-round-window-v1",
+      "path": "products/cursed-gem-windows/chapels/overgrown-chapel/round-window-v1.jpg",
+      "alt": "Overgrown Chapel first round restoration window, fully restored in its authentic environment.",
+      "description": "Proportional email derivative of approved first round restoration artwork; full original composition retained. Not Grand Restoration art.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "overgrown-chapel",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=overgrown-chapel"
+    },
+    {
+      "id": "cgw-blooming-cloister-round-window-v1",
+      "path": "products/cursed-gem-windows/chapels/blooming-cloister/round-window-v1.jpg",
+      "alt": "Blooming Cloister first round restoration window, fully restored in its authentic environment.",
+      "description": "Proportional email derivative of approved first round restoration artwork; full original composition retained. Not Grand Restoration art.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "blooming-cloister",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=blooming-cloister"
+    },
+    {
+      "id": "cgw-crimson-vespers-round-window-v1",
+      "path": "products/cursed-gem-windows/chapels/crimson-vespers/round-window-v1.jpg",
+      "alt": "Crimson Vespers first round restoration window, fully restored in its authentic environment.",
+      "description": "Proportional email derivative of approved first round restoration artwork; full original composition retained. Not Grand Restoration art.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "crimson-vespers",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=crimson-vespers"
+    },
+    {
+      "id": "cgw-obsidian-organum-round-window-v1",
+      "path": "products/cursed-gem-windows/chapels/obsidian-organum/round-window-v1.jpg",
+      "alt": "Obsidian Organum first round restoration window, fully restored in its authentic environment.",
+      "description": "Proportional email derivative of approved first round restoration artwork; full original composition retained. Not Grand Restoration art.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "obsidian-organum",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=obsidian-organum"
+    },
+    {
+      "id": "cgw-emerald-abyss-round-window-v1",
+      "path": "products/cursed-gem-windows/chapels/emerald-abyss/round-window-v1.jpg",
+      "alt": "Emerald Abyss first round restoration window, fully restored in its authentic environment.",
+      "description": "Proportional email derivative of approved first round restoration artwork; full original composition retained. Not Grand Restoration art.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "emerald-abyss",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=emerald-abyss"
+    },
+    {
+      "id": "cgw-astral-basilica-round-window-v1",
+      "path": "products/cursed-gem-windows/chapels/astral-basilica/round-window-v1.jpg",
+      "alt": "Astral Basilica first round restoration window, fully restored in its authentic environment.",
+      "description": "Proportional email derivative of approved first round restoration artwork; full original composition retained. Not Grand Restoration art.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "astral-basilica",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=astral-basilica"
+    },
+    {
+      "id": "cgw-cathedral-of-cascades-round-window-v1",
+      "path": "products/cursed-gem-windows/chapels/cathedral-of-cascades/round-window-v1.jpg",
+      "alt": "Cathedral of Cascades first round restoration window, fully restored in its authentic environment.",
+      "description": "Proportional email derivative of approved first round restoration artwork; full original composition retained. Not Grand Restoration art.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "cathedral-of-cascades",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 1,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=cathedral-of-cascades"
+    },
+    {
+      "id": "cgw-overgrown-chapel-gameplay-v1",
+      "path": "products/cursed-gem-windows/chapels/overgrown-chapel/gameplay-v1.jpg",
+      "alt": "Authentic Overgrown Chapel gameplay capture.",
+      "intendedEmailPlacement": "chapel gameplay",
+      "scope": "cursed-gem-windows",
+      "chapelSlug": "overgrown-chapel",
+      "version": 1,
+      "displayWidth": 280,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=overgrown-chapel",
+      "description": "Authentic Overgrown Chapel gameplay capture. Approved source proportions, colors and original composition preserved."
+    },
+    {
+      "id": "cgw-blooming-cloister-gameplay-v1",
+      "path": "products/cursed-gem-windows/chapels/blooming-cloister/gameplay-v1.jpg",
+      "alt": "Authentic Blooming Cloister gameplay capture.",
+      "intendedEmailPlacement": "chapel gameplay",
+      "scope": "cursed-gem-windows",
+      "chapelSlug": "blooming-cloister",
+      "version": 1,
+      "displayWidth": 280,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=blooming-cloister",
+      "description": "Authentic Blooming Cloister gameplay capture. Approved source proportions, colors and original composition preserved."
+    },
+    {
+      "id": "cgw-crimson-vespers-gameplay-v1",
+      "path": "products/cursed-gem-windows/chapels/crimson-vespers/gameplay-v1.jpg",
+      "alt": "Authentic Crimson Vespers gameplay capture.",
+      "intendedEmailPlacement": "chapel gameplay",
+      "scope": "cursed-gem-windows",
+      "chapelSlug": "crimson-vespers",
+      "version": 1,
+      "displayWidth": 280,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=crimson-vespers",
+      "description": "Authentic Crimson Vespers gameplay capture. Approved source proportions, colors and original composition preserved."
+    },
+    {
+      "id": "cgw-obsidian-organum-gameplay-v1",
+      "path": "products/cursed-gem-windows/chapels/obsidian-organum/gameplay-v1.jpg",
+      "alt": "Authentic Obsidian Organum gameplay capture.",
+      "intendedEmailPlacement": "chapel gameplay",
+      "scope": "cursed-gem-windows",
+      "chapelSlug": "obsidian-organum",
+      "version": 1,
+      "displayWidth": 280,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=obsidian-organum",
+      "description": "Authentic Obsidian Organum gameplay capture. Approved source proportions, colors and original composition preserved."
+    },
+    {
+      "id": "cgw-cathedral-of-cascades-gameplay-v1",
+      "path": "products/cursed-gem-windows/chapels/cathedral-of-cascades/gameplay-v1.jpg",
+      "alt": "Authentic Cathedral of Cascades gameplay capture.",
+      "intendedEmailPlacement": "chapel gameplay",
+      "scope": "cursed-gem-windows",
+      "chapelSlug": "cathedral-of-cascades",
+      "version": 1,
+      "displayWidth": 280,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=cathedral-of-cascades",
+      "description": "Authentic Cathedral of Cascades gameplay capture. Approved source proportions, colors and original composition preserved."
+    },
+    {
+      "id": "cgw-candlelit-abbey-ornate-gem-v1",
+      "path": "products/cursed-gem-windows/chapels/candlelit-abbey/ornate-gem-v1.png",
+      "alt": "Candlelit Abbey original ornate gem.",
+      "intendedEmailPlacement": "source layer for approved flattened email composition; do not reconstruct website CSS in email",
+      "scope": "cursed-gem-windows",
+      "chapelSlug": "candlelit-abbey",
+      "version": 1,
+      "displayWidth": 180,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=candlelit-abbey",
+      "description": "Candlelit Abbey original ornate gem. Approved source proportions, colors and original composition preserved."
+    },
+    {
+      "id": "cgw-candlelit-abbey-ornate-frame-v1",
+      "path": "products/cursed-gem-windows/chapels/candlelit-abbey/ornate-frame-v1.png",
+      "alt": "Candlelit Abbey original ornate frame.",
+      "intendedEmailPlacement": "source layer for approved flattened email composition; do not reconstruct website CSS in email",
+      "scope": "cursed-gem-windows",
+      "chapelSlug": "candlelit-abbey",
+      "version": 1,
+      "displayWidth": 180,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=candlelit-abbey",
+      "description": "Candlelit Abbey original ornate frame. Approved source proportions, colors and original composition preserved."
+    },
+    {
+      "id": "cgw-moonlit-cathedral-ornate-gem-v1",
+      "path": "products/cursed-gem-windows/chapels/moonlit-cathedral/ornate-gem-v1.png",
+      "alt": "Moonlit Cathedral original ornate gem.",
+      "intendedEmailPlacement": "source layer for approved flattened email composition; do not reconstruct website CSS in email",
+      "scope": "cursed-gem-windows",
+      "chapelSlug": "moonlit-cathedral",
+      "version": 1,
+      "displayWidth": 180,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=moonlit-cathedral",
+      "description": "Moonlit Cathedral original ornate gem. Approved source proportions, colors and original composition preserved."
+    },
+    {
+      "id": "cgw-moonlit-cathedral-ornate-frame-v1",
+      "path": "products/cursed-gem-windows/chapels/moonlit-cathedral/ornate-frame-v1.png",
+      "alt": "Moonlit Cathedral original ornate frame.",
+      "intendedEmailPlacement": "source layer for approved flattened email composition; do not reconstruct website CSS in email",
+      "scope": "cursed-gem-windows",
+      "chapelSlug": "moonlit-cathedral",
+      "version": 1,
+      "displayWidth": 180,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=moonlit-cathedral",
+      "description": "Moonlit Cathedral original ornate frame. Approved source proportions, colors and original composition preserved."
     }
   ],
   "products": {
@@ -1920,7 +2136,25 @@
         "cgw-trailer-ggw-batch-v2",
         "cgw-astral-restoration-banner-ggw-batch-v2",
         "cgw-feature-graphic-ggw-batch-v2",
-        "ggw-app-icon-v3"
+        "ggw-app-icon-v3",
+        "cgw-candlelit-abbey-round-window-v1",
+        "cgw-moonlit-cathedral-round-window-v1",
+        "cgw-overgrown-chapel-round-window-v1",
+        "cgw-blooming-cloister-round-window-v1",
+        "cgw-crimson-vespers-round-window-v1",
+        "cgw-obsidian-organum-round-window-v1",
+        "cgw-emerald-abyss-round-window-v1",
+        "cgw-astral-basilica-round-window-v1",
+        "cgw-cathedral-of-cascades-round-window-v1",
+        "cgw-overgrown-chapel-gameplay-v1",
+        "cgw-blooming-cloister-gameplay-v1",
+        "cgw-crimson-vespers-gameplay-v1",
+        "cgw-obsidian-organum-gameplay-v1",
+        "cgw-cathedral-of-cascades-gameplay-v1",
+        "cgw-candlelit-abbey-ornate-gem-v1",
+        "cgw-candlelit-abbey-ornate-frame-v1",
+        "cgw-moonlit-cathedral-ornate-gem-v1",
+        "cgw-moonlit-cathedral-ornate-frame-v1"
       ],
       "media": {
         "appIcon": "ggw-app-icon-v3",
@@ -1946,36 +2180,374 @@
           "candlelit-abbey": {
             "thumbnail": "cgw-chapel-candlelit-abbey-ggw-batch-v2",
             "hero": "cgw-hero-candlelit-abbey-ggw-batch-v2",
-            "gameplay": "cgw-gameplay-candlelit-abbey"
+            "gameplay": "cgw-gameplay-candlelit-abbey",
+            "id": "candlelit-abbey",
+            "displayName": "Candlelit Abbey",
+            "version": 1,
+            "availability": {
+              "state": "released",
+              "completeFree": true,
+              "freeLevels": 30,
+              "premium": false
+            },
+            "palette": {
+              "background": "#1b1015",
+              "panel": "#1b1015",
+              "text": "#f5efdf",
+              "muted": "#ddd3e2",
+              "accent": "#e7c184",
+              "ink": "#171320"
+            },
+            "paletteStatus": "website-review",
+            "roundWindow": "cgw-candlelit-abbey-round-window-v1",
+            "restoration": {
+              "after": "cgw-candlelit-abbey-round-window-v1",
+              "kind": "first-round",
+              "before": null
+            },
+            "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=candlelit-abbey",
+            "websiteThemeStatus": "review",
+            "emailHero": "cgw-hero-candlelit-abbey-ggw-batch-v2",
+            "emailCreativeStatus": "pending-master-html-and-copy",
+            "gemstone": "cgw-candlelit-abbey-ornate-gem-v1",
+            "frame": "cgw-candlelit-abbey-ornate-frame-v1",
+            "divider": "cgw-gold-divider",
+            "trailerUrl": "https://www.youtube.com/watch?v=VG_yh284hEc",
+            "fallbacks": {
+              "missingRole": "omit",
+              "unapprovedEmailCreative": "general-template",
+              "unavailableWebsiteTheme": "moonlit-cathedral"
+            }
           },
           "moonlit-cathedral": {
             "thumbnail": "cgw-chapel-moonlit-cathedral-ggw-batch-v2",
-            "gameplay": "cgw-gameplay-moonlit-cathedral"
+            "gameplay": "cgw-gameplay-moonlit-cathedral",
+            "id": "moonlit-cathedral",
+            "displayName": "Moonlit Cathedral",
+            "version": 1,
+            "availability": {
+              "state": "released",
+              "completeFree": true,
+              "freeLevels": 30,
+              "premium": false
+            },
+            "palette": {
+              "background": "#0c142d",
+              "panel": "#0c142d",
+              "text": "#f5efdf",
+              "muted": "#ddd3e2",
+              "accent": "#bcd8ff",
+              "ink": "#171320"
+            },
+            "paletteStatus": "website-review",
+            "roundWindow": "cgw-moonlit-cathedral-round-window-v1",
+            "restoration": {
+              "after": "cgw-moonlit-cathedral-round-window-v1",
+              "kind": "first-round",
+              "before": null
+            },
+            "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=moonlit-cathedral",
+            "websiteThemeStatus": "review",
+            "emailHero": "cgw-chapel-moonlit-cathedral-ggw-batch-v2",
+            "emailCreativeStatus": "pending-master-html-and-copy",
+            "gemstone": "cgw-moonlit-cathedral-ornate-gem-v1",
+            "frame": "cgw-moonlit-cathedral-ornate-frame-v1",
+            "divider": "cgw-gold-divider",
+            "trailerUrl": "https://www.youtube.com/watch?v=VG_yh284hEc",
+            "fallbacks": {
+              "missingRole": "omit",
+              "unapprovedEmailCreative": "general-template",
+              "unavailableWebsiteTheme": "moonlit-cathedral"
+            }
           },
           "overgrown-chapel": {
-            "thumbnail": "cgw-chapel-overgrown-chapel-ggw-batch-v2"
+            "thumbnail": "cgw-chapel-overgrown-chapel-ggw-batch-v2",
+            "id": "overgrown-chapel",
+            "displayName": "Overgrown Chapel",
+            "version": 1,
+            "availability": {
+              "state": "released",
+              "completeFree": true,
+              "freeLevels": 30,
+              "premium": false
+            },
+            "palette": {
+              "background": "#0c211b",
+              "panel": "#0c211b",
+              "text": "#f5efdf",
+              "muted": "#ddd3e2",
+              "accent": "#c7dda6",
+              "ink": "#171320"
+            },
+            "paletteStatus": "website-review",
+            "roundWindow": "cgw-overgrown-chapel-round-window-v1",
+            "restoration": {
+              "after": "cgw-overgrown-chapel-round-window-v1",
+              "kind": "first-round",
+              "before": null
+            },
+            "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=overgrown-chapel",
+            "websiteThemeStatus": "review",
+            "emailHero": "cgw-chapel-overgrown-chapel-ggw-batch-v2",
+            "emailCreativeStatus": "pending-master-html-and-copy",
+            "gemstone": null,
+            "frame": null,
+            "divider": "cgw-gold-divider",
+            "trailerUrl": "https://www.youtube.com/watch?v=VG_yh284hEc",
+            "fallbacks": {
+              "missingRole": "omit",
+              "unapprovedEmailCreative": "general-template",
+              "unavailableWebsiteTheme": "moonlit-cathedral"
+            },
+            "gameplay": "cgw-overgrown-chapel-gameplay-v1"
           },
           "blooming-cloister": {
-            "thumbnail": "cgw-chapel-blooming-cloister-ggw-batch-v2"
+            "thumbnail": "cgw-chapel-blooming-cloister-ggw-batch-v2",
+            "id": "blooming-cloister",
+            "displayName": "Blooming Cloister",
+            "version": 1,
+            "availability": {
+              "state": "released",
+              "completeFree": true,
+              "freeLevels": 30,
+              "premium": false
+            },
+            "palette": {
+              "background": "#2b1028",
+              "panel": "#2b1028",
+              "text": "#f5efdf",
+              "muted": "#ddd3e2",
+              "accent": "#edbfd3",
+              "ink": "#171320"
+            },
+            "paletteStatus": "website-review",
+            "roundWindow": "cgw-blooming-cloister-round-window-v1",
+            "restoration": {
+              "after": "cgw-blooming-cloister-round-window-v1",
+              "kind": "first-round",
+              "before": null
+            },
+            "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=blooming-cloister",
+            "websiteThemeStatus": "pending-phase-3",
+            "emailHero": "cgw-chapel-blooming-cloister-ggw-batch-v2",
+            "emailCreativeStatus": "pending-master-html-and-copy",
+            "gemstone": null,
+            "frame": null,
+            "divider": "cgw-gold-divider",
+            "trailerUrl": "https://www.youtube.com/watch?v=VG_yh284hEc",
+            "fallbacks": {
+              "missingRole": "omit",
+              "unapprovedEmailCreative": "general-template",
+              "unavailableWebsiteTheme": "moonlit-cathedral"
+            },
+            "gameplay": "cgw-blooming-cloister-gameplay-v1"
           },
           "crimson-vespers": {
-            "thumbnail": "cgw-chapel-crimson-vespers-ggw-batch-v2"
+            "thumbnail": "cgw-chapel-crimson-vespers-ggw-batch-v2",
+            "id": "crimson-vespers",
+            "displayName": "Crimson Vespers",
+            "version": 1,
+            "availability": {
+              "state": "released",
+              "completeFree": false,
+              "freeLevels": 6,
+              "premium": true
+            },
+            "palette": {
+              "background": "#290b19",
+              "panel": "#290b19",
+              "text": "#f5efdf",
+              "muted": "#ddd3e2",
+              "accent": "#ffb2b2",
+              "ink": "#171320"
+            },
+            "paletteStatus": "website-review",
+            "roundWindow": "cgw-crimson-vespers-round-window-v1",
+            "restoration": {
+              "after": "cgw-crimson-vespers-round-window-v1",
+              "kind": "first-round",
+              "before": null
+            },
+            "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=crimson-vespers",
+            "websiteThemeStatus": "pending-phase-3",
+            "emailHero": "cgw-chapel-crimson-vespers-ggw-batch-v2",
+            "emailCreativeStatus": "pending-master-html-and-copy",
+            "gemstone": null,
+            "frame": null,
+            "divider": "cgw-gold-divider",
+            "trailerUrl": "https://www.youtube.com/watch?v=VG_yh284hEc",
+            "fallbacks": {
+              "missingRole": "omit",
+              "unapprovedEmailCreative": "general-template",
+              "unavailableWebsiteTheme": "moonlit-cathedral"
+            },
+            "gameplay": "cgw-crimson-vespers-gameplay-v1"
           },
           "obsidian-organum": {
-            "thumbnail": "cgw-chapel-obsidian-organum-ggw-batch-v2"
+            "thumbnail": "cgw-chapel-obsidian-organum-ggw-batch-v2",
+            "id": "obsidian-organum",
+            "displayName": "Obsidian Organum",
+            "version": 1,
+            "availability": {
+              "state": "released",
+              "completeFree": false,
+              "freeLevels": 6,
+              "premium": true
+            },
+            "palette": {
+              "background": "#100e25",
+              "panel": "#100e25",
+              "text": "#f5efdf",
+              "muted": "#ddd3e2",
+              "accent": "#a2e4e4",
+              "ink": "#171320"
+            },
+            "paletteStatus": "website-review",
+            "roundWindow": "cgw-obsidian-organum-round-window-v1",
+            "restoration": {
+              "after": "cgw-obsidian-organum-round-window-v1",
+              "kind": "first-round",
+              "before": null
+            },
+            "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=obsidian-organum",
+            "websiteThemeStatus": "pending-phase-3",
+            "emailHero": "cgw-chapel-obsidian-organum-ggw-batch-v2",
+            "emailCreativeStatus": "pending-master-html-and-copy",
+            "gemstone": null,
+            "frame": null,
+            "divider": "cgw-gold-divider",
+            "trailerUrl": "https://www.youtube.com/watch?v=VG_yh284hEc",
+            "fallbacks": {
+              "missingRole": "omit",
+              "unapprovedEmailCreative": "general-template",
+              "unavailableWebsiteTheme": "moonlit-cathedral"
+            },
+            "gameplay": "cgw-obsidian-organum-gameplay-v1"
           },
           "emerald-abyss": {
             "thumbnail": "cgw-chapel-emerald-abyss-ggw-batch-v2",
             "hero": "cgw-hero-emerald-abyss-ggw-batch-v2",
-            "gameplay": "cgw-gameplay-emerald-abyss"
+            "gameplay": "cgw-gameplay-emerald-abyss",
+            "id": "emerald-abyss",
+            "displayName": "Emerald Abyss",
+            "version": 1,
+            "availability": {
+              "state": "released",
+              "completeFree": false,
+              "freeLevels": 6,
+              "premium": true
+            },
+            "palette": {
+              "background": "#062723",
+              "panel": "#062723",
+              "text": "#f5efdf",
+              "muted": "#ddd3e2",
+              "accent": "#b1eaca",
+              "ink": "#171320"
+            },
+            "paletteStatus": "website-review",
+            "roundWindow": "cgw-emerald-abyss-round-window-v1",
+            "restoration": {
+              "after": "cgw-emerald-abyss-round-window-v1",
+              "kind": "first-round",
+              "before": null
+            },
+            "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=emerald-abyss",
+            "websiteThemeStatus": "pending-phase-3",
+            "emailHero": "cgw-hero-emerald-abyss-ggw-batch-v2",
+            "emailCreativeStatus": "pending-master-html-and-copy",
+            "gemstone": null,
+            "frame": null,
+            "divider": "cgw-gold-divider",
+            "trailerUrl": "https://www.youtube.com/watch?v=VG_yh284hEc",
+            "fallbacks": {
+              "missingRole": "omit",
+              "unapprovedEmailCreative": "general-template",
+              "unavailableWebsiteTheme": "moonlit-cathedral"
+            }
           },
           "astral-basilica": {
             "thumbnail": "cgw-chapel-astral-basilica-ggw-batch-v2",
             "hero": "cgw-hero-astral-basilica-ggw-batch-v2",
-            "gameplay": "cgw-gameplay-astral-basilica"
+            "gameplay": "cgw-gameplay-astral-basilica",
+            "id": "astral-basilica",
+            "displayName": "Astral Basilica",
+            "version": 1,
+            "availability": {
+              "state": "released",
+              "completeFree": false,
+              "freeLevels": 6,
+              "premium": true
+            },
+            "palette": {
+              "background": "#241335",
+              "panel": "#241335",
+              "text": "#f5efdf",
+              "muted": "#ddd3e2",
+              "accent": "#e2d1f5",
+              "ink": "#171320"
+            },
+            "paletteStatus": "website-review",
+            "roundWindow": "cgw-astral-basilica-round-window-v1",
+            "restoration": {
+              "after": "cgw-astral-basilica-round-window-v1",
+              "kind": "first-round",
+              "before": null
+            },
+            "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=astral-basilica",
+            "websiteThemeStatus": "pending-phase-3",
+            "emailHero": "cgw-hero-astral-basilica-ggw-batch-v2",
+            "emailCreativeStatus": "pending-master-html-and-copy",
+            "gemstone": null,
+            "frame": null,
+            "divider": "cgw-gold-divider",
+            "trailerUrl": "https://www.youtube.com/watch?v=VG_yh284hEc",
+            "fallbacks": {
+              "missingRole": "omit",
+              "unapprovedEmailCreative": "general-template",
+              "unavailableWebsiteTheme": "moonlit-cathedral"
+            }
           },
           "cathedral-of-cascades": {
-            "thumbnail": "cgw-chapel-cathedral-of-cascades-ggw-batch-v2"
+            "thumbnail": "cgw-chapel-cathedral-of-cascades-ggw-batch-v2",
+            "id": "cathedral-of-cascades",
+            "displayName": "Cathedral of Cascades",
+            "version": 1,
+            "availability": {
+              "state": "released",
+              "completeFree": false,
+              "freeLevels": 6,
+              "premium": true
+            },
+            "palette": {
+              "background": "#0c2331",
+              "panel": "#0c2331",
+              "text": "#f5efdf",
+              "muted": "#ddd3e2",
+              "accent": "#b1e3ee",
+              "ink": "#171320"
+            },
+            "paletteStatus": "website-review",
+            "roundWindow": "cgw-cathedral-of-cascades-round-window-v1",
+            "restoration": {
+              "after": "cgw-cathedral-of-cascades-round-window-v1",
+              "kind": "first-round",
+              "before": null
+            },
+            "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=cathedral-of-cascades",
+            "websiteThemeStatus": "pending-phase-3",
+            "emailHero": "cgw-chapel-cathedral-of-cascades-ggw-batch-v2",
+            "emailCreativeStatus": "pending-master-html-and-copy",
+            "gemstone": null,
+            "frame": null,
+            "divider": "cgw-gold-divider",
+            "trailerUrl": "https://www.youtube.com/watch?v=VG_yh284hEc",
+            "fallbacks": {
+              "missingRole": "omit",
+              "unapprovedEmailCreative": "general-template",
+              "unavailableWebsiteTheme": "moonlit-cathedral"
+            },
+            "gameplay": "cgw-cathedral-of-cascades-gameplay-v1"
           }
         },
         "demoThumbnail": "cgw-trailer-ggw-batch-v2",
@@ -2012,9 +2584,9 @@
         "featureGraphic": "cgw-feature-graphic-ggw-batch-v2"
       },
       "emailGuidance": {
-        "layout": "600–640px table-based V4 template; use explicit width/height and inline responsive image styling, descriptive alt text, text-link fallbacks and no remote fonts/scripts.",
+        "layout": "600\u2013640px table-based V4 template; use explicit width/height and inline responsive image styling, descriptive alt text, text-link fallbacks and no remote fonts/scripts.",
         "selection": "Select a few relevant images, not the entire library. Use chapel-specific IDs for campaign variants; image URLs are shared, never recipient-specific.",
-        "comparisons": "Use the ready-to-embed JPEG panels for compact static emails. Separate transparent PNG pairs have identical360×540 canvases and framing.",
+        "comparisons": "Use the ready-to-embed JPEG panels for compact static emails. Separate transparent PNG pairs have identical360\u00d7540 canvases and framing.",
         "badge": "Reference the shared official badge, but do not display a Play installation CTA until public availability is confirmed and the product gains a verified googlePlayUrl.",
         "delivery": "No sending or automated delivery is enabled by this asset registration.",
         "primaryBanner": "For V4.2 use cgw-feature-graphic, the official multi-chapel Google Play feature graphic, as the primary banner instead of the single-chapel Astral Basilica banner. Preserve all earlier assets for optional variants and old email URLs."
@@ -2031,6 +2603,25 @@
         "historicalFeatureGraphicId": "cgw-feature-graphic",
         "renamedBannerSocialAndKeyArt": "Integrated approved December11 mechanical replacement delivery; title-free key art unchanged.",
         "bannerId": "cgw-feature-graphic-ggw-batch-v2"
+      },
+      "chapelContract": {
+        "version": 1,
+        "defaultChapel": "moonlit-cathedral",
+        "queryParameter": "chapel",
+        "order": [
+          "candlelit-abbey",
+          "moonlit-cathedral",
+          "overgrown-chapel",
+          "blooming-cloister",
+          "crimson-vespers",
+          "obsidian-organum",
+          "emerald-abyss",
+          "astral-basilica",
+          "cathedral-of-cascades"
+        ],
+        "selectionDoesNotChangeProgression": true,
+        "websiteThemeApproval": "pending-owner-review",
+        "updatedAt": "2026-12-15"
       }
     },
     "wheres-my-stuff": {

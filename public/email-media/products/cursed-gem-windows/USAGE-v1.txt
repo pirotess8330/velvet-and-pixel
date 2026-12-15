@@ -46,3 +46,34 @@ All product image filenames include -v1. Never rename, remove or repurpose a URL
 already used in an email. Publish replacements as -v2 filenames, update the same
 catalog/manifest and retain v1. Keep original Drive masters private. This media
 publication does not send messages or enable any automated delivery.
+
+V3 chapel registry (December 15, 2026)
+Canonical data remains in this product's existing media.chapels map inside manifest.json.
+Registry URL: https://velvetandpixel.com/email-media/products/cursed-gem-windows/manifest.json
+Parent: https://velvetandpixel.com/email-media/manifest.json
+Stable IDs: candlelit-abbey, moonlit-cathedral, overgrown-chapel, blooming-cloister,
+crimson-vespers, obsidian-organum, emerald-abyss, astral-basilica, cathedral-of-cascades.
+Landing contract: https://gothicgemwindows.velvetandpixel.com/?chapel=<stable-id>
+Query selects website presentation, never game progression. Other attribution query
+parameters remain independent; canonical SEO URLs omit the presentation query.
+The website currently retains its published design; new selectable environments are
+review-only until owner approval. First three review environments are Abbey/Moonlit/
+Overgrown. Other IDs gracefully resolve to the configured Moonlit fallback until enabled.
+
+Entries reference the existing assets array by stable ID, which supplies direct URL,
+format, MIME, dimensions, bytes and SHA256. Primary roundWindow/restoration.after are
+FIRST ROUND windows, not Grand Restorations. No matching round before capture has been
+provided; restoration.before is null. Never manufacture an empty state by darkening art.
+New derivatives use chapels/<id>/round-window-v1.jpg and gameplay-v1.jpg where a verified
+existing gameplay asset was absent. Existing gameplay, banner and thumbnail assets are
+reused. All historical files and URLs remain. New PNG gem/frame files preserve the
+original transparent pixels and aspect ratio; they are source layers, not email heroes.
+
+Website CSS layers are not email-ready flattened compositions. emailHero currently
+references existing approved flattened promotional artwork; do not reconstruct complex
+website layers in email CSS. Approved master chapel email creative and purpose-specific
+copy have not been delivered. emailCreativeStatus and paletteStatus explicitly record
+this review boundary. Do not interpret a released chapel or valid asset URL as campaign
+approval. Missing optional roles are null/omitted, not guessed URLs. Missing essential
+creative falls back to the unchanged general template. Do not silently label another
+chapel's jewel, screenshot or Grand Restoration as the selected chapel.
