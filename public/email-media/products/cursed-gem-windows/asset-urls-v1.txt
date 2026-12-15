@@ -74,3 +74,14 @@ cgw-candlelit-abbey-ornate-gem-v1	https://velvetandpixel.com/email-media/product
 cgw-candlelit-abbey-ornate-frame-v1	https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapels/candlelit-abbey/ornate-frame-v1.png
 cgw-moonlit-cathedral-ornate-gem-v1	https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapels/moonlit-cathedral/ornate-gem-v1.png
 cgw-moonlit-cathedral-ornate-frame-v1	https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapels/moonlit-cathedral/ornate-frame-v1.png
+cgw-candlelit-abbey-round-window-v2	https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapels/candlelit-abbey/round-window-v2.jpg
+cgw-astral-basilica-round-window-v2	https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapels/astral-basilica/round-window-v2.jpg
+cgw-blooming-cloister-round-window-v2	https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapels/blooming-cloister/round-window-v2.jpg
+cgw-cathedral-of-cascades-round-window-v2	https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapels/cathedral-of-cascades/round-window-v2.jpg
+cgw-crimson-vespers-round-window-v2	https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapels/crimson-vespers/round-window-v2.jpg
+cgw-emerald-abyss-round-window-v2	https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapels/emerald-abyss/round-window-v2.jpg
+cgw-overgrown-chapel-ornate-frame-v1	https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapels/overgrown-chapel/ornate-frame-v1.png
+cgw-overgrown-chapel-ornate-gem-v1	https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapels/overgrown-chapel/ornate-gem-v1.png
+cgw-overgrown-chapel-round-window-v2	https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapels/overgrown-chapel/round-window-v2.jpg
+cgw-moonlit-cathedral-round-window-v2	https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapels/moonlit-cathedral/round-window-v2.jpg
+cgw-obsidian-organum-round-window-v2	https://velvetandpixel.com/email-media/products/cursed-gem-windows/chapels/obsidian-organum/round-window-v2.jpg

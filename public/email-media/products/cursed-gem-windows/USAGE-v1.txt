@@ -77,3 +77,15 @@ this review boundary. Do not interpret a released chapel or valid asset URL as c
 approval. Missing optional roles are null/omitted, not guessed URLs. Missing essential
 creative falls back to the unchanged general template. Do not silently label another
 chapel's jewel, screenshot or Grand Restoration as the selected chapel.
+
+Native production-library delivery accepted (December 15)
+The upstream Game Codex library confirms all nine gameChapelId/website-ID mappings.
+Primary roundWindow roles now prefer round-window-v2.jpg: isolated native first-window
+exports flattened onto the canonical solid chapel background, without website CSS.
+Historical round-window-v1.jpg full-scene captures and every older image URL remain.
+Overgrown's native transparent ornate gem/frame PNGs are now available. Other six
+chapels' transparent layers exist upstream; public derivatives are deferred until
+phase-three creative approval, not reported as missing source art. Individual jewel
+cells are 512px, not 1536px; no matching higher-resolution native stones were found.
+Moonlit/Overgrown halls remain native376px-wide soft atmosphere. Unrestored standard
+windows still require actual renderer captures; no before state was fabricated.

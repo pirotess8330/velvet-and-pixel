@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "assets": [
     {
       "id": "studio-wordmark",
@@ -1995,6 +1995,138 @@
       "displayWidth": 180,
       "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=moonlit-cathedral",
       "description": "Moonlit Cathedral original ornate frame. Approved source proportions, colors and original composition preserved."
+    },
+    {
+      "id": "cgw-candlelit-abbey-round-window-v2",
+      "path": "products/cursed-gem-windows/chapels/candlelit-abbey/round-window-v2.jpg",
+      "alt": "Candlelit Abbey: The Golden Vigil, the first round restoration window.",
+      "description": "Approved isolated first round window, proportionally resized and flattened onto the canonical chapel background for email. No Grand artwork.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "candlelit-abbey",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=candlelit-abbey"
+    },
+    {
+      "id": "cgw-astral-basilica-round-window-v2",
+      "path": "products/cursed-gem-windows/chapels/astral-basilica/round-window-v2.jpg",
+      "alt": "Astral Basilica: The Dawn Rose, the first round restoration window.",
+      "description": "Approved isolated first round window, proportionally resized and flattened onto the canonical chapel background for email. No Grand artwork.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "astral-basilica",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=astral-basilica"
+    },
+    {
+      "id": "cgw-blooming-cloister-round-window-v2",
+      "path": "products/cursed-gem-windows/chapels/blooming-cloister/round-window-v2.jpg",
+      "alt": "Blooming Cloister: The First Blossom, the first round restoration window.",
+      "description": "Approved isolated first round window, proportionally resized and flattened onto the canonical chapel background for email. No Grand artwork.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "blooming-cloister",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=blooming-cloister"
+    },
+    {
+      "id": "cgw-cathedral-of-cascades-round-window-v2",
+      "path": "products/cursed-gem-windows/chapels/cathedral-of-cascades/round-window-v2.jpg",
+      "alt": "Cathedral of Cascades: The River Rose, the first round restoration window.",
+      "description": "Approved isolated first round window, proportionally resized and flattened onto the canonical chapel background for email. No Grand artwork.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "cathedral-of-cascades",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=cathedral-of-cascades"
+    },
+    {
+      "id": "cgw-crimson-vespers-round-window-v2",
+      "path": "products/cursed-gem-windows/chapels/crimson-vespers/round-window-v2.jpg",
+      "alt": "Crimson Vespers: The Crimson Eclipse, the first round restoration window.",
+      "description": "Approved isolated first round window, proportionally resized and flattened onto the canonical chapel background for email. No Grand artwork.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "crimson-vespers",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=crimson-vespers"
+    },
+    {
+      "id": "cgw-emerald-abyss-round-window-v2",
+      "path": "products/cursed-gem-windows/chapels/emerald-abyss/round-window-v2.jpg",
+      "alt": "Emerald Abyss: The Heartwood Oculus, the first round restoration window.",
+      "description": "Approved isolated first round window, proportionally resized and flattened onto the canonical chapel background for email. No Grand artwork.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "emerald-abyss",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=emerald-abyss"
+    },
+    {
+      "id": "cgw-overgrown-chapel-ornate-frame-v1",
+      "path": "products/cursed-gem-windows/chapels/overgrown-chapel/ornate-frame-v1.png",
+      "alt": "Overgrown Chapel ornate frame.",
+      "description": "Approved original untrimmed transparent layer. Native pixels and colors retained; source for flattened email artwork.",
+      "intendedEmailPlacement": "source layer, not CSS composition in email",
+      "scope": "cursed-gem-windows",
+      "chapelSlug": "overgrown-chapel",
+      "version": 1,
+      "displayWidth": 180,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=overgrown-chapel"
+    },
+    {
+      "id": "cgw-overgrown-chapel-ornate-gem-v1",
+      "path": "products/cursed-gem-windows/chapels/overgrown-chapel/ornate-gem-v1.png",
+      "alt": "Overgrown Chapel ornate gem.",
+      "description": "Approved original untrimmed transparent layer. Native pixels and colors retained; source for flattened email artwork.",
+      "intendedEmailPlacement": "source layer, not CSS composition in email",
+      "scope": "cursed-gem-windows",
+      "chapelSlug": "overgrown-chapel",
+      "version": 1,
+      "displayWidth": 180,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=overgrown-chapel"
+    },
+    {
+      "id": "cgw-overgrown-chapel-round-window-v2",
+      "path": "products/cursed-gem-windows/chapels/overgrown-chapel/round-window-v2.jpg",
+      "alt": "Overgrown Chapel: The Midnight Garden, the first round restoration window.",
+      "description": "Approved isolated first round window, proportionally resized and flattened onto the canonical chapel background for email. No Grand artwork.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "overgrown-chapel",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=overgrown-chapel"
+    },
+    {
+      "id": "cgw-moonlit-cathedral-round-window-v2",
+      "path": "products/cursed-gem-windows/chapels/moonlit-cathedral/round-window-v2.jpg",
+      "alt": "Moonlit Cathedral: The Lunar Observatory, the first round restoration window.",
+      "description": "Approved isolated first round window, proportionally resized and flattened onto the canonical chapel background for email. No Grand artwork.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "moonlit-cathedral",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=moonlit-cathedral"
+    },
+    {
+      "id": "cgw-obsidian-organum-round-window-v2",
+      "path": "products/cursed-gem-windows/chapels/obsidian-organum/round-window-v2.jpg",
+      "alt": "Obsidian Organum: The Synthetic Choir, the first round restoration window.",
+      "description": "Approved isolated first round window, proportionally resized and flattened onto the canonical chapel background for email. No Grand artwork.",
+      "intendedEmailPlacement": "chapel round-window showcase",
+      "chapelSlug": "obsidian-organum",
+      "displayWidth": 300,
+      "scope": "cursed-gem-windows",
+      "version": 2,
+      "clickUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=obsidian-organum"
     }
   ],
   "products": {
@@ -2154,7 +2286,18 @@
         "cgw-candlelit-abbey-ornate-gem-v1",
         "cgw-candlelit-abbey-ornate-frame-v1",
         "cgw-moonlit-cathedral-ornate-gem-v1",
-        "cgw-moonlit-cathedral-ornate-frame-v1"
+        "cgw-moonlit-cathedral-ornate-frame-v1",
+        "cgw-candlelit-abbey-round-window-v2",
+        "cgw-astral-basilica-round-window-v2",
+        "cgw-blooming-cloister-round-window-v2",
+        "cgw-cathedral-of-cascades-round-window-v2",
+        "cgw-crimson-vespers-round-window-v2",
+        "cgw-emerald-abyss-round-window-v2",
+        "cgw-overgrown-chapel-ornate-frame-v1",
+        "cgw-overgrown-chapel-ornate-gem-v1",
+        "cgw-overgrown-chapel-round-window-v2",
+        "cgw-moonlit-cathedral-round-window-v2",
+        "cgw-obsidian-organum-round-window-v2"
       ],
       "media": {
         "appIcon": "ggw-app-icon-v3",
@@ -2199,9 +2342,9 @@
               "ink": "#171320"
             },
             "paletteStatus": "website-review",
-            "roundWindow": "cgw-candlelit-abbey-round-window-v1",
+            "roundWindow": "cgw-candlelit-abbey-round-window-v2",
             "restoration": {
-              "after": "cgw-candlelit-abbey-round-window-v1",
+              "after": "cgw-candlelit-abbey-round-window-v2",
               "kind": "first-round",
               "before": null
             },
@@ -2217,7 +2360,9 @@
               "missingRole": "omit",
               "unapprovedEmailCreative": "general-template",
               "unavailableWebsiteTheme": "moonlit-cathedral"
-            }
+            },
+            "gameChapelId": "abbey",
+            "transparentLayerStatus": "published-native-ornate"
           },
           "moonlit-cathedral": {
             "thumbnail": "cgw-chapel-moonlit-cathedral-ggw-batch-v2",
@@ -2240,9 +2385,9 @@
               "ink": "#171320"
             },
             "paletteStatus": "website-review",
-            "roundWindow": "cgw-moonlit-cathedral-round-window-v1",
+            "roundWindow": "cgw-moonlit-cathedral-round-window-v2",
             "restoration": {
-              "after": "cgw-moonlit-cathedral-round-window-v1",
+              "after": "cgw-moonlit-cathedral-round-window-v2",
               "kind": "first-round",
               "before": null
             },
@@ -2258,7 +2403,9 @@
               "missingRole": "omit",
               "unapprovedEmailCreative": "general-template",
               "unavailableWebsiteTheme": "moonlit-cathedral"
-            }
+            },
+            "gameChapelId": "moonlit",
+            "transparentLayerStatus": "published-native-ornate"
           },
           "overgrown-chapel": {
             "thumbnail": "cgw-chapel-overgrown-chapel-ggw-batch-v2",
@@ -2280,9 +2427,9 @@
               "ink": "#171320"
             },
             "paletteStatus": "website-review",
-            "roundWindow": "cgw-overgrown-chapel-round-window-v1",
+            "roundWindow": "cgw-overgrown-chapel-round-window-v2",
             "restoration": {
-              "after": "cgw-overgrown-chapel-round-window-v1",
+              "after": "cgw-overgrown-chapel-round-window-v2",
               "kind": "first-round",
               "before": null
             },
@@ -2290,8 +2437,8 @@
             "websiteThemeStatus": "review",
             "emailHero": "cgw-chapel-overgrown-chapel-ggw-batch-v2",
             "emailCreativeStatus": "pending-master-html-and-copy",
-            "gemstone": null,
-            "frame": null,
+            "gemstone": "cgw-overgrown-chapel-ornate-gem-v1",
+            "frame": "cgw-overgrown-chapel-ornate-frame-v1",
             "divider": "cgw-gold-divider",
             "trailerUrl": "https://www.youtube.com/watch?v=VG_yh284hEc",
             "fallbacks": {
@@ -2299,7 +2446,9 @@
               "unapprovedEmailCreative": "general-template",
               "unavailableWebsiteTheme": "moonlit-cathedral"
             },
-            "gameplay": "cgw-overgrown-chapel-gameplay-v1"
+            "gameplay": "cgw-overgrown-chapel-gameplay-v1",
+            "gameChapelId": "garden",
+            "transparentLayerStatus": "published-native-ornate"
           },
           "blooming-cloister": {
             "thumbnail": "cgw-chapel-blooming-cloister-ggw-batch-v2",
@@ -2321,9 +2470,9 @@
               "ink": "#171320"
             },
             "paletteStatus": "website-review",
-            "roundWindow": "cgw-blooming-cloister-round-window-v1",
+            "roundWindow": "cgw-blooming-cloister-round-window-v2",
             "restoration": {
-              "after": "cgw-blooming-cloister-round-window-v1",
+              "after": "cgw-blooming-cloister-round-window-v2",
               "kind": "first-round",
               "before": null
             },
@@ -2340,7 +2489,9 @@
               "unapprovedEmailCreative": "general-template",
               "unavailableWebsiteTheme": "moonlit-cathedral"
             },
-            "gameplay": "cgw-blooming-cloister-gameplay-v1"
+            "gameplay": "cgw-blooming-cloister-gameplay-v1",
+            "gameChapelId": "blooming",
+            "transparentLayerStatus": "available-in-production-library;public-derivatives-deferred-phase-3"
           },
           "crimson-vespers": {
             "thumbnail": "cgw-chapel-crimson-vespers-ggw-batch-v2",
@@ -2362,9 +2513,9 @@
               "ink": "#171320"
             },
             "paletteStatus": "website-review",
-            "roundWindow": "cgw-crimson-vespers-round-window-v1",
+            "roundWindow": "cgw-crimson-vespers-round-window-v2",
             "restoration": {
-              "after": "cgw-crimson-vespers-round-window-v1",
+              "after": "cgw-crimson-vespers-round-window-v2",
               "kind": "first-round",
               "before": null
             },
@@ -2381,7 +2532,9 @@
               "unapprovedEmailCreative": "general-template",
               "unavailableWebsiteTheme": "moonlit-cathedral"
             },
-            "gameplay": "cgw-crimson-vespers-gameplay-v1"
+            "gameplay": "cgw-crimson-vespers-gameplay-v1",
+            "gameChapelId": "crimson",
+            "transparentLayerStatus": "available-in-production-library;public-derivatives-deferred-phase-3"
           },
           "obsidian-organum": {
             "thumbnail": "cgw-chapel-obsidian-organum-ggw-batch-v2",
@@ -2403,9 +2556,9 @@
               "ink": "#171320"
             },
             "paletteStatus": "website-review",
-            "roundWindow": "cgw-obsidian-organum-round-window-v1",
+            "roundWindow": "cgw-obsidian-organum-round-window-v2",
             "restoration": {
-              "after": "cgw-obsidian-organum-round-window-v1",
+              "after": "cgw-obsidian-organum-round-window-v2",
               "kind": "first-round",
               "before": null
             },
@@ -2422,7 +2575,9 @@
               "unapprovedEmailCreative": "general-template",
               "unavailableWebsiteTheme": "moonlit-cathedral"
             },
-            "gameplay": "cgw-obsidian-organum-gameplay-v1"
+            "gameplay": "cgw-obsidian-organum-gameplay-v1",
+            "gameChapelId": "organum",
+            "transparentLayerStatus": "available-in-production-library;public-derivatives-deferred-phase-3"
           },
           "emerald-abyss": {
             "thumbnail": "cgw-chapel-emerald-abyss-ggw-batch-v2",
@@ -2446,9 +2601,9 @@
               "ink": "#171320"
             },
             "paletteStatus": "website-review",
-            "roundWindow": "cgw-emerald-abyss-round-window-v1",
+            "roundWindow": "cgw-emerald-abyss-round-window-v2",
             "restoration": {
-              "after": "cgw-emerald-abyss-round-window-v1",
+              "after": "cgw-emerald-abyss-round-window-v2",
               "kind": "first-round",
               "before": null
             },
@@ -2464,7 +2619,9 @@
               "missingRole": "omit",
               "unapprovedEmailCreative": "general-template",
               "unavailableWebsiteTheme": "moonlit-cathedral"
-            }
+            },
+            "gameChapelId": "emerald",
+            "transparentLayerStatus": "available-in-production-library;public-derivatives-deferred-phase-3"
           },
           "astral-basilica": {
             "thumbnail": "cgw-chapel-astral-basilica-ggw-batch-v2",
@@ -2488,9 +2645,9 @@
               "ink": "#171320"
             },
             "paletteStatus": "website-review",
-            "roundWindow": "cgw-astral-basilica-round-window-v1",
+            "roundWindow": "cgw-astral-basilica-round-window-v2",
             "restoration": {
-              "after": "cgw-astral-basilica-round-window-v1",
+              "after": "cgw-astral-basilica-round-window-v2",
               "kind": "first-round",
               "before": null
             },
@@ -2506,7 +2663,9 @@
               "missingRole": "omit",
               "unapprovedEmailCreative": "general-template",
               "unavailableWebsiteTheme": "moonlit-cathedral"
-            }
+            },
+            "gameChapelId": "astral",
+            "transparentLayerStatus": "available-in-production-library;public-derivatives-deferred-phase-3"
           },
           "cathedral-of-cascades": {
             "thumbnail": "cgw-chapel-cathedral-of-cascades-ggw-batch-v2",
@@ -2528,9 +2687,9 @@
               "ink": "#171320"
             },
             "paletteStatus": "website-review",
-            "roundWindow": "cgw-cathedral-of-cascades-round-window-v1",
+            "roundWindow": "cgw-cathedral-of-cascades-round-window-v2",
             "restoration": {
-              "after": "cgw-cathedral-of-cascades-round-window-v1",
+              "after": "cgw-cathedral-of-cascades-round-window-v2",
               "kind": "first-round",
               "before": null
             },
@@ -2547,7 +2706,9 @@
               "unapprovedEmailCreative": "general-template",
               "unavailableWebsiteTheme": "moonlit-cathedral"
             },
-            "gameplay": "cgw-cathedral-of-cascades-gameplay-v1"
+            "gameplay": "cgw-cathedral-of-cascades-gameplay-v1",
+            "gameChapelId": "cascade",
+            "transparentLayerStatus": "available-in-production-library;public-derivatives-deferred-phase-3"
           }
         },
         "demoThumbnail": "cgw-trailer-ggw-batch-v2",
