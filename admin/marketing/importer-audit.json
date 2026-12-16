@@ -6,78 +6,74 @@
       "htmlSha256": "e87f221cacb8912b7b0beadcae312052f2b304641bb5b1da26be14a3e23b1947",
       "status": "changed",
       "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
-      "revision": "074c8576610e3e7ed6f4f0c9cf8999c66de4c28203bb750a06ebaacce112cfee",
-      "removedStyles": [
-        "-webkit-text-size-adjust"
-      ],
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "8945881501fd92e9b5c2d94b626258d1a11dfcfb"
+      "sourceCommit": "51d3e646fb06595855b1667d442aa68d515a27c0"
     },
     "cursed-gem-windows:default": {
       "htmlSha256": "91adf3a0ed454b8a9ac09ca55603173afd53b9921731b4862d1ea6a7c2e4602f",
       "status": "changed",
       "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
-      "revision": "074c8576610e3e7ed6f4f0c9cf8999c66de4c28203bb750a06ebaacce112cfee",
-      "removedStyles": [
-        "-webkit-text-size-adjust"
-      ],
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "8945881501fd92e9b5c2d94b626258d1a11dfcfb"
+      "sourceCommit": "51d3e646fb06595855b1667d442aa68d515a27c0"
     },
     "cursed-potion-lab:gaming": {
       "htmlSha256": "1623d2e57a210eefca79704f03de0b08a861f8b46191abc4f66bd5576197b43d",
-      "status": "changed",
-      "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
-      "revision": "074c8576610e3e7ed6f4f0c9cf8999c66de4c28203bb750a06ebaacce112cfee",
-      "removedStyles": [
-        "-webkit-text-size-adjust"
-      ],
+      "fidelity": {
+        "source": "7e2a4e52d4fa7d4b5e3f06fdc4f5caa7a422bbb05e53b6f52a9a725df94b1679",
+        "imported": "7e2a4e52d4fa7d4b5e3f06fdc4f5caa7a422bbb05e53b6f52a9a725df94b1679",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "8945881501fd92e9b5c2d94b626258d1a11dfcfb"
+      "sourceCommit": "51d3e646fb06595855b1667d442aa68d515a27c0"
     },
     "cursed-potion-lab:creative-learning": {
       "htmlSha256": "200ff06fc0f32eafe245d384ebd36d2cd6893989624666b6135cd70ee48d3b67",
-      "status": "changed",
-      "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
-      "revision": "074c8576610e3e7ed6f4f0c9cf8999c66de4c28203bb750a06ebaacce112cfee",
-      "removedStyles": [
-        "-webkit-text-size-adjust"
-      ],
+      "fidelity": {
+        "source": "c9cd54788cbc633028ba9732916899cbf8a3a20cf9110f36f4dc3e901f906965",
+        "imported": "c9cd54788cbc633028ba9732916899cbf8a3a20cf9110f36f4dc3e901f906965",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "8945881501fd92e9b5c2d94b626258d1a11dfcfb"
+      "sourceCommit": "51d3e646fb06595855b1667d442aa68d515a27c0"
     },
     "spinreel:default": {
       "htmlSha256": "91d555fec25d6063fb8597b06e7ec6f898250ef661e5ff3eb8d5ac7546b21289",
       "status": "changed",
       "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
-      "revision": "074c8576610e3e7ed6f4f0c9cf8999c66de4c28203bb750a06ebaacce112cfee",
-      "removedStyles": [
-        "-webkit-text-size-adjust"
-      ],
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "8945881501fd92e9b5c2d94b626258d1a11dfcfb"
+      "sourceCommit": "51d3e646fb06595855b1667d442aa68d515a27c0"
     },
     "tattoo-flash-sheet-maker:default": {
       "htmlSha256": "edc017851a96370cbdf4cb142dd0471b7fb2e99d75888d722ff55c20232428ab",
       "status": "changed",
       "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
-      "revision": "074c8576610e3e7ed6f4f0c9cf8999c66de4c28203bb750a06ebaacce112cfee",
-      "removedStyles": [
-        "-webkit-text-size-adjust"
-      ],
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "8945881501fd92e9b5c2d94b626258d1a11dfcfb"
+      "sourceCommit": "51d3e646fb06595855b1667d442aa68d515a27c0"
     },
     "wheres-my-stuff:default": {
       "htmlSha256": "5fba136a4a3b2920c284ee814a5f6d0d1e782805722310bf61edd59edc6557bc",
       "status": "changed",
       "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
-      "revision": "074c8576610e3e7ed6f4f0c9cf8999c66de4c28203bb750a06ebaacce112cfee",
-      "removedStyles": [
-        "-webkit-text-size-adjust"
-      ],
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "8945881501fd92e9b5c2d94b626258d1a11dfcfb"
+      "sourceCommit": "51d3e646fb06595855b1667d442aa68d515a27c0"
     }
   }
 }

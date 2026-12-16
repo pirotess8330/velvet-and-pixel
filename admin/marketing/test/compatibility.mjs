@@ -48,7 +48,8 @@ for (const entry of catalog.entries.filter((e) => e.html)) {
   const cleaned = cleanEmailHtml(html, true);
   assert(cleaned.includes('mailto:campaign@outreach.example.invalid'), 'Current importer accepts canonical footer email links');
   assert.notEqual(cleaned, html);
-  assert.equal(entry.validation.importer.status, 'changed');
+  assert.equal(entry.validation.importer.status, entry.slug==='cursed-potion-lab'?'passed':'changed');
+  if(entry.slug==='cursed-potion-lab'){assert.deepEqual((await import(pathToFileURL(root+'/custom-email-html.js'))).emailMarkupModel(html),(await import(pathToFileURL(root+'/custom-email-html.js'))).emailMarkupModel(cleaned));}
   assert(cleaned.includes('{{intro_paragraph}}') && cleaned.includes('{{collaboration_paragraph}}'));
   assert(html.includes('overflow-wrap:anywhere') && cleaned.includes('overflow-wrap:anywhere'), 'Current importer preserves supported signature wrapping');
   assert(cleaned.includes('word-wrap:break-word') && cleaned.includes('word-break:break-all'));
@@ -65,5 +66,5 @@ assert(sourceConfig.includes('cleanEmailHtml(source,true)'));
 console.log(
   'PASS:',
   tested,
-  'canonical exports retain exact supported placeholders, fit importer size limit, escape through real engine and validate V4 config. Current package picker/config/sanitizer accepts files and mailto links; HTML is changed, document/MSO metadata; signature wrapping is now retained. productionReady remains false pending fidelity and marketing acceptance.',
+  'canonical exports retain exact supported placeholders, fit importer size limit, escape through real engine and validate V4 config. Current package picker/config/sanitizer accepts files and mailto links; Potion Lab document/MSO/style fidelity is verified against the current importer; unrelated product audits remain conservative. Public release and campaign review controls remain enforced.',
 );

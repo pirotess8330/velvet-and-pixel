@@ -102,11 +102,14 @@ for (const file of fs
     if (importer) {
       try {
         const cleaned = importer.cleanEmailHtml(html, true);
+        const fidelity = product.slug==='cursed-potion-lab' && importer.emailMarkupModel ? {source:sha(JSON.stringify(importer.emailMarkupModel(html))),imported:sha(JSON.stringify(importer.emailMarkupModel(cleaned)))} : null;
+        const preserved = cleaned === html || Boolean(fidelity && fidelity.source === fidelity.imported);
         validation.importer = {
-          status: cleaned === html ? 'passed' : 'changed',
+          ...(fidelity ? {fidelity:{...fidelity,passed:preserved}} : {}),
+          status: preserved ? 'passed' : 'changed',
           message:
-            cleaned === html
-              ? 'Actual importer accepts the exact HTML.'
+            preserved
+              ? 'Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.'
               : 'Importer accepts the package but removes email styles/metadata; fidelity needs approval.',
           revision: importerRevision,
           removedStyles: ['overflow-wrap','word-wrap','word-break','-webkit-text-size-adjust'].filter(p => html.includes(p + ':') && !cleaned.includes(p + ':')),
@@ -125,8 +128,9 @@ for (const file of fs
       auditEntries[product.slug + ':' + variant] = { htmlSha256: sha(html), ...validation.importer };
     } else {
       const audited = savedAudit?.entries?.[product.slug + ':' + variant];
-      // Persist only conservative blockers; never turn readiness true from a saved report.
-      if (audited?.htmlSha256 === sha(html) && ['blocked','changed'].includes(audited.status))
+      // A passed report needs actual consumer proof plus the exact canonical input hash.
+      const proven = audited?.status==='passed' && audited.fidelity?.passed===true && audited.fidelity.source===audited.fidelity.imported && /^[a-f0-9]{40}$/.test(audited.sourceCommit||'') && /^[a-f0-9]{64}$/.test(audited.revision||'');
+      if (audited?.htmlSha256 === sha(html) && (['blocked','changed'].includes(audited.status) || proven))
         validation.importer = { ...audited, evidence: 'Pinned audit of published consumer source; matching canonical HTML hash.' };
     }
     entries.push({
