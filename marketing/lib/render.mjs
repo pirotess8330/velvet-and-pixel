@@ -179,7 +179,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
       product.features.map(f=>plate(f.screenshot,f.heading,f.description)).join('')+
       (education?row(image(campaign.ingredientArtwork,552))+plate(campaign.companionArtwork,campaign.companionHeading,campaign.companionCopy):'')+
       // Optional verified destination only; unset video remains completely omitted.
-      content.videoRow+row(content.invitation+content.primaryCta+(education&&campaign.learningDestination?link(campaign.learningDestination.url,'Explore Learning Through Magic'):'')+content.resourceLinks+content.disclosures);
+      content.videoRow+row(content.invitation+content.primaryCta+(education&&campaign.learningDestination?`<p style="margin:12px 0;font-size:16px;line-height:1.5">${link(campaign.learningDestination.url,'Explore Learning Through Magic')}</p>`:'')+content.resourceLinks+content.disclosures);
   }
   content.printableResourcesRow=potionV2?'':resourceRow;
   let template=fs.readFileSync(new URL(`../templates/${product.category}-product.html`,import.meta.url),'utf8');

@@ -1,6 +1,6 @@
 // Release-day state change only. Never called by builds or email export preparation.
 import fs from 'node:fs';import assert from 'node:assert/strict';
-assert(process.argv[2]==='--verify-and-stage','Usage: node scripts/release-potion-lab.mjs --verify-and-stage');
+assert(process.argv[2]==='--verify-and-stage' && process.argv.includes('--owner-confirmed-public-release'),'Usage: node scripts/release-potion-lab.mjs --verify-and-stage --owner-confirmed-public-release (only after the owner confirms the actual public launch)');
 const file='marketing/products/cursed-potion-lab.json';const p=JSON.parse(fs.readFileSync(file));
 assert.equal(p.googlePlayUrl,'https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedpotionlab');
 const r=await fetch(p.googlePlayUrl,{redirect:'follow'});assert(r.ok,'Google Play listing is not publicly available');const body=await r.text();
