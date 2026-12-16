@@ -8,7 +8,7 @@ interface Props {
   app: App;
 }
 const { app } = Astro.props;
-const headerPlayBadge = app.slug === "cursed-gem-windows" && app.storeUrl;
+const headerPlayBadge = ["cursed-gem-windows","cursed-potion-lab"].includes(app.slug) && app.storeUrl;
 ---
 
 <article class="app-card">

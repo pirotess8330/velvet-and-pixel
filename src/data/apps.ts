@@ -1,3 +1,5 @@
+import potionProduct from "../../marketing/products/cursed-potion-lab.json";
+const potionAvailable = potionProduct.release.status === "released" && Boolean((potionProduct.release as {verifiedAt?:string}).verifiedAt);
 import type { ImageMetadata } from "astro";
 import beforeAfterArtwork from "../assets/before-after-studio/demo-artwork.png";
 import beforeAfterIcon from "../assets/before-after-studio/app-icon.png";
@@ -87,7 +89,8 @@ export const apps: App[] = [
     slug: "cursed-potion-lab",
     name: "Enchanted Potion Lab",
     wordmark: potionsWordmark,
-    status: "Coming Soon",
+    status: potionAvailable ? "Available on Google Play" : "Coming Soon",
+    ...(potionAvailable ? {storeUrl:potionProduct.googlePlayUrl} : {}),
     category: "Potion Mixing & Discovery",
     categoryId: "games",
     platform: "Android",

@@ -963,7 +963,7 @@
       },
       "release": {
         "status": "development",
-        "label": "In release preparation for Android"
+        "label": "Coming soon to Android"
       },
       "websiteUrl": "https://potionlab.velvetandpixel.com/",
       "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedpotionlab",
@@ -4781,6 +4781,25 @@
       "bytes": 142463,
       "sha256": "b5394701373a5b2451e8bdfbadb76fc7f15420bb95c39cab52b4b09f2ae70038",
       "displayHeight": 300
+    },
+    {
+      "id": "epl-apothecary-desktop-v149-email-v1",
+      "path": "products/cursed-potion-lab/epl-apothecary-desktop-v149-email-v1.jpg",
+      "alt": "Authentic desktop gameplay: Moonlit Apothecary, Pip and a luminous turquoise potion with the approved Enchanted Potion Lab wordmark",
+      "description": "JPEG derivative of the previously owner-approved v149 authentic desktop capture; native framing and proportions retained.",
+      "displayWidth": 280,
+      "scope": "product",
+      "product": "cursed-potion-lab",
+      "intendedEmailPlacement": "Gaming feature showcase",
+      "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-apothecary-desktop-v149-email-v1.jpg",
+      "width": 600,
+      "height": 1067,
+      "mimeType": "image/jpeg",
+      "format": "JPEG",
+      "transparent": false,
+      "bytes": 196699,
+      "sha256": "f9446ce16f7c593bd1920c1d66be0a0208a1ebd8f0bcc4caf663401b35e62ae0",
+      "displayHeight": 498
     }
   ]
 }

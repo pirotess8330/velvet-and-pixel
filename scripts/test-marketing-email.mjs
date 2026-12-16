@@ -31,6 +31,7 @@ for(const file of files){
   assert.throws(()=>validateProduct(mutated,media),/differs from hosted media/);
   const invalid=structuredClone(product);invalid.appIcon.url='https://user:secret@example.com/image.png';
   assert.throws(()=>validateProduct(invalid));
+  const badSupport=structuredClone(product);badSupport.supportEmail='bad@example.invalid\r\nBcc: other@example.invalid';assert.throws(()=>validateProduct(badSupport));
   const unknown=structuredClone(product);unknown.recipientEmail='private@example.invalid';
   assert.throws(()=>validateProduct(unknown),'Recipient fields must not enter public manifests');
   const badDate=structuredClone(product);badDate.release.verifiedAt='2026-99-99';
@@ -41,8 +42,15 @@ for(const file of files){
   const footer='<table role="presentation" width="100%"><tr><td>Approved independent footer</td></tr></table>';
   assert.equal(renderEmail(product,{footer,footerText:'Independent plain footer'}).html.split(footer).length-1,1,'Footer inserted exactly once, unchanged');
   assert(!html.includes('Approved independent footer'));
-  assert.equal(html.split(canonicalFooter).length-1,1,'Canonical HTML footer is default, exactly once');
-  assert.equal(plainText.split(canonicalFooterText).length-1,1,'Canonical plain footer is default, exactly once');
+  if(product.supportEmail){
+    assert.equal(html,renderEmail(product,{media,signatureEmail:product.supportEmail}).html,'Product support contact reuses existing footer substitution');
+    assert.equal(html.split('mailto:'+product.supportEmail).length-1,1);
+    assert(plainText.includes(product.supportEmail));
+    assert(!html.includes('velvetandpixel@gmail.com'));
+  }else{
+    assert.equal(html.split(canonicalFooter).length-1,1,'Canonical HTML footer is default, exactly once');
+    assert.equal(plainText.split(canonicalFooterText).length-1,1,'Canonical plain footer is default, exactly once');
+  }
   assert(!plainText.includes('Shared footer HTML supplied separately'));
   assert(!renderEmail(product,{footer:false}).html.includes(canonicalFooter));
   assert(!renderEmail(product,{footer:false}).plainText.includes(canonicalFooterText));
@@ -107,7 +115,7 @@ for(const file of files){
   }
   for(const category of ['utility','game']) for(const status of ['development','coming-soon','in-review']){
     const p=structuredClone(product);p.category=category;p.release={status,label:'Coming soon for Android'};
-    for(const key of ['banner','titleArtwork','demonstration','entitlements','outputExamples','websiteUrl','pressKitUrl','screenshots','disclosures','emailCopy'])delete p[key];
+    for(const key of ['banner','titleArtwork','demonstration','entitlements','outputExamples','websiteUrl','pressKitUrl','screenshots','disclosures','emailCopy','supportEmail'])delete p[key];
     const result=renderEmail(p);
     assert(!result.html.includes('href="'+p.googlePlayUrl+'"'),'No pre-release download link');
     assert(!result.html.includes('Get it on Google Play'));

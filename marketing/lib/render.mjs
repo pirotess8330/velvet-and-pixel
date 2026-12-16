@@ -45,7 +45,7 @@ export function resolveCampaign(product, variant) {
 }
 
 // Public product data only. Personalized text and custom footer pairs remain private arguments.
-export function renderEmail(product, {footer, footerText, greeting, opening, collaboration, signatureEmail, variables = {}, media, variant, attachments = []} = {}) {
+export function renderEmail(product, {footer, footerText, greeting, opening, collaboration, signatureEmail, variables = {}, media, variant, attachments = [], releasePreview = false} = {}) {
   validateProduct(product, media);
   const resolved=resolveCampaign(product,variant);
   product=resolved.product;
@@ -59,7 +59,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
   const canonical = {product_url:product.release.status === 'released' ? product.googlePlayUrl : product.websiteUrl,website_url:product.websiteUrl,trailer_url:product.demonstration?.url,logo_url:product.shared.wordmark.url,artwork_url:product.banner?.url};
   for(const key of Object.keys(canonical)) if(variables[key]?.trim()) assert.equal(variables[key],canonical[key],`${key} must match the approved product manifest`);
   assert(signatureEmail === undefined || signatureEmail === null || typeof signatureEmail === 'string','signatureEmail must be a plain email address');
-  signatureEmail = signatureEmail?.trim() || '';
+  signatureEmail = signatureEmail?.trim() || (footer===undefined ? product.supportEmail : '') || '';
   if(signatureEmail) assert(signatureEmail.length<=254 && /^[A-Za-z0-9._+-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,}$/.test(signatureEmail),'signatureEmail must be a plain email address');
   if(signatureEmail) assert(footer === undefined || footer === false || footer === '', 'signatureEmail applies to the canonical footer only');
   for (const value of [greeting,opening,collaboration]) assert(value === undefined || value === null || typeof value === 'string', 'Personalization must be plain text');
@@ -79,7 +79,8 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
   const paragraph = (s,color=t.text) => `<p style="margin:0 0 16px;color:${color};font-size:16px;line-height:1.6;overflow-wrap:anywhere;">${lines(s)}</p>`;
   const row = html => `<tr><td style="padding:0 24px 24px;">${html}</td></tr>`;
   const link = (url,label) => `<a href="${e(url)}" style="color:${t.accent};text-decoration:underline;overflow-wrap:anywhere;">${e(label)}</a>`;
-  const released = product.release.status === 'released';
+  assert(!releasePreview || product.slug==='cursed-potion-lab', 'Released preview is restricted to the owner-prepared Potion Lab drafts');
+  const released = releasePreview || product.release.status === 'released';
   const examples = product.outputExamples || [];
   const exampleDisclosures = examples.map(o=>o.disclosure).filter(Boolean);
   const entitlementCopy = product.entitlements?.summary || [product.entitlements?.free,product.entitlements?.pro].filter(Boolean).join(' ');
@@ -162,9 +163,9 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
   if(potionV2){
     const education=campaign?.presentation==='creative-learning';
     const caption=(heading,description)=>`<h2 style="margin:12px 0 8px;font:normal 21px/1.3 Georgia,serif;color:${t.accent};">${e(heading)}</h2>`+paragraph(description);
-    const plate=(art,heading,description)=>row(image(art,552)+caption(heading,description));
+    const plate=(art,heading,description)=>row((art.width>art.height?image(art,552):centered(art,280))+caption(heading,description));
     content.wordmark=centered(product.shared.wordmark,144,'https://velvetandpixel.com/');
-    const platformReleased=released && Boolean(product.release.verifiedAt);
+    const platformReleased=released && (releasePreview || Boolean(product.release.verifiedAt));
     const phone=product.shared.serviceIcons?.find(a=>a.assetId==='service-custom-apps');
     const platform=platformReleased
       ? (product.shared.googlePlayBadge?centered(product.shared.googlePlayBadge,144,product.googlePlayUrl):link(product.googlePlayUrl,'Available on Google Play'))
@@ -189,7 +190,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
   });
   assert(!/\{\{/.test(html),'Unresolved email token');
   const heading = product.category==='utility'?utilityGreeting:greeting;
-  const plainText = [heading,product.category==='game'?openingCopy:null,product.name,potionV2&&!released?'Coming soon to Android':null,product.tagline,campaign?.supportingMessage,product.category==='utility'?openingCopy:null,introduction,resourceText,product.release.label,
+  const plainText = [heading,product.category==='game'?openingCopy:null,product.name,potionV2&&!released?'Coming soon to Android':null,product.tagline,campaign?.supportingMessage,product.category==='utility'?openingCopy:null,introduction,resourceText,(releasePreview?'Available on Google Play':product.release.label),
     ...(product.category==='utility'&&entitlementCopy?[entitlementCopy]:[]),
     ...(released?[`Google Play: ${product.googlePlayUrl}`]:[]),
     ...(product.category==='utility' && copy.primaryCta && released ? [copy.primaryCta] : []),
@@ -205,7 +206,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
   if(campaign?.presentation==='creative-learning'){
     const educationalText=[product.name,!released?'Coming soon to Android':null,product.tagline,campaign.supportingMessage,heading,openingCopy,introduction,resourceText,campaign.guideHeading,campaign.guideCopy,
       ...product.features.map(f=>`${f.heading}: ${f.description}`),'A sprinkle of something unexpected.',campaign.companionHeading,campaign.companionCopy,
-      ...(product.demonstration?[`Watch: ${product.demonstration.url}`]:[]),invitation,campaign.learningDestination?.url,product.release.label,
+      ...(product.demonstration?[`Watch: ${product.demonstration.url}`]:[]),invitation,campaign.learningDestination?.url,(releasePreview?'Available on Google Play':product.release.label),
       ...(released?[`Google Play: ${product.googlePlayUrl}`]:[]),product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text].filter(Boolean).join('\n\n')+'\n';
     return {html,plainText:educationalText};
   }

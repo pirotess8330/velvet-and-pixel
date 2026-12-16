@@ -7,7 +7,7 @@
   "reviewStatus": "marketing-review",
   "release": {
     "status": "development",
-    "label": "In release preparation for Android"
+    "label": "Coming soon to Android"
   },
   "theme": {
     "accent": "#83e3d4",
@@ -42,18 +42,18 @@
     "mimeType": "image/jpeg"
   },
   "tagline": "Pour. Stir. Discover.",
-  "introduction": "Pour. Stir. Discover. Enchanted Potion Lab invites you into a whimsical gothic laboratory to mix luminous ingredients, meet curious companions and collect potion discoveries in an illustrated grimoire.\n\nA little magic. A little mischief. A whole lot of wonder. Three laboratories, favorite bottles and decorative keepsakes invite you to make the workbench your own.",
+  "introduction": "Pour. Stir. Discover. Enchanted Potion Lab invites you into a whimsical gothic laboratory to mix luminous ingredients, meet curious companions and collect potion discoveries in an illustrated grimoire.\n\nA little magic. A little mischief. A whole lot of wonder. Three laboratories, favorite bottles and decorative keepsakes invite you to make the workbench your own.\n\nFree to play, with optional permanent one-time purchases. No advertisements or subscriptions.",
   "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedpotionlab",
   "features": [
     {
       "heading": "Pour. Stir. Discover.",
       "description": "Explore luminous liquids, glitter and curious ingredients in tactile potion-making play.",
       "screenshot": {
-        "assetId": "cpl-email-mixing-showcase",
-        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-mixing-showcase-v1.jpg",
-        "alt": "Actual potion mixing,glitter and optional lightning-effect ingredient",
-        "width": 1200,
-        "height": 700,
+        "assetId": "epl-apothecary-desktop-v149-email-v1",
+        "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-apothecary-desktop-v149-email-v1.jpg",
+        "alt": "Authentic desktop gameplay: Moonlit Apothecary, Pip and a luminous turquoise potion with the approved Enchanted Potion Lab wordmark",
+        "width": 600,
+        "height": 1067,
         "mimeType": "image/jpeg"
       }
     },
@@ -196,10 +196,6 @@
       "mimeType": "image/jpeg"
     }
   ],
-  "disclosures": [
-    "In-development game imagery. Final release details and optional content are still being prepared.",
-    "Historical development imagery may show the former Cursed Potion Lab title; approved replacement branding is pending."
-  ],
   "campaignVariants": {
     "gaming": {
       "label": "Gaming",
@@ -218,7 +214,7 @@
       },
       "tagline": "Little experiments. Big discoveries.",
       "supportingMessage": "Imagine. Experiment. Discover.",
-      "introduction": "A little laboratory for curious minds. Enchanted Potion Lab invites players to pour, stir and notice what changes: a green surprise, a little more color, a sprinkle of sparkle.\n\nExplore creative questions together, make a prediction and describe what you discover. These optional shared activities follow the game’s artistic rules; they are an opportunity for curiosity and imagination, not a formal curriculum.",
+      "introduction": "A little laboratory for curious minds. Enchanted Potion Lab invites players to pour, stir and notice what changes: a green surprise, a little more color, a sprinkle of sparkle.\n\nExplore creative questions together, make a prediction and describe what you discover. These optional shared activities follow the game’s artistic rules; they are an opportunity for curiosity and imagination, not a formal curriculum.\n\nFree to play, with optional permanent one-time purchases. No advertisements or subscriptions.",
       "banner": {
         "assetId": "epl-education-banner-v2",
         "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-education-banner-v2.jpg",
@@ -343,10 +339,14 @@
       }
     }
   },
-  "fullTitle": "Enchanted Potion Lab",
+  "fullTitle": "Enchanted Potion Lab: Alchemy",
   "developer": "Velvet & Pixel",
   "formerNames": [
     "Cursed Potion Lab"
   ],
-  "pressKitUrl": "https://potionlab.velvetandpixel.com/press/"
+  "pressKitUrl": "https://potionlab.velvetandpixel.com/press/",
+  "entitlements": {
+    "summary": "Free with optional permanent one-time purchases. No advertisements or subscriptions."
+  },
+  "supportEmail": "potionlab@outreach.velvetandpixel.com"
 }

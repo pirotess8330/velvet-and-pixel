@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "product": "cursed-potion-lab",
+  "name": "Enchanted Potion Lab",
+  "fullTitle": "Enchanted Potion Lab: Alchemy",
+  "tagline": "Pour. Stir. Discover.",
+  "supportEmail": "potionlab@outreach.velvetandpixel.com",
+  "websiteUrl": "https://potionlab.velvetandpixel.com/",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedpotionlab",
+  "release": {
+    "status": "development",
+    "label": "Coming soon to Android"
+  },
+  "trailer": null
+}

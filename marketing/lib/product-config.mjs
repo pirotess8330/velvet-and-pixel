@@ -6,6 +6,7 @@ export function productConfiguration(product, destination) {
     id: product.slug,
     displayName: product.name,
     fullTitle: product.fullTitle || product.name,
+    ...(product.supportEmail ? {supportEmail: product.supportEmail} : {}),
     developer: product.developer || 'Velvet & Pixel',
     tagline: product.tagline,
     websiteUrl: product.websiteUrl,

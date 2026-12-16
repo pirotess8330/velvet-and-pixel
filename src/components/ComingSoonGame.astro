@@ -18,6 +18,7 @@ interface Props {
   worlds: { name: string; description: string }[];
   contentNote: string;
   closing: string;
+  supportEmail?: string;
 }
 const {
   slug,
@@ -32,6 +33,7 @@ const {
   worlds,
   contentNote,
   closing,
+  supportEmail,
 } = Astro.props;
 const app = apps.find((entry) => entry.slug === slug)!;
 const poster = await getImage({ src: banner, width: 1280, format: "webp" });
@@ -50,14 +52,14 @@ const software = {
 
 <Layout
   title={title}
-  description={`${app.description} Coming soon for Android from Velvet & Pixel.`}
+  description={`${app.description} ${app.storeUrl ? "Available on Google Play." : "Coming soon for Android from Velvet & Pixel."}`}
   socialImage={banner.src}
   socialImageAlt={bannerAlt}
   structuredData={software}
 >
   <section class:list={["wrap", "page-head", "product-head", {"potion-product-head":slug==='cursed-potion-lab'}]}>
     <p class="eyebrow">Games / Android</p>
-    <span class="status">{slug==='cursed-potion-lab'?'In release preparation · Android':'Coming Soon'}</span>
+    <span class="status">{app.status}</span>
     <div class="product-title">
       {app.icon && <AppIcon src={app.icon} app={slug} variant="product" />}
       <h1>{app.wordmark ? <Image src={app.wordmark} alt={app.name} width={1000} widths={[480,1000]} sizes="(max-width:760px) 70vw, 600px" format="webp" class="product-wordmark" loading="eager"/> : app.name}</h1>
@@ -65,9 +67,11 @@ const software = {
     <p class="intro">{tagline}</p>
     <p>{introduction}</p>
     <ProductWebsiteLink id={slug} prominent={slug==='cursed-potion-lab'} />
+    {supportEmail && <p><a href={`mailto:${supportEmail}`}>Support: {supportEmail}</a></p>}
     <p class="availability">
-      {slug==='cursed-potion-lab'?'In release preparation for Android. A download link will appear after public availability is verified.':'In development for Android. These previews show the current development game; a Google Play link will appear here when it is publicly available.'}
+      {app.storeUrl ? 'Free with optional permanent one-time purchases. No advertisements or subscriptions.' : slug==='cursed-potion-lab'?'Coming soon to Android.':'In development for Android. These previews show the current development game; a Google Play link will appear here when it is publicly available.'}
     </p>
+    {app.storeUrl && <a href={app.storeUrl}><img src={url("email-media/global/google-play-badge.png")} width="180" height="70" alt="Get it on Google Play" style="display:block;width:180px;height:auto"/></a>}
   </section>
   <figure class="wrap game-banner">
     <Image
@@ -107,7 +111,7 @@ const software = {
       ))}
     </div>
   </section>
-  <section class="wrap section" aria-labelledby="demo-title">
+  {slug!=="cursed-potion-lab" && <section class="wrap section" aria-labelledby="demo-title">
     <p class="eyebrow">Actual development gameplay</p>
     <h2 id="demo-title">A little magic, in motion.</h2>
     <video
@@ -127,6 +131,7 @@ const software = {
       {videoDescription}
     </p>
   </section>
+  }
   <section class="wrap section" aria-labelledby="worlds-title">
     <p class="eyebrow">Three different moods</p>
     <h2 id="worlds-title">Find your kind of magic.</h2>

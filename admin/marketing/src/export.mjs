@@ -44,7 +44,7 @@ export async function digest(s) {
 export function assemble(entry, settings, catalog) {
   if (!entry?.html)
     throw Object.assign(Error('Canonical product manifest is required.'), { status: 409 });
-  const contact = settings.signatureEmail || 'velvetandpixel@gmail.com';
+  const contact = settings.signatureEmail || entry.productConfig?.supportEmail || 'velvetandpixel@gmail.com';
   const html = entry.html.replaceAll(entry.signatureSlot, escapeHtml(contact));
   const text = entry.plainText.replaceAll(entry.signatureSlot, contact);
   const validation = {

@@ -152,6 +152,8 @@ export class CampaignState {
     const entry = this.entry(id);
     const saved = await this.ctx.storage.get('settings:' + id);
     if (saved) {
+      const productEmail=entry.productConfig?.supportEmail;
+      if(productEmail && (!saved.value.signatureEmail || saved.value.signatureEmail==='velvetandpixel@gmail.com')) return {...saved,revision:saved.revision+'~contact-'+entry.manifestRevision.slice(0,12),value:{...saved.value,signatureEmail:productEmail}};
       const formerNames = entry.formerNames || [];
       const oldName = formerNames.includes(saved.value.campaignName);
       const oldSubject = formerNames.some(name => saved.value.subject === name || saved.value.subject === name + ' — Velvet & Pixel');
@@ -176,7 +178,7 @@ export class CampaignState {
     const value = validSettings({
       campaignName: entry.name,
       subject: entry.productConfig?.defaults.subject || entry.name + ' — Velvet & Pixel',
-      signatureEmail: '',
+      signatureEmail: entry.productConfig?.supportEmail || '',
       folderId: '',
       ...defaults,
       ...(entry.defaultSubject ? { subject: entry.defaultSubject } : {}),
