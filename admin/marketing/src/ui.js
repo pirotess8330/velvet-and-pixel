@@ -116,7 +116,9 @@ async function generate() {
   notice(
     bundle.ready
       ? 'Files generated; no message was sent.'
-      : 'Files generated for review. Import validation is blocked/unverified; do not treat this as production acceptance.',
+      : bundle.validation.importer.status === 'passed'
+        ? 'Files generated. Importer compatibility passed; review the final email before use. No message was sent.'
+        : 'Files generated for review. Import validation is blocked/unverified; do not treat this as production acceptance.',
   );
 }
 function action(fn) {
