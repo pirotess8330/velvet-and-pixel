@@ -1,0 +1,21 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"GGW media.chapels extension in the existing public email-media manifest",
+  "type":"object","minProperties":9,"maxProperties":9,
+  "additionalProperties":{
+    "type":"object",
+    "required":["id","displayName","availability","palette","roundWindow","emailHero","gameplay","themedWebsiteUrl","version","fallbacks"],
+    "properties":{
+      "id":{"type":"string","pattern":"^[a-z]+(?:-[a-z]+)+$"},
+      "displayName":{"type":"string","minLength":1},
+      "version":{"type":"integer","minimum":1},
+      "availability":{"type":"object","required":["state","completeFree","freeLevels","premium"],"properties":{"state":{"const":"released"},"freeLevels":{"enum":[6,30]},"completeFree":{"type":"boolean"},"premium":{"type":"boolean"}}},
+      "palette":{"type":"object","required":["background","panel","text","muted","accent","ink"],"additionalProperties":{"type":"string","pattern":"^#[0-9A-Fa-f]{6}$"}},
+      "roundWindow":{"type":"string"},"emailHero":{"type":"string"},"gameplay":{"type":"string"},
+      "gemstone":{"type":["string","null"]},"frame":{"type":["string","null"]},"divider":{"type":"string"},
+      "themedWebsiteUrl":{"type":"string","pattern":"^https://gothicgemwindows[.]velvetandpixel[.]com/[?]chapel="},
+      "restoration":{"type":"object","required":["kind","after","before"],"properties":{"kind":{"const":"first-round"},"after":{"type":"string"},"before":{"type":["string","null"]}}},
+      "fallbacks":{"type":"object"}
+    }
+  }
+}

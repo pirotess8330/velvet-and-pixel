@@ -28,7 +28,8 @@ for (const entry of catalog.entries.filter((e) => e.html)) {
   assert.doesNotThrow(() => readV4Config(JSON.stringify(config)));
   assert.doesNotThrow(() => readTemplatePackage(JSON.stringify(config)));
   assert(bundle.files['OUTREACH_TEMPLATE.txt'].trim());
-  assert.equal(config.vpExport.productionReady, false);
+  assert.equal(config.vpExport.productionReady, entry.reviewStatus==='approved');
+  if(config.vpExport.productionReady)assert.equal(entry.validation.importer.fidelity?.passed,true);
   const html = bundle.files['OUTREACH_TEMPLATE.html'];
   assert(html.length < 20000, 'Current custom HTML limit');
   assert.deepEqual(
@@ -48,8 +49,8 @@ for (const entry of catalog.entries.filter((e) => e.html)) {
   const cleaned = cleanEmailHtml(html, true);
   assert(cleaned.includes('mailto:campaign@outreach.example.invalid'), 'Current importer accepts canonical footer email links');
   assert.notEqual(cleaned, html);
-  assert.equal(entry.validation.importer.status, entry.slug==='cursed-potion-lab'?'passed':'changed');
-  if(entry.slug==='cursed-potion-lab'){assert.deepEqual((await import(pathToFileURL(root+'/custom-email-html.js'))).emailMarkupModel(html),(await import(pathToFileURL(root+'/custom-email-html.js'))).emailMarkupModel(cleaned));}
+  assert.equal(entry.validation.importer.status, 'passed');
+  {assert.deepEqual((await import(pathToFileURL(root+'/custom-email-html.js'))).emailMarkupModel(html),(await import(pathToFileURL(root+'/custom-email-html.js'))).emailMarkupModel(cleaned));}
   assert(cleaned.includes('{{intro_paragraph}}') && cleaned.includes('{{collaboration_paragraph}}'));
   assert(html.includes('overflow-wrap:anywhere') && cleaned.includes('overflow-wrap:anywhere'), 'Current importer preserves supported signature wrapping');
   assert(cleaned.includes('word-wrap:break-word') && cleaned.includes('word-break:break-all'));
@@ -66,5 +67,5 @@ assert(sourceConfig.includes('cleanEmailHtml(source,true)'));
 console.log(
   'PASS:',
   tested,
-  'canonical exports retain exact supported placeholders, fit importer size limit, escape through real engine and validate V4 config. Current package picker/config/sanitizer accepts files and mailto links; Potion Lab document/MSO/style fidelity is verified against the current importer; unrelated product audits remain conservative. Public release and campaign review controls remain enforced.',
+  'canonical exports retain exact supported placeholders, fit importer size limit, escape through real engine and validate V4 config. Current package picker/config/sanitizer accepts files and mailto links; All current document/MSO/style fidelity is verified against the published importer; unrelated product content remains unchanged. Public release and campaign review controls remain enforced.',
 );

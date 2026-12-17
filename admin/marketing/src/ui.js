@@ -50,11 +50,20 @@ function fields() {
 function dirty() {
   return JSON.stringify(fields()) !== JSON.stringify(settings.value);
 }
-async function select() {
+async function select(entryId) {
   clear();
   settings = null;
   $('workspace').hidden = true;
-  selected = entries.find((e) => e.id === $('campaign').value);
+  selected = entries.find((e) => e.id === (entryId || $('campaign').value));
+  const chapel=selected.slug==='cursed-gem-windows';
+  $('chapelControls').hidden=!chapel;
+  if(chapel){
+    $('chapelTheme').replaceChildren(...[{id:'general',name:'General/default Gothic Gem Windows',enabled:true},...(selected.chapelChoices||[])].map(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;o.disabled=!c.enabled;return o}));
+    $('chapelTheme').value=selected.chapel||'general';$('messagePurpose').value=selected.messagePurpose||'general-introduction';
+    $('chapelArtwork').hidden=!selected.themePreview;if(selected.themePreview)$('chapelArtwork').src=selected.themePreview.url;
+    const palette=selected.chapelChoices?.find(c=>c.id===selected.chapel)?.palette||{};
+    $('chapelPalette').replaceChildren(...Object.entries(palette).map(([name,color])=>{const span=document.createElement('span');span.textContent=name+' '+color;span.style.borderLeft='14px solid '+color;span.style.padding='4px';span.style.display='inline-block';return span}));
+  }
   settings = await api('settings/' + selected.id);
   $('workspace').hidden = false;
   $('name').textContent = selected.name;
@@ -214,7 +223,7 @@ action(async () => {
     : 'Drive authorization unavailable. Individual downloads remain available.';
   $('plan').disabled = !data.drive;
   $('campaign').replaceChildren(
-    ...entries.map((e) => {
+    ...entries.filter(e=>e.slug!=='cursed-gem-windows'||e.variant==='default').map((e) => {
       const o = document.createElement('option');
       o.value = e.id;
       o.textContent =
@@ -227,3 +236,10 @@ action(async () => {
   $('campaign').value = entries.find((e) => e.slug === 'wheres-my-stuff')?.id || entries[0]?.id;
   await select();
 })();
+
+for(const id of ['chapelTheme','messagePurpose']) $(id).addEventListener('change',action(async()=>{
+ if(settings && dirty()){$('chapelTheme').value=selected.chapel;$('messagePurpose').value=selected.messagePurpose;throw Error('Save your private settings before changing presentations.');}
+ const entry=entries.find(e=>e.slug==='cursed-gem-windows'&&e.chapel===$('chapelTheme').value&&e.messagePurpose===$('messagePurpose').value);
+ if(!entry)throw Error('This presentation is unavailable. Refresh the tool.');
+ await select(entry.id);
+}));

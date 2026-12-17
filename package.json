@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node scripts/check-site.mjs && node scripts/verify-email-media.mjs && node scripts/test-marketing-email.mjs && node scripts/verify-domain.mjs && node admin/marketing/scripts/build.mjs && node admin/marketing/test/security.mjs",
+    "test": "node scripts/check-site.mjs && node scripts/verify-email-media.mjs && node scripts/test-marketing-email.mjs && node scripts/test-chapel-marketing.mjs && node scripts/verify-domain.mjs && node admin/marketing/scripts/build.mjs && node admin/marketing/test/security.mjs",
     "prebuild": "node scripts/sync-potion-release.mjs && node scripts/build-email-media-manifest.mjs",
     "test:email-media": "node scripts/verify-email-media.mjs",
     "test:email-media:live": "node scripts/verify-email-media.mjs --live",

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {resolveChapel} from './chapel.mjs';
 import assert from 'node:assert/strict';
 import {validateProduct,validateConsumerVariables} from './validate.mjs';
 
@@ -45,7 +46,9 @@ export function resolveCampaign(product, variant) {
 }
 
 // Public product data only. Personalized text and custom footer pairs remain private arguments.
-export function renderEmail(product, {footer, footerText, greeting, opening, collaboration, signatureEmail, variables = {}, media, variant, attachments = [], releasePreview = false} = {}) {
+export function renderEmail(product, {footer, footerText, greeting, opening, collaboration, signatureEmail, variables = {}, media, variant, chapel, messagePurpose, attachments = [], releasePreview = false} = {}) {
+  const gothic=product.slug==='cursed-gem-windows' && Boolean(chapel||messagePurpose);
+  if(gothic)product=resolveChapel(product,media,{chapel,messagePurpose}).product;
   validateProduct(product, media);
   const resolved=resolveCampaign(product,variant);
   product=resolved.product;
@@ -182,13 +185,29 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
       content.videoRow+row(content.invitation+content.primaryCta+(education&&campaign.learningDestination?`<p style="margin:12px 0;font-size:16px;line-height:1.5">${link(campaign.learningDestination.url,'Explore Learning Through Magic')}</p>`:'')+content.resourceLinks+content.disclosures);
   }
   content.printableResourcesRow=potionV2?'':resourceRow;
-  let template=fs.readFileSync(new URL(`../templates/${product.category}-product.html`,import.meta.url),'utf8');
+  if(gothic){
+    const record=chapel&&chapel!=='general'?media.products[product.slug].media.chapels[chapel]:null;
+    const round=record?media.assets.find(a=>a.id===record.roundWindow):null;
+    content.chapelEyebrow=record?'DISCOVER '+record.displayName.toUpperCase():messagePurpose==='release-follow-up'?'OFFICIAL LAUNCH':'DISCOVER NINE EXTRAORDINARY WORLDS';
+    content.bannerUrl=product.banner.url;content.websiteUrl=product.websiteUrl;
+    content.selectedChapel=round?`<h2 style="font:normal 25px Georgia;color:${t.accent};text-align:center">${e(record.displayName)}</h2>`+centered(round,400,product.websiteUrl)+paragraph(record.availability.completeFree?'One of four complete free chapel worlds.':'An optional premium chapel, with six introductory levels available free.'):'';
+    content.gothicSharedFooter=sharedFooter.html;
+    content.gothicTrailer=product.demonstration?`<p style="text-align:center">${link(product.demonstration.url,'Watch the official trailer')}</p>`:'';
+  }
+  let template=fs.readFileSync(new URL(`../templates/${gothic?'gothic-chapel':product.category+'-product'}.html`,import.meta.url),'utf8');
   if(potionV2){template=template.replace('<title>{{name}}</title>','<title>{{name}}</title>\n<meta name="color-scheme" content="dark">\n<meta name="supported-color-schemes" content="dark">').replace('border-collapse:collapse;table-layout:fixed;', 'border-collapse:collapse;table-layout:fixed;background-color:{{panel}};color:{{text}};').replace('padding:16px 0;','padding:0;').replace('<tr><td style="padding:24px;">{{{wordmark}}}</td></tr>','<tr><td align="center" style="padding:12px 16px;">{{{wordmark}}}</td></tr>');}
   if(potionV2 || campaign?.presentation==='creative-learning') template=template.replace(/<!-- VP_GAME_DEFAULT_START -->[\s\S]*?<!-- VP_GAME_DEFAULT_END -->/,'');
   const html=template.replace(/\{\{\{(\w+)\}\}\}|\{\{(\w+)\}\}/g,(_,raw,escaped)=>{
     const key=raw||escaped;assert(Object.hasOwn(content,key),`Unknown template token ${key}`);return raw?content[key]:e(content[key]);
   });
   assert(!/\{\{/.test(html),'Unresolved email token');
+  if(gothic){
+    const decode=s=>s.replace(/&#(x[0-9a-f]+|[0-9]+);/gi,(_,n)=>String.fromCodePoint(n[0].toLowerCase()==='x'?parseInt(n.slice(1),16):Number(n))).replace(/&(amp|lt|gt|quot|apos|nbsp);/g,(_,n)=>({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '})[n]);
+    let text=html.replace(sharedFooter.html||'THIS_FOOTER_IS_OMITTED','').replace(/<head[\s\S]*?<\/head>/gi,'');
+    text=text.replace(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi,(_,href,body)=>body+' ('+href+')').replace(/<img\b[^>]*alt="([^"]*)"[^>]*>/gi,(_,alt)=>alt?' ['+alt+'] ':'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(?:p|h[1-6]|tr|table|div)>/gi,'\n\n').replace(/<[^>]+>/g,'');
+    text=decode(text).replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+    return {html,plainText:text+(sharedFooter.text?'\n\n'+sharedFooter.text:'')+'\n'};
+  }
   const heading = product.category==='utility'?utilityGreeting:greeting;
   const plainText = [heading,product.category==='game'?openingCopy:null,product.name,potionV2&&!released?'Coming soon to Android':null,product.tagline,campaign?.supportingMessage,product.category==='utility'?openingCopy:null,introduction,resourceText,(releasePreview?'Available on Google Play':product.release.label),
     ...(product.category==='utility'&&entitlementCopy?[entitlementCopy]:[]),

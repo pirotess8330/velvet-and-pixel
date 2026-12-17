@@ -33,6 +33,13 @@
             <option>Loading products…</option>
           </select></label
         >
+        <section id="chapelControls" hidden>
+          <label>Chapel theme<select id="chapelTheme"><option value="general">General/default Gothic Gem Windows</option></select></label>
+          <label>Message purpose<select id="messagePurpose"><option value="general-introduction">General introduction</option><option value="release-follow-up">Release follow-up</option></select></label>
+          <p>Choose a chapel and message purpose, then preview and generate its three-file package. Template Variant uses the chapel identifier; Industry and Audience remain unchanged.</p>
+          <img id="chapelArtwork" alt="Selected chapel round window" width="150" hidden />
+          <div id="chapelPalette" aria-label="Selected chapel colors"></div>
+        </section>
         <section id="workspace" hidden>
           <div class="product">
             <img id="icon" alt="" width="56" height="56" />
@@ -54,7 +61,7 @@
             <p>
               Browser previews do not certify Gmail/Outlook. An export is not authorization to send.
               The current Outreach package picker can load all three files together.
-              Its HTML sanitizer changes the email on save; check the fidelity validation before production use.
+              Importer validation below records the actual checked source and whether the email presentation is preserved.
             </p>
           </details>
           <form id="settings">

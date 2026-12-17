@@ -160,5 +160,21 @@
     "Cursed Gem Windows: Color Sort"
   ],
   "fullTitle": "Gothic Gem Windows: Color Sort",
-  "developer": "Velvet & Pixel"
+  "developer": "Velvet & Pixel",
+  "chapelEmail": {
+    "generalIntroduction": "I'd love to introduce you to Gothic Gem Windows, an independent gemstone-sorting and stained-glass restoration puzzle game for Android.",
+    "releaseFollowUp": "It's official — Gothic Gem Windows is now available on Google Play!\n\nI reached out previously about our upcoming stained-glass puzzle game, then called Cursed Gem Windows. We've since renamed it Gothic Gem Windows, and I'm excited to share that the game is now released.\n\nSort enchanted gemstones and bring magnificent stained-glass windows back to life across nine distinct chapel worlds. It's free to start, and I'd love for you to have a chance to explore it.",
+    "invitation": "If you have a chance to play, I'd love to hear what you think. If it feels like a fit for your audience, I'd be delighted to discuss coverage or provide additional press materials. Thank you for your time!",
+    "chapelIntroductions": {
+      "candlelit-abbey": "Discover the warm glow of Candlelit Abbey, where golden light and intricate stained glass make every puzzle a moment of quiet discovery.",
+      "moonlit-cathedral": "Explore Moonlit Cathedral, a world of sapphire light, intricate silver ornamentation and luminous stained glass.",
+      "overgrown-chapel": "Discover Overgrown Chapel, where botanical ornamentation and luminous stained glass bring an enchanted world to life.",
+      "blooming-cloister": "Floral ornamentation and delicate stained glass.",
+      "crimson-vespers": "Dramatic crimson light and Gothic ornamentation.",
+      "obsidian-organum": "Dark elegance and luminous ornamental details.",
+      "emerald-abyss": "Rich emerald light and intricate stained glass.",
+      "astral-basilica": "Celestial colors and luminous gemstones.",
+      "cathedral-of-cascades": "Flowing light and intricate blue-toned stained glass."
+    }
+  }
 }

@@ -1,24 +1,300 @@
 {
   "version": 1,
-  "auditedAt": "2026-12-16",
+  "auditedAt": "2026-12-17",
   "entries": {
     "before-after-studio:default": {
       "htmlSha256": "e87f221cacb8912b7b0beadcae312052f2b304641bb5b1da26be14a3e23b1947",
-      "status": "changed",
-      "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
+      "fidelity": {
+        "source": "a94d53fc12cf1da766df29b8b1ea5e405afcc65b27600340fbc3a77803a7fb1c",
+        "imported": "a94d53fc12cf1da766df29b8b1ea5e405afcc65b27600340fbc3a77803a7fb1c",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "51d3e646fb06595855b1667d442aa68d515a27c0"
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
     },
     "cursed-gem-windows:default": {
-      "htmlSha256": "91adf3a0ed454b8a9ac09ca55603173afd53b9921731b4862d1ea6a7c2e4602f",
-      "status": "changed",
-      "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
+      "htmlSha256": "a1f0ea8e59612f81c3a25e80572c90792cbc734de8543cd76561ecdf60897acb",
+      "fidelity": {
+        "source": "874bf72653bc7abdee1ed078a029c725fc6d80165002e3e6df5e800535d32e01",
+        "imported": "874bf72653bc7abdee1ed078a029c725fc6d80165002e3e6df5e800535d32e01",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "51d3e646fb06595855b1667d442aa68d515a27c0"
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:general--release-follow-up": {
+      "htmlSha256": "326550648b9bc7e1ad1ee6614626e3073944bab370075c86f1b648d11ad1e7f4",
+      "fidelity": {
+        "source": "0f1db25bc0c61bb1c48f83c4d90610842526cebf8ac3db7389c18fb1e9e2a4e5",
+        "imported": "0f1db25bc0c61bb1c48f83c4d90610842526cebf8ac3db7389c18fb1e9e2a4e5",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:candlelit-abbey--general-introduction": {
+      "htmlSha256": "bff02f190db3ed307de46acc8780dc2c591b73b9afe857a5b3ba6f493f802289",
+      "fidelity": {
+        "source": "35fe5d4462382896534d4dca6fd3c87a9dc0da499d2b5cebb74234622a571ac6",
+        "imported": "35fe5d4462382896534d4dca6fd3c87a9dc0da499d2b5cebb74234622a571ac6",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:candlelit-abbey--release-follow-up": {
+      "htmlSha256": "40740ea9c6ec65c9d662c999c3288aaa0fcf468ac13a55be1b344fa436620470",
+      "fidelity": {
+        "source": "1e15af9f4198e545d3cc31dae22609ee1d8783c6a561863c5de6063801eb1b38",
+        "imported": "1e15af9f4198e545d3cc31dae22609ee1d8783c6a561863c5de6063801eb1b38",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:moonlit-cathedral--general-introduction": {
+      "htmlSha256": "e4536007e15f9a9f684f1c2f6dac19412e38cb681d516a2dbcb039055ebe3955",
+      "fidelity": {
+        "source": "9a0d50c83265291dd6c502ca567cc93761041bdf0d4d599a750713225081bf8c",
+        "imported": "9a0d50c83265291dd6c502ca567cc93761041bdf0d4d599a750713225081bf8c",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:moonlit-cathedral--release-follow-up": {
+      "htmlSha256": "9d55d36b766344b7f17fdfb6a8a47a2ad6cae1a95f6d6de935757eea4b18530e",
+      "fidelity": {
+        "source": "eeba15c3984919a47b1aae0cf839175f77e3d848c3b8df57288664e158918008",
+        "imported": "eeba15c3984919a47b1aae0cf839175f77e3d848c3b8df57288664e158918008",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:overgrown-chapel--general-introduction": {
+      "htmlSha256": "83d685b8f2049dc024de889891d640aefe43215553d392d9d933aab4935a5d7c",
+      "fidelity": {
+        "source": "e562aa10aa45b655da068dd692a72715bbbdf048d4ffc61fee322d04a2d09eb6",
+        "imported": "e562aa10aa45b655da068dd692a72715bbbdf048d4ffc61fee322d04a2d09eb6",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:overgrown-chapel--release-follow-up": {
+      "htmlSha256": "9eacfe8cf0caa9ea40adea97facba624962baa43a458d0d3ea82cd8b85a8f4f5",
+      "fidelity": {
+        "source": "2d04e2276f45390922520e9ea5e772845b2e98d23cc644f2fd279a91ecd12fbf",
+        "imported": "2d04e2276f45390922520e9ea5e772845b2e98d23cc644f2fd279a91ecd12fbf",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:blooming-cloister--general-introduction": {
+      "htmlSha256": "b3703afeb4198035c88de3271e84784354387890d94a843933c8f1a92be1febc",
+      "fidelity": {
+        "source": "fd310001e942539a5602a6578ceaf8b97bde9dbd11bb879c42587aa1aa1cf659",
+        "imported": "fd310001e942539a5602a6578ceaf8b97bde9dbd11bb879c42587aa1aa1cf659",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:blooming-cloister--release-follow-up": {
+      "htmlSha256": "3c79dbb4d81a24fc24fcea3ea9580879ef05a291384b57599306fb36b245c123",
+      "fidelity": {
+        "source": "31598c85398a26ed369b58098749f58d88fa5905c7cb10c1c23b40b4778c148d",
+        "imported": "31598c85398a26ed369b58098749f58d88fa5905c7cb10c1c23b40b4778c148d",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:crimson-vespers--general-introduction": {
+      "htmlSha256": "1f34b8565179f14771bb5b38e91e986f99be658732afdf58ca38f12105b77ec9",
+      "fidelity": {
+        "source": "41ebfb886ca41b3cb0f8d8506fdda8c98fe7c7ae1e5368016cc02a9087b00834",
+        "imported": "41ebfb886ca41b3cb0f8d8506fdda8c98fe7c7ae1e5368016cc02a9087b00834",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:crimson-vespers--release-follow-up": {
+      "htmlSha256": "2cd6b3053e59a3b5e8e6ff352a970364d18a5b12c7ba791355347c54b4f29ce0",
+      "fidelity": {
+        "source": "fe104a295138138585d0a7d21991adb4c76d6e8859e29fb31bafefdab706eb25",
+        "imported": "fe104a295138138585d0a7d21991adb4c76d6e8859e29fb31bafefdab706eb25",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:obsidian-organum--general-introduction": {
+      "htmlSha256": "ce2fb1dbc4a135ed7bc7401d45541591bdea0129521900454076fa3f1ba90737",
+      "fidelity": {
+        "source": "a31e934f1f5793da716033cadb4968144a48d0bffef6f26a1fad89d947d74945",
+        "imported": "a31e934f1f5793da716033cadb4968144a48d0bffef6f26a1fad89d947d74945",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:obsidian-organum--release-follow-up": {
+      "htmlSha256": "a31114270d34f47b07692ceaa71d684545708e2d94d8ebc1e4eef04a60ee3955",
+      "fidelity": {
+        "source": "4159350ddb55b3e3e704f9ba1ec562982ad2cf36664311fc3e9e3afa4ee25972",
+        "imported": "4159350ddb55b3e3e704f9ba1ec562982ad2cf36664311fc3e9e3afa4ee25972",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:emerald-abyss--general-introduction": {
+      "htmlSha256": "42bb41093735143a0fdd1ed5c3da216a01ed019533fef5d26aac8165cca71cea",
+      "fidelity": {
+        "source": "0f537d566dc18630d205d7fb0871510edf845db47287af1878e2294a611fe745",
+        "imported": "0f537d566dc18630d205d7fb0871510edf845db47287af1878e2294a611fe745",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:emerald-abyss--release-follow-up": {
+      "htmlSha256": "7976000d7441fb0907e2168fc464da0b3c6bcb884f42792635a7da686ff6a5e6",
+      "fidelity": {
+        "source": "624adc36b6cc1efe0350e07c8a20281a5e9e558d26f1ee5c58a4e3c866cb9c29",
+        "imported": "624adc36b6cc1efe0350e07c8a20281a5e9e558d26f1ee5c58a4e3c866cb9c29",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:astral-basilica--general-introduction": {
+      "htmlSha256": "8cea4d2cf8f889a7a502bac1dddbe1fc3900876b3435e1c511fc52e748449043",
+      "fidelity": {
+        "source": "b3cb333ef91a04bd5e7138479ceb1311528286f7220d26c9fa8d16e108fbd574",
+        "imported": "b3cb333ef91a04bd5e7138479ceb1311528286f7220d26c9fa8d16e108fbd574",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:astral-basilica--release-follow-up": {
+      "htmlSha256": "13ede08e2e81188bbad977e5e8fe4d00f909502451fed0f8447dcc80704fadcb",
+      "fidelity": {
+        "source": "f52155d6174ec651d4215dd28da1d5b60f54b5ffc4e0686dac53ba4a0c2a1416",
+        "imported": "f52155d6174ec651d4215dd28da1d5b60f54b5ffc4e0686dac53ba4a0c2a1416",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:cathedral-of-cascades--general-introduction": {
+      "htmlSha256": "651b10777b3c2bfda39d81c7a28677b35d096f3c822dd44e860542a9c31fbb29",
+      "fidelity": {
+        "source": "c094f82cc8acfd31e57476807e91e901c91f6fae298989086ac9eb933d2bdc4d",
+        "imported": "c094f82cc8acfd31e57476807e91e901c91f6fae298989086ac9eb933d2bdc4d",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
+    },
+    "cursed-gem-windows:cathedral-of-cascades--release-follow-up": {
+      "htmlSha256": "a7699baaa650a7f0f61d6eb07b43b083c271b0d70a1024f0eccd3b6974df7381",
+      "fidelity": {
+        "source": "c99ad540e43e67ba8ad04b9f50e175aa384ed7117ab6f0a86638a920f23d4248",
+        "imported": "c99ad540e43e67ba8ad04b9f50e175aa384ed7117ab6f0a86638a920f23d4248",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
     },
     "cursed-potion-lab:gaming": {
       "htmlSha256": "1623d2e57a210eefca79704f03de0b08a861f8b46191abc4f66bd5576197b43d",
@@ -32,7 +308,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "51d3e646fb06595855b1667d442aa68d515a27c0"
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
     },
     "cursed-potion-lab:creative-learning": {
       "htmlSha256": "200ff06fc0f32eafe245d384ebd36d2cd6893989624666b6135cd70ee48d3b67",
@@ -46,34 +322,49 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "51d3e646fb06595855b1667d442aa68d515a27c0"
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
     },
     "spinreel:default": {
       "htmlSha256": "91d555fec25d6063fb8597b06e7ec6f898250ef661e5ff3eb8d5ac7546b21289",
-      "status": "changed",
-      "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
+      "fidelity": {
+        "source": "3c0d7f94d8b3faaa3ba9f734819f1cda9dbd89669c85d27aae1ff7784d83915b",
+        "imported": "3c0d7f94d8b3faaa3ba9f734819f1cda9dbd89669c85d27aae1ff7784d83915b",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "51d3e646fb06595855b1667d442aa68d515a27c0"
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
     },
     "tattoo-flash-sheet-maker:default": {
       "htmlSha256": "edc017851a96370cbdf4cb142dd0471b7fb2e99d75888d722ff55c20232428ab",
-      "status": "changed",
-      "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
+      "fidelity": {
+        "source": "1e12bec6482623db363d900de8c771ded3c30f442cafa39a7ca6ec24a895e416",
+        "imported": "1e12bec6482623db363d900de8c771ded3c30f442cafa39a7ca6ec24a895e416",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "51d3e646fb06595855b1667d442aa68d515a27c0"
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
     },
     "wheres-my-stuff:default": {
       "htmlSha256": "5fba136a4a3b2920c284ee814a5f6d0d1e782805722310bf61edd59edc6557bc",
-      "status": "changed",
-      "message": "Importer accepts the package but removes email styles/metadata; fidelity needs approval.",
+      "fidelity": {
+        "source": "84b19d6d07a831409aaca9ace0a5024f53537af9d23d12ef5e6ba81018ae2160",
+        "imported": "84b19d6d07a831409aaca9ace0a5024f53537af9d23d12ef5e6ba81018ae2160",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "51d3e646fb06595855b1667d442aa68d515a27c0"
+      "sourceCommit": "94a12dc5740a75263ff9667b3574db42aa9e2c49"
     }
   }
 }

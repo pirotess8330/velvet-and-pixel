@@ -1,5 +1,6 @@
 // Canonical Node renderer runs at build time; Worker only assembles its vetted slots.
 import fs from 'node:fs';
+import {resolveChapel,CHAPEL_PURPOSES} from '../../../marketing/lib/chapel.mjs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -18,6 +19,7 @@ const inputs = [
   'public/email-media/manifest.json',
   'marketing/lib/render.mjs',
   'marketing/lib/product-config.mjs',
+  'marketing/lib/chapel.mjs',
   'src/data/product-websites.ts',
   'marketing/lib/validate.mjs',
   'marketing/product-manifest.schema.json',
@@ -54,16 +56,22 @@ for (const file of fs
   .readdirSync('marketing/products')
   .filter((n) => n.endsWith('.json'))
   .sort()) {
-  const product = JSON.parse(fs.readFileSync('marketing/products/' + file));
+  const baseProduct = JSON.parse(fs.readFileSync('marketing/products/' + file));
+  const dimensions=baseProduct.slug==='cursed-gem-windows'?[...['general',...Object.keys(media.products[baseProduct.slug].media.chapels)].flatMap(chapel=>CHAPEL_PURPOSES.map(messagePurpose=>({chapel,messagePurpose})))]:[null];
+  for(const dimension of dimensions){
+  const resolved=dimension?resolveChapel(baseProduct,media,dimension):{product:baseProduct,metadata:null};
+  const product=resolved.product;
   validateProduct(product, media);
   const productConfig = productConfiguration(product, getProductWebsite(product.slug));
   const variants = Object.keys(product.campaignVariants || {});
   if (!variants.length) variants.push('default');
   for (const variant of variants) {
     const selected = variant === 'default' ? undefined : variant;
+    const exportVariant=dimension ? (dimension.chapel==='general'&&dimension.messagePurpose==='general-introduction'?'default':dimension.chapel+'--'+dimension.messagePurpose) : variant;
     const result = renderEmail(product, {
       media,
       variant: selected,
+      ...(dimension||{}),
       greeting: 'Hello ' + sentinels.name + ',',
       opening: sentinels.intro,
       collaboration: sentinels.collaboration,
@@ -93,6 +101,7 @@ for (const file of fs
       artwork_url: campaign?.banner?.url || productConfig.artwork?.url,
     };
     const validation = {
+      ...(dimension?{creative:{status:'pending',message:'Approved chapel master HTML and purpose copy are not delivered; review fixture uses the existing canonical general pitch.'}}:{}),
       canonical: true,
       importer: {
         status: 'unverified',
@@ -102,7 +111,7 @@ for (const file of fs
     if (importer) {
       try {
         const cleaned = importer.cleanEmailHtml(html, true);
-        const fidelity = product.slug==='cursed-potion-lab' && importer.emailMarkupModel ? {source:sha(JSON.stringify(importer.emailMarkupModel(html))),imported:sha(JSON.stringify(importer.emailMarkupModel(cleaned)))} : null;
+        const fidelity = importer.emailMarkupModel ? {source:sha(JSON.stringify(importer.emailMarkupModel(html))),imported:sha(JSON.stringify(importer.emailMarkupModel(cleaned)))} : null;
         const preserved = cleaned === html || Boolean(fidelity && fidelity.source === fidelity.imported);
         validation.importer = {
           ...(fidelity ? {fidelity:{...fidelity,passed:preserved}} : {}),
@@ -125,25 +134,27 @@ for (const file of fs
     if (importer) {
       validation.importer.packageImporter = Boolean(packageImporter?.readTemplatePackage);
       validation.importer.sourceCommit = sourceCommit;
-      auditEntries[product.slug + ':' + variant] = { htmlSha256: sha(html), ...validation.importer };
+      auditEntries[product.slug + ':' + exportVariant] = { htmlSha256: sha(html), ...validation.importer };
     } else {
-      const audited = savedAudit?.entries?.[product.slug + ':' + variant];
+      const audited = savedAudit?.entries?.[product.slug + ':' + exportVariant];
       // A passed report needs actual consumer proof plus the exact canonical input hash.
       const proven = audited?.status==='passed' && audited.fidelity?.passed===true && audited.fidelity.source===audited.fidelity.imported && /^[a-f0-9]{40}$/.test(audited.sourceCommit||'') && /^[a-f0-9]{64}$/.test(audited.revision||'');
       if (audited?.htmlSha256 === sha(html) && (['blocked','changed'].includes(audited.status) || proven))
         validation.importer = { ...audited, evidence: 'Pinned audit of published consumer source; matching canonical HTML hash.' };
     }
     entries.push({
-      id: product.slug + ':' + variant,
+      id: product.slug + ':' + exportVariant,
+      ...(dimension && exportVariant!=='default'?{settingsParentId:product.slug+':default'}:{}),
+      ...(dimension?{chapel:dimension.chapel,messagePurpose:dimension.messagePurpose,chapelChoices:Object.values(media.products[product.slug].media.chapels).map(c=>({id:c.id,name:c.displayName,enabled:true,palette:c.palette})),themePreview:dimension.chapel==='general'?null:media.assets.find(a=>a.id===media.products[product.slug].media.chapels[dimension.chapel].roundWindow),creativeStatus:resolved.metadata?.creativeStatus}:{}),
       slug: product.slug,
-      variant,
+      variant:exportVariant,
       name: productConfig.displayName,
       productConfig,
       formerNames: product.formerNames || [],
       defaultSubject: product.emailCopy?.subject,
       category: product.category,
       icon: product.appIcon,
-      reviewStatus: product.reviewStatus,
+      reviewStatus:dimension?'marketing-review':product.reviewStatus,
       release: product.release,
       manifestRevision: sha(fs.readFileSync('marketing/products/' + file)),
       templateRevision: sha(JSON.stringify(revisions)),
@@ -154,6 +165,7 @@ for (const file of fs
       invitation: campaign?.emailCopy?.invitation || product.emailCopy?.invitation || '',
       validation,
     });
+  }
   }
 }
 for (const [slug, p] of Object.entries(media.products))

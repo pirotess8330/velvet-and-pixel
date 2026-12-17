@@ -175,10 +175,16 @@ export class CampaignState {
     } catch {
       throw error('Private campaign defaults are invalid.', 503);
     }
+    // Same signature inheritance hook used by the approved copy-variant implementation.
+    let inheritedSignature = '';
+    if (entry.settingsParentId) inheritedSignature = (await this.settings(entry.settingsParentId)).value.signatureEmail;
     const value = validSettings({
-      campaignName: entry.name,
+      // The existing package importer uses campaignName as the saved-template name.
+      // Chapel IDs use the current existing Template Variant routing.
+      campaignName: entry.slug === 'cursed-gem-windows' && entry.chapel && entry.chapel !== 'general'
+        ? entry.chapel : entry.name,
       subject: entry.productConfig?.defaults.subject || entry.name + ' — Velvet & Pixel',
-      signatureEmail: entry.productConfig?.supportEmail || '',
+      signatureEmail: entry.productConfig?.supportEmail || inheritedSignature,
       folderId: '',
       ...defaults,
       ...(entry.defaultSubject ? { subject: entry.defaultSubject } : {}),

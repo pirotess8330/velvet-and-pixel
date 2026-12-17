@@ -505,6 +505,39 @@
       "not": {
         "pattern": "[\\r\\n]"
       }
+    },
+    "chapelEmail": {
+      "type": "object",
+      "required": [
+        "generalIntroduction",
+        "releaseFollowUp",
+        "invitation",
+        "chapelIntroductions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "generalIntroduction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "releaseFollowUp": {
+          "type": "string",
+          "minLength": 1
+        },
+        "invitation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "chapelIntroductions": {
+          "type": "object",
+          "minProperties": 9,
+          "maxProperties": 9,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   },
   "$defs": {

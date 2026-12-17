@@ -175,10 +175,11 @@ assert(result.files['OUTREACH_TEMPLATE.html'].includes('Remembering where everyt
 assert(result.files['OUTREACH_TEMPLATE.txt'].includes('{{collaboration_paragraph}}'));
 assert(!result.files['OUTREACH_TEMPLATE.html'].includes('vp-export-signature@example.invalid'));
 assert(result.files['OUTREACH_TEMPLATE.html'].includes(value.signatureEmail));
-assert(!result.ready, 'Known actual importer issue must block production-ready claim');
+assert.equal(result.ready,true,'Existing approved WMS becomes ready only after exact actual importer acceptance');
+const knownIssue=structuredClone(catalog.entries.find(e=>e.slug==='wheres-my-stuff'));knownIssue.validation.importer.status='changed';assert.equal(assemble(knownIssue,value,catalog).ready,false,'An actual importer fidelity issue must still block readiness');
 await assert.rejects(
   () => state.plan('wheres-my-stuff:default'),
-  (e) => e.status === 409,
+  (e) => e.status === 503,
 );
 const html = await handle(req(), env, { fetcher });
 assert.equal(html.headers.get('Cache-Control'), 'private, no-store');
@@ -418,7 +419,7 @@ const identityMap = new Map([['settings:cursed-gem-windows:default',oldIdentity]
 const identityState = new CampaignState({storage:{get:async k=>identityMap.get(k),put:async(k,v)=>identityMap.set(k,v)}},env);
 const currentIdentity = await identityState.settings('cursed-gem-windows:default');
 assert.equal(currentIdentity.value.campaignName,'Gothic Gem Windows');
-assert.equal(currentIdentity.value.subject,'Gothic Gem Windows — Velvet & Pixel');
+assert.equal(currentIdentity.value.subject,'Gothic Gem Windows | General introduction');
 assert.equal(currentIdentity.value.signatureEmail,oldIdentity.value.signatureEmail);
 assert.equal(currentIdentity.value.folderId,oldIdentity.value.folderId);
 console.log('PASS: rebrand retains stable product/package IDs and private signature/folder while migrating exact legacy default names.');

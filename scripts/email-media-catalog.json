@@ -2137,6 +2137,39 @@
       "scope": "product",
       "product": "cursed-potion-lab",
       "intendedEmailPlacement": "Gaming feature showcase"
+    },
+    {
+      "id": "ggw-chapel-gallery-row-1-v1",
+      "path": "products/cursed-gem-windows/chapels/chapel-gallery-row-1-v1.jpg",
+      "alt": "Candlelit Abbey, Moonlit Cathedral, Overgrown Chapel — authentic restored first-round windows",
+      "description": "Mechanical, proportion-preserving email gallery row from existing approved round-window-v2 sources; no new artwork.",
+      "displayWidth": 600,
+      "scope": "product",
+      "product": "cursed-gem-windows",
+      "intendedEmailPlacement": "Gothic shared master nine-chapel gallery",
+      "background": "#17141b"
+    },
+    {
+      "id": "ggw-chapel-gallery-row-2-v1",
+      "path": "products/cursed-gem-windows/chapels/chapel-gallery-row-2-v1.jpg",
+      "alt": "Blooming Cloister, Crimson Vespers, Obsidian Organum — authentic restored first-round windows",
+      "description": "Mechanical, proportion-preserving email gallery row from existing approved round-window-v2 sources; no new artwork.",
+      "displayWidth": 600,
+      "scope": "product",
+      "product": "cursed-gem-windows",
+      "intendedEmailPlacement": "Gothic shared master nine-chapel gallery",
+      "background": "#17141b"
+    },
+    {
+      "id": "ggw-chapel-gallery-row-3-v1",
+      "path": "products/cursed-gem-windows/chapels/chapel-gallery-row-3-v1.jpg",
+      "alt": "Emerald Abyss, Astral Basilica, Cathedral of Cascades — authentic restored first-round windows",
+      "description": "Mechanical, proportion-preserving email gallery row from existing approved round-window-v2 sources; no new artwork.",
+      "displayWidth": 600,
+      "scope": "product",
+      "product": "cursed-gem-windows",
+      "intendedEmailPlacement": "Gothic shared master nine-chapel gallery",
+      "background": "#17141b"
     }
   ],
   "products": {
@@ -2351,7 +2384,7 @@
               "accent": "#e7c184",
               "ink": "#171320"
             },
-            "paletteStatus": "website-review",
+            "paletteStatus": "website-approved",
             "roundWindow": "cgw-candlelit-abbey-round-window-v2",
             "restoration": {
               "after": "cgw-candlelit-abbey-round-window-v2",
@@ -2359,9 +2392,9 @@
               "before": null
             },
             "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=candlelit-abbey",
-            "websiteThemeStatus": "review",
+            "websiteThemeStatus": "published",
             "emailHero": "cgw-hero-candlelit-abbey-ggw-batch-v2",
-            "emailCreativeStatus": "pending-master-html-and-copy",
+            "emailCreativeStatus": "draft-master-integrated",
             "gemstone": "cgw-candlelit-abbey-ornate-gem-v1",
             "frame": "cgw-candlelit-abbey-ornate-frame-v1",
             "divider": "cgw-gold-divider",
@@ -2394,7 +2427,7 @@
               "accent": "#bcd8ff",
               "ink": "#171320"
             },
-            "paletteStatus": "website-review",
+            "paletteStatus": "website-approved",
             "roundWindow": "cgw-moonlit-cathedral-round-window-v2",
             "restoration": {
               "after": "cgw-moonlit-cathedral-round-window-v2",
@@ -2402,9 +2435,9 @@
               "before": null
             },
             "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=moonlit-cathedral",
-            "websiteThemeStatus": "review",
+            "websiteThemeStatus": "published",
             "emailHero": "cgw-chapel-moonlit-cathedral-ggw-batch-v2",
-            "emailCreativeStatus": "pending-master-html-and-copy",
+            "emailCreativeStatus": "draft-master-integrated",
             "gemstone": "cgw-moonlit-cathedral-ornate-gem-v1",
             "frame": "cgw-moonlit-cathedral-ornate-frame-v1",
             "divider": "cgw-gold-divider",
@@ -2436,7 +2469,7 @@
               "accent": "#c7dda6",
               "ink": "#171320"
             },
-            "paletteStatus": "website-review",
+            "paletteStatus": "website-approved",
             "roundWindow": "cgw-overgrown-chapel-round-window-v2",
             "restoration": {
               "after": "cgw-overgrown-chapel-round-window-v2",
@@ -2444,9 +2477,9 @@
               "before": null
             },
             "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=overgrown-chapel",
-            "websiteThemeStatus": "review",
+            "websiteThemeStatus": "published",
             "emailHero": "cgw-chapel-overgrown-chapel-ggw-batch-v2",
-            "emailCreativeStatus": "pending-master-html-and-copy",
+            "emailCreativeStatus": "draft-master-integrated",
             "gemstone": "cgw-overgrown-chapel-ornate-gem-v1",
             "frame": "cgw-overgrown-chapel-ornate-frame-v1",
             "divider": "cgw-gold-divider",
@@ -2479,7 +2512,7 @@
               "accent": "#edbfd3",
               "ink": "#171320"
             },
-            "paletteStatus": "website-review",
+            "paletteStatus": "website-approved",
             "roundWindow": "cgw-blooming-cloister-round-window-v2",
             "restoration": {
               "after": "cgw-blooming-cloister-round-window-v2",
@@ -2487,9 +2520,9 @@
               "before": null
             },
             "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=blooming-cloister",
-            "websiteThemeStatus": "pending-phase-3",
+            "websiteThemeStatus": "published",
             "emailHero": "cgw-chapel-blooming-cloister-ggw-batch-v2",
-            "emailCreativeStatus": "pending-master-html-and-copy",
+            "emailCreativeStatus": "draft-master-integrated",
             "gemstone": null,
             "frame": null,
             "divider": "cgw-gold-divider",
@@ -2522,7 +2555,7 @@
               "accent": "#ffb2b2",
               "ink": "#171320"
             },
-            "paletteStatus": "website-review",
+            "paletteStatus": "website-approved",
             "roundWindow": "cgw-crimson-vespers-round-window-v2",
             "restoration": {
               "after": "cgw-crimson-vespers-round-window-v2",
@@ -2530,9 +2563,9 @@
               "before": null
             },
             "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=crimson-vespers",
-            "websiteThemeStatus": "pending-phase-3",
+            "websiteThemeStatus": "published",
             "emailHero": "cgw-chapel-crimson-vespers-ggw-batch-v2",
-            "emailCreativeStatus": "pending-master-html-and-copy",
+            "emailCreativeStatus": "draft-master-integrated",
             "gemstone": null,
             "frame": null,
             "divider": "cgw-gold-divider",
@@ -2565,7 +2598,7 @@
               "accent": "#a2e4e4",
               "ink": "#171320"
             },
-            "paletteStatus": "website-review",
+            "paletteStatus": "website-approved",
             "roundWindow": "cgw-obsidian-organum-round-window-v2",
             "restoration": {
               "after": "cgw-obsidian-organum-round-window-v2",
@@ -2573,9 +2606,9 @@
               "before": null
             },
             "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=obsidian-organum",
-            "websiteThemeStatus": "pending-phase-3",
+            "websiteThemeStatus": "published",
             "emailHero": "cgw-chapel-obsidian-organum-ggw-batch-v2",
-            "emailCreativeStatus": "pending-master-html-and-copy",
+            "emailCreativeStatus": "draft-master-integrated",
             "gemstone": null,
             "frame": null,
             "divider": "cgw-gold-divider",
@@ -2610,7 +2643,7 @@
               "accent": "#b1eaca",
               "ink": "#171320"
             },
-            "paletteStatus": "website-review",
+            "paletteStatus": "website-approved",
             "roundWindow": "cgw-emerald-abyss-round-window-v2",
             "restoration": {
               "after": "cgw-emerald-abyss-round-window-v2",
@@ -2618,9 +2651,9 @@
               "before": null
             },
             "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=emerald-abyss",
-            "websiteThemeStatus": "pending-phase-3",
+            "websiteThemeStatus": "published",
             "emailHero": "cgw-hero-emerald-abyss-ggw-batch-v2",
-            "emailCreativeStatus": "pending-master-html-and-copy",
+            "emailCreativeStatus": "draft-master-integrated",
             "gemstone": null,
             "frame": null,
             "divider": "cgw-gold-divider",
@@ -2654,7 +2687,7 @@
               "accent": "#e2d1f5",
               "ink": "#171320"
             },
-            "paletteStatus": "website-review",
+            "paletteStatus": "website-approved",
             "roundWindow": "cgw-astral-basilica-round-window-v2",
             "restoration": {
               "after": "cgw-astral-basilica-round-window-v2",
@@ -2662,9 +2695,9 @@
               "before": null
             },
             "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=astral-basilica",
-            "websiteThemeStatus": "pending-phase-3",
+            "websiteThemeStatus": "published",
             "emailHero": "cgw-hero-astral-basilica-ggw-batch-v2",
-            "emailCreativeStatus": "pending-master-html-and-copy",
+            "emailCreativeStatus": "draft-master-integrated",
             "gemstone": null,
             "frame": null,
             "divider": "cgw-gold-divider",
@@ -2696,7 +2729,7 @@
               "accent": "#b1e3ee",
               "ink": "#171320"
             },
-            "paletteStatus": "website-review",
+            "paletteStatus": "website-approved",
             "roundWindow": "cgw-cathedral-of-cascades-round-window-v2",
             "restoration": {
               "after": "cgw-cathedral-of-cascades-round-window-v2",
@@ -2704,9 +2737,9 @@
               "before": null
             },
             "themedWebsiteUrl": "https://gothicgemwindows.velvetandpixel.com/?chapel=cathedral-of-cascades",
-            "websiteThemeStatus": "pending-phase-3",
+            "websiteThemeStatus": "published",
             "emailHero": "cgw-chapel-cathedral-of-cascades-ggw-batch-v2",
-            "emailCreativeStatus": "pending-master-html-and-copy",
+            "emailCreativeStatus": "draft-master-integrated",
             "gemstone": null,
             "frame": null,
             "divider": "cgw-gold-divider",

@@ -61,7 +61,8 @@ export function assemble(entry, settings, catalog) {
     vpExport: {
       version: 1,
       product: entry.slug,
-      variant: entry.variant,
+      variant: entry.chapel ? (entry.chapel==='general'?'default':entry.chapel) : entry.variant,
+      ...(entry.chapel?{chapelId:entry.chapel,messagePurpose:entry.messagePurpose,creativeStatus:entry.creativeStatus}:{}),
       campaignName: settings.campaignName,
       subject: settings.subject,
       signatureEmail: contact,
@@ -71,9 +72,12 @@ export function assemble(entry, settings, catalog) {
       productionReady: ready,
       validation,
       importInstructions:
-        entry.validation.importer.packageImporter
+        (entry.validation.importer.packageImporter
           ? 'Current Outreach supports its three-file package picker. Select HTML, plain-text and CAMPAIGN_CONFIG.json together. The importer sanitizes HTML on save; check the separate fidelity validation before production use. Review before use.'
-          : 'Load HTML into Custom HTML, paste text into Message and set subject; V4 config uses variables/releaseState. Package-picker availability is unverified in this build. Review before use.',
+          : 'Load HTML into Custom HTML, paste text into Message and set subject; V4 config uses variables/releaseState. Package-picker availability is unverified in this build. Review before use.')
+        + (entry.slug === 'cursed-gem-windows' && entry.chapel
+          ? ' Use the current Outreach Manager Template Variant assignment. '+(entry.chapel==='general'?'Blank Template Variant uses the campaign default.':'Template Variant: '+entry.chapel+'. Blank uses the campaign default.')+' Preserve real Industry and Audience values. Choose introduction or release follow-up for the campaign; no purpose CSV field is required.'
+          : ''),
       personalization: ['recipient_name', 'intro_paragraph', 'collaboration_paragraph'],
       optionalCollaborationDefault: entry.invitation,
     },

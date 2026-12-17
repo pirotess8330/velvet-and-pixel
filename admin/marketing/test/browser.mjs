@@ -126,7 +126,7 @@ try {
     console.log('INSTALLABILITY', width, JSON.stringify(installability));
     assert(installability.installabilityErrors.every(e => e.errorId === 'in-incognito'), 'Manifest/icon installation requirements must pass; isolated browser contexts cannot install.');
     assert.equal(await page.locator('#campaign option').count(), 7);
-    assert((await page.locator('#validation').innerText()).includes('HTML fidelity review required'));
+    assert((await page.locator('#validation').innerText()).includes('Importer check passed'));
     assert(await page.locator('#plan').isDisabled());
     assert(await page.locator('#driveSection').isHidden());
     assert(await page.locator('#driveFolder').isHidden());
@@ -175,7 +175,18 @@ try {
     assert(!(await page.locator('#generate').isDisabled()));
     await page.getByRole('button',{name:'Generate canonical files'}).click();
     await page.locator('#downloads a').first().waitFor();
-    assert((await page.locator('#validation').innerText()).includes('HTML fidelity review required'));
+    assert((await page.locator('#validation').innerText()).includes('Importer check passed'));
+    assert.equal(await page.locator('#chapelTheme option').count(),10);
+    for(const purpose of ['general-introduction','release-follow-up'])for(const chapel of ['general','candlelit-abbey','moonlit-cathedral','overgrown-chapel','blooming-cloister','crimson-vespers','obsidian-organum','emerald-abyss','astral-basilica','cathedral-of-cascades']){
+      await page.locator('#messagePurpose').selectOption(purpose);await page.waitForFunction(()=>!document.querySelector('#controls').disabled);
+      await page.locator('#chapelTheme').selectOption(chapel);await page.waitForFunction(()=>!document.querySelector('#controls').disabled);
+      const exported=page.waitForResponse(r=>r.url().includes('/api/export/')&&r.request().method()==='POST');await page.locator('#generate').click();const generated=await(await exported).json();await page.locator('#downloads a').first().waitFor();assert.equal(await page.locator('#downloads a').count(),3);assert.equal(await page.locator('#preview').getAttribute('srcdoc'),generated.files['OUTREACH_TEMPLATE.html']);
+      assert((await page.frameLocator('#preview').locator('body').innerText()).includes('{{intro_paragraph}}'));
+      const config=JSON.parse(generated.files['CAMPAIGN_CONFIG.json']);assert.equal(config.vpExport.variant,chapel==='general'?'default':chapel);assert.equal(config.vpExport.messagePurpose,purpose);
+      const email=page.frameLocator('#preview');await email.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));assert(await email.locator('body').evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      assert.equal(await page.locator('#campaign option').count(),7,'Product choices must not multiply while browsing chapel dimensions');
+    }
+    await page.screenshot({path:out+'/gothic-chapel-controls-'+width+'.png',fullPage:true});
     assert.deepEqual(errors, []);
     report.push({
       width,
