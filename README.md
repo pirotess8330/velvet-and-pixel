@@ -1,6 +1,8 @@
 # Velvet & Pixel
 
-Production static website for Velvet & Pixel, built with Astro and TypeScript. No backend, tracking, cookies, remote fonts or client-side framework.
+Velvet & Pixel’s public website uses Astro and TypeScript, locally hosted fonts and the existing GitHub Pages deployment. The protected marketing Worker remains separate from the static publishing site. The commercial studio expansion prepares an isolated inquiry module in that same Worker; it is not activated by a static website build.
+
+See [Release 1 assessment and phased plan](docs/COMMERCIAL_RELEASE_1.md) and [commercial activation runbook](commercial/DEPLOYMENT.md). No payment processor, customer portal or marketing sending is introduced.
 
 ## Canonical project records
 

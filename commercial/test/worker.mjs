@@ -1,0 +1,375 @@
+import assert from "node:assert/strict";
+import vm from "node:vm";
+import { adminScript } from "../admin-ui.mjs";
+new vm.Script(adminScript);
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
+import { handleStudio, deliverNotification } from "../worker.mjs";
+import { validateInquiry } from "../lib/inquiry.mjs";
+import { catalog } from "../lib/pricing.mjs";
+const sqlite = new DatabaseSync(":memory:");
+sqlite.exec(
+  readFileSync(
+    new URL("../migrations/0001_studio.sql", import.meta.url),
+    "utf8",
+  ),
+);
+class Statement {
+  constructor(sql, args = []) {
+    this.sql = sql;
+    this.args = args;
+  }
+  bind(...args) {
+    return new Statement(this.sql, args);
+  }
+  async first() {
+    return sqlite.prepare(this.sql).get(...this.args) || null;
+  }
+  async all() {
+    return { results: sqlite.prepare(this.sql).all(...this.args) };
+  }
+  async run() {
+    return sqlite.prepare(this.sql).run(...this.args);
+  }
+}
+const db = {
+  prepare: (sql) => new Statement(sql),
+  batch: async (statements) => {
+    sqlite.exec("BEGIN");
+    try {
+      const result = [];
+      for (const s of statements) result.push(await s.run());
+      sqlite.exec("COMMIT");
+      return result;
+    } catch (e) {
+      sqlite.exec("ROLLBACK");
+      throw e;
+    }
+  },
+};
+const origin = "https://velvetandpixel.com",
+  base = "/admin/marketing/studio";
+const env = {
+  PUBLIC_ORIGIN: origin,
+  STUDIO_ENABLED: "true",
+  STUDIO_DB: db,
+  STUDIO_TURNSTILE_SITE_KEY: "test-site",
+  STUDIO_TURNSTILE_SECRET: "test-secret",
+  STUDIO_RATE_SALT: "test-long-private-rate-key",
+  STUDIO_NOTIFY_URL: "https://notification.example.invalid/inquiry",
+  STUDIO_NOTIFY_TOKEN: "test-only",
+  ACCESS_TEAM_DOMAIN: "studio-test.cloudflareaccess.com",
+  ACCESS_AUD: "studio-test",
+  OWNER_EMAILS: "owner@example.invalid",
+};
+const keys = await crypto.subtle.generateKey(
+  {
+    name: "RSASSA-PKCS1-v1_5",
+    modulusLength: 2048,
+    publicExponent: new Uint8Array([1, 0, 1]),
+    hash: "SHA-256",
+  },
+  true,
+  ["sign", "verify"],
+);
+const jwk = {
+  ...(await crypto.subtle.exportKey("jwk", keys.publicKey)),
+  kid: "studio-fixture",
+};
+const b64 = (value) => Buffer.from(value).toString("base64url");
+const head = b64(JSON.stringify({ alg: "RS256", kid: jwk.kid })),
+  claims = b64(
+    JSON.stringify({
+      iss: "https://" + env.ACCESS_TEAM_DOMAIN,
+      aud: [env.ACCESS_AUD],
+      sub: "studio-owner",
+      email: env.OWNER_EMAILS,
+      exp: Math.floor(Date.now() / 1000) + 600,
+      iat: Math.floor(Date.now() / 1000),
+    }),
+  );
+const jwt =
+  head +
+  "." +
+  claims +
+  "." +
+  b64(
+    await crypto.subtle.sign(
+      "RSASSA-PKCS1-v1_5",
+      keys.privateKey,
+      Buffer.from(head + "." + claims),
+    ),
+  );
+let captchaCalls = 0,
+  notifications = 0,
+  notifyOkay = true,
+  captchaOkay = true;
+const notificationKeys = [];
+const fetcher = async (url, options) => {
+  if (String(url).includes("/cdn-cgi/access/certs"))
+    return Response.json({ keys: [jwk] });
+  if (String(url).includes("turnstile/v0/siteverify")) {
+    captchaCalls++;
+    return Response.json({
+      success: captchaOkay,
+      hostname: "velvetandpixel.com",
+      action: "studio-inquiry",
+    });
+  }
+  assert.equal(String(url), env.STUDIO_NOTIFY_URL);
+  assert.equal(options.redirect, "error");
+  assert.equal(options.headers.Authorization, "Bearer test-only");
+  notifications++;
+  notificationKeys.push(options.headers["Idempotency-Key"]);
+  const body = JSON.parse(options.body);
+  assert.equal(body.type, "studio-inquiry");
+  assert(!JSON.stringify(body).includes("@"));
+  return new Response("", { status: notifyOkay ? 200 : 503 });
+};
+function request(path, method = "GET", body, extra = {}) {
+  return new Request(origin + path, {
+    method,
+    headers: {
+      ...(method !== "GET"
+        ? {
+            "Content-Type": "application/json",
+            Origin: origin,
+            "Sec-Fetch-Site": "same-origin",
+            "X-VP-Admin": "1",
+          }
+        : {}),
+      "CF-Connecting-IP": "192.0.2.1",
+      ...extra,
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+}
+const run = (req, e = env) => handleStudio(req, e, { fetcher });
+const owner = (path, method = "GET", body) =>
+  request(base + path, method, body, { "Cf-Access-Jwt-Assertion": jwt });
+const inquiry = () => ({
+  name: "Test <script>name</script>",
+  businessName: "Test studio",
+  email: "hello@example.invalid",
+  phone: "",
+  professionId: "visual-artists",
+  location: "Spokane, WA",
+  website: "https://example.invalid/",
+  serviceId: "essential-website",
+  description: "A real project description for a small portfolio website.",
+  objectives: "Present artwork",
+  functionality: "Gallery",
+  budget: "USD 500",
+  timeline: "Flexible",
+  interests: "Independent hosting",
+  localRequested: true,
+  dataConsent: true,
+  websiteConfirm: "",
+  requestId: crypto.randomUUID(),
+  turnstileToken: "fixture-token",
+});
+assert.equal(await run(request("/other/")), null);
+assert.equal(
+  (await run(request("/api/studio/config"), { PUBLIC_ORIGIN: origin })).status,
+  200,
+);
+assert.equal(
+  (
+    await (
+      await run(request("/api/studio/config"), { PUBLIC_ORIGIN: origin })
+    ).json()
+  ).enabled,
+  false,
+);
+assert.equal(
+  (
+    await run(request("/api/studio/inquiries", "POST", inquiry()), {
+      PUBLIC_ORIGIN: origin,
+    })
+  ).status,
+  503,
+);
+assert.equal(
+  (
+    await run(
+      request("/api/studio/inquiries", "POST", inquiry(), {
+        Origin: "https://other.invalid",
+      }),
+    )
+  ).status,
+  403,
+);
+assert.equal((await run(request(base + "/api/inquiries"))).status, 401);
+assert.equal((await run(owner("/"))).status, 200);
+assert.equal((await run(owner("/api/catalog"))).status, 200);
+for (const change of [
+  { dataConsent: false },
+  { professionId: "unknown" },
+  { serviceId: "unknown" },
+  { website: "javascript:alert(1)" },
+  { description: "tiny" },
+  { websiteConfirm: "bot" },
+  { localRequested: "yes" },
+  { unexpected: "field" },
+  { selection: { packageId: "business-website" } },
+])
+  assert.throws(() => validateInquiry({ ...inquiry(), ...change }));
+assert.equal(
+  (
+    await run(
+      request("/api/studio/inquiries", "POST", {
+        ...inquiry(),
+        description: "x".repeat(21000),
+      }),
+    )
+  ).status,
+  413,
+);
+captchaOkay = false;
+assert.equal(
+  (await run(request("/api/studio/inquiries", "POST", inquiry()))).status,
+  400,
+);
+assert.equal(
+  sqlite.prepare("SELECT count(*) AS n FROM studio_inquiries").get().n,
+  0,
+);
+captchaOkay = true;
+const first = inquiry();
+const response = await run(request("/api/studio/inquiries", "POST", first));
+assert.equal(response.status, 201);
+const accepted = await response.json();
+assert.equal(accepted.accepted, true);
+assert.equal(
+  sqlite.prepare("SELECT count(*) AS n FROM studio_customers").get().n,
+  1,
+);
+assert.equal(notifications, 1);
+assert.equal(
+  (await run(request("/api/studio/inquiries", "POST", first))).status,
+  200,
+);
+assert.equal(notifications, 1);
+assert.equal(captchaCalls, 2);
+const list = await (await run(owner("/api/inquiries"))).json();
+assert.equal(list.inquiries.length, 1);
+assert.equal(list.inquiries[0].notification_state, "sent");
+const id = accepted.reference;
+assert.equal(
+  (await run(owner("/api/inquiries/" + id, "PUT", { status: "reviewing" })))
+    .status,
+  200,
+);
+assert.equal(
+  (await run(owner("/api/inquiries/" + id, "PUT", { status: "sent" }))).status,
+  400,
+);
+assert.equal(
+  (
+    await run(
+      owner("/api/inquiries/" + id + "/notes", "POST", {
+        body: "Private <img src=x> note",
+      }),
+    )
+  ).status,
+  201,
+);
+const estimate = await run(
+  owner("/api/inquiries/" + id + "/estimate", "POST", {
+    packageId: "essential-website",
+    professionId: "visual-artists",
+    localRequested: true,
+    upgrades: [],
+    recurringIds: [],
+  }),
+);
+assert.equal(estimate.status, 201);
+const quote = await estimate.json();
+assert.equal(quote.oneTimeCents, 25000);
+assert.equal(quote.binding, false);
+assert.equal(quote.milestones.status, "proposed-not-contractual");
+const detail = await (await run(owner("/api/inquiries/" + id))).json();
+assert.equal(detail.notes[0].body, "Private <img src=x> note");
+assert.equal(detail.quotes.length, 1);
+const csrf = request(
+  base + "/api/inquiries/" + id,
+  "PUT",
+  { status: "closed" },
+  { "Cf-Access-Jwt-Assertion": jwt, "X-VP-Admin": "0" },
+);
+assert.equal((await run(csrf)).status, 403);
+const draft = structuredClone(catalog);
+draft.revision = "test-private-2";
+draft.packages[0].standardCents = 35000;
+assert.equal(
+  (await run(owner("/api/catalog-drafts", "POST", draft))).status,
+  201,
+);
+assert.equal(
+  (await (await run(owner("/api/catalog"))).json()).catalog.packages[0]
+    .standardCents,
+  30000,
+);
+const extra = structuredClone(draft);
+extra.hidden = "bad";
+assert.equal(
+  (await run(owner("/api/catalog-drafts", "POST", extra))).status,
+  400,
+);
+notifyOkay = false;
+const second = inquiry();
+second.email = "other@example.invalid";
+const accepted2 = await run(request("/api/studio/inquiries", "POST", second));
+assert.equal(accepted2.status, 201);
+const outbox = sqlite
+  .prepare("SELECT id FROM studio_outbox WHERE state='failed'")
+  .get();
+assert(outbox);
+await deliverNotification(env, outbox.id, fetcher);
+await deliverNotification(env, outbox.id, fetcher);
+const before = notifications;
+assert.equal(await deliverNotification(env, outbox.id, fetcher), false);
+assert.equal(notifications, before);
+assert.equal(new Set(notificationKeys.slice(1)).size, 1);
+assert.equal(
+  (await run(request("/api/studio/inquiries", "POST", first))).status,
+  200,
+);
+assert.equal(
+  (await run(request("/api/studio/inquiries", "POST", inquiry()))).status,
+  429,
+);
+assert.equal(
+  sqlite.prepare("SELECT count(*) AS n FROM studio_inquiries").get().n,
+  2,
+);
+assert.equal(
+  sqlite
+    .prepare(
+      "SELECT count(*) AS n FROM studio_rate_limits WHERE key LIKE '%192.0.2.1%'",
+    )
+    .get().n,
+  0,
+);
+// A storage outage never produces acceptance or a notification.
+assert.equal(
+  (
+    await run(
+      request("/api/studio/inquiries", "POST", inquiry(), {
+        "CF-Connecting-IP": "192.0.2.2",
+      }),
+      {
+        ...env,
+        STUDIO_DB: {
+          prepare() {
+            throw Error("private database failure");
+          },
+        },
+      },
+    )
+  ).status,
+  503,
+);
+console.log(
+  "PASS studio inquiry validation, Access protection, origin/CSRF, spam/rate limits, durable acceptance, idempotency, customer/status/notes/draft estimates/catalogue, private notification references and bounded retries. No real emails or external calls.",
+);

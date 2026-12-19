@@ -1,0 +1,155 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { catalog } from "../../commercial/lib/pricing.mjs";
+---
+
+<Layout
+  title="Bring me the problem."
+  description="Tell Velvet & Pixel what you want to improve. Start a scoped website, web application or custom software conversation."
+  ><div class="wrap commercial-head">
+    <p class="eyebrow">Start a Project</p><h1>
+      Bring me <em>the problem.</em>
+    </h1><p class="intro">
+      You do not need a technical specification. Tell me what your business
+      does, what you want to accomplish and where the current process gets
+      frustrating.
+    </p>
+  </div><div class="wrap commercial-section commercial-grid">
+    <form
+      class="studio-form"
+      id="project-inquiry"
+      method="post"
+      action="/api/studio/inquiries"
+    >
+      <label
+        >Your name<input
+          name="name"
+          autocomplete="name"
+          maxlength="120"
+          required
+        /></label
+      ><label
+        >Business name<input
+          name="businessName"
+          autocomplete="organization"
+          maxlength="160"
+        /></label
+      ><label
+        >Email<input
+          name="email"
+          type="email"
+          autocomplete="email"
+          maxlength="254"
+          required
+        /></label
+      ><label
+        >Phone (optional)<input
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          maxlength="40"
+        /></label
+      ><label
+        >Profession or industry<select name="professionId"
+          >{
+            catalog.professions.map((p) => (
+              <option value={p.id}>{p.name}</option>
+            ))
+          }</select
+        ></label
+      ><label
+        >Business location<input
+          name="location"
+          autocomplete="address-level2"
+          maxlength="200"
+          placeholder="City, region and country"
+          required
+        /></label
+      ><label
+        >Existing website (optional)<input
+          name="website"
+          type="url"
+          placeholder="https://"
+          maxlength="2048"
+        /></label
+      ><label
+        >Desired service<select name="serviceId"
+          >{
+            catalog.packages.map((p) => <option value={p.id}>{p.name}</option>)
+          }</select
+        ></label
+      ><label
+        >Tell me about the project<textarea
+          name="description"
+          minlength="20"
+          maxlength="5000"
+          required></textarea></label
+      ><label
+        >Business objectives (optional)<textarea
+          name="objectives"
+          maxlength="2000"></textarea></label
+      ><label
+        >Required functionality (optional)<textarea
+          name="functionality"
+          maxlength="2000"></textarea></label
+      ><label
+        >Approximate budget (optional)<input
+          name="budget"
+          maxlength="200"
+        /></label
+      ><label
+        >Desired timeline (optional)<input
+          name="timeline"
+          maxlength="200"
+        /></label
+      ><label
+        ><input name="localRequested" type="checkbox" />Request Spokane Local
+        Creative Program eligibility review</label
+      ><label
+        >Hosting, maintenance or search visibility interests (optional)<input
+          name="interests"
+          maxlength="500"
+        /></label
+      ><div class="inquiry-trap" aria-hidden="true">
+        <label
+          >Leave this empty<input
+            name="websiteConfirm"
+            tabindex="-1"
+            autocomplete="off"
+          /></label>
+      </div><p id="estimator-summary" class="fine-print"></p><label
+        ><input name="dataConsent" type="checkbox" required />I understand the <a
+          href="/project-inquiry-privacy/">project inquiry data notice</a
+        > and would like the studio to contact me about this inquiry.</label
+      ><div id="studio-challenge"></div><p id="inquiry-status" role="status">
+        Checking online inquiry availability. Direct email is available below.
+      </p><button type="submit" disabled>Submit project inquiry</button
+      ><noscript
+        ><p>
+          Online submission requires JavaScript for spam protection. Please use
+          the direct email option.
+        </p></noscript>
+    </form><aside>
+      <p class="eyebrow">One useful conversation</p><h2>
+        Your business. <em>Your rules.</em>
+      </h2><p>
+        We will review scope, compatibility and any local eligibility before
+        preparing a formal quote. Calculator results and starting prices are
+        preliminary and nonbinding.
+      </p><p>
+        No payment is collected here. Do not include passwords, sign-in tokens,
+        sensitive customer records or payment-card details.
+      </p><p>
+        Prefer email? <a
+          href="mailto:velvetandpixel@gmail.com?subject=Project%20inquiry"
+          >velvetandpixel@gmail.com</a>
+      </p><p>
+        <a href="/development-services/#estimate"
+          >Explore the pricing estimator →</a>
+      </p><p>
+        <a href="/development-support/"
+          >Existing development customer? Get support →</a>
+      </p>
+    </aside>
+  </div><script src="../scripts/project-inquiry.ts"></script></Layout
+>

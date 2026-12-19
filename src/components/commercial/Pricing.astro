@@ -1,0 +1,61 @@
+---
+import {
+  catalog,
+  money,
+  localSavings,
+} from "../../../commercial/lib/pricing.mjs";
+const { local = true } = Astro.props;
+---
+
+<div class="commercial-grid catalogue">
+  {
+    catalog.packages.map((item) => {
+      const saving = localSavings(item.id);
+      return (
+        <article class="commercial-panel">
+          <div class="price-pair">
+            <div class="price">
+              <span>Standard · starting at</span>
+              {item.standardCents === null
+                ? "Custom quote"
+                : money(item.standardCents)}
+            </div>
+            {local && (
+              <div class="price">
+                <span>Qualifying Spokane creative</span>
+                {item.localCreativeCents === null
+                  ? "Preferential quote"
+                  : money(item.localCreativeCents)}
+              </div>
+            )}
+          </div>
+          {local && saving.savingsCents !== null && (
+            <p>
+              Save {money(saving.savingsCents)} · {saving.percent}%
+            </p>
+          )}
+          <details>
+            <>
+              <summary>Included starting scope</summary>
+              <ul>
+                {item.scope.map((text) => (
+                  <li>{text}</li>
+                ))}
+              </ul>
+            </>
+          </details>
+          <a class="text-link" href={"/start-a-project/?package=" + item.id}>
+            Discuss this project →
+          </a>
+        </article>
+      );
+    })
+  }
+</div>
+<p class="fine-print">
+  USD starting prices for clearly scoped work. Page, screen and workflow counts
+  are guidelines, not a guarantee that every project within those counts
+  qualifies. Local pricing requires manual confirmation of Spokane-area creative
+  eligibility. Additional functionality and third-party costs are separately
+  scoped. Estimates are preliminary and nonbinding.
+</p>

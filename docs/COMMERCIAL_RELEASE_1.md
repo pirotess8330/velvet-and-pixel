@@ -1,0 +1,63 @@
+# Independent software studio expansion — Release 1
+
+## Assessment and source baseline
+
+Repository: pirotess8330/velvet-and-pixel. Working branch: feature/commercial-studio-release-1, based on current main77ae271 (not the older tattoo-review checkout). Existing public origin/canonical: https://velvetandpixel.com; www is an existing alias and must retain its redirect. No brand/domain migration is required.
+
+Verified stack: Node24, Astro7.4.5 with sitemap3.7.4, TypeScript5.9.3; Cormorant Garamond, DM Sans, Great Vibes and Silkscreen. Public static output deploys through the existing GitHub Pages workflow. Source assets are processed by Astro; approved historical email media remains at stable public URLs. Existing app registry, release flags, product pages, support/privacy/terms routes and canonical media remain authoritative.
+
+The current site has a three-link shared header, an editorial home, app catalogue/product pages, three factual own-business case studies, a mailto-only Hire the Studio section and app-oriented support. Reuse the layout, design tokens, brand lockup, app cards, real images and case-study sources. No runtime frontend framework, backend rewrite or new dependency is necessary for the public expansion.
+
+A separate vp-marketing-admin Cloudflare Worker already verifies owner-only Cloudflare Access and uses a SQLite-backed Durable Object for campaign settings. Its approved authentication module is reusable. Campaign storage, three-file exports, sender configuration and protected APIs must not be repurposed for customer records. There is no website inquiry API, customer database, Turnstile configuration or transactional notification transport in this source.
+
+## Release 1 implementation sequence
+
+1. Establish one source-controlled USD service/pricing/eligibility catalogue and pure estimate/recommendation/comparison logic, with meaningful money/compatibility regression tests.
+2. Evolve the shared header/footer and homepage; add services, ownership/migration, Spokane program, profession pages, portfolio and about. Preserve every published product/support/legal URL.
+3. Add the reusable estimator, rental comparison, local savings, recommendation and optional hosting/maintenance selectors. Estimates are nonbinding; local eligibility is requested, not automatically approved. Incompatible or review-only upgrades are excluded from automatic totals; included features are never billed twice.
+4. Add an approachable structured inquiry flow, clear data-use notice and direct email. Prepare server-side validation, anti-abuse, rate limiting, idempotent persistence and notification outbox. Never display a successful submission without durable acceptance.
+5. Add an owner-only studio desk for inquiries, customers, statuses, notes, preliminary estimates and catalogue draft/export. Reuse the existing Access verifier under its protected route; keep marketing functionality intact. Pricing drafts require an explicit source deployment before becoming public; no hidden competing live catalogue.
+6. Validate functional flows, narrow-phone/tablet/desktop presentation, keyboard/focus, metadata, sitemap/canonicals, preserved app/media/release contracts and worker security. Produce a private phone-accessible review and update the existing Drive handoff/roadmap.
+
+## Lean infrastructure proposal
+
+Keep Astro and GitHub Pages. Add a narrowly dispatched commercial module to the existing Worker, with public /api/studio endpoints and protected /admin/marketing/studio routes. The protected prefix reuses the existing Access application; every admin request still verifies the signed owner identity server-side. Add an isolated D1 binding for relational inquiry/customer/estimate records; never use campaign tables. No R2, payment processor, customer accounts, recurring scheduler or new AI runtime is needed in Release 1.
+
+The public client, validation and preliminary quote preparation use the same catalogue and pricing engine. Git remains the public catalogue authority; the admin can persist reviewed draft changes and export the exact source JSON. Publishing price changes uses the existing build/deploy path, keeping crawlable prices and calculator/API values aligned.
+
+The inquiry endpoint remains closed until storage, Turnstile, rate-limit configuration, an approved notification transport and data-use/publication review are ready. Notifications use an event-driven outbox with stable idempotency keys and bounded/manual retries; no polling or outreach campaigns. Direct email remains usable during setup. No personal ChatGPT/Codex session is production infrastructure.
+
+## Genuine unresolved inputs and deployment dependencies
+
+- Monthly bundle prices are supplied but their exact inclusions are not. Pending owner confirmation; do not infer what a bundle buys or enable an ambiguous bundle in the estimator.
+- Spokane geographic boundary is deliberately configurable/pending, with manual confirmation during quoting. Do not invent a radius, ZIP list or additional discount program.
+- No transactional provider is present; owner choice is pending. Prepare an adapter, not unapproved account creation or sending.
+- Wrangler4.171.0 whoami reports not authenticated. No production Cloudflare resource or credential changes have been made. D1 provisioning, Turnstile site/secret, owner-notification identity and deploy authentication remain live-activation dependencies.
+- Proposed deposits/revisions/warranty/IP terms are design inputs for private draft estimates, not approved contracts. Do not replace legal terms or activate payments.
+- Heartbreaker public origin verified against the existing repository CNAME and live HTTPS200: https://www.heartbreakerspokane.com/. A December19 current public capture is included as an own-business portfolio example. No savings, conversion results or customer testimonial is claimed.
+
+## Later releases — deliberately excluded
+
+Release2: approved formal quotes/SOW/agreements, acceptance and chosen payment provider. Release3: approved recurring billing/invoicing. Release4: customer portal, monitoring, Search Console and reporting. These modules do not block the public commercial website and basic inquiry desk.
+
+## Implemented review milestone
+
+- Shared navigation, accessible compact mobile menu, active states, contextual services navigation and expanded footer; existing logo/type/palette and headline retained.
+- Services/pricing/scope and upgrade catalogues; all eleven profession pages; permanent Spokane creative program; ownership/migration; hosting/maintenance and search visibility; portfolio/about; separate development support and structured project inquiry/data-use notice.
+- One integer-cent catalogue feeds crawlable public prices, estimator, local savings, recurring selections, rental comparison, web-first profession-aware recommendations and server-side preliminary estimates. Included features and grouped recurring services are not charged twice. Review-only upgrades are visibly excluded from totals.
+- Existing Worker dispatches a narrowly scoped inquiry module and owner-only studio desk. Dedicated D1 schema; server validation; same-origin checks; Turnstile; keyed hourly rate limits; atomic/idempotent inquiry/outbox storage; internal reference-only notifications with bounded retries. Private status/notes/customer records/preliminary estimates and price-only catalogue drafts. Existing signed Access verifier is reused unchanged.
+- Online submission is disabled until real infrastructure is configured. A static preview cannot falsely accept data. Direct email remains available. No production resources, messages, payments or public website have been changed.
+
+## Verification evidence
+
+Astro check: zero errors/warnings/hints. Static build:44 pages. Existing regression suite passes:2060 local links/assets, metadata/canonicals/sitemap, app policies,191 hosted marketing images, product manifests, shared email renderer/chapel packages and protected campaign exporter security. One stale legacy-subject test assertion was aligned with the existing canonical subject; no marketing wording was changed.
+
+Commercial tests use actual SQLite statements with in-memory storage, the existing signed Access verifier and intercepted provider calls. They verify invalid/oversized/cross-origin requests, spam failure, rate limits, persistence, duplicate submission, notification retry limits, status/notes, immutable live catalogue and nonbinding quote calculations. No real provider messages were sent.
+
+Browser review covers70 route/viewport combinations at360,390,768,1024 and1440 pixels; no horizontal overflow. Functional checks cover menu navigation/Escape/focus, eligibility and included-upgrade estimates, optional hosting totals, estimator handoff, disabled unconfigured submission, ownership comparison, web-first recommendations and reduced motion. Synthetic admin browser fixtures verify literal display of untrusted markup and private notes. Actual production Access and transactional delivery remain activation checks, not claimed as proven by fixtures.
+
+Wrangler dry-run successfully bundles the existing Worker plus commercial module:653KiB raw /56KiB gzip. Existing deployed bindings are preserved. No remote deployment was performed.
+
+Review captures and detailed logs: `/workspace/artifacts/commercial-studio-review/` and `/workspace/artifacts/commercial-regression.log`. Activation/rollback instructions and the explicit binding template are in `commercial/DEPLOYMENT.md` and `commercial/deployment-binding.example.json`.
+
+Status: Release1 source and local verification complete for review; production inquiry provisioning/notification adapter and the three unconfigured bundle definitions remain outstanding. Public commercial launch is not complete. Releases2–4 remain deferred. No outreach or payment activation.

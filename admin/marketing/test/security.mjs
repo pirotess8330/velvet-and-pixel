@@ -419,7 +419,7 @@ const identityMap = new Map([['settings:cursed-gem-windows:default',oldIdentity]
 const identityState = new CampaignState({storage:{get:async k=>identityMap.get(k),put:async(k,v)=>identityMap.set(k,v)}},env);
 const currentIdentity = await identityState.settings('cursed-gem-windows:default');
 assert.equal(currentIdentity.value.campaignName,'Gothic Gem Windows');
-assert.equal(currentIdentity.value.subject,'Gothic Gem Windows | General introduction');
+assert.equal(currentIdentity.value.subject,rebranded.defaultSubject);
 assert.equal(currentIdentity.value.signatureEmail,oldIdentity.value.signatureEmail);
 assert.equal(currentIdentity.value.folderId,oldIdentity.value.folderId);
 console.log('PASS: rebrand retains stable product/package IDs and private signature/folder while migrating exact legacy default names.');

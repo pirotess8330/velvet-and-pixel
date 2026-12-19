@@ -1,0 +1,287 @@
+---
+import { catalog, money } from "../../../commercial/lib/pricing.mjs";
+const { tools = ["estimator", "recommendation", "ownership"] } = Astro.props;
+---
+
+{
+  tools.includes("estimator") && (
+    <section class="commercial-section" id="estimate">
+      <>
+        <p class="eyebrow">
+          Project pricing estimator · local creative savings · hosting selector
+        </p>
+        <h2>
+          A starting point. <em>Not a binding quote.</em>
+        </h2>
+        <div class="commercial-grid">
+          <>
+            <form class="studio-form" data-tool="estimate">
+              <>
+                <label>
+                  Development package
+                  <select name="packageId">
+                    {catalog.packages.map((p) => (
+                      <option value={p.id}>{p.name}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Your profession
+                  <select name="professionId">
+                    {catalog.professions.map((p) => (
+                      <option value={p.id}>{p.name}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  <input type="checkbox" name="localRequested" />
+                  Request qualifying Spokane creative pricing (subject to manual
+                  confirmation)
+                </label>
+                <fieldset>
+                  <>
+                    <legend>Additional functionality</legend>
+                    <details>
+                      <>
+                        <summary>Choose compatible upgrades</summary>
+                        <div data-upgrades />
+                      </>
+                    </details>
+                  </>
+                </fieldset>
+                <fieldset>
+                  <p class="fine-print">
+                    Hosting does not include development or content changes.
+                    Select one option per group. Third-party costs may apply.
+                  </p>
+                  {["hosting", "maintenance", "visibility"].map((group) => (
+                    <label>
+                      {group === "visibility"
+                        ? "Search visibility"
+                        : group === "hosting"
+                          ? "Hosting arrangement"
+                          : "Maintenance"}
+                      <select name={group}>
+                        <option value="">None / arrange separately</option>
+                        {catalog.recurring
+                          .filter(
+                            (r) =>
+                              r.group === group && !r.restrictedToHeartbreaker,
+                          )
+                          .map((r) => (
+                            <option value={r.id}>
+                              {r.name} · {money(r.monthlyCents)}/month
+                            </option>
+                          ))}
+                      </select>
+                    </label>
+                  ))}
+                </fieldset>
+                <label>
+                  Comparison period (months)
+                  <input
+                    name="months"
+                    type="number"
+                    min="1"
+                    max="120"
+                    value="12"
+                    required
+                  />
+                </label>
+                <button type="submit">Calculate preliminary estimate</button>
+              </>
+            </form>
+            <div>
+              <>
+                <div
+                  class="tool-result"
+                  data-result="estimate"
+                  aria-live="polite"
+                />
+                <p>
+                  Review-only upgrades are listed separately and are not
+                  silently added to the total. Functionality already included in
+                  your package is not charged again.
+                </p>
+                <a class="button" href="/start-a-project/" data-transfer>
+                  Bring these selections to an inquiry →
+                </a>
+              </>
+            </div>
+          </>
+        </div>
+      </>
+    </section>
+  )
+}
+{
+  tools.includes("recommendation") && (
+    <section class="commercial-section" id="recommendation">
+      <>
+        <p class="eyebrow">Project recommendation wizard</p>
+        <h2>
+          Bring me <em>the problem.</em>
+        </h2>
+        <div class="commercial-grid">
+          <>
+            <form class="studio-form" data-tool="recommend">
+              <>
+                <label>
+                  What do you want to accomplish?
+                  <select name="goal">
+                    <>
+                      <option value="presence">
+                        Establish a simple online presence
+                      </option>
+                      <option value="portfolio">Show a portfolio</option>
+                      <option value="services">
+                        Present a business and its services
+                      </option>
+                      <option value="calculator">
+                        Calculate, filter or guide one workflow
+                      </option>
+                      <option value="records">
+                        Manage records and related workflows
+                      </option>
+                      <option value="portal">
+                        Connect customers to a private portal
+                      </option>
+                      <option value="mobile">Create a mobile experience</option>
+                      <option value="automation">
+                        Automate a complex or integrated system
+                      </option>
+                    </>
+                  </select>
+                </label>
+                <label>
+                  Your profession
+                  <select name="professionId">
+                    {catalog.professions.map((p) => (
+                      <option value={p.id}>{p.name}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Approximate development budget (USD, optional)
+                  <input
+                    name="budget"
+                    type="number"
+                    min="0"
+                    max="1000000"
+                    step="1"
+                  />
+                </label>
+                <label>
+                  <input type="checkbox" name="nativeRequired" />
+                  Confirmed native device functionality is essential
+                </label>
+                <button>Find a sensible starting scope</button>
+              </>
+            </form>
+            <div
+              class="tool-result"
+              data-result="recommend"
+              aria-live="polite"
+            />
+          </>
+        </div>
+      </>
+    </section>
+  )
+}
+{
+  tools.includes("ownership") && (
+    <section class="commercial-section" id="comparison">
+      <>
+        <p class="eyebrow">Renting vs. owning calculator</p>
+        <h2>
+          Look beyond <em>the monthly bill.</em>
+        </h2>
+        <p>
+          Subscription platforms can provide valuable hosting, tools and ongoing
+          support. Compare arrangements using the services and costs you
+          actually need. These editable examples are illustrative assumptions,
+          not vendor quotes.
+        </p>
+        <div class="commercial-grid">
+          <>
+            <form class="studio-form" data-tool="ownership">
+              {[
+                [
+                  "subscriptionMonthlyCents",
+                  "Platform subscription / month",
+                  catalog.comparisonDefaults.subscriptionMonthlyCents,
+                ],
+                [
+                  "subscriptionDomainAnnualCents",
+                  "Domain renewal with subscription / year",
+                  catalog.comparisonDefaults.domainAnnualCents,
+                ],
+                [
+                  "developmentCents",
+                  "One-time owned website development",
+                  catalog.packages[0].standardCents,
+                ],
+                [
+                  "hostingMonthlyCents",
+                  "Independent hosting / month",
+                  catalog.recurring.find(
+                    (r) => r.id === "managed-domain-hosting",
+                  )!.monthlyCents,
+                ],
+                ["maintenanceMonthlyCents", "Optional maintenance / month", 0],
+                [
+                  "ownedDomainAnnualCents",
+                  "Owned website domain renewal / year",
+                  catalog.comparisonDefaults.domainAnnualCents,
+                ],
+              ].map(([name, label, value]) => (
+                <label>
+                  {label} (USD)
+                  <input
+                    name={String(name)}
+                    type="number"
+                    min="0"
+                    max="100000"
+                    step="0.01"
+                    value={Number(value) / 100}
+                    required
+                  />
+                </label>
+              ))}
+              <label>
+                Comparison duration (years)
+                <input
+                  name="years"
+                  type="number"
+                  min="1"
+                  max="10"
+                  value="3"
+                  required
+                />
+              </label>
+              <button>Compare total costs</button>
+            </form>
+            <div>
+              <>
+                <div
+                  class="tool-result"
+                  data-result="ownership"
+                  aria-live="polite"
+                />
+                <p class="fine-print">
+                  Illustration uses constant prices and annual domain renewals.
+                  Taxes, inflation, financing, migration, extra work, payment
+                  processing and unusual infrastructure are excluded. Hosting
+                  eligibility and ongoing needs vary. No guaranteed savings or
+                  break-even date.
+                </p>
+              </>
+            </div>
+          </>
+        </div>
+      </>
+    </section>
+  )
+}
+<script src="../../scripts/commercial-tools.ts"></script>

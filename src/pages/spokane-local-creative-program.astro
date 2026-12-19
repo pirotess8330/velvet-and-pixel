@@ -1,0 +1,67 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Pricing from "../components/commercial/Pricing.astro";
+import Tools from "../components/commercial/Tools.astro";
+import { catalog } from "../../commercial/lib/pricing.mjs";
+---
+
+<Layout
+  title="Independent creatives. Rising together."
+  description="A permanent development pricing program for qualifying Spokane-area independent artists and creative professionals."
+>
+  <div class="wrap commercial-head">
+    <p class="eyebrow">Velvet &amp; Pixel · Independent software studio</p><h1>
+      Independent creatives. <em>Rising together.</em>
+    </h1><p class="intro">
+      A permanent development pricing program for qualifying Spokane-area
+      independent artists and creative professionals.
+    </p>
+  </div>
+  <div class="wrap">
+    <section class="commercial-section">
+      <h2>Local creativity. <em>Lasting independence.</em></h2><p>
+        This is a community initiative, not a limited-time sale. No Heartbreaker
+        affiliation is required. Qualifying local creatives receive
+        approximately 15–20% off standard development starting prices.
+      </p><p>
+        Nonlocal customers and local noncreative businesses pay standard prices.
+        Geographic eligibility is manually confirmed during quoting; no
+        unapproved radius or ZIP-code rule is applied.
+      </p><ul class="profession-list">
+        {
+          catalog.professions
+            .filter((p) => p.publicLocalPrices)
+            .map((p) => (
+              <li>
+                <a href={"/services-for/" + p.id + "/"}>{p.name}</a>
+              </li>
+            ))
+        }
+      </ul>
+    </section><section class="commercial-section">
+      <h2>See the <em>difference.</em></h2><Pricing />
+    </section><Tools tools={["estimator"]} /><section
+      class="commercial-section"
+    >
+      <h2>A few good questions.</h2><details>
+        <summary>Do I need to be affiliated with Heartbreaker?</summary><p>
+          No. Eligibility is based on your qualifying creative work and
+          Spokane-area location, confirmed during quoting.
+        </p>
+      </details><details>
+        <summary>Is every project discounted?</summary><p>
+          Listed starting packages have specific local prices. Complex software
+          receives a preferential quote. Third-party expenses, ongoing services
+          and extra work are not automatically discounted.
+        </p>
+      </details><details>
+        <summary>What could we make?</summary><p>
+          A portfolio, commission inquiry tool, materials inventory, pricing
+          calculator or client portal, scoped to a real business need. Examples
+          are commissioned possibilities, not ready-made products.
+        </p>
+      </details><a class="button" href="/start-a-project/?local=1"
+        >Ask about local eligibility →</a>
+    </section>
+  </div>
+</Layout>

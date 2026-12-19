@@ -1,0 +1,25 @@
+{
+  "note": "Merge only after provisioning in the existing account. Not a deployable replacement configuration.",
+  "d1_databases": [
+    {
+      "binding": "STUDIO_DB",
+      "database_name": "vp-studio-inquiries",
+      "database_id": "RETURNED_BY_OWNER_ACCOUNT_PROVISIONING",
+      "migrations_dir": "../../commercial/migrations"
+    }
+  ],
+  "additional_route": {
+    "pattern": "velvetandpixel.com/api/studio/*",
+    "zone_name": "velvetandpixel.com"
+  },
+  "additional_vars": {
+    "STUDIO_ENABLED": "false",
+    "STUDIO_TURNSTILE_SITE_KEY": "APPROVED_PUBLIC_SITE_KEY",
+    "STUDIO_NOTIFY_URL": "APPROVED_NOTIFICATION_ADAPTER_HTTPS_URL"
+  },
+  "required_secrets": [
+    "STUDIO_TURNSTILE_SECRET",
+    "STUDIO_RATE_SALT",
+    "STUDIO_NOTIFY_TOKEN"
+  ]
+}

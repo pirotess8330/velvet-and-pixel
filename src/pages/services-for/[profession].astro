@@ -1,0 +1,64 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Pricing from "../../components/commercial/Pricing.astro";
+import { catalog } from "../../../commercial/lib/pricing.mjs";
+export function getStaticPaths() {
+  return catalog.professions.map((profession) => ({
+    params: { profession: profession.id },
+    props: { profession },
+  }));
+}
+const { profession } = Astro.props;
+const title = "Independent technology for " + profession.name.toLowerCase();
+---
+
+<Layout
+  title={title}
+  description={"Commission websites and practical software for " +
+    profession.name.toLowerCase() +
+    ". Portable technology, clear starting scopes and optional ongoing services."}
+  ><div class="wrap commercial-head">
+    <p class="eyebrow">Development Services · {profession.name}</p><h1>
+      Your work. <em>Your way.</em>
+    </h1><p class="intro">
+      Professional websites and custom tools for {
+        profession.name.toLowerCase()
+      }. Start with the problem, then build the smallest useful solution.
+    </p>
+  </div><div class="wrap">
+    <section class="commercial-section">
+      <h2>What could we <em>make useful?</em></h2><div class="commercial-grid">
+        {
+          profession.examples.map((example) => (
+            <article class="commercial-panel">
+              <>
+                <h3>{example}</h3>
+                <p>
+                  A commissioned solution, tailored to an agreed business
+                  workflow and scope.
+                </p>
+              </>
+            </article>
+          ))
+        }
+      </div><p>
+        These are available development services, not claims of existing clients
+        or completed products. No speculative application is required to begin a
+        conversation.
+      </p>
+    </section><section class="commercial-section">
+      <h2>A clear place <em>to begin.</em></h2><Pricing
+        local={profession.publicLocalPrices}
+      />{
+        profession.publicLocalPrices && (
+          <p>
+            Qualifying Spokane-area independent creatives may request local
+            pricing, subject to manual eligibility confirmation.{" "}
+            <a href="/spokane-local-creative-program/">Program details →</a>
+          </p>
+        )
+      }<a class="button" href={"/start-a-project/?profession=" + profession.id}
+        >Discuss your project →</a>
+    </section>
+  </div></Layout
+>
