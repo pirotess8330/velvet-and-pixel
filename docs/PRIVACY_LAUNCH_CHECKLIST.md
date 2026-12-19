@@ -31,7 +31,7 @@ The proposed 30-calendar-day period applies only to retrieval of supported hoste
 
 Finalize the separately authored policy and operational decisions. Add the approved policy version/content to `src/data/legal/policies.json`, retaining prior versions and references. Record the actual completed review in `commercial/data/governance.json`; do not set the status merely to make tests or the button pass. Keep source/browser/inventory in sync, rerun tests, and provision/verify the existing D1/Turnstile/notification dependencies using `commercial/DEPLOYMENT.md`. Update the current inquiry notice to match the approved wording and real processing. Obtain the existing website publication approval; no live Worker or public commercial launch occurs in this task.
 
-Future portal, hosted-data accounts, payments and electronic-signature/PDF functionality have separate review gates and do not block an informational public website release. Do not collect their data or describe their future controls as already implemented.
+Customer portal Stage A now has source/UI and isolated tests; see CUSTOMER_PORTAL.md. Its live authentication, transactional email, private R2 storage, recovery, file-inspection and category-specific retention/deletion reviews remain pending. Later hosted-data accounts, payments and electronic-signature/PDF functionality have separate gates. These do not block an informational public website release. Do not collect live portal data before activation approval or describe later modules as implemented.
 
 ## Evidence
 

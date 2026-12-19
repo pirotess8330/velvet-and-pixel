@@ -17,7 +17,7 @@ The inventory distinguishes source-proven behavior from provider configuration t
 - Category-specific inquiry/customer/note/eligibility/approval retention, correction/export/erasure and legal-hold procedures, including append-only history and backups.
 - Designated privacy contact and any required legal mailing contact; mailbox delegation/retention and service-related reply handling.
 - Applicable audience/jurisdictions, lawful purposes/bases, rights and any required consent controls based on actual enabled technologies.
-- Separate decisions before later portal, hosted data, payments or signing; the proposed 30-day retrieval window is not a blanket deletion policy.
+- Portal Stage A source requires separate authentication/email/private-storage/recovery/retention approval before activation. Later hosted data, payments and signing remain separately gated; the proposed 30-day retrieval window is not a blanket deletion policy.
 
 ## Public website infrastructure and request logs
 
@@ -580,37 +580,37 @@ The inventory distinguishes source-proven behavior from provider configuration t
 **Source evidence:** src/data/legal/policies.json; commercial/lib/legal.mjs; governance.mjs; inquiry notice
 
 
-## Future commercial customer accounts and portal
+## Customer invitations, sessions and private onboarding
 
-**Status:** Not implemented or activated
+**Status:** Stage A source and isolated fixtures implemented; production disabled, D1/R2/email/provider/privacy reviews pending
 
-**Information:** No portal registration/profile/password collection now. Future fields must be minimized and inventoried before release.
+**Information:** Existing customer email/name/business association; project memberships; hashed invitation and session tokens; issue/expiry/revocation/last-seen times; questionnaire business/project/visual/content/technology/budget/location answers; submission/review versions; customer-visible revision messages and private owner notes; asset original filenames, categories, digests, sizes, media types and private object keys; checklist evidence/history and meaningful activity dates. Never passwords, recovery codes, payment-card data or regulated customer records.
 
-**Collection method:** None currently.
+**Collection method:** Explicit owner invitation; customer-initiated sign-in POST, questionnaire edits/autosaves/submission and private upload; owner checklist and inspection/review actions.
 
-**Purpose:** Future access to customer project/data/service records.
+**Purpose:** Authorized project onboarding and secure customer-specific access; no marketing enrollment or Heartbreaker reuse.
 
-**Browser/server processing:** Architecture only.
+**Browser/server processing:** Browser conditional questionnaire and temporary in-memory answers; server authorization/validation, hashed token verification, D1 storage, private R2 upload quarantine. Autosave is server-side, not localStorage.
 
-**Storage location:** No portal account tables or credentials in this implementation.
+**Storage location:** Proposed existing STUDIO_DB plus private STUDIO_PRIVATE_ASSETS R2 binding, neither provisioned/verified here. HttpOnly host-only secure customer session cookie; no JS token storage.
 
-**Third parties:** Provider not selected.
+**Third parties:** Cloudflare D1/R2/Workers; transactional provider not selected or approved. Existing refs-only inquiry notifier and Gmail campaign tooling are not authorized for sign-in payloads.
 
-**Administrative access:** Future least-privilege customer/tenant authorization must be assessed.
+**Administrative access:** Existing single-owner signed Cloudflare Access verifier; customer-specific active project memberships checked on each action/download. Internal notes/checklist evidence excluded from customer payloads.
 
-**Retention:** Not configured; must be category-specific before collection.
+**Retention:** Invitation24h/sign-in15min usability; session7-day absolute/8-hour idle. These are access-expiry settings, not deletion periods. Category-specific data/log retention is pending approval.
 
-**Backups:** Not configured.
+**Backups:** D1/R2/transactional provider backup, recovery, retention and deletion behavior UNVERIFIED; no job or automatic purge configured.
 
-**Access, export and deletion:** Future access/export/correction/deletion/termination procedures required; not currently available.
+**Access, export and deletion:** Customer can read submitted requirements and download approved private assets; owner can inspect project history. Complete identity-verified rights-request exports/redaction/deletion and legal holds remain an activation review, not a completed erasure API. Expiry/revocation does not erase records/backups.
 
-**User controls:** No public registration is introduced.
+**User controls:** Explicit continue on token link; fresh-link request; logout; save/resume and explicit submission; customer uploads are deliberate; manual owner recovery/revocation; direct studio contact. No automatic enrollment or binding agreement.
 
-**Security:** No plaintext password storage or speculative account system.
+**Security:** 256-bit random single-use token digests; atomic claim/session transaction; exact-origin/custom-header mutations; rate limits with HMAC IP/email keys; Secure HttpOnly SameSite session; membership isolation; optimistic draft revisions; quarantined private uploads and attachment-only downloads. Signatures are not malware scans; no public R2 URLs.
 
-**Unresolved requirements:** Choose provider, authorization/tenant model, data fields, retention/backups and request controls before activation.
+**Unresolved requirements:** Approved provider/sender and delivery adapter, D1/R2 account provisioning, actual mailbox/browser/recovery acceptance, private storage inspection/scanning decision, retention/deletion/backup/processor reviews and effective approved policy. No live customer invitations or provider tests.
 
-**Source evidence:** commercial/contracts/future-operations.json
+**Source evidence:** commercial/portal/; commercial/migrations/0003_customer_portal.sql; src/pages/portal.astro; src/scripts/customer-portal.ts; commercial/test/portal.mjs; docs/CUSTOMER_PORTAL.md
 
 
 ## Future payment processing and financial records

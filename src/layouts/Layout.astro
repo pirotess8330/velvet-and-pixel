@@ -78,6 +78,11 @@ const nav = [
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title} · Velvet & Pixel</title>
     <meta name="description" content={description} />
+    {
+      Astro.url.pathname.startsWith("/portal") && (
+        <meta name="referrer" content="no-referrer" />
+      )
+    }
     <link rel="canonical" href={canonical} />
     {(is404 || noIndex) && <meta name="robots" content="noindex" />}
     <link

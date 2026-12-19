@@ -1,0 +1,396 @@
+import {
+  steps,
+  schemaVersion,
+  visible,
+  choiceLabel,
+} from "../../commercial/portal/questionnaire.mjs";
+const el = (id: string) => document.getElementById(id)!;
+const show = (id: string, yes: boolean) => {
+  el(id).hidden = !yes;
+};
+let token = new URLSearchParams(location.hash.slice(1)).get("token");
+if (location.hash)
+  history.replaceState(null, "", location.pathname + location.search);
+let project = "",
+  answers: Record<string, string | string[]> = {},
+  revision = 0,
+  state = "draft",
+  step = 0,
+  timer: ReturnType<typeof setTimeout> | undefined,
+  saveChain = Promise.resolve(),
+  blocked = false,
+  savedAnswers = "",
+  saving = false;
+const status = (s: string) => {
+  el("portal-status").textContent = s;
+};
+async function api(path: string, method = "GET", data?: unknown) {
+  const r = await fetch("/api/portal/" + path, {
+    method,
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json", "X-VP-Portal": "1" },
+    body: data === undefined ? undefined : JSON.stringify(data),
+  });
+  const b = await r.json();
+  if (!r.ok) throw Error(b.error || "Request failed.");
+  return b;
+}
+const path = (name: string) => name + "?project=" + encodeURIComponent(project);
+function fail(e: unknown) {
+  status(e instanceof Error ? e.message : "Unable to complete this request.");
+}
+async function load() {
+  const b = await api("projects");
+  const select = el("portal-project") as HTMLSelectElement;
+  select.replaceChildren();
+  for (const p of b.projects) {
+    const o = document.createElement("option");
+    o.value = p.id;
+    o.textContent = p.title;
+    select.append(o);
+  }
+  show("portal-signin", false);
+  show("portal-projects", true);
+  if (b.projects.length) {
+    project = b.projects[0].id;
+    await overview();
+    status("Your private project workspace.");
+  } else status("No active projects. Contact the studio.");
+}
+async function overview() {
+  clearTimeout(timer);
+  const b = await api(path("overview"));
+  answers = JSON.parse(b.questionnaire?.answers || "{}");
+  savedAnswers = JSON.stringify(answers);
+  revision = b.questionnaire?.revision || 0;
+  state = b.questionnaire?.state || "draft";
+  ((blocked = false), (savedAnswers = ""), (saving = false));
+  const list = el("portal-milestones");
+  list.replaceChildren();
+  for (const m of b.milestones) {
+    const li = document.createElement("li");
+    li.textContent =
+      m.title +
+      " — " +
+      (m.complete ? "Complete" : "Awaiting action or studio review");
+    list.append(li);
+  }
+  el("portal-messages").replaceChildren();
+  for (const m of b.messages) {
+    const p = document.createElement("p");
+    p.textContent = m.customer_message;
+    el("portal-messages").append(p);
+  }
+  render();
+}
+function read() {
+  for (const f of steps[step].fields) {
+    if (!visible(f, answers)) continue;
+    const node = document.querySelector(`[data-field="${f.id}"]`);
+    if (!node) continue;
+    if (f.type === "multi")
+      answers[f.id] = Array.from(
+        node.querySelectorAll<HTMLInputElement>("input:checked"),
+      ).map((x) => x.value);
+    else answers[f.id] = (node as HTMLInputElement).value;
+  }
+}
+function render() {
+  const root = el("portal-fields");
+  root.replaceChildren();
+  el("portal-progress").textContent =
+    `${step + 1} of ${steps.length} · ${steps[step].title}`;
+  (el("portal-progress-bar") as HTMLProgressElement).value = step + 1;
+  const heading = document.createElement("h3");
+  heading.textContent = steps[step].title;
+  root.append(heading);
+  if (step === steps.length - 1) {
+    for (const section of steps) {
+      for (const f of section.fields) {
+        if (!visible(f, answers) || !answers[f.id]) continue;
+        const p = document.createElement("p");
+        const label = document.createElement("strong");
+        label.textContent = f.label + ": ";
+        p.append(
+          label,
+          Array.isArray(answers[f.id])
+            ? (answers[f.id] as string[]).map(choiceLabel).join(", ")
+            : f.type === "select"
+              ? choiceLabel(String(answers[f.id]))
+              : String(answers[f.id]),
+        );
+        root.append(p);
+      }
+    }
+    const p = document.createElement("p");
+    p.textContent =
+      "Review the saved requirements. Submission requests studio review; it is not an agreement or purchase.";
+    root.append(p);
+  }
+  for (const f of steps[step].fields) {
+    if (!visible(f, answers)) continue;
+    if (f.type === "multi") {
+      const field = document.createElement("fieldset");
+      field.dataset.field = f.id;
+      const legend = document.createElement("legend");
+      legend.textContent = f.label;
+      field.append(legend);
+      for (const v of f.options) {
+        const label = document.createElement("label"),
+          input = document.createElement("input");
+        input.type = "checkbox";
+        input.value = v;
+        input.checked =
+          Array.isArray(answers[f.id]) &&
+          (answers[f.id] as string[]).includes(v);
+        input.disabled = state === "submitted";
+        label.append(input, choiceLabel(v));
+        field.append(label);
+      }
+      root.append(field);
+    } else {
+      const label = document.createElement("label");
+      label.textContent = f.label;
+      const input =
+        f.type === "textarea"
+          ? document.createElement("textarea")
+          : f.type === "select"
+            ? document.createElement("select")
+            : document.createElement("input");
+      input.dataset.field = f.id;
+      if (input instanceof HTMLInputElement)
+        input.type = ["url", "date"].includes(f.type) ? f.type : "text";
+      if (input instanceof HTMLSelectElement) {
+        const empty = document.createElement("option");
+        empty.value = "";
+        empty.textContent = "Select…";
+        input.append(empty);
+        for (const v of f.options) {
+          const o = document.createElement("option");
+          o.value = v;
+          o.textContent = choiceLabel(v);
+          input.append(o);
+        }
+      } else input.maxLength = 4000;
+      input.value = String(answers[f.id] || "");
+      input.disabled = state === "submitted";
+      if (f.required) input.setAttribute("aria-required", "true");
+      label.append(input);
+      root.append(label);
+    }
+  }
+  (el("portal-previous") as HTMLButtonElement).disabled = step === 0;
+  show("portal-next", step < steps.length - 1);
+  show("portal-submit", step === steps.length - 1 && state !== "submitted");
+  (el("portal-save") as HTMLButtonElement).disabled =
+    state === "submitted" || blocked;
+  el("portal-save-status").textContent =
+    state === "submitted"
+      ? "Submitted for studio review."
+      : "Draft saves securely to your project. Close after “Saved” appears.";
+}
+function save() {
+  clearTimeout(timer);
+  timer = undefined;
+  read();
+  const payload = structuredClone(answers);
+  saveChain = saveChain
+    .then(async () => {
+      if (state === "submitted" || blocked) return;
+      if (JSON.stringify(payload) === savedAnswers) return;
+      saving = true;
+      el("portal-save-status").textContent = "Saving…";
+      try {
+        const b = await api(path("questionnaire"), "PUT", {
+          schemaVersion,
+          revision,
+          answers: payload,
+        });
+        revision = b.revision;
+        savedAnswers = JSON.stringify(payload);
+        el("portal-save-status").textContent =
+          "Saved. You can return using a fresh sign-in link.";
+      } catch (e) {
+        blocked = true;
+        el("portal-save-status").textContent =
+          "Save failed. Keep this page open and reload only after resolving the issue. " +
+          (e as Error).message;
+        throw e;
+      } finally {
+        saving = false;
+      }
+    })
+    .catch(fail);
+  return saveChain;
+}
+el("portal-questionnaire").addEventListener("input", () => {
+  read();
+  clearTimeout(timer);
+  timer = setTimeout(() => void save(), 1000);
+});
+el("portal-save").addEventListener("click", () => void save());
+for (const [id, delta] of [
+  ["portal-previous", -1],
+  ["portal-next", 1],
+] as const)
+  el(id).addEventListener("click", async () => {
+    await save();
+    if (blocked) return;
+    step += delta;
+    render();
+    el("portal-progress").scrollIntoView({ block: "nearest" });
+  });
+el("portal-questionnaire").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    await save();
+    if (blocked) return;
+    await api(path("submit"), "POST", { revision });
+    await overview();
+    status("Requirements submitted. The studio will review them.");
+  } catch (e) {
+    fail(e);
+  }
+});
+el("portal-link-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    const b = await api("request-link", "POST", {
+      email: new FormData(e.currentTarget as HTMLFormElement).get("email"),
+    });
+    status(b.message);
+  } catch (e) {
+    fail(e);
+  }
+});
+el("portal-redeem").addEventListener("click", async () => {
+  try {
+    await api("redeem", "POST", { token });
+    token = null;
+    show("portal-redeem", false);
+    await load();
+  } catch (e) {
+    token = null;
+    show("portal-redeem", false);
+    fail(e);
+  }
+});
+el("portal-logout").addEventListener("click", async () => {
+  try {
+    await save();
+    await api("logout", "POST", {});
+    answers = {};
+    location.replace("/portal/");
+  } catch (e) {
+    fail(e);
+  }
+});
+el("portal-project").addEventListener("change", async () => {
+  try {
+    await save();
+    if (blocked) return;
+    project = (el("portal-project") as HTMLSelectElement).value;
+    step = 0;
+    await overview();
+  } catch (e) {
+    fail(e);
+  }
+});
+async function assets() {
+  const b = await api(path("assets"));
+  el("portal-file-list").replaceChildren();
+  for (const a of b.assets) {
+    const li = document.createElement("li");
+    li.textContent = `${a.filename} · ${a.category} · ${a.state}`;
+    if (a.state === "approved") {
+      const link = document.createElement("a");
+      link.href =
+        "/api/portal/" +
+        path("download") +
+        "&asset=" +
+        encodeURIComponent(a.id);
+      link.textContent = " Download";
+      li.append(link);
+    }
+    el("portal-file-list").append(li);
+  }
+}
+for (const button of document.querySelectorAll<HTMLButtonElement>(
+  "[data-view]",
+))
+  button.addEventListener("click", async () => {
+    try {
+      await save();
+      if (blocked) return;
+      for (const v of ["overview", "requirements", "assets"])
+        show("portal-" + v, v === button.dataset.view);
+      for (const b of document.querySelectorAll("[data-view]"))
+        b.setAttribute("aria-current", String(b === button));
+      if (button.dataset.view === "assets") await assets();
+    } catch (e) {
+      fail(e);
+    }
+  });
+el("portal-upload").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget as HTMLFormElement,
+    data = new FormData(form),
+    file = data.get("file") as File;
+  if (file.size > 10 * 1024 * 1024) {
+    status("Choose a file up to 10 MB.");
+    return;
+  }
+  try {
+    status("Uploading privately…");
+    const r = await fetch("/api/portal/" + path("assets"), {
+      method: "POST",
+      headers: {
+        "X-VP-Portal": "1",
+        "X-VP-Filename": encodeURIComponent(file.name),
+        "X-VP-Category": String(data.get("category")),
+        "Content-Type": file.type || "text/plain",
+      },
+      body: file,
+    });
+    const b = await r.json();
+    if (!r.ok) throw Error(b.error);
+    form.reset();
+    await assets();
+    status(
+      b.duplicate
+        ? "This file is already associated with your project."
+        : "Upload received and awaiting inspection.",
+    );
+  } catch (e) {
+    fail(e);
+  }
+});
+window.addEventListener("beforeunload", (e) => {
+  if (timer || blocked || saving) {
+    e.preventDefault();
+  }
+});
+void (async () => {
+  try {
+    const config = await api("config");
+    if (!config.enabled) {
+      status(
+        "Customer onboarding is being prepared. Please contact the studio for current project assistance.",
+      );
+      return;
+    }
+    show("portal-signin", true);
+    show("portal-redeem", Boolean(token));
+    try {
+      await load();
+    } catch {
+      status(
+        token
+          ? "Your invitation is ready. Continue to sign in."
+          : "Sign in to access your project.",
+      );
+    }
+  } catch (e) {
+    fail(e);
+  }
+})();

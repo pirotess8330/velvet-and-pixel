@@ -4,7 +4,7 @@
   "reviewDate": "2026-12-19",
   "scope": "Velvet & Pixel central public website and commercial review; application-specific practices/policies remain separate.",
   "publicBaseline": "5df47b10c7ddefb3e9e10267296f13b88e92268c",
-  "sourceBaseline": "0544bff plus current privacy addendum",
+  "sourceBaseline": "8d8e5af plus customer portal Stage A review",
   "policyStatus": "Technical inventory, not an approved legal policy or a claim of regulatory compliance.",
   "features": [
     {
@@ -331,23 +331,23 @@
       "sourceEvidence": "src/data/legal/policies.json; commercial/lib/legal.mjs; governance.mjs; inquiry notice"
     },
     {
-      "id": "future-accounts",
-      "feature": "Future commercial customer accounts and portal",
-      "status": "Not implemented or activated",
-      "informationCollected": "No portal registration/profile/password collection now. Future fields must be minimized and inventoried before release.",
-      "collectionMethod": "None currently.",
-      "purpose": "Future access to customer project/data/service records.",
-      "processing": "Architecture only.",
-      "storage": "No portal account tables or credentials in this implementation.",
-      "thirdPartyProcessors": "Provider not selected.",
-      "administrativeAccess": "Future least-privilege customer/tenant authorization must be assessed.",
-      "retention": "Not configured; must be category-specific before collection.",
-      "backupArrangements": "Not configured.",
-      "exportDeletion": "Future access/export/correction/deletion/termination procedures required; not currently available.",
-      "userControls": "No public registration is introduced.",
-      "security": "No plaintext password storage or speculative account system.",
-      "unresolved": "Choose provider, authorization/tenant model, data fields, retention/backups and request controls before activation.",
-      "sourceEvidence": "commercial/contracts/future-operations.json"
+      "id": "customer-portal",
+      "feature": "Customer invitations, sessions and private onboarding",
+      "status": "Stage A source and isolated fixtures implemented; production disabled, D1/R2/email/provider/privacy reviews pending",
+      "informationCollected": "Existing customer email/name/business association; project memberships; hashed invitation and session tokens; issue/expiry/revocation/last-seen times; questionnaire business/project/visual/content/technology/budget/location answers; submission/review versions; customer-visible revision messages and private owner notes; asset original filenames, categories, digests, sizes, media types and private object keys; checklist evidence/history and meaningful activity dates. Never passwords, recovery codes, payment-card data or regulated customer records.",
+      "collectionMethod": "Explicit owner invitation; customer-initiated sign-in POST, questionnaire edits/autosaves/submission and private upload; owner checklist and inspection/review actions.",
+      "purpose": "Authorized project onboarding and secure customer-specific access; no marketing enrollment or Heartbreaker reuse.",
+      "processing": "Browser conditional questionnaire and temporary in-memory answers; server authorization/validation, hashed token verification, D1 storage, private R2 upload quarantine. Autosave is server-side, not localStorage.",
+      "storage": "Proposed existing STUDIO_DB plus private STUDIO_PRIVATE_ASSETS R2 binding, neither provisioned/verified here. HttpOnly host-only secure customer session cookie; no JS token storage.",
+      "thirdPartyProcessors": "Cloudflare D1/R2/Workers; transactional provider not selected or approved. Existing refs-only inquiry notifier and Gmail campaign tooling are not authorized for sign-in payloads.",
+      "administrativeAccess": "Existing single-owner signed Cloudflare Access verifier; customer-specific active project memberships checked on each action/download. Internal notes/checklist evidence excluded from customer payloads.",
+      "retention": "Invitation24h/sign-in15min usability; session7-day absolute/8-hour idle. These are access-expiry settings, not deletion periods. Category-specific data/log retention is pending approval.",
+      "backupArrangements": "D1/R2/transactional provider backup, recovery, retention and deletion behavior UNVERIFIED; no job or automatic purge configured.",
+      "exportDeletion": "Customer can read submitted requirements and download approved private assets; owner can inspect project history. Complete identity-verified rights-request exports/redaction/deletion and legal holds remain an activation review, not a completed erasure API. Expiry/revocation does not erase records/backups.",
+      "userControls": "Explicit continue on token link; fresh-link request; logout; save/resume and explicit submission; customer uploads are deliberate; manual owner recovery/revocation; direct studio contact. No automatic enrollment or binding agreement.",
+      "security": "256-bit random single-use token digests; atomic claim/session transaction; exact-origin/custom-header mutations; rate limits with HMAC IP/email keys; Secure HttpOnly SameSite session; membership isolation; optimistic draft revisions; quarantined private uploads and attachment-only downloads. Signatures are not malware scans; no public R2 URLs.",
+      "unresolved": "Approved provider/sender and delivery adapter, D1/R2 account provisioning, actual mailbox/browser/recovery acceptance, private storage inspection/scanning decision, retention/deletion/backup/processor reviews and effective approved policy. No live customer invitations or provider tests.",
+      "sourceEvidence": "commercial/portal/; commercial/migrations/0003_customer_portal.sql; src/pages/portal.astro; src/scripts/customer-portal.ts; commercial/test/portal.mjs; docs/CUSTOMER_PORTAL.md"
     },
     {
       "id": "future-payments",
@@ -451,6 +451,6 @@
     "Category-specific inquiry/customer/note/eligibility/approval retention, correction/export/erasure and legal-hold procedures, including append-only history and backups.",
     "Designated privacy contact and any required legal mailing contact; mailbox delegation/retention and service-related reply handling.",
     "Applicable audience/jurisdictions, lawful purposes/bases, rights and any required consent controls based on actual enabled technologies.",
-    "Separate decisions before later portal, hosted data, payments or signing; the proposed 30-day retrieval window is not a blanket deletion policy."
+    "Portal Stage A source requires separate authentication/email/private-storage/recovery/retention approval before activation. Later hosted data, payments and signing remain separately gated; the proposed 30-day retrieval window is not a blanket deletion policy."
   ]
 }

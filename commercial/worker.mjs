@@ -1,3 +1,5 @@
+import { portalAdminHtml, portalAdminScript } from "./portal/admin-ui.mjs";
+import { handlePortal } from "./portal/worker.mjs";
 import { governanceReadiness } from "./lib/governance.mjs";
 import { adminRecords } from "./lib/administration.mjs";
 import { authorize, requireMutation } from "../admin/marketing/src/auth.mjs";
@@ -149,6 +151,12 @@ export async function handleStudio(
   env,
   { fetcher = fetch, waitUntil, governance } = {},
 ) {
+  const portalResponse = await handlePortal(request, env, {
+    fetcher,
+    waitUntil,
+    governance,
+  });
+  if (portalResponse) return portalResponse;
   const url = new URL(request.url);
   if (
     !(
@@ -270,6 +278,10 @@ export async function handleStudio(
     if (!["GET", "POST", "PUT"].includes(request.method))
       throw fail("Method not allowed.", 405);
     if (request.method !== "GET") requireMutation(request, env.PUBLIC_ORIGIN);
+    if (request.method === "GET" && url.pathname === admin + "/portal")
+      return reply(portalAdminHtml, 200, "text/html");
+    if (request.method === "GET" && url.pathname === admin + "/portal/app.js")
+      return reply(portalAdminScript, 200, "text/javascript");
     if (request.method === "GET" && [admin, admin + "/"].includes(url.pathname))
       return reply(adminHtml, 200, "text/html");
     if (request.method === "GET" && url.pathname === admin + "/app.js")

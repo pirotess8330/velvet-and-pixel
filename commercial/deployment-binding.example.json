@@ -15,11 +15,29 @@
   "additional_vars": {
     "STUDIO_ENABLED": "false",
     "STUDIO_TURNSTILE_SITE_KEY": "APPROVED_PUBLIC_SITE_KEY",
-    "STUDIO_NOTIFY_URL": "APPROVED_NOTIFICATION_ADAPTER_HTTPS_URL"
+    "STUDIO_NOTIFY_URL": "APPROVED_NOTIFICATION_ADAPTER_HTTPS_URL",
+    "PORTAL_ENABLED": "false",
+    "PORTAL_EMAIL_ENABLED": "false"
   },
   "required_secrets": [
     "STUDIO_TURNSTILE_SECRET",
     "STUDIO_RATE_SALT",
-    "STUDIO_NOTIFY_TOKEN"
-  ]
+    "STUDIO_NOTIFY_TOKEN",
+    "PORTAL_RATE_SALT"
+  ],
+  "portal_additional_route": {
+    "pattern": "velvetandpixel.com/api/portal/*",
+    "zone_name": "velvetandpixel.com"
+  },
+  "r2_buckets": [
+    {
+      "binding": "STUDIO_PRIVATE_ASSETS",
+      "bucket_name": "OWNER_APPROVED_PRIVATE_BUCKET"
+    }
+  ],
+  "portal_optional_delivery": {
+    "PORTAL_EMAIL_URL": "APPROVED_PURPOSE_SPECIFIC_HTTPS_ADAPTER",
+    "required_secret": "PORTAL_EMAIL_TOKEN",
+    "note": "Never reuse the refs-only inquiry notifier; review email/privacy/provider first."
+  }
 }

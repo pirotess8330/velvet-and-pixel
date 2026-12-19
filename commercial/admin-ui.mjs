@@ -205,7 +205,7 @@ run(async () => {
 });
 `;
 
-export const adminHtml = baseAdminHtml.replace('</nav>', '<button id="community-records">Businesses &amp; publication</button><button id="eligibility-records">Local eligibility</button></nav>');
+export const adminHtml = baseAdminHtml.replace('</nav>', '<a href="/admin/marketing/studio/portal">Customer onboarding</a><button id="community-records">Businesses &amp; publication</button><button id="eligibility-records">Local eligibility</button></nav>');
 
 export const adminScript = baseAdminScript + String.raw`
 async function communityRecords(){
