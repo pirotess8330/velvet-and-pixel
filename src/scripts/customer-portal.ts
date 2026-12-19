@@ -50,38 +50,46 @@ async function load() {
     select.append(o);
   }
   show("portal-signin", false);
-  show("portal-projects", true);
   if (b.projects.length) {
     project = b.projects[0].id;
     await overview();
+    show("portal-projects", true);
     status("Your private project workspace.");
   } else status("No active projects. Contact the studio.");
 }
 async function overview() {
   clearTimeout(timer);
-  const b = await api(path("overview"));
-  answers = JSON.parse(b.questionnaire?.answers || "{}");
-  savedAnswers = JSON.stringify(answers);
-  revision = b.questionnaire?.revision || 0;
-  state = b.questionnaire?.state || "draft";
-  ((blocked = false), (savedAnswers = ""), (saving = false));
-  const list = el("portal-milestones");
-  list.replaceChildren();
-  for (const m of b.milestones) {
-    const li = document.createElement("li");
-    li.textContent =
-      m.title +
-      " — " +
-      (m.complete ? "Complete" : "Awaiting action or studio review");
-    list.append(li);
+  el("portal-projects").inert = true;
+  el("portal-projects").setAttribute("aria-busy", "true");
+  try {
+    const b = await api(path("overview"));
+    answers = JSON.parse(b.questionnaire?.answers || "{}");
+    savedAnswers = JSON.stringify(answers);
+    revision = b.questionnaire?.revision || 0;
+    state = b.questionnaire?.state || "draft";
+    blocked = false;
+    saving = false;
+    const list = el("portal-milestones");
+    list.replaceChildren();
+    for (const m of b.milestones) {
+      const li = document.createElement("li");
+      li.textContent =
+        m.title +
+        " — " +
+        (m.complete ? "Complete" : "Awaiting action or studio review");
+      list.append(li);
+    }
+    el("portal-messages").replaceChildren();
+    for (const m of b.messages) {
+      const p = document.createElement("p");
+      p.textContent = m.customer_message;
+      el("portal-messages").append(p);
+    }
+    render();
+  } finally {
+    el("portal-projects").inert = false;
+    el("portal-projects").removeAttribute("aria-busy");
   }
-  el("portal-messages").replaceChildren();
-  for (const m of b.messages) {
-    const p = document.createElement("p");
-    p.textContent = m.customer_message;
-    el("portal-messages").append(p);
-  }
-  render();
 }
 function read() {
   for (const f of steps[step].fields) {
@@ -92,7 +100,12 @@ function read() {
       answers[f.id] = Array.from(
         node.querySelectorAll<HTMLInputElement>("input:checked"),
       ).map((x) => x.value);
-    else answers[f.id] = (node as HTMLInputElement).value;
+    else answers[f.id] = (node as HTMLInputElement).value.trim();
+    if (
+      answers[f.id] === "" ||
+      (Array.isArray(answers[f.id]) && !answers[f.id].length)
+    )
+      delete answers[f.id];
   }
 }
 function render() {

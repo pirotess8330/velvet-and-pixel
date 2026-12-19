@@ -76,7 +76,33 @@ try {
       console.log("Browser errors:", errors);
       throw e;
     });
+  let releaseOverview;
+  const overviewGate = new Promise((resolve) => {
+    releaseOverview = resolve;
+  });
+  let firstOverview = true;
+  await page.route("**/api/portal/overview?*", async (route) => {
+    if (!firstOverview) return route.continue();
+    firstOverview = false;
+    const response = await route.fetch();
+    await overviewGate;
+    await route.fulfill({ response });
+  });
+  const overviewRequested = page.waitForRequest(
+    (r) => new URL(r.url()).pathname === "/api/portal/overview",
+  );
   await page.getByRole("button", { name: "Continue with invitation" }).click();
+  await overviewRequested;
+  try {
+    assert.equal(
+      await page.locator("#portal-projects").isVisible(),
+      false,
+      "The workspace must not accept actions before its draft/revision loads.",
+    );
+  } finally {
+    releaseOverview();
+  }
+
   await page.locator("#portal-projects").waitFor({ state: "visible" });
   assert.equal(new URL(page.url()).hash, "");
   await page.getByRole("button", { name: "Requirements", exact: true }).click();
