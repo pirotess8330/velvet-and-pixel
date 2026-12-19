@@ -1,0 +1,114 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import NetworkContext from "../../components/community/NetworkContext.astro";
+import { Image } from "astro:assets";
+import {
+  portfolioProjects,
+  publicRecordSnapshot,
+  publicBusiness,
+} from "../../../commercial/lib/community.mjs";
+import { resolveProjectMedia } from "../../data/community/media";
+import "../../styles/community.css";
+export function getStaticPaths() {
+  return portfolioProjects.map((project) => ({
+    params: { project: project.slug },
+    props: { project },
+  }));
+}
+const { project } = Astro.props;
+const business = publicBusiness(
+  publicRecordSnapshot.businesses.find((b) => b.id === project.businessId),
+  "portfolio",
+);
+if (!business)
+  throw Error("Portfolio business is not authorized for publication.");
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: project.title,
+  description: project.description,
+  url: "https://velvetandpixel.com/portfolio/" + project.slug + "/",
+  creator: {
+    "@type": "Organization",
+    name: "Velvet & Pixel",
+    url: "https://velvetandpixel.com/",
+  },
+  about: {
+    "@type": "Organization",
+    name: business.name,
+    url: business.websiteUrl,
+  },
+};
+---
+
+<Layout
+  title={project.title}
+  description={project.description}
+  structuredData={structuredData}
+  ><article class="wrap network-page">
+    <NetworkContext /><header class="network-section">
+      <p class="eyebrow">
+        Built by Velvet &amp; Pixel · {
+          project.serviceCategory.replaceAll("-", " ")
+        }
+      </p><h1>{business.name}. <em>Independently built.</em></h1><p
+        class="intro"
+      >
+        {project.description}
+      </p>
+    </header><div class="network-detail-grid">
+      <div>
+        <img
+          class="network-business-logo"
+          src={business.logo.url}
+          width={business.logo.width}
+          height={business.logo.height}
+          alt={business.logo.alt}
+        /><h2>Built for <em>independent work.</em></h2><p>
+          The website brings artist discovery, service information and studio
+          contact paths together under the business’s own identity. Visitors can
+          explore real work, find the right service and continue to the studio’s
+          booking destinations.
+        </p><a
+          class="button"
+          href={project.publicUrl}
+          target="_blank"
+          rel="noopener noreferrer">Visit the live website</a
+        >
+      </div><figure>
+        <Image
+          src={resolveProjectMedia(project.screenshots[0].assetId)}
+          alt={project.screenshots[0].alt}
+          widths={[480, 900, 1440]}
+          sizes="(max-width:760px) 90vw, 650px"
+          loading="eager"
+        /><figcaption>{project.screenshots[0].caption}</figcaption>
+      </figure>
+    </div><section class="network-section">
+      <h2>What the website <em>supports.</em></h2><ul>
+        {project.deliverables.map((text) => <li>{text}</li>)}
+      </ul>
+    </section><section class="network-section">
+      <h2>Designed around <em>the business.</em></h2><p>
+        A custom visual presentation, authentic artwork and readable service
+        information support the studio’s individual identity. Responsive layouts
+        and navigation serve visitors on phones and desktop screens. External
+        booking services remain clearly linked destinations.
+      </p><p>
+        The website brings the studio’s public-facing services and work together
+        in a cohesive, independently branded experience.
+      </p>
+    </section><section class="network-section">
+      <h2>Independent infrastructure. <em>Room to grow.</em></h2><p>
+        The site uses the business’s own domain and separately managed website
+        infrastructure. It demonstrates an independently built web presence with
+        room to change the implementation over time.
+      </p>
+    </section><aside class="network-note">
+      <p class="network-disclosure">{business.relationshipDisclosure}</p><a
+        href={"/spokane-creative-network/" + business.slug + "/"}
+        >Meet the business in the Spokane Creative Network</a
+      >
+    </aside>
+  </article></Layout
+>

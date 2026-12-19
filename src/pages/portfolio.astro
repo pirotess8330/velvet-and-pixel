@@ -1,0 +1,37 @@
+---
+import Layout from "../layouts/Layout.astro";
+import BusinessCard from "../components/community/BusinessCard.astro";
+import NetworkContext from "../components/community/NetworkContext.astro";
+import CaseStudies from "../components/CaseStudies.astro";
+import {
+  publicRecordSnapshot,
+  publicBusiness,
+} from "../../commercial/lib/community.mjs";
+import "../styles/community.css";
+const businesses = publicRecordSnapshot.businesses
+  .map((b) => publicBusiness(b, "portfolio"))
+  .filter((b) => b !== null);
+---
+
+<Layout
+  title="Built by Velvet & Pixel"
+  description="Explore real Velvet & Pixel development work: independent websites, practical applications and original studio projects."
+  ><div class="wrap network-page">
+    <NetworkContext /><header class="network-section">
+      <p class="eyebrow">Professional development portfolio</p><h1>
+        Built by <em>Velvet &amp; Pixel.</em>
+      </h1><p class="intro">
+        The technology behind independent businesses, creative tools and
+        original worlds.
+      </p>
+    </header>{
+      businesses.map((business) => <BusinessCard business={business} />)
+    }
+  </div><CaseStudies /><section class="wrap network-section">
+    <h2>Useful tools. <em>Original worlds.</em></h2><p>
+      Where’s My Stuff? Inventory, Before &amp; After Studio and Tattoo Flash
+      Sheet Maker demonstrate practical software built around organization,
+      creative work and real studio workflows.
+    </p><a class="button" href="/apps/">Explore published applications</a>
+  </section></Layout
+>
