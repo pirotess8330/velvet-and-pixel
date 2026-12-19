@@ -1,4 +1,6 @@
 ---
+import NetworkInvitation from "../../components/community/NetworkInvitation.astro";
+import "../../styles/community.css";
 import Layout from "../../layouts/Layout.astro";
 import Pricing from "../../components/commercial/Pricing.astro";
 import { catalog } from "../../../commercial/lib/pricing.mjs";
@@ -58,7 +60,8 @@ const title = "Independent technology for " + profession.name.toLowerCase();
           </p>
         )
       }<a class="button" href={"/start-a-project/?profession=" + profession.id}
-        >Discuss your project →</a>
+        >Discuss your project →</a
+      >
     </section>
-  </div></Layout
+  </div>{profession.creative && <NetworkInvitation />}</Layout
 >

@@ -1,3 +1,4 @@
+import {adminRecords} from './lib/administration.mjs';
 import { authorize, requireMutation } from "../admin/marketing/src/auth.mjs";
 import {
   catalog,
@@ -256,6 +257,11 @@ export async function handleStudio(
       return reply({ catalog, enabled: ready(env), owner: owner.email });
     if (!env.STUDIO_DB)
       throw fail("Commercial database is not configured.", 503);
+    if (/^\/api\/(community|businesses|projects|eligibility)(?:\/|$)/.test(url.pathname.slice(admin.length))) {
+      const handled = await adminRecords(url.pathname.slice(admin.length), request.method, request.method === 'GET' ? undefined : await json(request), env, owner);
+      if (handled) return reply(handled);
+      throw fail('Not found.', 404);
+    }
     if (request.method === "GET" && url.pathname === admin + "/api/inquiries") {
       const records = await env.STUDIO_DB.prepare(
         "SELECT i.id,i.status,i.created_at,c.name,c.email,c.business_name,o.state AS notification_state FROM studio_inquiries i JOIN studio_customers c ON c.id=i.customer_id LEFT JOIN studio_outbox o ON o.inquiry_id=i.id ORDER BY i.created_at DESC LIMIT 100",

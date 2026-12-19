@@ -1,0 +1,71 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BusinessCard from "../../components/community/BusinessCard.astro";
+import NetworkContext from "../../components/community/NetworkContext.astro";
+import { networkBusinesses } from "../../../commercial/lib/community.mjs";
+import "../../styles/community.css";
+export function getStaticPaths() {
+  return networkBusinesses.map((business) => ({
+    params: { business: business.slug },
+    props: { business },
+  }));
+}
+const { business } = Astro.props;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url:
+    "https://velvetandpixel.com/spokane-creative-network/" +
+    business.slug +
+    "/",
+  mainEntity: {
+    "@type": "LocalBusiness",
+    name: business.name,
+    url: business.websiteUrl,
+    image: "https://velvetandpixel.com" + business.logo.url,
+    description: business.description,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: business.city,
+      addressRegion: business.region,
+    },
+    sameAs: business.socials.map((s: { url: string }) => s.url),
+  },
+};
+---
+
+<Layout
+  title={business.name + " · Spokane Creative Network"}
+  description={business.description}
+  structuredData={structuredData}
+  ><article class="wrap network-page">
+    <NetworkContext /><header class="network-section">
+      <p class="eyebrow">
+        Spokane Creative Network · {business.city}, {business.region}
+      </p><h1>{business.name}</h1><p class="intro">
+        Independent artistry. A distinctly Spokane studio.
+      </p>
+    </header><BusinessCard business={business} detail /><section
+      class="network-section"
+    >
+      <h2>Find your <em>kind of art.</em></h2><p>
+        Visit {business.name}’s official website to explore its work, services
+        and contact information.
+      </p><div class="network-actions">
+        {
+          business.socials.map((s: { name: string; url: string }) => (
+            <a href={s.url} target="_blank" rel="noopener noreferrer">
+              {s.name}
+            </a>
+          ))
+        }
+      </div>
+    </section><aside class="network-note">
+      <h2>An affiliated <em>creative business.</em></h2><p>
+        {business.relationshipDisclosure}
+      </p><a href="/portfolio/heartbreaker-tattoo/"
+        >See the website development project</a
+      >
+    </aside>
+  </article></Layout
+>

@@ -14,6 +14,12 @@ sqlite.exec(
     "utf8",
   ),
 );
+sqlite.exec(
+  readFileSync(
+    new URL("../migrations/0002_business_publication.sql", import.meta.url),
+    "utf8",
+  ),
+);
 class Statement {
   constructor(sql, args = []) {
     this.sql = sql;
@@ -351,6 +357,194 @@ assert.equal(
     .get().n,
   0,
 );
+// Business/publication and eligibility decisions are private, versioned and separate.
+assert.equal((await run(request(base + "/api/community"))).status, 401);
+assert.equal(
+  (await run(owner("/api/community/initialize", "POST", {}))).status,
+  200,
+);
+assert.equal(
+  (await run(owner("/api/community/initialize", "POST", {}))).status,
+  200,
+);
+let community = await (await run(owner("/api/community"))).json();
+assert.equal(community.businesses.length, 1);
+assert.equal(community.projects.length, 1);
+const businessRow = community.businesses[0],
+  businessRecord = JSON.parse(businessRow.profile);
+assert.equal(businessRecord.publication.status, "approved");
+assert.equal(
+  sqlite.prepare("SELECT count(*) AS n FROM studio_record_history").get().n,
+  2,
+);
+let exported = await (
+  await run(
+    owner("/api/community/export", "POST", { revision: "public-test-1" }),
+  )
+).json();
+assert.equal(exported.snapshot.businesses[0].id, "heartbreaker-tattoo");
+assert.equal(
+  (
+    await run(
+      owner("/api/businesses/heartbreaker-tattoo", "PUT", {
+        expectedVersion: 0,
+        record: businessRecord,
+      }),
+    )
+  ).status,
+  409,
+);
+businessRecord.description += " Owner-reviewed draft change.";
+assert.equal(
+  (
+    await run(
+      owner("/api/businesses/heartbreaker-tattoo", "PUT", {
+        expectedVersion: 1,
+        record: businessRecord,
+        legalName: "PRIVATE LEGAL BUSINESS NAME",
+      }),
+    )
+  ).status,
+  200,
+);
+exported = await (
+  await run(
+    owner("/api/community/export", "POST", { revision: "public-test-2" }),
+  )
+).json();
+assert.equal(exported.snapshot.businesses.length, 0);
+assert.equal(exported.snapshot.projects.length, 0);
+assert.equal(
+  (
+    await run(
+      owner("/api/businesses/heartbreaker-tattoo/review", "POST", {
+        expectedVersion: 2,
+        state: "published",
+        authorizationReference: "test-owner",
+      }),
+    )
+  ).status,
+  400,
+);
+assert.equal(
+  (
+    await run(
+      owner("/api/businesses/heartbreaker-tattoo/review", "POST", {
+        expectedVersion: 2,
+        state: "ready-for-review",
+      }),
+    )
+  ).status,
+  200,
+);
+assert.equal(
+  (
+    await run(
+      owner("/api/businesses/heartbreaker-tattoo/review", "POST", {
+        expectedVersion: 3,
+        state: "approved",
+      }),
+    )
+  ).status,
+  400,
+);
+assert.equal(
+  (
+    await run(
+      owner("/api/businesses/heartbreaker-tattoo/review", "POST", {
+        expectedVersion: 3,
+        state: "approved",
+        authorizationReference: "test-owner-explicit-approval",
+      }),
+    )
+  ).status,
+  200,
+);
+assert.equal(
+  (
+    await run(
+      owner("/api/businesses/heartbreaker-tattoo/review", "POST", {
+        expectedVersion: 4,
+        state: "published",
+        authorizationReference: "test-owner-explicit-approval",
+      }),
+    )
+  ).status,
+  400,
+);
+const eligibility = {
+  businessId: "heartbreaker-tattoo",
+  professionId: "tattoo-professionals",
+  location: "Spokane, Washington",
+  state: "approved",
+  verificationMethod: "owner-manual-review",
+  verifiedAt: "2026-12-19",
+  locationQualifies: true,
+  independentCreative: true,
+  notes: "PRIVATE VERIFICATION NOTES",
+};
+const savedQuote = sqlite
+  .prepare("SELECT estimate FROM studio_preliminary_quotes LIMIT 1")
+  .get().estimate;
+assert.equal(
+  (
+    await run(
+      owner("/api/eligibility", "POST", {
+        ...eligibility,
+        professionId: "independent-businesses",
+      }),
+    )
+  ).status,
+  400,
+);
+assert.equal(
+  (
+    await run(
+      owner("/api/eligibility", "POST", {
+        ...eligibility,
+        locationQualifies: false,
+      }),
+    )
+  ).status,
+  400,
+);
+assert.equal(
+  (await run(owner("/api/eligibility", "POST", eligibility))).status,
+  200,
+);
+assert.equal(
+  sqlite.prepare("SELECT estimate FROM studio_preliminary_quotes LIMIT 1").get()
+    .estimate,
+  savedQuote,
+);
+assert.throws(
+  () =>
+    sqlite.exec("UPDATE studio_eligibility_reviews SET state='not-eligible'"),
+  /immutable/,
+);
+exported = await (
+  await run(
+    owner("/api/community/export", "POST", { revision: "public-test-3" }),
+  )
+).json();
+assert.equal(exported.snapshot.businesses.length, 1);
+assert(!JSON.stringify(exported).includes("PRIVATE"));
+assert(!JSON.stringify(exported).includes("studio-owner"));
+const history = await (
+  await run(owner("/api/businesses/heartbreaker-tattoo/history"))
+).json();
+assert.equal(history.history.length, 4);
+const wrongKey = await run(
+  owner("/api/community/export", "POST", {
+    revision: "public-test-4",
+    includePrivate: true,
+  }),
+);
+assert.equal(wrongKey.status, 400);
+console.log(
+  "PASS independent publication/material/permission gates, explicit owner review, optimistic conflicts, atomic record history, private legal/eligibility data, immutable eligibility history and unchanged stored estimates.",
+);
+
 // A storage outage never produces acceptance or a notification.
 assert.equal(
   (

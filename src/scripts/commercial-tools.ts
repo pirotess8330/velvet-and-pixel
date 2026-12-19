@@ -75,15 +75,13 @@ function readEstimate() {
     professionId: String(data.get("professionId")),
     localRequested: data.has("localRequested"),
     months: Number(data.get("months")),
-    upgrades: data
-      .getAll("upgrade")
-      .map((id) => ({
-        id: String(id),
-        quantity: Number(
-          estimator!.querySelector<HTMLInputElement>(`[data-quantity="${id}"]`)!
-            .value,
-        ),
-      })),
+    upgrades: data.getAll("upgrade").map((id) => ({
+      id: String(id),
+      quantity: Number(
+        estimator!.querySelector<HTMLInputElement>(`[data-quantity="${id}"]`)!
+          .value,
+      ),
+    })),
     recurringIds: ["hosting", "maintenance", "visibility"]
       .map((group) => String(data.get(group) || ""))
       .filter(Boolean),
@@ -145,7 +143,7 @@ function showEstimate() {
     value.notes.forEach((note) => line(target, note));
     line(
       target,
-      "Preliminary and nonbinding. Third-party expenses and separately scoped work excluded.",
+      "Preliminary and nonbinding. Amounts exclude applicable tax, third-party expenses and separately scoped work.",
     );
   } catch (e) {
     line(target, (e as Error).message);

@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "revision": "creative-network-1",
+  "businesses": [
+    {
+      "id": "heartbreaker-tattoo",
+      "name": "Heartbreaker Tattoo",
+      "slug": "heartbreaker-tattoo",
+      "categories": [
+        {
+          "id": "tattoo-body-art",
+          "name": "Tattoo & Body Art",
+          "professionId": "tattoo-professionals"
+        }
+      ],
+      "city": "Spokane",
+      "region": "Washington",
+      "description": "Heartbreaker Tattoo is an artist-owned Spokane tattoo studio offering custom tattooing, piercing and creative workspace opportunities. Built around independent artistry and community, Heartbreaker brings together creative professionals with distinct styles and specialties.",
+      "websiteUrl": "https://heartbreakerspokane.com/",
+      "socials": [
+        {
+          "name": "Instagram",
+          "url": "https://www.instagram.com/heartbreakerspokane"
+        },
+        {
+          "name": "Facebook",
+          "url": "https://www.facebook.com/heartbreakerspokane"
+        }
+      ],
+      "logo": {
+        "url": "/community/heartbreaker-tattoo/logo-v1.webp",
+        "width": 900,
+        "height": 310,
+        "alt": "Official Heartbreaker Tattoo logo in pink and turquoise lettering"
+      },
+      "promotionalImages": ["heartbreaker-website-2026-12-19"],
+      "relationship": "affiliated-founder-developed",
+      "relationshipDisclosure": "Heartbreaker Tattoo is an affiliated business operating under La Rompe Corazones LLC. Its website was developed by the founder of Velvet & Pixel. This is an affiliated project, not a third-party customer testimonial.",
+      "projectIds": ["heartbreaker-website"],
+      "permission": {
+        "arrangement": "custom",
+        "basis": "explicit-owner-authorization",
+        "reference": "owner-commercial-platform-addendum-2026-12-19",
+        "effectiveDate": "2026-12-19",
+        "agreementVersion": null,
+        "channels": ["creative-network", "portfolio"],
+        "approvedMaterials": [
+          "business-name",
+          "logo",
+          "website",
+          "screenshots",
+          "service-description",
+          "business-description",
+          "social-links"
+        ],
+        "exceptions": [],
+        "testimonialAuthorized": false,
+        "nonpublicCaseStudyAuthorized": false
+      },
+      "publication": {
+        "status": "approved",
+        "reviewedBy": "owner",
+        "authorizationReference": "owner-commercial-platform-addendum-2026-12-19",
+        "restrictions": [
+          "Public-facing information and approved screenshots only. No private booking, customer, financial or application data."
+        ]
+      },
+      "createdAt": "2026-12-19T00:00:00Z",
+      "updatedAt": "2026-12-19T00:00:00Z"
+    }
+  ],
+  "projects": [
+    {
+      "id": "heartbreaker-website",
+      "businessId": "heartbreaker-tattoo",
+      "title": "Heartbreaker Tattoo \u2014 Independent Studio Website",
+      "slug": "heartbreaker-tattoo",
+      "serviceCategory": "website-development",
+      "description": "Custom website development for an independent creative business, including artist and service information, business promotion, customer discovery and independently managed website infrastructure.",
+      "deliverables": [
+        "Custom tattoo, cover-up and piercing service pages.",
+        "Artist profiles with authentic work and external booking paths.",
+        "Creative workspace information and inquiry paths.",
+        "Community, event and studio information.",
+        "Responsive navigation, location and public contact links.",
+        "Public privacy information and social links."
+      ],
+      "publicUrl": "https://heartbreakerspokane.com/",
+      "screenshots": [
+        {
+          "assetId": "heartbreaker-website-2026-12-19",
+          "alt": "Actual Heartbreaker Tattoo desktop homepage with studio branding, artwork and service navigation.",
+          "caption": "Actual public website capture \u00b7 December 19, 2026"
+        }
+      ],
+      "completionDate": null,
+      "agreementVersion": null,
+      "confidentiality": "public-deliverables-only",
+      "permission": {
+        "arrangement": "custom",
+        "basis": "explicit-owner-authorization",
+        "reference": "owner-commercial-platform-addendum-2026-12-19",
+        "effectiveDate": "2026-12-19",
+        "agreementVersion": null,
+        "channels": ["creative-network", "portfolio"],
+        "approvedMaterials": [
+          "business-name",
+          "logo",
+          "website",
+          "screenshots",
+          "service-description",
+          "business-description",
+          "social-links"
+        ],
+        "exceptions": [],
+        "testimonialAuthorized": false,
+        "nonpublicCaseStudyAuthorized": false
+      },
+      "publication": {
+        "status": "approved",
+        "reviewedBy": "owner",
+        "authorizationReference": "owner-commercial-platform-addendum-2026-12-19",
+        "restrictions": []
+      },
+      "evidence": [
+        {
+          "url": "https://www.heartbreakerspokane.com/",
+          "verifiedAt": "2026-12-19",
+          "supports": "Public website, logo, navigation, contact and social destinations."
+        },
+        {
+          "url": "https://www.heartbreakerspokane.com/tattoo-artists/",
+          "verifiedAt": "2026-12-19",
+          "supports": "Artist profiles, portfolios and booking paths."
+        },
+        {
+          "url": "https://www.heartbreakerspokane.com/piercings/",
+          "verifiedAt": "2026-12-19",
+          "supports": "Piercing service information."
+        },
+        {
+          "url": "https://www.heartbreakerspokane.com/hiring/",
+          "verifiedAt": "2026-12-19",
+          "supports": "Private/shared creative workspace opportunities."
+        }
+      ],
+      "createdAt": "2026-12-19T00:00:00Z",
+      "updatedAt": "2026-12-19T00:00:00Z"
+    }
+  ]
+}

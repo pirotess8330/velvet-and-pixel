@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "status": "architecture-only-not-activated",
+  "contractingEntity": "La Rompe Corazones LLC, doing business as Velvet & Pixel",
+  "publicBrand": "Velvet & Pixel",
+  "agreements": {
+    "enabled": false,
+    "reason": "Approved legal content and acceptance/retention integration are not available.",
+    "templates": [
+      {
+        "id": "vp-commercial-01",
+        "title": "Master Services Agreement",
+        "version": null,
+        "status": "awaiting-approved-content",
+        "approvedContentReference": null
+      },
+      {
+        "id": "vp-commercial-02",
+        "title": "Statement of Work",
+        "version": null,
+        "status": "awaiting-approved-content",
+        "approvedContentReference": null
+      },
+      {
+        "id": "vp-commercial-03",
+        "title": "Project Quote & Payment Schedule",
+        "version": null,
+        "status": "awaiting-approved-content",
+        "approvedContentReference": null
+      },
+      {
+        "id": "vp-commercial-04",
+        "title": "Project Change Order",
+        "version": null,
+        "status": "awaiting-approved-content",
+        "approvedContentReference": null
+      },
+      {
+        "id": "vp-commercial-05",
+        "title": "Intellectual Property & Licensing Schedule",
+        "version": null,
+        "status": "awaiting-approved-content",
+        "approvedContentReference": null
+      },
+      {
+        "id": "vp-commercial-06",
+        "title": "Project Acceptance & Handoff",
+        "version": null,
+        "status": "awaiting-approved-content",
+        "approvedContentReference": null
+      },
+      {
+        "id": "vp-commercial-07",
+        "title": "Hosting Services Agreement",
+        "version": null,
+        "status": "awaiting-approved-content",
+        "approvedContentReference": null
+      },
+      {
+        "id": "vp-commercial-08",
+        "title": "Maintenance & Technical Support Agreement",
+        "version": null,
+        "status": "awaiting-approved-content",
+        "approvedContentReference": null
+      },
+      {
+        "id": "vp-commercial-09",
+        "title": "SEO & Digital Visibility Agreement",
+        "version": null,
+        "status": "awaiting-approved-content",
+        "approvedContentReference": null
+      },
+      {
+        "id": "vp-commercial-10",
+        "title": "Portfolio & Creative Network Terms",
+        "version": null,
+        "status": "awaiting-approved-content",
+        "approvedContentReference": null
+      },
+      {
+        "id": "vp-commercial-11",
+        "title": "Spokane Local Creative Program Terms",
+        "version": null,
+        "status": "awaiting-approved-content",
+        "approvedContentReference": null
+      },
+      {
+        "id": "vp-commercial-12",
+        "title": "Website Privacy Policy",
+        "version": null,
+        "status": "awaiting-approved-content",
+        "approvedContentReference": null
+      },
+      {
+        "id": "vp-commercial-13",
+        "title": "Website Terms of Use",
+        "version": null,
+        "status": "awaiting-approved-content",
+        "approvedContentReference": null
+      },
+      {
+        "id": "vp-commercial-14",
+        "title": "Administrative and operational templates",
+        "version": null,
+        "status": "awaiting-approved-content",
+        "approvedContentReference": null
+      }
+    ],
+    "requiredTemplateFields": [
+      "id",
+      "version",
+      "draftOrApprovedState",
+      "approvedBy",
+      "approvedAt",
+      "contentReference",
+      "projectFieldSchema",
+      "conditionalSections"
+    ],
+    "agreementPackageFields": [
+      "businessId",
+      "projectId",
+      "templateVersionIds",
+      "resolvedProjectFields",
+      "conditionalSelections",
+      "taxTreatmentReference",
+      "permissionExceptions"
+    ],
+    "immutableAcceptedVersionFields": [
+      "exactRenderedDocumentReference",
+      "exactApprovedTemplateVersions",
+      "resolvedFieldsSnapshot",
+      "acceptanceTimestamp",
+      "signerIdentityEvidence",
+      "acceptanceMethod",
+      "signedPdfReference",
+      "history"
+    ],
+    "draftTemplatesMayBind": false,
+    "signedRetentionPolicy": "requires approved retention policy; no fixed period invented"
+  },
+  "stationery": {
+    "status": "design-tokens-prepared-no-final-generator",
+    "format": "US Letter",
+    "widthInches": 8.5,
+    "heightInches": 11,
+    "background": "#ffffff",
+    "bodyColor": "#171319",
+    "accent": "#ce267c",
+    "headingFont": "Cormorant Garamond",
+    "bodyFont": "DM Sans",
+    "officialLogoReference": "/email-media/global/velvet-and-pixel-wordmark.png",
+    "printLogoVerification": "verify approved asset contrast on white before approved document rendering; no substitute artwork",
+    "numberedSections": true,
+    "tableShading": "#f5f1f4",
+    "thinRules": true,
+    "signatureBlocksTogether": true,
+    "headerFooterFields": [
+      "documentId",
+      "version",
+      "status",
+      "projectId",
+      "pageNumber"
+    ],
+    "unnecessaryCoverPages": false
+  },
+  "paymentAndReview": {
+    "enabled": false,
+    "milestonesSource": "commercial/lib/pricing.mjs#proposedMilestones",
+    "invoiceCalendarDays": 7,
+    "revisionRounds": 2,
+    "customerReviewBusinessDays": 10,
+    "proposedDefectWarrantyDays": 30,
+    "warrantyCorrectionsConsumeAllowances": false,
+    "inactivityReviewDays": 30,
+    "closureAfterDays": 90,
+    "noticeRequired": true,
+    "additionalWorkAuthorizationRequired": true
+  },
+  "cancellation": {
+    "mode": "stage-based-reviewed-settlement",
+    "automaticDepositForfeiture": false,
+    "automaticHourlyConversion": false,
+    "fields": [
+      "paymentsReceivedCents",
+      "earnedMilestoneCompensationCents",
+      "approvedNonrecoverableExpensesCents",
+      "refundablePrepaidCents",
+      "outstandingCompensationCents",
+      "paidDeliverablesEligibleForHandoff",
+      "agreementVersion",
+      "authorizedSettlementReason"
+    ],
+    "legalReviewRequired": true
+  },
+  "taxAndAccounting": {
+    "enabled": false,
+    "advertisedPrices": "tax-exclusive",
+    "discountBeforeTax": true,
+    "rate": null,
+    "provider": null,
+    "serviceClassifications": {
+      "development": "unverified",
+      "hosting": "unverified",
+      "maintenance": "unverified",
+      "seo": "unverified"
+    },
+    "requiredFields": [
+      "billingAddress",
+      "serviceReceiptAddress",
+      "effectiveServiceClassification",
+      "addressBasedTaxResult",
+      "itemizedTaxes",
+      "exemptionDocumentationReference",
+      "authorizedOverrideReason",
+      "overrideAuthor",
+      "salesTaxLiabilityCents",
+      "businessRevenueCents",
+      "bundleComponentTaxAllocation",
+      "historicalTaxSnapshot"
+    ],
+    "immutableInvoiceTaxSnapshot": true,
+    "revenueCategories": ["development", "hosting", "maintenance", "seo"]
+  },
+  "recurringServices": {
+    "enabled": false,
+    "definitionsSource": "src/data/commercial/catalog.json",
+    "annualCommitmentRequired": false,
+    "defaultCancellationPeriod": "monthly unless separately agreed",
+    "hostingFields": [
+      "resourceLimits",
+      "backupArrangement",
+      "domainOwner",
+      "infrastructureProvider",
+      "accountOwner",
+      "cancellationProcedure"
+    ],
+    "laborLedgerFields": [
+      "serviceId",
+      "period",
+      "authorizedTask",
+      "minutes",
+      "category:maintenance|seo|warranty|additional-development",
+      "authorizationReference",
+      "activityHistory"
+    ],
+    "unusedLaborRollsOver": false,
+    "warrantyTrackedSeparately": true,
+    "seoGrowthTotalMonthlyMinutes": 90,
+    "reportingFields": [
+      "indexingStatus",
+      "availableSearchMetrics",
+      "serviceActivity",
+      "professionalLabor",
+      "customerReportReference"
+    ],
+    "searchOutcomesGuaranteed": false
+  },
+  "businessSeparation": {
+    "customerDataPurpose": "Velvet & Pixel commissioned services only",
+    "heartbreakerCompetitiveReuse": false,
+    "publicSource": "approved allowlisted business and project snapshot only"
+  }
+}

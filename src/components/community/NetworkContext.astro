@@ -1,0 +1,21 @@
+---
+const commercialAvailable =
+  Object.keys(
+    import.meta.glob("../../pages/spokane-local-creative-program.astro"),
+  ).length > 0;
+---
+
+<nav class="network-context" aria-label="Creative business navigation">
+  <a href="/spokane-creative-network/">Spokane Creative Network</a><a
+    href="/portfolio/">Built by Velvet &amp; Pixel</a
+  >{
+    commercialAvailable && (
+      <>
+        <>
+          <a href="/spokane-local-creative-program/">Local Creative Program</a>
+          <a href="/development-services/">Development Services</a>
+        </>
+      </>
+    )
+  }
+</nav>

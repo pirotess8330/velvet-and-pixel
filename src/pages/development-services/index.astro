@@ -1,4 +1,6 @@
 ---
+import NetworkInvitation from "../../components/community/NetworkInvitation.astro";
+import "../../styles/community.css";
 import Layout from "../../layouts/Layout.astro";
 import Pricing from "../../components/commercial/Pricing.astro";
 import Ownership from "../../components/commercial/Ownership.astro";
@@ -97,4 +99,5 @@ import { catalog, money } from "../../../commercial/lib/pricing.mjs";
       </div>
     </section><Tools tools={["recommendation", "estimator"]} />
   </div>
-</Layout>
+  <NetworkInvitation /></Layout
+>

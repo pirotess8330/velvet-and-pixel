@@ -370,7 +370,7 @@
     },
     {
       "id": "website-maintenance",
-      "name": "Website maintenance",
+      "name": "Website Care",
       "monthlyCents": 5000,
       "group": "maintenance",
       "kinds": ["website", "webapp"],
@@ -378,7 +378,7 @@
     },
     {
       "id": "app-maintenance",
-      "name": "Application maintenance",
+      "name": "Application Care",
       "monthlyCents": 10000,
       "group": "maintenance",
       "kinds": ["webapp", "mobile", "connected"],
@@ -641,13 +641,30 @@
     "additionalHourlyCents": 10000,
     "warrantyDays": 30,
     "exclusiveIPSeparatelyQuoted": true,
-    "portfolioPermission": "explicit-opt-in",
+    "portfolioPermission": "standard-public-rights-subject-to-approved-agreement-and-exceptions",
     "writtenChangeOrders": true,
     "contentProvidedByCustomerUnlessQuoted": true,
     "documentedAcceptance": true,
     "ongoingServicesOptional": true,
     "commissionedSourcePortable": true,
     "customerMaterialsAndData": "customer-owned",
-    "reusableComponents": "studio-retained; usage and modification rights defined by agreement"
+    "reusableComponents": "studio-retained; usage and modification rights defined by agreement",
+    "currentPublicationBasis": "explicit-owner-authorization",
+    "invoiceCalendarDays": 7,
+    "customerReviewBusinessDays": 10,
+    "inactivityReviewDays": 30,
+    "administrativeClosureDays": 90,
+    "closureRequiresNotice": true,
+    "automaticDepositForfeiture": false,
+    "warrantyUsesRevisionOrMaintenanceAllowance": false,
+    "hiddenRemoteDisabling": false,
+    "recurringCancellationEndsOwnership": false,
+    "equivalentLocalCustomerProtections": true
+  },
+  "tax": {
+    "advertisedPrices": "exclusive",
+    "collectionEnabled": false,
+    "provider": null,
+    "classificationReviewRequired": true
   }
 }

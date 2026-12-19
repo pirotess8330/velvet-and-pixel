@@ -1,0 +1,121 @@
+---
+import { Image } from "astro:assets";
+import {
+  portfolioProjects,
+  publicBusiness,
+} from "../../../commercial/lib/community.mjs";
+import { resolveProjectMedia } from "../../data/community/media";
+interface Props {
+  business: NonNullable<ReturnType<typeof publicBusiness>>;
+  detail?: boolean;
+}
+const { business, detail = false } = Astro.props;
+const project = portfolioProjects.find((p) =>
+  business.projectIds.includes(p.id),
+);
+---
+
+<article
+  class="network-business"
+  data-network-business
+  data-search={(
+    business.name +
+    " " +
+    business.description +
+    " " +
+    business.city
+  ).toLowerCase()}
+  data-categories={business.categories
+    .map((c: { id: string }) => c.id)
+    .join(" ")}
+>
+  <div class="network-business-copy">
+    <img
+      class="network-business-logo"
+      src={business.logo.url}
+      width={business.logo.width}
+      height={business.logo.height}
+      alt={business.logo.alt}
+      loading="lazy"
+    /><p class="eyebrow">
+      {business.categories.map((c: { name: string }) => c.name).join(" · ")} · {
+        business.city
+      }, {business.region}
+    </p>{!detail && <h2>{business.name}</h2>}<p>{business.description}</p><p
+      class="network-disclosure"
+    >
+      {
+        business.relationship === "affiliated-founder-developed"
+          ? "Affiliated business · Founder-developed website"
+          : "Development by Velvet & Pixel"
+      }
+    </p><div class="network-actions">
+      {
+        detail ? (
+          <>
+            <a
+              class="button"
+              href={business.websiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit the official website
+            </a>
+            {project && (
+              <a href={"/portfolio/" + project.slug + "/"}>
+                The development project
+              </a>
+            )}
+          </>
+        ) : (
+          <>
+            <>
+              <a
+                class="button"
+                href={"/spokane-creative-network/" + business.slug + "/"}
+              >
+                Meet {business.name}
+              </a>
+              <a
+                href={business.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Official website
+              </a>
+            </>
+          </>
+        )
+      }
+    </div>{
+      project && (
+        <p class="network-technology">
+          Built by Velvet &amp; Pixel: {project.description}{" "}
+          <a href={"/portfolio/" + project.slug + "/"}>
+            Explore the development project
+          </a>
+        </p>
+      )
+    }
+  </div>{
+    project?.screenshots[0] && (
+      <figure>
+        <>
+          <a
+            href={"/spokane-creative-network/" + business.slug + "/"}
+            aria-label={"Explore " + business.name}
+          >
+            <Image
+              src={resolveProjectMedia(project.screenshots[0].assetId)}
+              alt={project.screenshots[0].alt}
+              widths={[480, 900, 1440]}
+              sizes="(max-width:760px) 90vw, 600px"
+              loading="lazy"
+            />
+          </a>
+          <figcaption>{project.screenshots[0].caption}</figcaption>
+        </>
+      </figure>
+    )
+  }
+</article>

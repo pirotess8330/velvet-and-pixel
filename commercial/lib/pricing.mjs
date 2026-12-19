@@ -87,7 +87,7 @@ export function estimate(input, data = catalog) {
   )
     throw failure("Invalid affiliation request.");
   const local = Boolean(input.localRequested && profession?.creative);
-  const notes = [];
+  const notes = ["Amounts exclude applicable tax; tax treatment and rates require verification."];
   if (input.localRequested && !local)
     notes.push(
       "Standard pricing applies unless a qualifying creative profession and Spokane eligibility are confirmed.",

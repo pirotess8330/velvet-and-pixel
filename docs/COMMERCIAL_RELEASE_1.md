@@ -66,3 +66,8 @@ Status: Release1 source and local verification complete for review; production i
 Owner-private interactive review: https://velvet-pixel-studio-expansion-review.mightycoil1.chatgpt.site
 
 Implemented source revision: `2e6e5bab8a1ae9f140a6b70698b8268024903941`. Draft review: https://github.com/pirotess8330/velvet-and-pixel/pull/3. Private snapshot `c142f673195f76ac2ee506e59f6c09820a79069a`; deployment `appgdep_6b26dff4d768819186235c6b276652eb` succeeded, owner-only access confirmed. Static review has functioning navigation/calculators and intentionally disabled online submissions. Production website and release states are unchanged.
+
+
+## Owner commercial addendum
+
+The immediately authorized Creative Network/Heartbreaker publication is isolated from the broader review. See [addendum architecture, policy and phase decisions](COMMERCIAL_ADDENDUM.md) and [public record/asset verification](CREATIVE_NETWORK.md). Business/project publication and Local Creative Program eligibility are separate decisions. Standard portfolio terms require approved agreements; current publication uses explicit owner authorization. Future legal, tax, payment, recurring and document-generation requirements are architecture only and do not block public content.
