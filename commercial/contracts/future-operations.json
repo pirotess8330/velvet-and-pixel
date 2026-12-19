@@ -219,7 +219,12 @@
       "historicalTaxSnapshot"
     ],
     "immutableInvoiceTaxSnapshot": true,
-    "revenueCategories": ["development", "hosting", "maintenance", "seo"]
+    "revenueCategories": [
+      "development",
+      "hosting",
+      "maintenance",
+      "seo"
+    ]
   },
   "recurringServices": {
     "enabled": false,
@@ -259,5 +264,34 @@
     "customerDataPurpose": "Velvet & Pixel commissioned services only",
     "heartbreakerCompetitiveReuse": false,
     "publicSource": "approved allowlisted business and project snapshot only"
+  },
+  "privacyGovernanceSource": "commercial/data/governance.json",
+  "hostedDataPortability": {
+    "status": "architecture-only-awaiting-approved-service-terms",
+    "sourceCodeHandoff": "Customer-specific source delivery under approved agreement",
+    "supportedDataExport": true,
+    "terminationRetrievalWindow": {
+      "calendarDays": 30,
+      "status": "proposed",
+      "appliesOnlyTo": "supported-hosted-customer-data-following-termination"
+    },
+    "postTerminationRetentionDays": null,
+    "deletionProcedureReference": null,
+    "backupRetentionSeparate": true,
+    "legalHoldSupported": true,
+    "contractsAccountingAndOtherBusinessRecordsExcludedFromRetrievalDeadline": true,
+    "automaticDeletionEnabled": false
+  },
+  "paymentProcessing": {
+    "enabled": false,
+    "provider": null,
+    "establishedExternalProviderRequired": true,
+    "rawCardDataStoredByVelvetAndPixel": false,
+    "permittedRecords": [
+      "provider-transaction-reference",
+      "invoice-information",
+      "payment-status"
+    ],
+    "providerDataInventoryAndOwnerApprovalRequiredBeforeActivation": true
   }
 }

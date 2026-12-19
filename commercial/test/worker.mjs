@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {approvedGovernanceFixture} from "./fixtures/governance.mjs";
 import vm from "node:vm";
 import { adminScript } from "../admin-ui.mjs";
 new vm.Script(adminScript);
@@ -150,7 +151,7 @@ function request(path, method = "GET", body, extra = {}) {
     body: body === undefined ? undefined : JSON.stringify(body),
   });
 }
-const run = (req, e = env) => handleStudio(req, e, { fetcher });
+const run = (req, e = env) => handleStudio(req, e, { fetcher, governance: approvedGovernanceFixture });
 const owner = (path, method = "GET", body) =>
   request(base + path, method, body, { "Cf-Access-Jwt-Assertion": jwt });
 const inquiry = () => ({
@@ -173,6 +174,7 @@ const inquiry = () => ({
   websiteConfirm: "",
   requestId: crypto.randomUUID(),
   turnstileToken: "fixture-token",
+  privacyVersion: "synthetic-test-v1",
 });
 assert.equal(await run(request("/other/")), null);
 assert.equal(
@@ -241,6 +243,9 @@ assert.equal(
   0,
 );
 captchaOkay = true;
+// Real production configuration remains disabled even with infrastructure configured.
+assert.equal((await (await handleStudio(request('/api/studio/config'),env,{fetcher})).json()).enabled,false);
+assert.equal((await run(request('/api/studio/inquiries','POST',{...inquiry(),privacyVersion:'stale-policy'}))).status,409);
 const first = inquiry();
 const response = await run(request("/api/studio/inquiries", "POST", first));
 assert.equal(response.status, 201);
@@ -331,10 +336,10 @@ const outbox = sqlite
   .prepare("SELECT id FROM studio_outbox WHERE state='failed'")
   .get();
 assert(outbox);
-await deliverNotification(env, outbox.id, fetcher);
-await deliverNotification(env, outbox.id, fetcher);
+await deliverNotification(env, outbox.id, fetcher, approvedGovernanceFixture);
+await deliverNotification(env, outbox.id, fetcher, approvedGovernanceFixture);
 const before = notifications;
-assert.equal(await deliverNotification(env, outbox.id, fetcher), false);
+assert.equal(await deliverNotification(env, outbox.id, fetcher, approvedGovernanceFixture), false);
 assert.equal(notifications, before);
 assert.equal(new Set(notificationKeys.slice(1)).size, 1);
 assert.equal(

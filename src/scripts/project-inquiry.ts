@@ -1,4 +1,8 @@
-import { catalog, estimate } from "../../commercial/lib/pricing.mjs";
+import { catalog } from "../../commercial/lib/pricing.mjs";
+import {
+  consumeSelection,
+  clearSelection,
+} from "../../commercial/lib/selection-storage.mjs";
 declare global {
   interface Window {
     turnstile?: {
@@ -13,11 +17,18 @@ declare global {
 const form = document.querySelector<HTMLFormElement>("#project-inquiry")!;
 const status = document.querySelector<HTMLElement>("#inquiry-status")!;
 const submit = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+const enable = document.querySelector<HTMLButtonElement>(
+  "#enable-online-inquiry",
+)!;
 const summary = document.querySelector<HTMLElement>("#estimator-summary")!;
+const controls = document.querySelector<HTMLElement>("#selection-controls")!;
 let selection: any = null,
   token = "",
   widget = "",
-  requestId = crypto.randomUUID();
+  requestId = crypto.randomUUID(),
+  privacyVersion = "",
+  siteKey = "",
+  completed = false;
 const field = (name: string) =>
   form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
 const params = new URLSearchParams(location.search);
@@ -27,31 +38,37 @@ if (catalog.professions.some((p) => p.id === params.get("profession")))
   field("professionId").value = params.get("profession")!;
 (field("localRequested") as HTMLInputElement).checked =
   params.get("local") === "1";
+function discard() {
+  selection = null;
+  controls.hidden = true;
+  (field("selectionConsent") as HTMLInputElement).checked = false;
+  summary.textContent =
+    "Calculator selections are not attached. You can describe your project in your own words.";
+  try {
+    clearSelection(sessionStorage);
+  } catch {}
+}
 try {
-  const raw = sessionStorage.getItem("vp-project-selection");
-  if (raw) {
-    const parsed = JSON.parse(raw);
-    estimate(parsed);
-    selection = parsed;
-    field("serviceId").value = parsed.packageId;
-    field("professionId").value = parsed.professionId;
+  selection = consumeSelection(sessionStorage);
+  if (selection) {
+    field("serviceId").value = selection.packageId;
+    field("professionId").value = selection.professionId;
     (field("localRequested") as HTMLInputElement).checked =
-      parsed.localRequested;
+      selection.localRequested;
+    controls.hidden = false;
     summary.textContent =
-      "Your pricing-estimator selections will accompany this inquiry. Totals will be recalculated from the current catalogue.";
-    sessionStorage.removeItem("vp-project-selection");
+      "Your calculator selections are available in this tab. They will be sent only if you choose to include them and submit this inquiry.";
   }
 } catch {
   summary.textContent =
-    "Previous estimator selections could not be restored. You can still describe your project.";
+    "Calculator selections could not be restored. You can still describe your project.";
 }
+document
+  .querySelector("#discard-selection")
+  ?.addEventListener("click", discard);
 for (const name of ["serviceId", "professionId", "localRequested"])
   field(name).addEventListener("change", () => {
-    if (selection) {
-      selection = null;
-      summary.textContent =
-        "Estimator selections cleared because your service or eligibility changed. Your written inquiry can still be submitted.";
-    }
+    if (selection) discard();
   });
 async function configure() {
   try {
@@ -60,61 +77,83 @@ async function configure() {
     });
     if (!response.ok) throw Error();
     const config = await response.json();
-    if (!config.enabled || !config.siteKey) throw Error();
-    const script = document.createElement("script");
-    script.src =
-      "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-    script.async = true;
-    script.onload = () => {
-      if (!window.turnstile) return;
-      widget = window.turnstile.render(
-        document.querySelector("#studio-challenge")!,
-        {
-          sitekey: config.siteKey,
-          action: "studio-inquiry",
-          callback: (value: string) => {
-            token = value;
-            submit.disabled = false;
-            status.textContent = "Ready to submit. Please check your details.";
-          },
-          "expired-callback": () => {
-            token = "";
-            submit.disabled = true;
-            status.textContent =
-              "Spam check expired. Please complete it again.";
-          },
-          "error-callback": () => {
-            token = "";
-            submit.disabled = true;
-            status.textContent =
-              "Spam check unavailable. Please use direct email or retry later.";
-          },
-        },
-      );
-    };
-    script.onerror = () => {
-      status.textContent =
-        "Spam protection could not load. Please use direct email.";
-    };
-    document.head.append(script);
-    status.textContent = "Complete the spam check to enable online submission.";
+    if (!config.enabled || !config.siteKey || !config.privacyVersion)
+      throw Error();
+    siteKey = config.siteKey;
+    privacyVersion = config.privacyVersion;
+    enable.hidden = false;
+    status.textContent =
+      "Read the privacy information, then enable online submission when you are ready.";
   } catch {
     status.textContent =
       "Online inquiries are not active on this version. Please email velvetandpixel@gmail.com to discuss your project.";
   }
 }
+enable.addEventListener("click", () => {
+  enable.disabled = true;
+  status.textContent = "Loading Cloudflare spam protection…";
+  const script = document.createElement("script");
+  script.src =
+    "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  script.async = true;
+  script.onload = () => {
+    if (!window.turnstile) {
+      enable.disabled = false;
+      status.textContent =
+        "Spam protection could not initialize. Please try again or use direct email.";
+      return;
+    }
+    widget = window.turnstile.render(
+      document.querySelector("#studio-challenge")!,
+      {
+        sitekey: siteKey,
+        action: "studio-inquiry",
+        callback: (value: string) => {
+          if (completed) return;
+          token = value;
+          submit.disabled = false;
+          status.textContent = "Ready to submit. Please check your details.";
+        },
+        "expired-callback": () => {
+          token = "";
+          submit.disabled = true;
+          if (!completed)
+            status.textContent =
+              "Spam check expired. Please complete it again.";
+        },
+        "error-callback": () => {
+          token = "";
+          submit.disabled = true;
+          if (!completed)
+            status.textContent =
+              "Spam check unavailable. Please use direct email or retry later.";
+        },
+      },
+    );
+    enable.hidden = true;
+  };
+  script.onerror = () => {
+    enable.disabled = false;
+    script.remove();
+    status.textContent =
+      "Spam protection could not load. Please try again or use direct email.";
+  };
+  document.head.append(script);
+});
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (!token || !form.reportValidity()) return;
+  if (!token || completed || !form.reportValidity()) return;
   submit.disabled = true;
   status.textContent = "Submitting your inquiry…";
   const data = new FormData(form);
   const body: any = Object.fromEntries(data);
   body.localRequested = data.has("localRequested");
   body.dataConsent = data.has("dataConsent");
+  body.selectionConsent = !!selection && data.has("selectionConsent");
   body.turnstileToken = token;
   body.requestId = requestId;
-  if (selection) body.selection = selection;
+  body.privacyVersion = privacyVersion;
+  if (body.selectionConsent) body.selection = selection;
   try {
     const response = await fetch("/api/studio/inquiries", {
       method: "POST",
@@ -124,21 +163,23 @@ form.addEventListener("submit", async (event) => {
     const result = await response.json();
     if (!response.ok || !result.accepted)
       throw Error(result.error || "Unable to submit. Please use direct email.");
+    completed = true;
     status.textContent =
       "Your inquiry has been stored. Reference: " +
       result.reference +
       ". The studio will review your project; no quote or contract has been created.";
     form.reset();
-    requestId = crypto.randomUUID();
     selection = null;
+    controls.hidden = true;
     summary.textContent = "";
+    document.querySelector<HTMLElement>("#studio-challenge")!.hidden = true;
   } catch (error) {
     status.textContent =
       (error as Error).message + " Your form details remain here.";
   } finally {
     token = "";
     submit.disabled = true;
-    if (widget) window.turnstile?.reset(widget);
+    if (widget && !completed) window.turnstile?.reset(widget);
   }
 });
 configure();

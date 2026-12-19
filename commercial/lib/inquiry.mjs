@@ -31,6 +31,8 @@ export function validateInquiry(value) {
           "requestId",
           "turnstileToken",
           "selection",
+          "selectionConsent",
+          "privacyVersion",
         ].includes(k),
     )
   )
@@ -85,10 +87,24 @@ export function validateInquiry(value) {
     throw fail("Complete the spam check.");
   clean.localRequested = value.localRequested;
   clean.dataConsent = true;
-  clean.noticeVersion = "studio-inquiry-v1";
+  clean.noticeVersion = "studio-inquiry-v2";
+  if (
+    typeof value.privacyVersion !== "string" ||
+    !value.privacyVersion ||
+    value.privacyVersion.length > 60
+  )
+    throw fail("Reload the inquiry to read the current privacy information.");
+  if (
+    value.selectionConsent !== undefined &&
+    typeof value.selectionConsent !== "boolean"
+  )
+    throw fail("Invalid selection consent.");
+  clean.selectionConsent = Boolean(value.selection && value.selectionConsent);
   let selection = null,
     computed = null;
   if (value.selection) {
+    if (value.selectionConsent !== true)
+      throw fail("Choose whether to include calculator selections.");
     selection = value.selection;
     computed = estimate(selection);
     if (
@@ -106,5 +122,6 @@ export function validateInquiry(value) {
     computed,
     requestId: value.requestId,
     turnstileToken: value.turnstileToken,
+    privacyVersion: value.privacyVersion,
   };
 }

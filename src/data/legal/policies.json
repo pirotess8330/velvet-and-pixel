@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "operator": "La Rompe Corazones LLC, doing business as Velvet & Pixel",
+  "contactEmail": "velvetandpixel@gmail.com",
+  "policies": [
+    {
+      "id": "website-privacy",
+      "title": "Website Privacy Policy",
+      "route": "/privacy/",
+      "status": "awaiting-approved-content",
+      "currentVersion": null,
+      "versions": []
+    },
+    {
+      "id": "website-terms",
+      "title": "Website Terms of Use",
+      "route": "/terms/",
+      "status": "awaiting-approved-content",
+      "currentVersion": null,
+      "versions": []
+    },
+    {
+      "id": "local-creative-program-terms",
+      "title": "Spokane Local Creative Program Terms",
+      "route": "/spokane-local-creative-program/terms/",
+      "status": "awaiting-approved-content",
+      "currentVersion": null,
+      "versions": []
+    }
+  ]
+}

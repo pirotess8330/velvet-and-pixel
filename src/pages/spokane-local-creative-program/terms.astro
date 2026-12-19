@@ -1,0 +1,21 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PolicySection from "../../components/legal/PolicySection.astro";
+import { approvedPolicy } from "../../../commercial/lib/legal.mjs";
+---
+
+<Layout
+  title="Spokane Local Creative Program Terms"
+  description="Terms publication information for the Spokane Local Creative Program."
+  noIndex={!approvedPolicy("local-creative-program-terms")}
+  ><header class="wrap commercial-head">
+    <p class="eyebrow">Velvet &amp; Pixel · Community</p><h1>
+      Local Creative <em>Program Terms.</em>
+    </h1>
+  </header><PolicySection policyId="local-creative-program-terms" /><section
+    class="wrap commercial-section"
+  >
+    <a href="/spokane-local-creative-program/"
+      >Return to the Local Creative Program</a>
+  </section></Layout
+>

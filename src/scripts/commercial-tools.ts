@@ -1,4 +1,8 @@
 import {
+  saveSelection,
+  clearSelection,
+} from "../../commercial/lib/selection-storage.mjs";
+import {
   catalog,
   estimate,
   money,
@@ -160,10 +164,7 @@ if (estimator) {
     .addEventListener("change", updateUpgrades);
   document.querySelector("[data-transfer]")?.addEventListener("click", () => {
     try {
-      sessionStorage.setItem(
-        "vp-project-selection",
-        JSON.stringify(readEstimate()),
-      );
+      saveSelection(sessionStorage, readEstimate());
     } catch {}
   });
   showEstimate();
@@ -234,3 +235,18 @@ form("ownership")?.addEventListener("submit", (event) => {
     line(target, (e as Error).message);
   }
 });
+
+document
+  .querySelector("[data-clear-calculator]")
+  ?.addEventListener("click", () => {
+    try {
+      clearSelection(sessionStorage);
+    } catch {}
+    document
+      .querySelectorAll<HTMLFormElement>("[data-tool]")
+      .forEach((form) => form.reset());
+    updateUpgrades();
+    showEstimate();
+    for (const name of ["recommend", "ownership"])
+      result(name)?.replaceChildren();
+  });

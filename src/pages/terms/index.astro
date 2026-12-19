@@ -1,8 +1,13 @@
 ---
+import PolicySection from "../../components/legal/PolicySection.astro";
 import Layout from "../../layouts/Layout.astro";
 import { url } from "../../data/apps";
 ---
-<Layout title="App Terms of Service" description="Terms of Service for Velvet & Pixel apps and hosted services.">
+
+<Layout
+  title="App Terms of Service"
+  description="Terms of Service for Velvet & Pixel apps and hosted services."
+>
   <section class="wrap page-head">
     <p class="eyebrow">Velvet &amp; Pixel / App information</p>
     <h1>Terms of <em>service.</em></h1>
@@ -10,7 +15,16 @@ import { url } from "../../data/apps";
   </section>
   <section class="wrap policy-directory" aria-labelledby="terms-list-title">
     <h2 id="terms-list-title" class="eyebrow">App terms</h2>
-    <ul><li><a href={url("terms/social-media-manager/")}><span>Social HQ / Social Media HQ</span></a></li></ul>
-    <p class="fine">These app-specific terms do not change the terms of other Velvet &amp; Pixel apps. <a href={url("privacy/")}>Privacy policies</a></p>
+    <ul>
+      <li>
+        <a href={url("terms/social-media-manager/")}
+          ><span>Social HQ / Social Media HQ</span></a>
+      </li>
+    </ul>
+    <p class="fine">
+      These app-specific terms do not change the terms of other Velvet &amp;
+      Pixel apps. <a href={url("privacy/")}>Privacy policies</a>
+    </p>
   </section>
-</Layout>
+  <PolicySection policyId="website-terms" /></Layout
+>

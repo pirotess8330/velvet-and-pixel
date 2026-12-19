@@ -245,3 +245,8 @@ Public URLs after successful main deployment:
 TikTok URL ownership verification, app registration, legal review and platform acceptance are separate from publishing these pages. Deployment/check evidence is maintained in the existing canonical project records linked above.
 
 TikTok icon delivery: `/social-hq-tiktok-icon-1024.png` is the actual downloadable PNG, verified1024×1024, RGB,410084bytes. Chat previews may be resized; use the public file URL when uploading. Existing brand master retained unchanged.
+
+
+## Privacy and legal preparation
+
+The existing application privacy/terms directories remain intact. General website/program legal content is approval-gated in `src/data/legal/policies.json`; no final wording is fabricated. See [the data inventory](docs/PRIVACY_DATA_INVENTORY.md) and [launch checklist](docs/PRIVACY_LAUNCH_CHECKLIST.md). Current commercial inquiry activation is additionally gated by the actual privacy review in `commercial/data/governance.json`. Public calculators remain local, and inquiry selections are attached only by explicit choice.

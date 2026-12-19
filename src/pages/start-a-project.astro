@@ -116,11 +116,28 @@ import { catalog } from "../../commercial/lib/pricing.mjs";
             name="websiteConfirm"
             tabindex="-1"
             autocomplete="off"
-          /></label>
-      </div><p id="estimator-summary" class="fine-print"></p><label
+          /></label
+        >
+      </div><p id="estimator-summary" class="fine-print"></p><div
+        id="selection-controls"
+        hidden
+      >
+        <label
+          ><input type="checkbox" name="selectionConsent" />Include my
+          calculator selections with this inquiry</label
+        ><button type="button" id="discard-selection"
+          >Discard calculator selections</button>
+      </div><label
         ><input name="dataConsent" type="checkbox" required />I understand the <a
           href="/project-inquiry-privacy/">project inquiry data notice</a
-        > and would like the studio to contact me about this inquiry.</label
+        > and <a href="/privacy/#website-privacy">website privacy information</a
+        >, and would like the studio to contact me about this inquiry. This does
+        not subscribe me to promotional email.</label
+      ><p class="fine-print">
+        Online submission uses Cloudflare Turnstile for spam prevention. It
+        loads only when you enable online submission below.
+      </p><button type="button" id="enable-online-inquiry" hidden
+        >Enable secure online submission</button
       ><div id="studio-challenge"></div><p id="inquiry-status" role="status">
         Checking online inquiry availability. Direct email is available below.
       </p><button type="submit" disabled>Submit project inquiry</button
@@ -128,7 +145,8 @@ import { catalog } from "../../commercial/lib/pricing.mjs";
         ><p>
           Online submission requires JavaScript for spam protection. Please use
           the direct email option.
-        </p></noscript>
+        </p></noscript
+      >
     </form><aside>
       <p class="eyebrow">One useful conversation</p><h2>
         Your business. <em>Your rules.</em>
@@ -138,17 +156,21 @@ import { catalog } from "../../commercial/lib/pricing.mjs";
         preliminary and nonbinding.
       </p><p>
         No payment is collected here. Do not include passwords, sign-in tokens,
-        sensitive customer records or payment-card details.
+        government identification numbers, medical records, sensitive customer
+        records or payment-card details.
       </p><p>
         Prefer email? <a
           href="mailto:velvetandpixel@gmail.com?subject=Project%20inquiry"
-          >velvetandpixel@gmail.com</a>
+          >velvetandpixel@gmail.com</a
+        >
       </p><p>
         <a href="/development-services/#estimate"
-          >Explore the pricing estimator →</a>
+          >Explore the pricing estimator →</a
+        >
       </p><p>
         <a href="/development-support/"
-          >Existing development customer? Get support →</a>
+          >Existing development customer? Get support →</a
+        >
       </p>
     </aside>
   </div><script src="../scripts/project-inquiry.ts"></script></Layout

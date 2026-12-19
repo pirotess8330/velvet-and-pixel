@@ -103,9 +103,23 @@ const { tools = ["estimator", "recommendation", "ownership"] } = Astro.props;
                   silently added to the total. Functionality already included in
                   your package is not charged again.
                 </p>
-                <a class="button" href="/start-a-project/" data-transfer>
-                  Bring these selections to an inquiry →
-                </a>
+                <>
+                  <a class="button" href="/start-a-project/" data-transfer>
+                    Bring these selections to an inquiry →
+                  </a>
+                  <p class="fine-print">
+                    Calculations stay in this browser. This action temporarily
+                    carries selections to the inquiry page; they are sent only
+                    if you choose to include them and submit an inquiry.
+                  </p>
+                  <button
+                    type="button"
+                    class="calculator-clear"
+                    data-clear-calculator
+                  >
+                    Clear calculator selections
+                  </button>
+                </>
               </>
             </div>
           </>

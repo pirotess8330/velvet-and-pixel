@@ -1,4 +1,5 @@
-import {adminRecords} from './lib/administration.mjs';
+import { governanceReadiness } from "./lib/governance.mjs";
+import { adminRecords } from "./lib/administration.mjs";
 import { authorize, requireMutation } from "../admin/marketing/src/auth.mjs";
 import {
   catalog,
@@ -24,7 +25,7 @@ const reply = (body, status = 200, type = "application/json") =>
   });
 const fail = (message, status = 400) =>
   Object.assign(Error(message), { status });
-const ready = (env) =>
+const infrastructureReady = (env) =>
   Boolean(
     env.STUDIO_ENABLED === "true" &&
       env.STUDIO_DB &&
@@ -34,6 +35,8 @@ const ready = (env) =>
       env.STUDIO_NOTIFY_URL &&
       env.STUDIO_NOTIFY_TOKEN,
   );
+const ready = (env, governance) =>
+  infrastructureReady(env) && governanceReadiness(governance).ready;
 async function json(request) {
   if (!request.headers.get("Content-Type")?.startsWith("application/json"))
     throw fail("JSON request required.", 415);
@@ -99,8 +102,13 @@ async function rate(env, request) {
   if (row.count > 5)
     throw fail("Too many attempts. Please try later or email the studio.", 429);
 }
-export async function deliverNotification(env, id, fetcher = fetch) {
-  if (!ready(env)) return false;
+export async function deliverNotification(
+  env,
+  id,
+  fetcher = fetch,
+  governance,
+) {
+  if (!ready(env, governance)) return false;
   const now = Date.now();
   const leased = await env.STUDIO_DB.prepare(
     "UPDATE studio_outbox SET state='sending',attempts=attempts+1,lease_until=?,updated_at=? WHERE id=? AND state!='sent' AND attempts<3 AND (state!='sending' OR lease_until<?) RETURNING inquiry_id",
@@ -139,7 +147,7 @@ export async function deliverNotification(env, id, fetcher = fetch) {
 export async function handleStudio(
   request,
   env,
-  { fetcher = fetch, waitUntil } = {},
+  { fetcher = fetch, waitUntil, governance } = {},
 ) {
   const url = new URL(request.url);
   if (
@@ -156,9 +164,14 @@ export async function handleStudio(
     if (url.pathname.startsWith("/api/studio/")) {
       if (request.method === "GET" && url.pathname === "/api/studio/config")
         return reply({
-          enabled: ready(env),
-          siteKey: ready(env) ? env.STUDIO_TURNSTILE_SITE_KEY : null,
+          enabled: ready(env, governance),
+          siteKey: ready(env, governance)
+            ? env.STUDIO_TURNSTILE_SITE_KEY
+            : null,
           catalogRevision: catalog.revision,
+          privacyVersion: ready(env, governance)
+            ? governanceReadiness(governance).privacyVersion
+            : null,
         });
       if (request.method !== "POST" || url.pathname !== "/api/studio/inquiries")
         throw fail("Not found.", 404);
@@ -169,12 +182,20 @@ export async function handleStudio(
         )
       )
         throw fail("Same-origin inquiry required.", 403);
-      if (!ready(env))
+      if (!ready(env, governance))
         throw fail(
           "Online inquiries are not active yet. Please email velvetandpixel@gmail.com.",
           503,
         );
       const value = validateInquiry(await json(request));
+      const policy = governanceReadiness(governance);
+      if (value.privacyVersion !== policy.privacyVersion)
+        throw fail(
+          "The privacy information has changed. Reload the inquiry before submitting.",
+          409,
+        );
+      value.payload.privacyPolicyVersion = policy.privacyVersion;
+      value.payload.noticeVersion = policy.noticeVersion;
       await rate(env, request);
       const existing = await env.STUDIO_DB.prepare(
         "SELECT id FROM studio_inquiries WHERE request_id=?",
@@ -240,7 +261,7 @@ export async function handleStudio(
           "INSERT INTO studio_outbox(id,inquiry_id,updated_at) VALUES(?,?,?)",
         ).bind(outboxId, id, created),
       ]);
-      const task = deliverNotification(env, outboxId, fetcher);
+      const task = deliverNotification(env, outboxId, fetcher, governance);
       if (waitUntil) waitUntil(task);
       else await task;
       return reply({ accepted: true, reference: id }, 201);
@@ -254,13 +275,28 @@ export async function handleStudio(
     if (request.method === "GET" && url.pathname === admin + "/app.js")
       return reply(adminScript, 200, "text/javascript");
     if (request.method === "GET" && url.pathname === admin + "/api/catalog")
-      return reply({ catalog, enabled: ready(env), owner: owner.email });
+      return reply({
+        catalog,
+        enabled: ready(env, governance),
+        owner: owner.email,
+        governance: governanceReadiness(governance),
+      });
     if (!env.STUDIO_DB)
       throw fail("Commercial database is not configured.", 503);
-    if (/^\/api\/(community|businesses|projects|eligibility)(?:\/|$)/.test(url.pathname.slice(admin.length))) {
-      const handled = await adminRecords(url.pathname.slice(admin.length), request.method, request.method === 'GET' ? undefined : await json(request), env, owner);
+    if (
+      /^\/api\/(community|businesses|projects|eligibility)(?:\/|$)/.test(
+        url.pathname.slice(admin.length),
+      )
+    ) {
+      const handled = await adminRecords(
+        url.pathname.slice(admin.length),
+        request.method,
+        request.method === "GET" ? undefined : await json(request),
+        env,
+        owner,
+      );
       if (handled) return reply(handled);
-      throw fail('Not found.', 404);
+      throw fail("Not found.", 404);
     }
     if (request.method === "GET" && url.pathname === admin + "/api/inquiries") {
       const records = await env.STUDIO_DB.prepare(
@@ -400,7 +436,7 @@ export async function handleStudio(
         .first();
       return reply({
         delivered: outbox
-          ? await deliverNotification(env, outbox.id, fetcher)
+          ? await deliverNotification(env, outbox.id, fetcher, governance)
           : false,
       });
     }

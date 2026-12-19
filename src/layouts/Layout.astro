@@ -1,4 +1,5 @@
 ---
+import StudioFooter from "../components/StudioFooter.astro";
 import "@fontsource-variable/dm-sans";
 import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/cormorant-garamond/500-italic.css";
@@ -10,6 +11,7 @@ import "../styles/commercial.css";
 import { url } from "../data/apps";
 interface Props {
   title: string;
+  noIndex?: boolean;
   description: string;
   socialImage?: string;
   socialImageAlt?: string;
@@ -18,6 +20,7 @@ interface Props {
 const {
   title,
   description,
+  noIndex = false,
   socialImage = url("social.jpg"),
   socialImageAlt = "Velvet & Pixel in hot-pink neon script",
   structuredData,
@@ -76,7 +79,7 @@ const nav = [
     <title>{title} · Velvet & Pixel</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {is404 && <meta name="robots" content="noindex" />}
+    {(is404 || noIndex) && <meta name="robots" content="noindex" />}
     <link
       rel="icon"
       type="image/x-icon"
@@ -169,42 +172,7 @@ const nav = [
     <main id="main">
       <slot />
     </main>
-    <footer class="wrap footer">
-      <div>
-        <a class="wordmark" href={url()} aria-label="Velvet & Pixel home">
-          <span class="wordmark-velvet">Velvet &amp;</span>{" "}<span
-            class="wordmark-pixel">Pixel</span
-          >
-        </a>
-        <p>Beautifully Strange Software</p>
-      </div>
-      <div class="footer-links">
-        <a href={url("apps/")}>Apps & Games</a>
-        <a href={url("support/")}>App support</a>
-        <a href={url("development-services/")}>Development Services</a>
-        <a href={url("own-your-website/")}>Own your website</a>
-        <a href={url("spokane-local-creative-program/")}
-          >Spokane Local Creative Program</a
-        >
-        <a href={url("portfolio/")}>Built by Velvet &amp; Pixel</a>
-        <a href={url("spokane-creative-network/")}>Spokane Creative Network</a>
-        <a href={url("about/")}>About the studio</a>
-        <a href={url("development-support/")}>Development customer support</a>
-        <a href={url("start-a-project/")}>Start a Project</a>
-        <a href={url("privacy/")}>Privacy policies</a>
-        <a href={url("terms/")}>Terms of service</a>
-        <a href="mailto:velvetandpixel@gmail.com">
-          Get in touch{" "}
-          <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-            <path
-              d="M4 16 16 4M4 4h12v12"
-              stroke="currentColor"
-              stroke-width="1.5"></path>
-          </svg>
-        </a>
-      </div>
-      <small>© {new Date().getFullYear()} Velvet & Pixel</small>
-    </footer>
+    <StudioFooter />
     <script>
       const toggle = document.querySelector<HTMLButtonElement>(
         ".studio-menu-toggle",
