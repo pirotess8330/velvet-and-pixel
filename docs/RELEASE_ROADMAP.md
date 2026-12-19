@@ -574,3 +574,8 @@ Protected owner UI exercised80chapel/purpose/viewport combinations at320/390/768
 ## Commercial studio expansion — December 19, 2026 review milestone
 
 Source prepared on `feature/commercial-studio-release-1`, based on main `77ae271`. Public website and existing product release states remain unchanged. See [the assessment, implementation sequence and validation evidence](COMMERCIAL_RELEASE_1.md) and [activation/rollback runbook](../commercial/DEPLOYMENT.md). Public pages, data-driven pricing/tools and isolated inquiry/admin source are implemented and locally verified. Live D1/Turnstile/notification provisioning, notification-provider adapter and three service-bundle inclusion definitions remain activation dependencies. No payments, customer messages or outreach were activated.
+
+
+Owner-private interactive review: https://velvet-pixel-studio-expansion-review.mightycoil1.chatgpt.site
+
+Implemented source revision: `2e6e5bab8a1ae9f140a6b70698b8268024903941`. Draft review: https://github.com/pirotess8330/velvet-and-pixel/pull/3. Private snapshot `c142f673195f76ac2ee506e59f6c09820a79069a`; deployment `appgdep_6b26dff4d768819186235c6b276652eb` succeeded, owner-only access confirmed. Static review has functioning navigation/calculators and intentionally disabled online submissions. Production website and release states are unchanged.

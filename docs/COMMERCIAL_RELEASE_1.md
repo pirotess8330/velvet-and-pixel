@@ -61,3 +61,8 @@ Wrangler dry-run successfully bundles the existing Worker plus commercial module
 Review captures and detailed logs: `/workspace/artifacts/commercial-studio-review/` and `/workspace/artifacts/commercial-regression.log`. Activation/rollback instructions and the explicit binding template are in `commercial/DEPLOYMENT.md` and `commercial/deployment-binding.example.json`.
 
 Status: Release1 source and local verification complete for review; production inquiry provisioning/notification adapter and the three unconfigured bundle definitions remain outstanding. Public commercial launch is not complete. Releases2–4 remain deferred. No outreach or payment activation.
+
+
+Owner-private interactive review: https://velvet-pixel-studio-expansion-review.mightycoil1.chatgpt.site
+
+Implemented source revision: `2e6e5bab8a1ae9f140a6b70698b8268024903941`. Draft review: https://github.com/pirotess8330/velvet-and-pixel/pull/3. Private snapshot `c142f673195f76ac2ee506e59f6c09820a79069a`; deployment `appgdep_6b26dff4d768819186235c6b276652eb` succeeded, owner-only access confirmed. Static review has functioning navigation/calculators and intentionally disabled online submissions. Production website and release states are unchanged.
