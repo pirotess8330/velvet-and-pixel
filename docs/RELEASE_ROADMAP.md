@@ -579,3 +579,12 @@ Source prepared on `feature/commercial-studio-release-1`, based on main `77ae271
 Owner-private interactive review: https://velvet-pixel-studio-expansion-review.mightycoil1.chatgpt.site
 
 Implemented source revision: `2e6e5bab8a1ae9f140a6b70698b8268024903941`. Draft review: https://github.com/pirotess8330/velvet-and-pixel/pull/3. Private snapshot `c142f673195f76ac2ee506e59f6c09820a79069a`; deployment `appgdep_6b26dff4d768819186235c6b276652eb` succeeded, owner-only access confirmed. Static review has functioning navigation/calculators and intentionally disabled online submissions. Production website and release states are unchanged.
+
+
+## Addendum release evidence — December 19, 2026
+
+Authorized public Network/Heartbreaker rollout: `5df47b10c7ddefb3e9e10267296f13b88e92268c`, successful Pages run [50535384165](https://github.com/pirotess8330/velvet-and-pixel/actions/runs/50535384165). Verified anonymous HTTPS200 for `/spokane-creative-network/`, `/spokane-creative-network/heartbreaker-tattoo/`, `/portfolio/`, `/portfolio/heartbreaker-tattoo/` and the unchanged official logo. All26 sitemap destinations are accessible. Local public build27 pages; combined commercial review47. Browser captures/results and live evidence are in `/workspace/artifacts/creative-network-review/`.
+
+Combined source: `10c9f2b07dcc63e51bfb9c5a808c76c7e3197d31`; existing PR3 includes the published release and additional private publication/eligibility controls. Full regressions and new SQLite/private-export/review/eligibility tests pass; no real emails or payments. Worker dry-run689.93KiB raw/64.71KiB gzip, preserving existing bindings. Current private review refreshed successfully at https://velvet-pixel-studio-expansion-review.mightycoil1.chatgpt.site (deployment `appgdep_6b26e9121fa88191bd573930ed1a21e1`, snapshot `d62aa44b627e557b204adb21c5b42e2c5f0c9d6e`).
+
+The public website rollout is limited to the specifically authorized Network/Heartbreaker addition. Broader commercial design remains in review. New protected administration is source-tested and awaits the existing D1 activation dependencies; legal/PDF/tax/payment/recurring modules remain architecture only, with no binding draft agreements or collection activated. Eligibility and publication remain separate; no prior stored pricing is changed. [Detailed addendum and decisions](COMMERCIAL_ADDENDUM.md). Existing Master Project Plan, handoff and roadmap in Drive were updated in place; legal drafts were not replaced.
