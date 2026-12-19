@@ -714,7 +714,7 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 ## Owner-private website review hosting
 
-**Status:** Owner-private nonproduction review; original static studio review plus isolated interactive sample portal
+**Status:** Published owner-private nonproduction review: original static studio Site and separate interactive sample portal
 
 **Information:** Owner sign-in/access metadata handled by Sites; sample questionnaire answers, review/checklist notes/history and any harmless test files the owner deliberately enters/uploads. No real customer source data is imported. The owner is instructed not to use confidential or sensitive real records.
 
@@ -724,7 +724,7 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 **Browser/server processing:** Separate hosted preview Worker reuses actual portal handlers with a clearly labeled synthetic identity/governance adapter; source production authentication and activation gates remain unchanged. Original studio preview remains static.
 
-**Storage location:** Separate Sites-provisioned D1 sample database/private R2 bucket; normal sample portal HttpOnly session cookie. Not the production STUDIO_DB or customer bucket.
+**Storage location:** Verified separate Sites-provisioned D1 sample database/private R2 binding; normal HttpOnly secure sample portal session cookie. No production STUDIO_DB or customer bucket is connected.
 
 **Third parties:** Sites/OpenAI owner-only preview access and Cloudflare Workers/D1/R2 hosting, for development review only. No transactional provider or live payments.
 
@@ -740,9 +740,9 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 **Security:** Owner-only platform access, noindex/no-referrer/private caching, isolated sample bindings, actual session/project checks and upload quarantine; the sample adapter is not part of the production entry point.
 
-**Unresolved requirements:** Confirm hosted sample persistence and storage/migrations at deployment. Provider logs, backup retention and any eventual cleanup require separate assessment. Do not treat sample sign-in/approvals as production authorization or legal acceptance.
+**Unresolved requirements:** Hosted HTTPS checks verified database schema/readiness, one-use sign-in, saved-answer reload, real R2 quarantine, owner inspection and authorized download. Provider logs, backup retention and eventual cleanup remain unverified and require separate assessment. Sample sign-in/approvals are not production authorization or legal acceptance.
 
-**Source evidence:** commercial/preview/; commercial/test/hosted-preview.mjs; private Sites deployment/access evidence
+**Source evidence:** commercial/preview/; commercial/test/hosted-preview.mjs; /workspace/artifacts/customer-portal-review/live-verification.json; confirmed owner-only Sites deployment/access evidence
 
 
 ## Cloudflare email-address protection
