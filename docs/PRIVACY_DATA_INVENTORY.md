@@ -714,35 +714,35 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 ## Owner-private website review hosting
 
-**Status:** Nonproduction review only
+**Status:** Owner-private nonproduction review; original static studio review plus isolated interactive sample portal
 
-**Information:** Owner sign-in/access metadata handled by the review-host provider; reviewed pages contain approved public assets, not real submitted customer data.
+**Information:** Owner sign-in/access metadata handled by Sites; sample questionnaire answers, review/checklist notes/history and any harmless test files the owner deliberately enters/uploads. No real customer source data is imported. The owner is instructed not to use confidential or sensitive real records.
 
-**Collection method:** Owner accesses the existing private review URL.
+**Collection method:** Owner opens the private preview, deliberately changes sample forms or uploads test assets.
 
-**Purpose:** Visual/functional review before production publication.
+**Purpose:** Interactive visual/functional review of customer and owner workflows before production activation. No email or marketing enrollment.
 
-**Browser/server processing:** Static review/browser-local tools; production inquiry API is not activated there.
+**Browser/server processing:** Separate hosted preview Worker reuses actual portal handlers with a clearly labeled synthetic identity/governance adapter; source production authentication and activation gates remain unchanged. Original studio preview remains static.
 
-**Storage location:** Private Sites deployment and provider authentication; no customer inquiry database.
+**Storage location:** Separate Sites-provisioned D1 sample database/private R2 bucket; normal sample portal HttpOnly session cookie. Not the production STUDIO_DB or customer bucket.
 
-**Third parties:** Sites/OpenAI sign-in and its hosting infrastructure, for development review only.
+**Third parties:** Sites/OpenAI owner-only preview access and Cloudflare Workers/D1/R2 hosting, for development review only. No transactional provider or live payments.
 
-**Administrative access:** Confirmed owner-only audience; no external visitors/groups granted.
+**Administrative access:** Confirmed owner-only Site audience; synthetic customer/owner roles are demonstrations inside that outer access boundary. No public/external audience.
 
-**Retention:** Review provider retention is outside this repository and unverified.
+**Retention:** Preview provider logs, database/object lifecycle and backup retention are unverified. No automatic reset/purge or fixed record period asserted.
 
-**Backups:** Review artifacts/provider retention separate from production customer backups.
+**Backups:** Sample preview storage/provider recovery remains separate from future production customer backups; no backup job is introduced.
 
-**Access, export and deletion:** Owner can manage review deployments/access; this does not supply a customer export/deletion portal.
+**Access, export and deletion:** Owner can read/edit sample drafts, inspect reviews, download approved sample assets and manage the private Site. Submitted snapshots remain immutable; no complete preview-wide erasure workflow is claimed.
 
-**User controls:** Production public website and its backend do not depend on an active ChatGPT/Codex session.
+**User controls:** Owner switches sample roles intentionally; example prefill affects only an untouched sample draft; edits persist across devices. No customer email is sent. Production does not depend on ChatGPT/Codex review hosting.
 
-**Security:** Owner-private access policy, noindex review snapshots, disabled real inquiry collection.
+**Security:** Owner-only platform access, noindex/no-referrer/private caching, isolated sample bindings, actual session/project checks and upload quarantine; the sample adapter is not part of the production entry point.
 
-**Unresolved requirements:** Do not treat development preview authentication or simulated fixtures as proof of production privacy/legal acceptance.
+**Unresolved requirements:** Confirm hosted sample persistence and storage/migrations at deployment. Provider logs, backup retention and any eventual cleanup require separate assessment. Do not treat sample sign-in/approvals as production authorization or legal acceptance.
 
-**Source evidence:** existing Sites access/deployment evidence; docs/COMMERCIAL_RELEASE_1.md
+**Source evidence:** commercial/preview/; commercial/test/hosted-preview.mjs; private Sites deployment/access evidence
 
 
 ## Cloudflare email-address protection
