@@ -40,3 +40,7 @@ Next: complete owner review of the wider commercial site; provision the existing
 
 Canonical project workspace: https://drive.google.com/drive/folders/1msq1hKlUbP4dm9rUIQjNl_YfHq8ZWMcI
 Update its existing Master Project Plan, Legal Document Register and Document Design Standard; do not duplicate legal drafts or large media in new documents.
+
+## Document and workflow clarification
+
+The fourteen existing template IDs are retained, with explicit production classifications in `commercial/contracts/future-operations.json`. Questionnaires/checklists/administrative and approval state belong in interactive database-backed workflows; no manual PDF-editing requirement. Public legal policies remain approved, version-controlled website content. Drive masters specify content and functionality; they are not the production database. Formal/final permanent PDF records derive from exact approved structured versions, with immutable accepted artifacts, on-demand generation and reuse rather than autosave-generated duplicates. Approved canonical wordmark/serif/sans/pink stationery and balanced title spacing remain the document direction. See CUSTOMER_PORTAL.md for the operational boundary; later formal workflow modules remain unimplemented and gated.

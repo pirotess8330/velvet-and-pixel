@@ -12,98 +12,173 @@
         "title": "Master Services Agreement",
         "version": null,
         "status": "awaiting-approved-content",
-        "approvedContentReference": null
+        "approvedContentReference": null,
+        "productionRepresentation": "formal-record",
+        "manualPdfEditingRequired": false,
+        "bindingUse": true,
+        "contentAuthority": "approved-versioned-template-and-authoritative-records",
+        "pdfRecordAt": "formal-agreement-finalization"
       },
       {
         "id": "vp-commercial-02",
         "title": "Statement of Work",
         "version": null,
         "status": "awaiting-approved-content",
-        "approvedContentReference": null
+        "approvedContentReference": null,
+        "productionRepresentation": "formal-record",
+        "manualPdfEditingRequired": false,
+        "bindingUse": true,
+        "contentAuthority": "approved-versioned-template-and-authoritative-records",
+        "pdfRecordAt": "formal-agreement-finalization"
       },
       {
         "id": "vp-commercial-03",
         "title": "Project Quote & Payment Schedule",
         "version": null,
         "status": "awaiting-approved-content",
-        "approvedContentReference": null
+        "approvedContentReference": null,
+        "productionRepresentation": "interactive-record",
+        "manualPdfEditingRequired": false,
+        "bindingUse": true,
+        "contentAuthority": "approved-versioned-template-and-authoritative-records",
+        "pdfRecordAt": "accepted-quote"
       },
       {
         "id": "vp-commercial-04",
         "title": "Project Change Order",
         "version": null,
         "status": "awaiting-approved-content",
-        "approvedContentReference": null
+        "approvedContentReference": null,
+        "productionRepresentation": "interactive-record",
+        "manualPdfEditingRequired": false,
+        "bindingUse": true,
+        "contentAuthority": "approved-versioned-template-and-authoritative-records",
+        "pdfRecordAt": "approved-binding-change-order"
       },
       {
         "id": "vp-commercial-05",
         "title": "Intellectual Property & Licensing Schedule",
         "version": null,
         "status": "awaiting-approved-content",
-        "approvedContentReference": null
+        "approvedContentReference": null,
+        "productionRepresentation": "formal-record",
+        "manualPdfEditingRequired": false,
+        "bindingUse": true,
+        "contentAuthority": "approved-versioned-template-and-authoritative-records",
+        "pdfRecordAt": "formal-agreement-finalization"
       },
       {
         "id": "vp-commercial-06",
         "title": "Project Acceptance & Handoff",
         "version": null,
         "status": "awaiting-approved-content",
-        "approvedContentReference": null
+        "approvedContentReference": null,
+        "productionRepresentation": "interactive-record",
+        "manualPdfEditingRequired": false,
+        "bindingUse": true,
+        "contentAuthority": "approved-versioned-template-and-authoritative-records",
+        "pdfRecordAt": "approved-ownership-transfer-or-final-handoff"
       },
       {
         "id": "vp-commercial-07",
         "title": "Hosting Services Agreement",
         "version": null,
         "status": "awaiting-approved-content",
-        "approvedContentReference": null
+        "approvedContentReference": null,
+        "productionRepresentation": "formal-record",
+        "manualPdfEditingRequired": false,
+        "bindingUse": true,
+        "contentAuthority": "approved-versioned-template-and-authoritative-records",
+        "pdfRecordAt": "formal-agreement-finalization"
       },
       {
         "id": "vp-commercial-08",
         "title": "Maintenance & Technical Support Agreement",
         "version": null,
         "status": "awaiting-approved-content",
-        "approvedContentReference": null
+        "approvedContentReference": null,
+        "productionRepresentation": "formal-record",
+        "manualPdfEditingRequired": false,
+        "bindingUse": true,
+        "contentAuthority": "approved-versioned-template-and-authoritative-records",
+        "pdfRecordAt": "formal-agreement-finalization"
       },
       {
         "id": "vp-commercial-09",
         "title": "SEO & Digital Visibility Agreement",
         "version": null,
         "status": "awaiting-approved-content",
-        "approvedContentReference": null
+        "approvedContentReference": null,
+        "productionRepresentation": "formal-record",
+        "manualPdfEditingRequired": false,
+        "bindingUse": true,
+        "contentAuthority": "approved-versioned-template-and-authoritative-records",
+        "pdfRecordAt": "formal-agreement-finalization"
       },
       {
         "id": "vp-commercial-10",
         "title": "Portfolio & Creative Network Terms",
         "version": null,
         "status": "awaiting-approved-content",
-        "approvedContentReference": null
+        "approvedContentReference": null,
+        "productionRepresentation": "formal-record",
+        "manualPdfEditingRequired": false,
+        "bindingUse": true,
+        "contentAuthority": "approved-versioned-template-and-authoritative-records",
+        "pdfRecordAt": "formal-agreement-finalization"
       },
       {
         "id": "vp-commercial-11",
         "title": "Spokane Local Creative Program Terms",
         "version": null,
         "status": "awaiting-approved-content",
-        "approvedContentReference": null
+        "approvedContentReference": null,
+        "productionRepresentation": "website-policy",
+        "manualPdfEditingRequired": false,
+        "bindingUse": true,
+        "contentAuthority": "version-controlled-approved-website-content",
+        "publicationRoute": "/spokane-local-creative-program/terms/",
+        "pdfRequired": false
       },
       {
         "id": "vp-commercial-12",
         "title": "Website Privacy Policy",
         "version": null,
         "status": "awaiting-approved-content",
-        "approvedContentReference": null
+        "approvedContentReference": null,
+        "productionRepresentation": "website-policy",
+        "manualPdfEditingRequired": false,
+        "bindingUse": false,
+        "contentAuthority": "version-controlled-approved-website-content",
+        "publicationRoute": "/privacy/",
+        "pdfRequired": false
       },
       {
         "id": "vp-commercial-13",
         "title": "Website Terms of Use",
         "version": null,
         "status": "awaiting-approved-content",
-        "approvedContentReference": null
+        "approvedContentReference": null,
+        "productionRepresentation": "website-policy",
+        "manualPdfEditingRequired": false,
+        "bindingUse": false,
+        "contentAuthority": "version-controlled-approved-website-content",
+        "publicationRoute": "/terms/",
+        "pdfRequired": false
       },
       {
         "id": "vp-commercial-14",
         "title": "Administrative and operational templates",
         "version": null,
         "status": "awaiting-approved-content",
-        "approvedContentReference": null
+        "approvedContentReference": null,
+        "productionRepresentation": "interactive-record",
+        "manualPdfEditingRequired": false,
+        "bindingUse": false,
+        "contentAuthority": "versioned-workflow-specification",
+        "runtimeAuthority": "authorized-database-records",
+        "legalTemplateApprovalBlocksOperationalUpdates": false,
+        "pdfRequired": false
       }
     ],
     "requiredTemplateFields": [
@@ -133,10 +208,12 @@
       "signerIdentityEvidence",
       "acceptanceMethod",
       "signedPdfReference",
-      "history"
+      "history",
+      "permanentRecordArtifactReferenceWhenApplicable"
     ],
     "draftTemplatesMayBind": false,
-    "signedRetentionPolicy": "requires approved retention policy; no fixed period invented"
+    "signedRetentionPolicy": "requires approved retention policy; no fixed period invented",
+    "signedPdfReferenceRequiredForOperationalRecords": false
   },
   "stationery": {
     "status": "design-tokens-prepared-no-final-generator",
@@ -161,7 +238,12 @@
       "projectId",
       "pageNumber"
     ],
-    "unnecessaryCoverPages": false
+    "unnecessaryCoverPages": false,
+    "titleSpacing": {
+      "direction": "balanced-title-and-body-spacing",
+      "avoidUnnecessaryCoverPages": true,
+      "verifyRenderedUsLetterLayout": true
+    }
   },
   "paymentAndReview": {
     "enabled": false,
@@ -293,5 +375,70 @@
       "payment-status"
     ],
     "providerDataInventoryAndOwnerApprovalRequiredBeforeActivation": true
+  },
+  "recordHandling": {
+    "ownerDirection": "commercial-document-and-workflow-clarification",
+    "operationalAuthority": "authorized-structured-database-records",
+    "operationalInterface": "interactive-web-workflows",
+    "operationalCapabilities": [
+      "autosave-drafts",
+      "completion-tracking",
+      "applicable-status-selections",
+      "notes",
+      "authorized-supporting-asset-references",
+      "actor-and-timestamp-activity-history",
+      "explicit-customer-approval"
+    ],
+    "operationalRecordKinds": [
+      "questionnaire",
+      "onboarding-checklist",
+      "administrative-record",
+      "eligibility-review",
+      "customer-approval",
+      "feedback",
+      "project-status",
+      "service-activity"
+    ],
+    "manualPdfEditingRequired": false,
+    "autosaveMayFinalizeOrApprove": false,
+    "driveMasterRole": "authoritative-content-templates-and-functional-specifications",
+    "driveIsProductionDatabase": false,
+    "driveAvailableAtRuntimeRequired": false,
+    "publicPolicyAuthority": "version-controlled-website-content",
+    "publicPolicyRequirements": [
+      "effective-date",
+      "policy-version",
+      "approved-publication-state",
+      "preserved-application-specific-urls"
+    ],
+    "permanentRecordPdfKinds": [
+      "formal-agreement",
+      "accepted-quote",
+      "issued-invoice",
+      "approved-ownership-transfer",
+      "completed-customer-report",
+      "approved-binding-change-order"
+    ],
+    "pdfGeneration": {
+      "status": "not-implemented-awaiting-approved-content-and-finalization-workflows",
+      "mode": "on-demand-at-appropriate-finalization-or-explicit-authorized-export",
+      "source": "authoritative-record-version-and-approved-template-version",
+      "generatesOnEveryAutosave": false,
+      "pdfIsOperationalDatabase": false,
+      "existingAcceptedArtifactsMutable": false,
+      "approvedTemplateRequiredForBindingUse": true,
+      "requiredArtifactIdentity": [
+        "recordId",
+        "recordVersion",
+        "templateId",
+        "templateVersion",
+        "renderingVersion",
+        "contentDigest"
+      ],
+      "reuseExistingIdenticalArtifact": true,
+      "privateStorageRequiredForConfidentialRecords": true,
+      "duplicateDriveAndObjectStorageCopiesRequired": false,
+      "retentionSubjectToApprovedCategoryPolicy": true
+    }
   }
 }
