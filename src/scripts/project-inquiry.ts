@@ -148,6 +148,22 @@ form.addEventListener("submit", async (event) => {
   const data = new FormData(form);
   const body: any = Object.fromEntries(data);
   body.localRequested = data.has("localRequested");
+  const attribution: Record<string, string> = {};
+  for (const key of [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_content",
+    "utm_term",
+  ]) {
+    const value = params.get(key);
+    if (value && value.length <= 160 && !/[\u0000-\u001f]/.test(value))
+      attribution[key] = value;
+  }
+  const audience = params.get("audience");
+  if (audience && ["business", "creative", "small-business"].includes(audience))
+    attribution.audience = audience;
+  if (Object.keys(attribution).length) body.attribution = attribution;
   body.dataConsent = data.has("dataConsent");
   body.selectionConsent = !!selection && data.has("selectionConsent");
   body.turnstileToken = token;

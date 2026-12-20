@@ -99,7 +99,9 @@ export function approvedPolicy(
   };
 }
 export function legalPageIndexable(path) {
-  const policy = source.policies.find((p) => p.route === path);
+  const policy = source.policies.find(
+    (p) => p.route === path || p.legacyRoutes?.includes(path),
+  );
   return (
     !policy ||
     ["/privacy/", "/terms/"].includes(path) ||

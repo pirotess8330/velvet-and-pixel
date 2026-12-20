@@ -25,7 +25,7 @@ assert.equal(
     professionId: "independent-businesses",
     localRequested: true,
   }).oneTimeCents,
-  30000,
+  25000,
 );
 assert.deepEqual(localSavings("business-website"), {
   standardCents: 100000,

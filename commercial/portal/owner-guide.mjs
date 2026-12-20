@@ -5,8 +5,8 @@ export const checks = {
     "Record your decision to move ahead with this customer.",
   ],
   "local-eligibility": [
-    "Check local creative pricing eligibility",
-    "Only needed if this customer requests Spokane creative pricing. Record an eligibility decision in Studio HQ; this checklist alone does not approve a discount.",
+    "Check local business pricing eligibility",
+    "Only needed if this customer requests Spokane local business pricing. Record an eligibility decision in Studio HQ; this checklist alone does not approve a discount.",
   ],
   scope: [
     "Confirm what you will build",

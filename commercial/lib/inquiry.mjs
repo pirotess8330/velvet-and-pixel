@@ -33,6 +33,7 @@ export function validateInquiry(value) {
           "selection",
           "selectionConsent",
           "privacyVersion",
+          "attribution",
         ].includes(k),
     )
   )
@@ -48,6 +49,38 @@ export function validateInquiry(value) {
     )
       throw fail("Please check " + key + ".");
     clean[key] = text.trim();
+  }
+  if (value.attribution !== undefined) {
+    const keys = [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term",
+      "audience",
+    ];
+    if (
+      !value.attribution ||
+      typeof value.attribution !== "object" ||
+      Array.isArray(value.attribution) ||
+      Object.keys(value.attribution).some((k) => !keys.includes(k))
+    )
+      throw fail("Invalid campaign attribution.");
+    clean.attribution = {};
+    for (const [key, text] of Object.entries(value.attribution)) {
+      if (
+        typeof text !== "string" ||
+        text.length > 160 ||
+        /[\u0000-\u001f]/.test(text)
+      )
+        throw fail("Invalid campaign attribution.");
+      if (
+        key === "audience" &&
+        !["business", "creative", "small-business"].includes(text)
+      )
+        throw fail("Invalid local program audience.");
+      clean.attribution[key] = text;
+    }
   }
   clean.email = clean.email.toLowerCase();
   if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(clean.email))

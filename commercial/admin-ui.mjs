@@ -205,14 +205,19 @@ run(async () => {
 });
 `;
 
-export const adminHtml = baseAdminHtml.replace('</nav>', '<a href="/admin/marketing/studio/portal">Customer onboarding</a><button id="community-records">Businesses &amp; publication</button><button id="eligibility-records">Local eligibility</button></nav>');
+export const adminHtml = baseAdminHtml.replace(
+  "</nav>",
+  '<a href="/admin/marketing/studio/portal">Customer onboarding</a><button id="community-records">Businesses &amp; publication</button><button id="eligibility-records">Local eligibility</button></nav>',
+);
 
-export const adminScript = baseAdminScript + String.raw`
+export const adminScript =
+  baseAdminScript +
+  String.raw`
 async function communityRecords(){
  const data=await api('/community');const target=$('detail');target.replaceChildren();el('h2','Business, project and publication controls',target);el('p','Private administration. Saving changes resets review to draft. Completion and eligibility never publish a listing. Public source export still requires a reviewed website deployment.',target);
  button('Initialize existing authorized Heartbreaker records',target,async()=>{await api('/community/initialize','POST',{});await communityRecords();});
  for(const kind of ['businesses','projects']){el('h3',kind,target);for(const row of data[kind]){const record=JSON.parse(row.profile);button((record.name||record.title)+' · '+record.publication.status,target,()=>recordEditor(kind,row));}}
- const revisionLabel=el('label','New public snapshot revision',target);const revision=el('input',undefined,revisionLabel);revision.value='creative-network-'+Date.now();
+ const revisionLabel=el('label','New public snapshot revision',target);const revision=el('input',undefined,revisionLabel);revision.value='local-business-network-'+Date.now();
  button('Export approved public records for source review',target,async()=>{const result=await api('/community/export','POST',{revision:revision.value});downloadJson(result.snapshot,'public-records-'+result.snapshot.revision+'.json',target);el('p','Export is allowlisted. Legal names, eligibility evidence, private notes and contracts are not included. This does not deploy the website.',target);});
 }
 function downloadJson(value,filename,parent){const a=el('a','Download '+filename,parent);a.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));a.download=filename;}
@@ -230,7 +235,7 @@ async function recordEditor(kind,row){
  button('View private version history',target,async()=>{const result=await api('/'+kind+'/'+row.id+'/history');el('pre',JSON.stringify(result.history,null,2),target);});
 }
 async function eligibilityRecords(){
- const data=await api('/community'),target=$('detail');target.replaceChildren();el('h2','Spokane creative eligibility',target);el('p','Manual owner verification. No unapproved geographic boundary is assumed. This review does not publish a business or retroactively change project pricing.',target);
+ const data=await api('/community'),target=$('detail');target.replaceChildren();el('h2','Spokane local business eligibility',target);el('p','Manual owner verification. No unapproved geographic boundary is assumed. This review does not publish a business or retroactively change project pricing.',target);
  if(!data.businesses.length){el('p','Initialize or create business records before reviewing eligibility.',target);return;}
  const businessLabel=el('label','Associated business',target),business=el('select',undefined,businessLabel);for(const row of data.businesses){const o=el('option',JSON.parse(row.profile).name,business);o.value=row.id;}
  const professionLabel=el('label','Professional category',target),profession=el('select',undefined,professionLabel);const config=await api('/catalog');for(const p of config.catalog.professions){const o=el('option',p.name,profession);o.value=p.id;}
@@ -238,10 +243,10 @@ async function eligibilityRecords(){
  const stateLabel=el('label','Eligibility status',target),state=el('select',undefined,stateLabel);for(const value of ['pending-review','approved','not-eligible','requires-updated-verification']){const o=el('option',value,state);o.value=value;}
  const dateLabel=el('label','Verification date',target),date=el('input',undefined,dateLabel);date.type='date';
  const localLabel=el('label','I manually confirm the business location qualifies under the current owner policy',target),local=el('input',undefined,localLabel);local.type='checkbox';
- const creativeLabel=el('label','I confirm this is a qualifying independent creative professional',target),creative=el('input',undefined,creativeLabel);creative.type='checkbox';
+ const creativeLabel=el('label','I confirm this is a qualifying independent small business',target),creative=el('input',undefined,creativeLabel);creative.type='checkbox';
  const quoteLabel=el('label','Associated preliminary quote ID (optional)',target),quote=el('input',undefined,quoteLabel);
  const notesLabel=el('label','Private verification notes',target),notes=el('textarea',undefined,notesLabel);
- button('Append eligibility review',target,async()=>{const row=data.businesses.find(row=>row.id===business.value);await api('/eligibility','POST',{businessId:business.value,customerId:row.customer_id||null,professionId:profession.value,location:location.value,state:state.value,verificationMethod:'owner-manual-review',verifiedAt:date.value||null,locationQualifies:local.checked,independentCreative:creative.checked,quoteId:quote.value||null,notes:notes.value});await eligibilityRecords();});
+ button('Append eligibility review',target,async()=>{const row=data.businesses.find(row=>row.id===business.value);await api('/eligibility','POST',{businessId:business.value,customerId:row.customer_id||null,professionId:profession.value,location:location.value,state:state.value,verificationMethod:'owner-manual-review',verifiedAt:date.value||null,locationQualifies:local.checked,independentBusiness:creative.checked,quoteId:quote.value||null,notes:notes.value});await eligibilityRecords();});
  el('h3','Review history',target);for(const review of data.eligibility)el('pre',JSON.stringify(review,null,2),target);
 }
 $('community-records').addEventListener('click',()=>run(communityRecords));

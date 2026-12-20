@@ -108,10 +108,7 @@ export async function pricingFor(db, project, content, data = catalog) {
     )
     .bind(association.id, association.customer_id)
     .first();
-  const approved = Boolean(
-    eligibility?.state === "approved" &&
-      eligibility.profession_id === content.selection.professionId,
-  );
+  const approved = Boolean(eligibility?.state === "approved");
   const selection = {
     ...content.selection,
     localRequested: Boolean(content.selection.localRequested && approved),
@@ -142,7 +139,7 @@ export async function pricingFor(db, project, content, data = catalog) {
     );
   if (content.selection.localRequested && !approved)
     blockers.push(
-      "Local Creative eligibility is not approved for this profession; standard prices are shown.",
+      "Local Business eligibility is not approved for this business; standard prices are shown.",
     );
   if (result.recurring.length)
     blockers.push(

@@ -86,15 +86,17 @@ export function estimate(input, data = catalog) {
     typeof input.heartbreakerAffiliated !== "boolean"
   )
     throw failure("Invalid affiliation request.");
-  const local = Boolean(input.localRequested && profession?.creative);
-  const notes = ["Amounts exclude applicable tax; tax treatment and rates require verification."];
+  const local = Boolean(input.localRequested);
+  const notes = [
+    "Amounts exclude applicable tax; tax treatment and rates require verification.",
+  ];
   if (input.localRequested && !local)
     notes.push(
-      "Standard pricing applies unless a qualifying creative profession and Spokane eligibility are confirmed.",
+      "Standard pricing applies unless local business eligibility is confirmed.",
     );
   if (local)
     notes.push(
-      "Local figures assume qualifying Spokane creative eligibility, subject to manual confirmation.",
+      "Local figures assume a qualifying independent Spokane-area small business, subject to manual confirmation.",
     );
   const base =
     item.standardCents === null

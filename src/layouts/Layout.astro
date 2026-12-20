@@ -16,6 +16,7 @@ interface Props {
   socialImage?: string;
   socialImageAlt?: string;
   structuredData?: Record<string, unknown>;
+  canonicalPath?: string;
 }
 const {
   title,
@@ -24,10 +25,11 @@ const {
   socialImage = url("social.jpg"),
   socialImageAlt = "Velvet & Pixel in hot-pink neon script",
   structuredData,
+  canonicalPath,
 } = Astro.props;
 const is404 = Astro.url.pathname.replace(/\/$/, "").endsWith("/404");
 const canonical = new URL(
-  is404 ? url("404.html") : Astro.url.pathname,
+  is404 ? url("404.html") : canonicalPath || Astro.url.pathname,
   Astro.site,
 );
 const pageSchema = structuredData ?? {
@@ -54,8 +56,9 @@ const serviceNav = [
   ["development-services/", "Services & pricing"],
   ["development-services/#estimate", "Project tools"],
   ["own-your-website/", "Website ownership"],
+  ["spokane-local-business-network/", "Local Business Network"],
   ["spokane-creative-network/", "Creative Network"],
-  ["spokane-local-creative-program/", "Local creative program"],
+  ["spokane-local-business-program/", "Local business program"],
   ["development-services/hosting-maintenance/", "Hosting & maintenance"],
   ["development-services/search-visibility/", "Search visibility"],
 ];
@@ -63,7 +66,7 @@ const nav = [
   ["", "Home"],
   ["apps/", "Apps & Games"],
   ["development-services/", "Development Services"],
-  ["spokane-local-creative-program/", "Spokane Creatives"],
+  ["spokane-local-business-program/", "Spokane Local"],
   ["portfolio/", "Portfolio"],
   ["about/", "About"],
   ["support/", "Support"],

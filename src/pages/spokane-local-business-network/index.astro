@@ -1,0 +1,121 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BusinessCard from "../../components/community/BusinessCard.astro";
+import NetworkContext from "../../components/community/NetworkContext.astro";
+import { businessNetworkBusinesses as networkBusinesses } from "../../../commercial/lib/community.mjs";
+import "../../styles/community.css";
+const categories = Array.from(
+  new Map(
+    networkBusinesses.flatMap((b) => b.categories).map((c) => [c.id, c]),
+  ).values(),
+);
+const filters = networkBusinesses.length >= 5;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Spokane Local Business Network",
+  url: "https://velvetandpixel.com/spokane-local-business-network/",
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: networkBusinesses.map((b, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url:
+        "https://velvetandpixel.com/spokane-local-business-network/" +
+        b.slug +
+        "/",
+      name: b.name,
+    })),
+  },
+};
+---
+
+<Layout
+  title="Spokane Local Business Network"
+  description="Discover independent Spokane businesses supported by real Velvet & Pixel website and software development."
+  structuredData={structuredData}
+  ><div class="wrap network-page">
+    <NetworkContext /><header class="network-section">
+      <p class="eyebrow">Spokane Local Business Network</p><h1>
+        Local businesses. <em>Built together.</em>
+      </h1><p class="intro">
+        Discover the independent local businesses we’re proud to build with.
+      </p>
+    </header>{
+      filters && (
+        <form class="network-filters" role="search" data-network-filters>
+          <label>
+            Find a business
+            <input
+              name="search"
+              type="search"
+              placeholder="Name, work or location"
+            />
+          </label>
+          {categories.length > 1 && (
+            <label>
+              Profession
+              <select name="category">
+                <option value="">All professions</option>
+                {categories.map((c) => (
+                  <option value={c.id}>{c.name}</option>
+                ))}
+              </select>
+            </label>
+          )}
+        </form>
+      )
+    }<div>
+      {
+        networkBusinesses.map((business) => (
+          <BusinessCard
+            business={business}
+            networkBase="/spokane-local-business-network/"
+          />
+        ))
+      }
+    </div>{
+      filters && (
+        <p data-network-empty hidden>
+          No businesses match your search. Try another term or profession.
+        </p>
+      )
+    }<section class="network-note">
+      <h2>A community <em>built together.</em></h2><p>
+        The Network features independent local businesses for whom Velvet &amp;
+        Pixel has developed websites, applications or other technology. It is
+        not a paid advertising directory.
+      </p><p>
+        Each listing uses authorized public information and real project work.
+        Creative businesses can also appear in the creative-focused directory
+        view. Network publication is a separate decision from local
+        development-pricing eligibility.
+      </p><NetworkContext />
+    </section>
+  </div></Layout
+>
+<script>
+  const form = document.querySelector<HTMLFormElement>(
+    "[data-network-filters]",
+  );
+  form?.addEventListener("submit", (e) => e.preventDefault());
+  form?.addEventListener("input", () => {
+    const data = new FormData(form);
+    const term = String(data.get("search") || "")
+      .toLowerCase()
+      .trim();
+    const category = String(data.get("category") || "");
+    let visible = 0;
+    document
+      .querySelectorAll<HTMLElement>("[data-network-business]")
+      .forEach((card) => {
+        const matches =
+          (!term || card.dataset.search?.includes(term)) &&
+          (!category || card.dataset.categories?.split(" ").includes(category));
+        card.hidden = !matches;
+        if (matches) visible++;
+      });
+    const empty = document.querySelector<HTMLElement>("[data-network-empty]");
+    if (empty) empty.hidden = visible > 0;
+  });
+</script>

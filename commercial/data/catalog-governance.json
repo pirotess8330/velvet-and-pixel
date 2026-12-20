@@ -26,5 +26,12 @@
     "three-bundle-component-mappings-remain-inferred",
     "geographic-boundary-not-approved",
     "hosting-and-service-operational-schedules-not-approved"
-  ]
+  ],
+  "ownerApprovedAmendment": {
+    "id": "local-business-expansion-1",
+    "status": "implemented-in-review",
+    "supersedes": "creative-only-local-eligibility",
+    "planningMasterUpdate": "pending-planning-workstream",
+    "monetaryChanges": false
+  }
 }

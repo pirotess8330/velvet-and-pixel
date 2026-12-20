@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "creative-network-1",
+  "revision": "local-business-network-2",
   "businesses": [
     {
       "id": "heartbreaker-tattoo",
@@ -40,10 +40,10 @@
       "permission": {
         "arrangement": "custom",
         "basis": "explicit-owner-authorization",
-        "reference": "owner-commercial-platform-addendum-2026-12-19",
+        "reference": "owner-approved-local-business-network-expansion",
         "effectiveDate": "2026-12-19",
         "agreementVersion": null,
-        "channels": ["creative-network", "portfolio"],
+        "channels": ["creative-network", "portfolio", "business-network"],
         "approvedMaterials": [
           "business-name",
           "logo",
@@ -60,7 +60,7 @@
       "publication": {
         "status": "approved",
         "reviewedBy": "owner",
-        "authorizationReference": "owner-commercial-platform-addendum-2026-12-19",
+        "authorizationReference": "owner-approved-local-business-network-expansion",
         "restrictions": [
           "Public-facing information and approved screenshots only. No private booking, customer, financial or application data."
         ]

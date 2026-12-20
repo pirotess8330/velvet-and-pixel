@@ -165,7 +165,7 @@
       },
       {
         "id": "vp-commercial-10",
-        "title": "Portfolio & Creative Network Terms",
+        "title": "Portfolio & Local Business Network Terms",
         "version": null,
         "status": "awaiting-approved-content",
         "approvedContentReference": null,
@@ -173,11 +173,12 @@
         "manualPdfEditingRequired": false,
         "bindingUse": true,
         "contentAuthority": "approved-versioned-template-and-authoritative-records",
-        "pdfRecordAt": "formal-agreement-finalization"
+        "pdfRecordAt": "formal-agreement-finalization",
+        "contentUpdateRequired": "Planning to cover shared local business records and the creative directory view, preserving separate permissions."
       },
       {
         "id": "vp-commercial-11",
-        "title": "Spokane Local Creative Program Terms",
+        "title": "Spokane Local Business Program Terms",
         "version": null,
         "status": "awaiting-approved-content",
         "approvedContentReference": null,
@@ -185,8 +186,10 @@
         "manualPdfEditingRequired": false,
         "bindingUse": true,
         "contentAuthority": "version-controlled-approved-website-content",
-        "publicationRoute": "/spokane-local-creative-program/terms/",
-        "pdfRequired": false
+        "publicationRoute": "/spokane-local-business-program/terms/",
+        "pdfRequired": false,
+        "contentUpdateRequired": "Planning must reconcile the existing creative-only master with the owner-approved broader program. No unapproved terms may execute.",
+        "legacyRoutes": ["/spokane-local-creative-program/terms/"]
       },
       {
         "id": "vp-commercial-12",

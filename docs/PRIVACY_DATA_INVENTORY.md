@@ -89,7 +89,7 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 **Status:** Implemented in review; production submission disabled
 
-**Information:** Name, optional business/phone/website, email, profession, city/region, service, project description, optional objectives/functionality/budget/timeline/interests, eligibility request, privacy acknowledgment/version; calculator selections only after explicit attachment choice.
+**Information:** Name, optional business/phone/website, email, profession, city/region, service, project description, optional objectives/functionality/budget/timeline/interests, eligibility request, privacy acknowledgment/version; calculator selections only after explicit attachment choice. Optional campaign attribution (allowlisted utm_source/medium/campaign/content/term) and local-program audience are included only when the visitor intentionally submits an inquiry. No automatic marketing enrollment or new tracking cookies.
 
 **Collection method:** Intentional JSON POST after acknowledgment and spam check. No customer record from merely browsing or calculating.
 
@@ -217,7 +217,7 @@ The inventory distinguishes source-proven behavior from provider configuration t
 **Source evidence:** commercial/lib/selection-storage.mjs; src/scripts/project-inquiry.ts
 
 
-## Spokane Local Creative Program verification
+## Spokane Local Business Program verification
 
 **Status:** Implemented/tested private architecture; not live
 
@@ -225,7 +225,7 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 **Collection method:** Explicit owner review through protected administration; public calculator request is not approval.
 
-**Purpose:** Assess local creative eligibility with a manually confirmed boundary.
+**Purpose:** Assess independent small-business and Spokane-area eligibility through manual owner review; professional category is segmentation rather than a creative-only restriction.
 
 **Browser/server processing:** Server-side private D1 records; append-only review history.
 
@@ -241,7 +241,7 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 **Access, export and deletion:** Review/history visible to owner. SQL triggers block routine UPDATE/DELETE; a controlled privacy redaction/erasure process must be designed/tested before any erasure promise or live collection.
 
-**User controls:** Request review without automatically granting a discount or public listing. Questions/requests via studio contact.
+**User controls:** Request review without automatically granting a discount or public listing. Questions/requests via studio contact. Creative and small-business audience pages use one program, one price catalog and one qualification workflow. Requesting local pricing does not approve it.
 
 **Security:** Owner auth, prepared SQL, explicit verification, business/quote association checks, private export excludes these fields.
 
@@ -283,7 +283,7 @@ The inventory distinguishes source-proven behavior from provider configuration t
 **Source evidence:** commercial/lib/administration.mjs; commercial/admin-ui.mjs; D1 migrations
 
 
-## Public Creative Network and portfolio
+## Public Local Business Network, creative directory view and portfolio
 
 **Status:** Published: authorized Heartbreaker entry only
 
@@ -291,7 +291,7 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 **Collection method:** Explicit approved snapshot publication through source review and deployment.
 
-**Purpose:** Promote supported businesses and demonstrate real development work.
+**Purpose:** Promote supported businesses and demonstrate real development work. One shared business/project record may appear in authorized general and creative-focused views. Each channel requires permission; no second business record is created.
 
 **Browser/server processing:** Static rendering; visitor search/filtering is local when enough entries exist.
 

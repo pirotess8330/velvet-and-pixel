@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": "commercial-r1-1",
+  "revision": "commercial-local-business-2",
   "currency": "USD",
   "packages": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "id": "professional-portfolio",
-      "name": "Professional portfolio website",
+      "name": "Professional website",
       "kind": "website",
       "standardCents": 50000,
       "localCreativeCents": 40000,
@@ -32,7 +32,7 @@
     },
     {
       "id": "business-website",
-      "name": "Multi-page business website",
+      "name": "Expanded website",
       "kind": "website",
       "standardCents": 100000,
       "localCreativeCents": 85000,
@@ -108,7 +108,7 @@
       "scope": [
         "Individually scoped multi-platform systems, extensive integrations and automation.",
         "Business management suites and specialized development.",
-        "Custom quote; qualifying Spokane creatives receive preferential quoting."
+        "Custom quote; qualifying independent Spokane-area small businesses receive preferential quoting."
       ],
       "includedUpgrades": []
     }
@@ -586,7 +586,7 @@
       "name": "Independent businesses",
       "creative": false,
       "outreachEligible": true,
-      "publicLocalPrices": false,
+      "publicLocalPrices": true,
       "examples": [
         "Service websites",
         "Project portfolios",
@@ -604,7 +604,7 @@
       "name": "Tattoo professionals",
       "creative": true,
       "outreachEligible": false,
-      "publicLocalPrices": false,
+      "publicLocalPrices": true,
       "examples": [
         "Portfolios",
         "Interactive flash catalogs",
@@ -614,15 +614,158 @@
         "Studio management software"
       ],
       "priority": 11
+    },
+    {
+      "id": "restaurants-cafes",
+      "name": "Restaurants and caf\u00e9s",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Menu websites",
+        "Seasonal menu management",
+        "Booking integrations",
+        "Stock and purchasing tools"
+      ],
+      "priority": 12
+    },
+    {
+      "id": "food-trucks",
+      "name": "Food trucks",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Location and menu websites",
+        "Event booking inquiry tools",
+        "Ingredient inventory",
+        "Service scheduling tools"
+      ],
+      "priority": 13
+    },
+    {
+      "id": "retail-stores",
+      "name": "Retail stores",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Product catalogs",
+        "Standard storefront integrations",
+        "Inventory tools",
+        "Customer portals"
+      ],
+      "priority": 14
+    },
+    {
+      "id": "contractors-trades",
+      "name": "Contractors and trades",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Service websites",
+        "Estimate calculators",
+        "Job tracking",
+        "Customer project portals"
+      ],
+      "priority": 15
+    },
+    {
+      "id": "automotive-services",
+      "name": "Automotive services",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Service catalogs",
+        "Booking integrations",
+        "Estimate tools",
+        "Job status and inventory tools"
+      ],
+      "priority": 16
+    },
+    {
+      "id": "cleaning-services",
+      "name": "Cleaning services",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Service websites",
+        "Estimate calculators",
+        "Scheduling tools",
+        "Customer portals"
+      ],
+      "priority": 17
+    },
+    {
+      "id": "fitness-wellness",
+      "name": "Fitness and wellness",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Class and service websites",
+        "Booking integrations",
+        "Membership administration tools",
+        "Customer portals"
+      ],
+      "priority": 18
+    },
+    {
+      "id": "pet-services",
+      "name": "Pet services",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Service catalogs",
+        "Booking integrations",
+        "Scheduling tools",
+        "Customer communication portals"
+      ],
+      "priority": 19
+    },
+    {
+      "id": "local-nonprofits",
+      "name": "Local nonprofit organizations",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Organization websites",
+        "Event and resource directories",
+        "Volunteer coordination tools",
+        "Supporter administration tools"
+      ],
+      "priority": 20
     }
   ],
   "localProgram": {
-    "name": "Spokane Local Creative Program",
+    "name": "Spokane Local Business Program",
     "geographicBoundary": null,
     "requiresManualConfirmation": true,
     "standardForNonlocal": true,
-    "standardForNoncreative": true,
-    "heartbreakerAffiliationRequired": false
+    "standardForNoncreative": false,
+    "heartbreakerAffiliationRequired": false,
+    "id": "spokane-local-business",
+    "requiresIndependentSmallBusiness": true,
+    "audiences": [
+      {
+        "id": "creative",
+        "name": "Spokane Local Creative Program",
+        "route": "/spokane-local-creative-program/"
+      },
+      {
+        "id": "small-business",
+        "name": "Spokane Local Small Business Program",
+        "route": "/spokane-local-small-business-program/"
+      }
+    ],
+    "route": "/spokane-local-business-program/",
+    "eligibilityRevision": "local-business-expansion-1",
+    "approvalBasis": "owner-approved-local-business-expansion"
   },
   "maintenance": {
     "websiteMinutes": 30,

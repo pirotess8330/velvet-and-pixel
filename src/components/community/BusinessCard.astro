@@ -8,8 +8,13 @@ import { resolveProjectMedia } from "../../data/community/media";
 interface Props {
   business: NonNullable<ReturnType<typeof publicBusiness>>;
   detail?: boolean;
+  networkBase?: string;
 }
-const { business, detail = false } = Astro.props;
+const {
+  business,
+  detail = false,
+  networkBase = "/spokane-creative-network/",
+} = Astro.props;
 const project = portfolioProjects.find((p) =>
   business.projectIds.includes(p.id),
 );
@@ -70,10 +75,7 @@ const project = portfolioProjects.find((p) =>
         ) : (
           <>
             <>
-              <a
-                class="button"
-                href={"/spokane-creative-network/" + business.slug + "/"}
-              >
+              <a class="button" href={networkBase + business.slug + "/"}>
                 Meet {business.name}
               </a>
               <a
@@ -102,7 +104,7 @@ const project = portfolioProjects.find((p) =>
       <figure>
         <>
           <a
-            href={"/spokane-creative-network/" + business.slug + "/"}
+            href={networkBase + business.slug + "/"}
             aria-label={"Explore " + business.name}
           >
             <Image

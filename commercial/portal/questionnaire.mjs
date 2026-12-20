@@ -188,11 +188,11 @@ export const steps = [
     ],
   },
   {
-    title: "Local Creative Program",
+    title: "Local Business Program",
     fields: [
       field(
         "eligibility",
-        "Request Spokane creative eligibility review",
+        "Request Spokane local business eligibility review",
         "select",
         ["not-requested", "request-review"],
       ),

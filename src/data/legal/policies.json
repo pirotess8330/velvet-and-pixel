@@ -21,11 +21,12 @@
     },
     {
       "id": "local-creative-program-terms",
-      "title": "Spokane Local Creative Program Terms",
-      "route": "/spokane-local-creative-program/terms/",
+      "title": "Spokane Local Business Program Terms",
+      "route": "/spokane-local-business-program/terms/",
       "status": "awaiting-approved-content",
       "currentVersion": null,
-      "versions": []
+      "versions": [],
+      "legacyRoutes": ["/spokane-local-creative-program/terms/"]
     }
   ]
 }

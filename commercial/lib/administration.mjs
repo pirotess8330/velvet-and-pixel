@@ -20,7 +20,7 @@ function permissionValid(permission) {
     permissionArrangements.includes(permission.arrangement) &&
     Array.isArray(permission.channels) &&
     permission.channels.every((c) =>
-      ["creative-network", "portfolio"].includes(c),
+      ["business-network", "creative-network", "portfolio"].includes(c),
     ) &&
     Array.isArray(permission.approvedMaterials) &&
     permission.approvedMaterials.every((x) =>
@@ -208,6 +208,7 @@ export function validateEligibility(input, owner) {
     "notes",
     "locationQualifies",
     "independentCreative",
+    "independentBusiness",
   ];
   if (
     !input ||
@@ -231,14 +232,18 @@ export function validateEligibility(input, owner) {
   if (!profession) throw fail("Choose a known professional category.");
   if (
     input.state === "approved" &&
-    (!profession.creative ||
-      input.independentCreative !== true ||
+    (!(
+      input.independentBusiness === true ||
+      (input.independentBusiness === undefined &&
+        profession.creative &&
+        input.independentCreative === true)
+    ) ||
       input.locationQualifies !== true ||
       input.verificationMethod !== "owner-manual-review" ||
       !/^\d{4}-\d{2}-\d{2}$/.test(input.verifiedAt ?? ""))
   )
     throw fail(
-      "Approval requires a qualifying independent creative, manually confirmed location and dated owner verification.",
+      "Approval requires an independent small business, manually confirmed location and dated owner verification.",
     );
   return {
     ...input,
@@ -251,6 +256,7 @@ export function exportPublicRecords(businessRows, projectRows, revision) {
     .map((row) => JSON.parse(row.profile))
     .filter(
       (row) =>
+        publicationAllowed(row, "business-network") ||
         publicationAllowed(row, "creative-network") ||
         publicationAllowed(row, "portfolio"),
     );
@@ -282,9 +288,11 @@ export function exportPublicRecords(businessRows, projectRows, revision) {
     .map((record) => {
       const view = publicBusiness(
         record,
-        record.permission.channels.includes("creative-network")
-          ? "creative-network"
-          : "portfolio",
+        record.permission.channels.includes("business-network")
+          ? "business-network"
+          : record.permission.channels.includes("creative-network")
+            ? "creative-network"
+            : "portfolio",
       );
       if (!view) return null;
       return safeMetadata({
