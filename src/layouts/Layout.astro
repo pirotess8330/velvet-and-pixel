@@ -1,4 +1,5 @@
 ---
+import SiteNavigation from "../components/SiteNavigation.astro";
 import "@fontsource-variable/dm-sans";
 import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/cormorant-garamond/500-italic.css";
@@ -27,9 +28,13 @@ const canonical = new URL(
   Astro.site,
 );
 const nav = [
+  ["", "Home"],
   ["apps/", "Apps & Games"],
+  ["#hire", "Development Services"],
+  ["portfolio/", "Portfolio"],
+  ["spokane-creative-network/", "Creative Network"],
   ["support/", "Support"],
-  ["#hire", "Hire the studio"],
+  ["start-a-project/", "Start a Project"],
 ];
 ---
 
@@ -83,20 +88,10 @@ const nav = [
         <span class="wordmark-velvet">Velvet &amp;</span>{" "}<span class="wordmark-pixel">Pixel</span>
         <i aria-hidden="true">+</i>
       </a>
-      <nav aria-label="Main navigation">
-        {nav.map(([path, label]) => (
-          <a
-            href={url(path)}
-            aria-current={
-              !path.includes("#") && Astro.url.pathname.startsWith(url(path))
-                ? "page"
-                : undefined
-            }
-          >
-            {label}
-          </a>
-        ))}
-      </nav>
+      <SiteNavigation links={nav.map(([path, label]) => ({
+        href: url(path), label,
+        current: !path.includes("#") && (path ? Astro.url.pathname.startsWith(url(path)) : Astro.url.pathname === url()),
+      }))} />
     </header>
     <main id="main">
       <slot />
