@@ -1,5 +1,18 @@
 # PRIVACY_DATA_INVENTORY
 
+## Limited Start a Project production release — integration boundary
+
+The owner confirmed that projects@velvetandpixel.com and support@velvetandpixel.com are created and authorized publishing working project inquiries. PR #4 (https://github.com/pirotess8330/velvet-and-pixel/pull/4) isolates an email-first page from production main; source 23c368d249f520a93db26f59240132f2c141814d merged as bdddd677e069a2272e8a5f0b0df76aba587137c0. Deployment run 50614415957 completed successfully. Live https://velvetandpixel.com/start-a-project/ returns HTTPS 200; Chromium verifies its canonical URL, active draft preparation, projects@ recipient, honest unsent status and no HTTP form submission. Homepage entry links, sitemap and sampled existing application/support/privacy routes return the expected content. No email was sent; actual inbox receipt remains UNVERIFIED.
+
+The production /start-a-project/ prepares an email draft entirely in the browser, addressed to projects@velvetandpixel.com. Visitors review and send in their own email application. No automatic site submission, backend email service, customer record, invitation, payment or marketing enrollment is activated. support@ is used for development support; app-specific policy/contact URLs and general studio Gmail remain unchanged. Full commercial review source and private portal remain separate.
+
+Actual processing: name and project description, optional business/location/website/budget/timing, remain in browser page memory. No new cookies/local/session storage or trackers. Explicit Copy writes the prepared message to clipboard. Opening the draft passes the message to the visitor's email application; sending uses their mail provider and the configured domain routing/recipient mailbox. Domain MX is Cloudflare Email Routing; individual forwarding destination, receiving provider, delegated access, retention/backups/export/deletion and reply identity remain UNVERIFIED. Alias creation is owner-confirmed, not delivery proof. No test email was sent.
+
+Astro check passes (82 files, zero diagnostics; this supersedes an earlier provisional 81-file count), production build 28 pages, full tests and dedicated message-composition tests pass. Browser verification covers 360/390/430/768/1440px, no overflow, recipient/draft encoding, honest unsent status, edit invalidation, full long-message fallback, no-JS direct contact and homepage links. PR CI run 50614279065 passes. No legal draft has been published. Automatic HTTP submission remains pending configured runtime/transactional transport and reviewed privacy/legal readiness.
+
+Future merge requirement: preserve this working production inquiry entry point until automatic submission is production-ready. Do not overwrite it with the commercial review's disabled backend form or revert owner-created aliases to proposed status. Reconcile the two routes explicitly; retain the review's deliberate calculator handoff and other approved UI work. The wider commercial platform has not been authorized for wholesale production deployment.
+
+
 Review: 2026-12-19. Technical inventory, not an approved legal policy or a claim of regulatory compliance.
 
 Velvet & Pixel central public website and commercial review; application-specific practices/policies remain separate.
