@@ -4,6 +4,7 @@ import script from '../.generated/ui-js.mjs';
 import css from '../.generated/ui-css.mjs';
 import { authorize, requireMutation } from './auth.mjs';
 import { assemble, validSettings } from './export.mjs';
+import { assembleBatch, batchSelection } from './batch.mjs';
 import { driveAvailable, planDrive, writeDrive } from './drive.mjs';
 const base = '/admin/marketing';
 const headers = {
@@ -92,6 +93,14 @@ export async function handle(request, env, { fetcher = fetch } = {}) {
         drive: driveAvailable(env),
         entries: catalog.entries.map(({ html, plainText, signatureSlot, ...entry }) => entry),
       });
+    if (url.pathname === base + '/api/template-batch') {
+      if (request.method !== 'POST') throw error('Method not allowed.', 405);
+      const body = await readJson(request);
+      batchSelection(body, catalog);
+      if (!env.CAMPAIGN_STATE) throw error('Private campaign storage is not configured.', 503);
+      const stub = env.CAMPAIGN_STATE.get(env.CAMPAIGN_STATE.idFromName(owner.sub));
+      return stub.fetch(new Request('https://private/template-batch/catalog', { method: 'POST', body: JSON.stringify(body) }));
+    }
     const match = new RegExp(
       '^' + base + '/api/(settings|export|drive-plan|drive-save)/([a-z0-9-]+:[a-z0-9-]+)$',
     ).exec(url.pathname);
@@ -212,6 +221,15 @@ export class CampaignState {
   async fetch(request) {
     try {
       const [, operation, id] = new URL(request.url).pathname.split('/');
+      if (operation === 'template-batch' && request.method === 'POST') {
+        const input = await readJson(request);
+        return response(await this.lock(async () => {
+          const ids = batchSelection(input, catalog);
+          const snapshots = [];
+          for (const id of ids) snapshots.push({ id, settings: await this.settings(id) });
+          return assembleBatch(catalog, snapshots);
+        }));
+      }
       this.entry(id);
       if (operation === 'settings' && request.method === 'GET')
         return response(await this.settings(id));

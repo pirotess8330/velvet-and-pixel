@@ -1,5 +1,16 @@
 # Studio website project handoff
 
+## Asset Manager batch template handoff — implemented for review
+
+Owner authorized the producer side of a bulk update workflow and requested a companion Outreach Manager implementation prompt. Adds an owner-selected single JSON download, VP_TEMPLATE_BATCH.json, containing the unchanged existing three-file packages, stable catalog template/product/presentation IDs, saved-settings revision, source/footer revisions, exact UTF-8 file hashes, deterministic package/batch fingerprints and existing readiness results. No header/footer wording changes. Individual exports and confirmed Drive-save behavior remain unchanged.
+
+Existing owner authentication, exact-origin mutation guards and private DO are reused. Selection is bounded to1–100unique registered entries and a current catalog; unknown/duplicate/stale/recipient override input fails closed. Saved settings are read under the existing lock, not rewritten; private Drive folders/credentials/recipient lists are excluded. Browser controls default to no selection and invalidate stale local downloads. This is a complete-template snapshot, not a footer-only patch or proof that other copy is unchanged.
+
+Contract: marketing/template-batch.schema.json and existing admin/marketing/README.md “Reviewed batch handoff to Outreach Manager — v1”. Consumer still needs explicit identity mapping, all-content diff/review, expected-revision checks, idempotent apply/history and separately protected draft refresh. Preserve campaign settings/personalization and block legacy ambiguity; no inferred name matching or sending. The producer makes no direct Outreach API call, creates no draft and does not replace any Drive export. Current-source footer hashes describe what was actually rendered, not another workstream's unpublished version.
+
+Validation:84-file Astro check/zero diagnostics;28-page build/full regression suite; authentication/origin/stale selection rejection; schema/hash checks; all26registered presentations have unique stable identities; identical selections are deterministic; legacy files are byte-identical and private settings unchanged. Chromium320/390/768/1440checks cover selection, one JSON download, preserved subject/placeholders, stale-link clearing, existing individual downloads and no overflow. Isolated synthetic fixtures only. Production Worker deployment and Outreach consumer adoption remain pending; no live settings, drafts, campaigns, sends or scheduled jobs changed. Heartbreaker mobile screenshot replacement remains authorized and pending after this workflow handoff.
+
+
 ## Public navigation alignment — owner correction
 
 Owner expected the previously reviewed organized mobile menu on the published website. Bring the hamburger/disclosure pattern into production without merging the unfinished commercial platform. One reusable SiteNavigation component receives the available links from Layout. Public destinations: Home, Apps & Games, Development Services (existing homepage #hire section), Portfolio, Creative Network, Support and Start a Project. Unpublished service/program/portal routes are not exposed.
