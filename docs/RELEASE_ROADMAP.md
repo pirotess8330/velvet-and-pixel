@@ -1,5 +1,14 @@
 # Studio website release roadmap
 
+## Public navigation alignment — owner correction
+
+Owner expected the previously reviewed organized mobile menu on the published website. Bring the hamburger/disclosure pattern into production without merging the unfinished commercial platform. One reusable SiteNavigation component receives the available links from Layout. Public destinations: Home, Apps & Games, Development Services (existing homepage #hire section), Portfolio, Creative Network, Support and Start a Project. Unpublished service/program/portal routes are not exposed.
+
+Mobile/tablet navigation is collapsed below1100px after JavaScript installs its handlers, with Menu button, expanded-state announcement, Escape/focus return, outside click and close on link selection. Desktop exposes the navigation directly with current-page indication. Without JavaScript all navigation links remain visible; no dead menu button. Existing branding, inquiry page, published application/privacy URLs and Heartbreaker www links stay intact. No new dependency, storage, tracker, backend or commercial approval is activated.
+
+Validation: Astro83files/zero diagnostics,28-page build and1281 local-link/metadata/policy checks pass. Chromium widths320/360/390/768/1099/1100/1440 verify toggle behavior, keyboard/focus, outside click, direct inquiry link, active indicator and no overflow. No-JS navigation remains accessible. Desktop/mobile screenshots inspected. Publication evidence follows the scoped release. Proposal expense editing remains the next nonbinding Stage B task; owner navigation feedback took priority before implementation.
+
+
 ## Heartbreaker secure destination correction
 
 Owner reported a mobile certificate warning when following Velvet & Pixel links to the bare Heartbreaker domain. Both shared public business/project destinations now use https://www.heartbreakerspokane.com/ directly; existing approved evidence links already used www. Updated the browser expectation and the existing Creative Network implementation note. No artwork, public permissions, application URLs, inquiry flow, DNS or Heartbreaker hosting configuration is changed.
