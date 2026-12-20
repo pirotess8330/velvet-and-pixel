@@ -1,5 +1,12 @@
 # Studio website release roadmap
 
+## Heartbreaker secure destination correction
+
+Owner reported a mobile certificate warning when following Velvet & Pixel links to the bare Heartbreaker domain. Both shared public business/project destinations now use https://www.heartbreakerspokane.com/ directly; existing approved evidence links already used www. Updated the browser expectation and the existing Creative Network implementation note. No artwork, public permissions, application URLs, inquiry flow, DNS or Heartbreaker hosting configuration is changed.
+
+Validation: production build succeeds (28 pages), community permission tests and static link/metadata/policy checks pass (1169 local references). Normal Chromium navigation reaches the www homepage with HTTP200 and the actual Heartbreaker title. This environment's intercepted TLS certificate is issued by its network proxy, so authoritative origin certificate health for either hostname is UNVERIFIED; raw TLS connections were unavailable. The link correction avoids depending on the bare-domain redirect but is not a certificate repair. Publication evidence follows the scoped deployment.
+
+
 ## Start a Project — limited email-first release prepared
 
 The owner authorized publication of working project inquiries and confirmed projects@velvetandpixel.com and support@velvetandpixel.com have been created. A scoped release branches from production main 5df47b10c7ddefb3e9e10267296f13b88e92268c; it does not merge the commercial platform review.
