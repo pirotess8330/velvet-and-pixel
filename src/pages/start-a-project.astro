@@ -1,0 +1,313 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { contacts } from "../lib/project-email.mjs";
+---
+
+<Layout
+  title="Start a Project"
+  description="Tell Velvet & Pixel about your website, application or custom software idea. Project inquiries go to projects@velvetandpixel.com."
+>
+  <header class="wrap page-head">
+    <p class="eyebrow">Velvet &amp; Pixel · Start a Project</p><h1>
+      Bring me <em>the problem.</em>
+    </h1><p class="intro">
+      A website, an app, or something that would make your work easier. Tell me
+      what you want to accomplish—you don’t need a technical specification.
+    </p>
+  </header>
+  <div class="wrap inquiry-layout">
+    <section aria-labelledby="inquiry-title">
+      <h2 id="inquiry-title">Start with a conversation.</h2><p>
+        This prepares a message to <a
+          href={"mailto:" + contacts.projectInquiries}
+          >{contacts.projectInquiries}</a
+        >. Review and send it in your email app.
+      </p><form
+        id="project-email-form"
+        method="post"
+        action="/start-a-project/"
+      >
+        <fieldset id="project-email-fields" disabled>
+          <legend class="sr-only">Your project inquiry</legend><label
+            >Your name<input
+              name="name"
+              autocomplete="name"
+              maxlength="120"
+              required
+            /></label
+          ><label
+            >Business name, optional<input
+              name="business"
+              autocomplete="organization"
+              maxlength="160"
+            /></label
+          ><label
+            >Business location, optional<input
+              name="location"
+              maxlength="200"
+              placeholder="City and region"
+            /></label
+          ><label
+            >Existing website, optional<input
+              name="website"
+              type="url"
+              maxlength="500"
+              placeholder="https://"
+            /></label
+          ><label
+            >What would you like to build or improve?<textarea
+              name="description"
+              minlength="20"
+              maxlength="3000"
+              rows="6"
+              required></textarea></label
+          ><label
+            >Approximate budget, optional<input
+              name="budget"
+              maxlength="200"
+            /></label
+          ><label
+            >Desired timing, optional<input
+              name="timeline"
+              maxlength="200"
+            /></label
+          ><p class="inquiry-note">
+            Your answers stay on this page until you open an email draft. They
+            are not uploaded through this form. Please leave out passwords,
+            payment details and sensitive customer records.
+          </p><button class="button" type="submit"
+            >Prepare my email inquiry →</button>
+        </fieldset>
+      </form><noscript
+        ><p>
+          You can <a
+            href={"mailto:" +
+              contacts.projectInquiries +
+              "?subject=Project%20inquiry"}
+            >email your project inquiry directly</a
+          >. Include what you’d like to build, your business and any useful
+          budget or timing information.
+        </p><style>
+          #project-email-form {
+            display: none;
+          }
+        </style></noscript
+      >
+      <section
+        id="prepared-inquiry"
+        class="prepared"
+        hidden
+        aria-labelledby="prepared-title"
+      >
+        <h3 id="prepared-title" tabindex="-1">
+          Your inquiry is ready for email.
+        </h3><p id="email-instructions"></p><a
+          class="button"
+          id="open-email-draft">Open email draft →</a
+        ><p class="inquiry-note">
+          The inquiry reaches the studio only after you send it from your email
+          app. If no email app opens, copy the text below into a message to {
+            contacts.projectInquiries
+          }.
+        </p><details>
+          <summary>Copy or review the message text</summary><label
+            >Prepared email<textarea id="email-copy" readonly rows="10"
+            ></textarea></label
+          ><button type="button" id="copy-inquiry">Copy message text</button>
+        </details>
+      </section><p id="email-status" role="status" aria-live="polite"></p>
+    </section>
+    <aside>
+      <p class="eyebrow">One useful conversation</p><h2>
+        Your business. <em>Your rules.</em>
+      </h2><p>
+        Tell me what happens today, what needs to work better and what a useful
+        result would look like. We’ll discuss the scope before preparing a
+        quote.
+      </p><p>
+        There is no payment or account registration here. Sending an inquiry
+        does not create a project agreement.
+      </p><p>
+        Prefer to write your own message?<br /><a
+          href={"mailto:" +
+            contacts.projectInquiries +
+            "?subject=Project%20inquiry"}>{contacts.projectInquiries}</a>
+      </p><p>
+        Existing development customer?<br /><a
+          href={"mailto:" + contacts.developmentSupport}
+          >{contacts.developmentSupport}</a>
+      </p><p><a href="/#hire">About working with the studio →</a></p>
+    </aside>
+  </div>
+</Layout>
+<script>
+  import { projectEmail } from "../lib/project-email.mjs";
+  const form = document.querySelector<HTMLFormElement>("#project-email-form")!,
+    status = document.querySelector<HTMLElement>("#email-status")!,
+    prepared = document.querySelector<HTMLElement>("#prepared-inquiry")!;
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    try {
+      const result = projectEmail(Object.fromEntries(new FormData(form)));
+      const link =
+        document.querySelector<HTMLAnchorElement>("#open-email-draft")!;
+      link.href = result.href;
+      link.textContent = result.manualCopy
+        ? "Open email app →"
+        : "Open email draft →";
+      document.querySelector<HTMLTextAreaElement>("#email-copy")!.value =
+        "To: " +
+        result.recipient +
+        "\nSubject: " +
+        result.subject +
+        "\n\n" +
+        result.body;
+      document.querySelector("#email-instructions")!.textContent =
+        result.manualCopy
+          ? "Your message is long. Copy its text, open your email app and paste it into a message to " +
+            result.recipient +
+            "."
+          : "Open the addressed draft, review your message and send it from your email app.";
+      prepared.hidden = false;
+      status.textContent = "Draft prepared. It has not been sent.";
+      document.querySelector<HTMLElement>("#prepared-title")!.focus();
+    } catch (error) {
+      status.textContent =
+        error instanceof Error
+          ? error.message
+          : "Unable to prepare the inquiry. Please email the studio directly.";
+    }
+  });
+  form.addEventListener("input", () => {
+    prepared.hidden = true;
+    status.textContent = "";
+  });
+  document
+    .querySelector("#copy-inquiry")!
+    .addEventListener("click", async () => {
+      const field = document.querySelector<HTMLTextAreaElement>("#email-copy")!;
+      try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent =
+          "Message text copied. Paste it into your email, then send it.";
+      } catch {
+        field.focus();
+        field.select();
+        status.textContent =
+          "Select and copy the message text, then paste it into your email.";
+      }
+    });
+  (
+    document.querySelector("#project-email-fields") as HTMLFieldSetElement
+  ).disabled = false;
+</script>
+<style>
+  .inquiry-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 80px);
+    padding-bottom: 80px;
+  }
+  .inquiry-layout h2 {
+    font-family: var(--serif, Georgia, serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+  }
+  .inquiry-layout aside {
+    border-top: 1px solid var(--line, #392731);
+    padding-top: 28px;
+  }
+  fieldset {
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  label {
+    display: grid;
+    gap: 8px;
+    margin: 20px 0;
+    color: var(--text, #eee);
+  }
+  input,
+  textarea {
+    font: inherit;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    background: #100c12;
+    border: 1px solid #735364;
+    color: var(--text, #eee);
+    border-radius: 0;
+    min-height: 48px;
+  }
+  textarea {
+    resize: vertical;
+  }
+  a {
+    overflow-wrap: anywhere;
+  }
+  button {
+    cursor: pointer;
+    font: inherit;
+  }
+  input:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid #ff80b8;
+    outline-offset: 3px;
+  }
+  .inquiry-note {
+    font-size: 0.9rem;
+    color: var(--muted, #b9aab4);
+    line-height: 1.6;
+  }
+  .prepared {
+    margin: 28px 0;
+    border-left: 3px solid var(--pink, #ff4f9a);
+    padding: 8px 20px;
+    background: #170e15;
+  }
+  .prepared h3 {
+    font-family: var(--serif, Georgia, serif);
+    font-size: 1.8rem;
+  }
+  .prepared details {
+    margin: 24px 0;
+  }
+  summary {
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .prepared button {
+    min-height: 44px;
+    color: #ff9ac7;
+    background: #1a1018;
+    border: 1px solid #98607d;
+    padding: 10px 14px;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  [hidden] {
+    display: none !important;
+  }
+  @media (max-width: 700px) {
+    .inquiry-layout {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .inquiry-layout aside {
+      margin-top: 8px;
+    }
+    .button {
+      white-space: normal;
+      text-align: center;
+    }
+  }
+</style>
