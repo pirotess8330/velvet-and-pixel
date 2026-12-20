@@ -577,3 +577,42 @@ Current published Outreach version237/source94a12dc5740a75263ff9667b3574db42aa9e
 All20three-file packages pass actual config/package parsing, escaping,closed chapel labels,current CSV assignment,20kHTML/4ktext limits,20destination cap and exact parsed source/imported feature parity. Three mechanical gallery-row derivatives preserve all9authentic windows and live captions under the cap; historical assets retained. Existing unrelated product/variant HTML/plain bytes are unchanged. All26current presentations have proven matching importer evidence; false serializer/fidelity warnings corrected only with exact source hashes. Approval/readiness gates remain; no productionReady flag is forced.
 
 Protected owner UI exercised80chapel/purpose/viewport combinations at320/390/768/1440,real previews and three-file responses,keyboard/touch/setting safety,no observed overflow or runtime errors. Browser emulation is not actual Gmail/Outlook certification. Standard Astro/build/static/media/schema/security and all20chapel regressions pass. Deployment uses the existing connected Workers Builds:vp-marketing-admin and Pages workflows; confirm matching build checks and anonymous new-media verification in the release handoff before claiming live completion.
+
+
+## Commercial studio expansion — December 19, 2026 review milestone
+
+Source prepared on `feature/commercial-studio-release-1`, based on main `77ae271`. Public website and existing product release states remain unchanged. See [the assessment, implementation sequence and validation evidence](COMMERCIAL_RELEASE_1.md) and [activation/rollback runbook](../commercial/DEPLOYMENT.md). Public pages, data-driven pricing/tools and isolated inquiry/admin source are implemented and locally verified. Live D1/Turnstile/notification provisioning, notification-provider adapter and three service-bundle inclusion definitions remain activation dependencies. No payments, customer messages or outreach were activated.
+
+
+Owner-private interactive review: https://velvet-pixel-studio-expansion-review.mightycoil1.chatgpt.site
+
+Implemented source revision: `2e6e5bab8a1ae9f140a6b70698b8268024903941`. Draft review: https://github.com/pirotess8330/velvet-and-pixel/pull/3. Private snapshot `c142f673195f76ac2ee506e59f6c09820a79069a`; deployment `appgdep_6b26dff4d768819186235c6b276652eb` succeeded, owner-only access confirmed. Static review has functioning navigation/calculators and intentionally disabled online submissions. Production website and release states are unchanged.
+
+
+## Addendum release evidence — December 19, 2026
+
+Authorized public Network/Heartbreaker rollout: `5df47b10c7ddefb3e9e10267296f13b88e92268c`, successful Pages run [50535384165](https://github.com/pirotess8330/velvet-and-pixel/actions/runs/50535384165). Verified anonymous HTTPS200 for `/spokane-creative-network/`, `/spokane-creative-network/heartbreaker-tattoo/`, `/portfolio/`, `/portfolio/heartbreaker-tattoo/` and the unchanged official logo. All26 sitemap destinations are accessible. Local public build27 pages; combined commercial review47. Browser captures/results and live evidence are in `/workspace/artifacts/creative-network-review/`.
+
+Combined source: `10c9f2b07dcc63e51bfb9c5a808c76c7e3197d31`; existing PR3 includes the published release and additional private publication/eligibility controls. Full regressions and new SQLite/private-export/review/eligibility tests pass; no real emails or payments. Worker dry-run689.93KiB raw/64.71KiB gzip, preserving existing bindings. Current private review refreshed successfully at https://velvet-pixel-studio-expansion-review.mightycoil1.chatgpt.site (deployment `appgdep_6b26e9121fa88191bd573930ed1a21e1`, snapshot `d62aa44b627e557b204adb21c5b42e2c5f0c9d6e`).
+
+The public website rollout is limited to the specifically authorized Network/Heartbreaker addition. Broader commercial design remains in review. New protected administration is source-tested and awaits the existing D1 activation dependencies; legal/PDF/tax/payment/recurring modules remain architecture only, with no binding draft agreements or collection activated. Eligibility and publication remain separate; no prior stored pricing is changed. [Detailed addendum and decisions](COMMERCIAL_ADDENDUM.md). Existing Master Project Plan, handoff and roadmap in Drive were updated in place; legal drafts were not replaced.
+
+
+## Privacy/legal governance preparation — December 19, 2026
+
+The existing registered app policies remain unchanged. General website privacy/terms sections and the Local Creative Program terms route are prepared in the commercial review with version/effective-date/approval controls; no general legal wording is approved or published by this change. The new grouped footer preserves application-policy discovery. New program terms are noindex/excluded until approved.
+
+[PRIVACY_DATA_INVENTORY](PRIVACY_DATA_INVENTORY.md) records23 actual/deferred feature flows and separates source-proven behavior from unverified provider settings. The native inventory is in the existing Website & Implementation folder: https://docs.google.com/document/d/1V0Ha_ErFV5wurame-DR6G5ymu88NMORYQ6QBWGY9dCQ/edit . The live audit found edge-injected Cloudflare email protection as well as ordinary hosting processing; no analytics/advertising tags, embedded players or public forms were found in the sampled published pages. Provider logs/auth cookies/recovery remain account-level review items.
+
+Calculator/recommendation/comparison use remains local and does not create a customer/prospect. Transfer uses a validated one-time tab selection with freshness/clear controls; attaching it to an identifiable submitted inquiry requires a separate affirmative choice. Spam protection loads only after visitor action. Server acceptance checks the current approved privacy version and denies collection while operational review is pending, even with infrastructure configured. Existing authenticated marketing exports are unchanged.
+
+Full regression, legal/date/approval/governance/private-data tests and30 responsive browser checks pass, including no calculator API writes/external requests and synthetic active-submission consent/SDK checks. Eight existing central app privacy URLs and the Social HQ terms URL return anonymous HTTPS200. No email, payment, public customer account, ad tracker or live Worker deployment was activated.
+
+Finalize separately approved wording/effective versions, actual processor/log/auth-cookie settings, notification arrangements, record-category retention/export/erasure/holds, backup recovery distinctions and privacy-contact arrangements before collecting commercial inquiries. The proposed30-day hosted-data retrieval window is not a global deletion policy and does not govern contracts/accounting. Later portal/payment/signing modules do not block informational content. [Launch checklist](PRIVACY_LAUNCH_CHECKLIST.md). Public production still uses the authorized Network release; the wider commercial/privacy work remains private review.
+
+
+## Privacy review delivery evidence
+
+Prepared implementation revision `3f6ab7169e7c0342cbcb5aa98355242949bbb622`. Owner-private review refreshed successfully at https://velvet-pixel-studio-expansion-review.mightycoil1.chatgpt.site (deployment `appgdep_6b26efca5dd88191a1bf10775aa6f127`, snapshot `8f5f87d24fc9b3844323de414c2443f93f4ef867`). This does not publish general legal text or change the production site/Worker. Native inventory verified in the designated Website & Implementation folder, unshared, with23 feature entries and a navigable outline.
+
+Validation:48-page build; zero Astro errors/warnings/hints; full existing regressions plus legal/governance/storage/private-record checks pass;30 responsive and browser-privacy scenarios pass. Eight central app privacy routes and the existing Social HQ terms return anonymous HTTPS200; app-specific source content has no diff. Worker dry-run696.93KiB raw/66.36KiB gzip; deployed bindings unchanged. Readiness remains pending in the actual source, with no real provider submission or email.

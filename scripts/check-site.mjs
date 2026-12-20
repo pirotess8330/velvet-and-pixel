@@ -198,13 +198,13 @@ for (const file of htmlFiles) {
   const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];
   assert.ok(footer.includes(`href="${base}privacy/"`));
   assert.equal(
-    (footer.match(/privacy\//g) || []).length,
+    (footer.match(new RegExp(`href="${base}privacy/"`, "g")) || []).length,
     1,
-    "Footer must use one privacy directory link",
+    "Footer must retain one application privacy directory link",
   );
 }
 console.log(
-  "Passed: policy directory covers every policy and all footers use one directory link.",
+  "Passed: policy directory covers every policy and all footers retain the app-policy directory link.",
 );
 
 const gameWebsitePage = await readFile(

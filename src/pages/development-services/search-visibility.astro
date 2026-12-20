@@ -1,0 +1,77 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+import { catalog, money } from "../../../commercial/lib/pricing.mjs";
+const setup = catalog.upgrades.find((u) => u.id === "search-setup")!;
+const monitoring = catalog.recurring.find((r) => r.id === "search-monitoring")!;
+const growth = catalog.recurring.find((r) => r.id === "seo-growth")!;
+---
+
+<Layout
+  title="Beautiful work deserves to be found."
+  description="Technical SEO readiness in the build. Optional search setup and ongoing visibility services when you need them."
+>
+  <div class="wrap commercial-head">
+    <p class="eyebrow">Velvet &amp; Pixel · Independent software studio</p><h1>
+      Beautiful work deserves <em>to be found.</em>
+    </h1><p class="intro">
+      Technical SEO readiness in the build. Optional search setup and ongoing
+      visibility services when you need them.
+    </p>
+  </div>
+  <div class="wrap">
+    <section class="commercial-section">
+      <h2>A sound technical foundation.</h2><p>
+        Standard website development includes semantic structure, titles and
+        descriptions, heading hierarchy, optimized images and alt text,
+        responsive layouts, sitemap, robots.txt, canonical URLs, applicable
+        structured data, social metadata, basic performance optimization, HTTPS
+        and pre-launch technical checks.
+      </p><p>
+        External registration, verification and active indexing management are
+        separate paid services. No service guarantees indexing, rankings,
+        traffic or first-page placement.
+      </p>
+    </section><section class="commercial-section commercial-grid">
+      <article class="commercial-panel">
+        <h3>Search Visibility Setup</h3><p class="price">
+          {money(setup.standardCents)}
+          <small
+            >standard · {money(setup.localCreativeCents)} qualifying Spokane local
+            business</small
+          >
+        </p><p>
+          Google Search Console and Bing Webmaster Tools setup and verification,
+          sitemap submission, initial indexing requests, crawlability
+          inspection, optional analytics setup and one follow-up review within
+          30 days. Starting scope: up to 10 pages.
+        </p>
+      </article><article class="commercial-panel">
+        <h3>Search Health Monitoring</h3><p class="price">
+          {money(monitoring.monthlyCents)}
+          <small>/ month</small>
+        </p><p>
+          Monthly Search Console and indexing review, crawl errors, available
+          Core Web Vitals, sitemap health, eligible indexing requests,
+          impressions and clicks, broken links, summary report and limited minor
+          corrective work.
+        </p>
+      </article><article class="commercial-panel">
+        <h3>SEO Growth</h3><p class="price">
+          {money(growth.monthlyCents)}
+          <small>/ month</small>
+        </p><p>
+          Includes Search Health Monitoring, keyword research, local
+          optimization, competitor analysis, metadata improvements, internal
+          linking and content recommendations. Up to 90 minutes total monthly
+          labor.
+        </p>
+      </article><article class="commercial-panel">
+        <h3>Specific search problems</h3><p>
+          Individually scoped Google Business Profile assistance, local
+          directories, SEO audits, troubleshooting and migrations.
+        </p><a href="/start-a-project/">Discuss what you need →</a>
+      </article>
+    </section>
+  </div>
+</Layout>

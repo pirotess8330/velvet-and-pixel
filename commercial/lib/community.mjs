@@ -1,3 +1,4 @@
+import { catalog } from "./pricing.mjs";
 import source from "../../src/data/community/public-records.json" with { type: "json" };
 export const publicRecordSnapshot = source;
 export const publicationStates = [
@@ -168,7 +169,9 @@ export function validatePublicSnapshot(value) {
     )
       throw Error("Business identity and approved media are required.");
     if (
-      business.permission?.channels?.includes("creative-network") &&
+      business.permission?.channels?.some((c) =>
+        ["creative-network", "business-network"].includes(c),
+      ) &&
       !business.projectIds.length
     )
       throw Error(
@@ -261,9 +264,17 @@ export function publicProject(record) {
     completionDate: record.completionDate,
   };
 }
+export const businessNetworkBusinesses = source.businesses
+  .map((b) => publicBusiness(b, "business-network"))
+  .filter((record) => record !== null);
+export const isCreativeBusiness = (b) =>
+  b.categories.some((c) =>
+    catalog.professions.some((p) => p.id === c.professionId && p.creative),
+  );
 export const networkBusinesses = source.businesses
   .map((b) => publicBusiness(b))
-  .filter((record) => record !== null);
+  .filter((record) => record !== null)
+  .filter(isCreativeBusiness);
 export const portfolioProjects = source.projects
   .map((p) => publicProject(p))
   .filter((record) => record !== null);

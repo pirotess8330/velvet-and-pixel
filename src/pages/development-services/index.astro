@@ -1,0 +1,105 @@
+---
+import NetworkInvitation from "../../components/community/NetworkInvitation.astro";
+import "../../styles/community.css";
+import Layout from "../../layouts/Layout.astro";
+import Pricing from "../../components/commercial/Pricing.astro";
+import Ownership from "../../components/commercial/Ownership.astro";
+import Tools from "../../components/commercial/Tools.astro";
+import { catalog, money } from "../../../commercial/lib/pricing.mjs";
+---
+
+<Layout
+  title="Beautiful work. Independently owned."
+  description="Professional websites, web applications, mobile applications and custom business software. One studio, built around your freedom."
+>
+  <div class="wrap commercial-head">
+    <p class="eyebrow">Velvet &amp; Pixel · Independent software studio</p><h1>
+      Beautiful work. Independently owned.
+    </h1><p class="intro">
+      Professional websites, web applications, mobile applications and custom
+      business software. One studio, built around your freedom.
+    </p>
+  </div>
+  <Ownership /><div class="wrap">
+    <section class="commercial-section">
+      <p class="eyebrow">Development Services · USD starting prices</p><h2>
+        Useful software. <em>Clearly scoped.</em>
+      </h2><Pricing /><div class="commercial-actions">
+        <a class="button" href="/start-a-project/">Start a Project →</a><a
+          href="/spokane-local-business-program/"
+          >Explore Spokane local business eligibility</a
+        >
+      </div>
+    </section><section class="commercial-section">
+      <h2>A little more <em>possibility.</em></h2><p>
+        Upgrades extend a compatible project. Included features are not charged
+        twice. Complex additions require individual scoping.
+      </p><div class="table-scroll">
+        <table class="studio-table">
+          <caption
+            >Proposed additional development starting prices · USD</caption
+          ><thead
+            ><tr
+              ><th scope="col">Upgrade</th><th scope="col">Starting price</th
+              ><th scope="col">Scope</th></tr
+            ></thead
+          ><tbody
+            >{
+              catalog.upgrades.map((u) => (
+                <tr>
+                  <>
+                    <td>{u.name}</td>
+                    <td>
+                      {money(u.standardCents)}
+                      {u.id === "development-hours" ? " / hour" : ""}
+                      {u.id === "search-setup"
+                        ? " · qualifying local " + money(u.localCreativeCents)
+                        : ""}
+                    </td>
+                    <td>
+                      {u.reviewRequired
+                        ? "Compatibility review required"
+                        : "Additional scope beyond included functionality"}
+                    </td>
+                  </>
+                </tr>
+              ))
+            }</tbody
+          >
+        </table>
+      </div>
+    </section><section class="commercial-section">
+      <h2>Technology for <em>your kind of work.</em></h2><ul
+        class="profession-list"
+      >
+        {
+          catalog.professions.map((p) => (
+            <li>
+              <a href={"/services-for/" + p.id + "/"}>{p.name} →</a>
+            </li>
+          ))
+        }
+      </ul><p>
+        These are available commissioned solutions, not a claim that every
+        example is an existing studio product.
+      </p>
+    </section><section class="commercial-section commercial-grid">
+      <div>
+        <h3>Keep the arrangement flexible.</h3><p>
+          Choose independent hosting or optional studio support. No mandatory
+          developer subscription.
+        </p><a href="/development-services/hosting-maintenance/"
+          >Hosting &amp; maintenance →</a
+        >
+      </div><div>
+        <h3>Beautiful work deserves to be found.</h3><p>
+          Technical SEO readiness is included in website development.
+          Registration and active search management are separate services.
+        </p><a href="/development-services/search-visibility/"
+          >Search visibility services →</a
+        >
+      </div>
+    </section><Tools tools={["recommendation", "estimator"]} />
+  </div>
+  <NetworkInvitation /></Layout
+>

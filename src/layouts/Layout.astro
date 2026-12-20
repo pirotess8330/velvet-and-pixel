@@ -1,4 +1,5 @@
 ---
+import StudioFooter from "../components/StudioFooter.astro";
 import "@fontsource-variable/dm-sans";
 import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/cormorant-garamond/500-italic.css";
@@ -6,30 +7,70 @@ import "@fontsource/great-vibes/latin-400.css";
 import "@fontsource/silkscreen/latin-400.css";
 import "../styles/global.css";
 import "../styles/refinement.css";
+import "../styles/commercial.css";
 import { url } from "../data/apps";
 interface Props {
   title: string;
+  noIndex?: boolean;
   description: string;
   socialImage?: string;
   socialImageAlt?: string;
   structuredData?: Record<string, unknown>;
+  canonicalPath?: string;
 }
 const {
   title,
   description,
+  noIndex = false,
   socialImage = url("social.jpg"),
   socialImageAlt = "Velvet & Pixel in hot-pink neon script",
   structuredData,
+  canonicalPath,
 } = Astro.props;
 const is404 = Astro.url.pathname.replace(/\/$/, "").endsWith("/404");
 const canonical = new URL(
-  is404 ? url("404.html") : Astro.url.pathname,
+  is404 ? url("404.html") : canonicalPath || Astro.url.pathname,
   Astro.site,
 );
+const pageSchema = structuredData ?? {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: title,
+  description,
+  url: canonical.href,
+  inLanguage: "en",
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Velvet & Pixel",
+    url: "https://velvetandpixel.com/",
+  },
+};
+const commercialPage = [
+  "/development-services/",
+  "/own-your-website/",
+  "/spokane-local-creative-program/",
+  "/services-for/",
+  "/start-a-project/",
+].some((path) => Astro.url.pathname.startsWith(path));
+const serviceNav = [
+  ["development-services/", "Services & pricing"],
+  ["development-services/#estimate", "Project tools"],
+  ["own-your-website/", "Website ownership"],
+  ["spokane-local-business-network/", "Local Business Network"],
+  ["spokane-creative-network/", "Creative Network"],
+  ["spokane-local-business-program/", "Local business program"],
+  ["development-services/hosting-maintenance/", "Hosting & maintenance"],
+  ["development-services/search-visibility/", "Search visibility"],
+];
 const nav = [
+  ["", "Home"],
   ["apps/", "Apps & Games"],
+  ["development-services/", "Development Services"],
+  ["spokane-local-business-program/", "Spokane Local"],
+  ["portfolio/", "Portfolio"],
+  ["about/", "About"],
   ["support/", "Support"],
-  ["#hire", "Hire the studio"],
+  ["start-a-project/", "Start a Project"],
 ];
 ---
 
@@ -40,8 +81,13 @@ const nav = [
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title} · Velvet & Pixel</title>
     <meta name="description" content={description} />
+    {
+      Astro.url.pathname.startsWith("/portal") && (
+        <meta name="referrer" content="no-referrer" />
+      )
+    }
     <link rel="canonical" href={canonical} />
-    {is404 && <meta name="robots" content="noindex" />}
+    {(is404 || noIndex) && <meta name="robots" content="noindex" />}
     <link
       rel="icon"
       type="image/x-icon"
@@ -66,68 +112,114 @@ const nav = [
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(socialImage, Astro.site)} />
     <meta property="og:image:alt" content={socialImageAlt} />
-    {structuredData && (
-      <script
-        type="application/ld+json"
-        set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
-      />
-    )}
+    {
+      pageSchema && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(pageSchema).replace(/</g, "\\u003c")}
+        />
+      )
+    }
     <meta name="theme-color" content="#09090b" />
   </head>
   <body>
-    <a class="skip" href="#main">
-      Skip to content
-    </a>
+    <a class="skip" href="#main"> Skip to content </a>
     <header class="header wrap">
       <a class="wordmark" href={url()} aria-label="Velvet & Pixel home">
-        <span class="wordmark-velvet">Velvet &amp;</span>{" "}<span class="wordmark-pixel">Pixel</span>
+        <span class="wordmark-velvet">Velvet &amp;</span>{" "}<span
+          class="wordmark-pixel">Pixel</span
+        >
         <i aria-hidden="true">+</i>
       </a>
-      <nav aria-label="Main navigation">
-        {nav.map(([path, label]) => (
-          <a
-            href={url(path)}
-            aria-current={
-              !path.includes("#") && Astro.url.pathname.startsWith(url(path))
-                ? "page"
-                : undefined
-            }
-          >
-            {label}
-          </a>
-        ))}
+      <button
+        class="studio-menu-toggle"
+        aria-expanded="false"
+        aria-controls="studio-nav"
+        >Menu <span aria-hidden="true">☰</span></button
+      >
+      <nav id="studio-nav" aria-label="Main navigation">
+        {
+          nav.map(([path, label]) => (
+            <a
+              href={url(path)}
+              aria-current={
+                (
+                  path
+                    ? Astro.url.pathname.startsWith(url(path))
+                    : Astro.url.pathname === url()
+                )
+                  ? "page"
+                  : undefined
+              }
+            >
+              {label}
+            </a>
+          ))
+        }
       </nav>
     </header>
+    {
+      commercialPage && (
+        <nav
+          class="wrap studio-context"
+          aria-label="Development services navigation"
+        >
+          {serviceNav.map(([path, label]) => (
+            <a
+              href={url(path)}
+              aria-current={
+                Astro.url.pathname === url(path) ? "page" : undefined
+              }
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      )
+    }
     <main id="main">
       <slot />
     </main>
-    <footer class="wrap footer">
-      <div>
-        <a class="wordmark" href={url()} aria-label="Velvet & Pixel home">
-          <span class="wordmark-velvet">Velvet &amp;</span>{" "}<span class="wordmark-pixel">Pixel</span>
-        </a>
-        <p>Beautifully Strange Software</p>
-      </div>
-      <div class="footer-links">
-        <a href={url("apps/")}>Apps & Games</a>
-        <a href={url("portfolio/")}>Built by Velvet &amp; Pixel</a>
-        <a href={url("spokane-creative-network/")}>Spokane Creative Network</a>
-        <a href={url("support/")}>Support</a>
-        <a href={url("#hire")}>Hire the studio</a>
-        <a href={url("privacy/")}>Privacy policies</a>
-        <a href={url("terms/")}>Terms of service</a>
-        <a href="mailto:velvetandpixel@gmail.com">
-          Get in touch{" "}
-          <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-            <path
-              d="M4 16 16 4M4 4h12v12"
-              stroke="currentColor"
-              stroke-width="1.5"
-            />
-          </svg>
-        </a>
-      </div>
-      <small>© {new Date().getFullYear()} Velvet & Pixel</small>
-    </footer>
+    <StudioFooter />
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>(
+        ".studio-menu-toggle",
+      );
+      const nav = document.querySelector<HTMLElement>("#studio-nav");
+      const close = (focus = false) => {
+        toggle?.setAttribute("aria-expanded", "false");
+        if (focus) toggle?.focus();
+      };
+      toggle?.addEventListener("click", () =>
+        toggle.setAttribute(
+          "aria-expanded",
+          String(toggle.getAttribute("aria-expanded") !== "true"),
+        ),
+      );
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "Escape" &&
+          toggle?.getAttribute("aria-expanded") === "true"
+        )
+          close(true);
+      });
+      document.addEventListener("click", (e) => {
+        if (
+          e.target instanceof Node &&
+          !nav?.contains(e.target) &&
+          !toggle?.contains(e.target)
+        )
+          close();
+      });
+      nav
+        ?.querySelectorAll("a")
+        .forEach((a) => a.addEventListener("click", () => close()));
+      window
+        .matchMedia("(min-width: 1100px)")
+        .addEventListener("change", () => close());
+    </script>
+    <script>
+      import "../scripts/studio-select";
+    </script>
   </body>
 </html>

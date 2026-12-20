@@ -1,0 +1,202 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Pricing from "./Pricing.astro";
+import Tools from "./Tools.astro";
+import { localAudiences } from "../../data/commercial/local-audiences";
+import { catalog, money } from "../../../commercial/lib/pricing.mjs";
+interface Props {
+  audience: keyof typeof localAudiences;
+}
+const setup = catalog.upgrades.find((p) => p.id === "search-setup")!;
+const { audience } = Astro.props;
+const page = localAudiences[audience];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: page.name,
+  url: "https://velvetandpixel.com" + page.route,
+  isPartOf: {
+    "@type": "WebSite",
+    name: "Velvet & Pixel",
+    url: "https://velvetandpixel.com/",
+  },
+  about: {
+    "@type": "Service",
+    name: "Spokane Local Business Program",
+    provider: { "@type": "Organization", name: "Velvet & Pixel" },
+    areaServed: "Spokane area, subject to manual eligibility confirmation",
+  },
+};
+---
+
+<Layout
+  title={page.name}
+  description={page.description}
+  structuredData={structuredData}
+>
+  <header class="wrap commercial-head">
+    <p class="eyebrow">{page.name}</p><h1>
+      {page.headline}{" "}
+      <em>{page.emphasis}</em>
+    </h1><p class="intro">{page.intro}</p>{
+      audience !== "business" && (
+        <p class="program-parent-link">
+          <a href="/spokane-local-business-program/">
+            Part of the Spokane Local Business Program
+          </a>
+        </p>
+      )
+    }
+  </header>
+  <div class="wrap">
+    <section class="commercial-section">
+      {
+        audience === "business" && (
+          <p>
+            Explore examples for your work. These are guides within the same
+            local program, with the same prices and eligibility.
+          </p>
+        )
+      }
+      <h2>{page.heading}</h2><div class="commercial-grid">
+        {
+          page.points.map(([title, text], index) => (
+            <article>
+              <>
+                <h3>
+                  {audience === "business" && index < 2 ? (
+                    <a
+                      href={
+                        index === 0
+                          ? "/spokane-local-creative-program/"
+                          : "/spokane-local-small-business-program/"
+                      }
+                    >
+                      {title} →
+                    </a>
+                  ) : (
+                    title
+                  )}
+                </h3>
+                <p>{text}</p>
+              </>
+            </article>
+          ))
+        }
+      </div><h3>What could we build?</h3><ul>
+        {page.examples.map((text) => <li>{text}</li>)}
+      </ul><p>
+        These are potential commissioned solutions, not claims of finished
+        products, existing customers or a commitment to build speculative
+        applications.
+      </p>{
+        page.ids.length > 0 && (
+          <ul class="profession-list">
+            {catalog.professions
+              .filter((p) => page.ids.includes(p.id))
+              .map((p) => (
+                <li>
+                  <a href={"/services-for/" + p.id + "/"}>{p.name}</a>
+                </li>
+              ))}
+          </ul>
+        )
+      }
+    </section>
+    <section class="commercial-section">
+      <h2>The same local <em>starting prices.</em></h2><p>
+        One centralized price catalog serves both audience identities. All
+        prices are USD starting prices for a defined scope, before applicable
+        tax. No automatic recurring-service discount is added.
+      </p><Pricing /><table>
+        <caption>Search Visibility Setup · starting price</caption><thead
+          ><tr><th>Service</th><th>Standard</th><th>Spokane Local</th></tr
+          ></thead
+        ><tbody
+          ><tr
+            ><td>Search Visibility Setup</td><td
+              >{money(setup.standardCents)}</td
+            ><td>{money(setup.localCreativeCents)}</td></tr
+          ></tbody
+        >
+      </table><p>
+        Complex custom software is individually quoted, with preferential
+        consideration for qualifying local businesses. Search Visibility Setup
+        is separate from included technical SEO readiness; search rankings or
+        indexing are not guaranteed.
+      </p>
+    </section>
+    <section class="commercial-section">
+      <h2>Local eligibility. <em>Human review.</em></h2><p>
+        Independent Spokane-area small businesses across industries may request
+        local pricing. Professional category helps us tailor recommendations; it
+        is not a creative-industry requirement. Nonlocal customers remain
+        welcome at standard prices.
+      </p><p>
+        The exact geographic boundary remains configurable pending owner
+        confirmation. Location and independent-business eligibility are manually
+        reviewed during quoting. No calculator grants eligibility. Heartbreaker
+        affiliation is not required.
+      </p><details>
+        <summary>Is this a second discount program?</summary><p>
+          No. The creative and small-business pages are audience views of one
+          Spokane Local Business Program, using the same eligibility, pricing
+          and qualification workflow.
+        </p>
+      </details><details>
+        <summary>Do I need ongoing hosting or maintenance?</summary><p>
+          No mandatory developer subscription is required. Domains, third-party
+          services and infrastructure can have costs; optional recurring
+          services retain their existing prices.
+        </p>
+      </details><a
+        class="button"
+        data-program-inquiry
+        href={"/start-a-project/?local=1&audience=" + audience}
+        >Discuss your project and local eligibility →</a
+      ><p>
+        <a href="/spokane-local-business-network/"
+          >Meet the Spokane Local Business Network</a
+        > · <a href="/spokane-creative-network/">Explore creative businesses</a>
+        · <a href="/development-services/">All development services</a>
+      </p>
+    </section><Tools tools={["estimator"]} />
+  </div>
+</Layout>
+<script>
+  import "../../scripts/local-program-links";
+</script>
+<style>
+  .program-audience-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+  }
+  .commercial-head h1 em {
+    white-space: normal;
+  }
+  .network-context {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .network-context [aria-current="page"] {
+    text-decoration-thickness: 3px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.7rem;
+    border-bottom: 1px solid #45313e;
+  }
+  caption {
+    text-align: left;
+    margin: 1rem 0;
+  }
+</style>

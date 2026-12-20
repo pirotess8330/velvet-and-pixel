@@ -1,0 +1,76 @@
+---
+import {
+  approvedPolicy,
+  legalRegistry,
+} from "../../../commercial/lib/legal.mjs";
+interface Props {
+  policyId: string;
+}
+const { policyId } = Astro.props;
+const policy = approvedPolicy(policyId);
+const record = legalRegistry.policies.find((p) => p.id === policyId);
+if (!record) throw Error("Unknown legal policy.");
+---
+
+<section
+  class="wrap legal-policy"
+  id={policyId}
+  aria-labelledby={policyId + "-title"}
+  data-policy-status={policy ? "approved" : "awaiting-approval"}
+>
+  <h2 id={policyId + "-title"}>{record.title}</h2>
+  {
+    policy ? (
+      <>
+        <p class="legal-version">
+          Version {policy.version} · Effective{" "}
+          <time datetime={policy.effectiveDate}>{policy.effectiveDate}</time>
+        </p>
+        {policy.sections.map(
+          (section: { heading: string; paragraphs: string[] }) => (
+            <section>
+              <h3>{section.heading}</h3>
+              {section.paragraphs.map((text: string) => (
+                <p>{text}</p>
+              ))}
+            </section>
+          ),
+        )}
+      </>
+    ) : (
+      <>
+        <>
+          <p>
+            Approved website policy content has not been supplied for this
+            review. No draft terms are presented here as an approved policy.
+          </p>
+          <p>
+            Questions?{" "}
+            <a href={"mailto:" + legalRegistry.contactEmail}>
+              {legalRegistry.contactEmail}
+            </a>
+          </p>
+        </>
+      </>
+    )
+  }
+</section>
+<style>
+  .legal-policy {
+    padding-block: 36px;
+    border-top: 1px solid var(--line);
+    max-width: 1000px;
+  }
+  .legal-policy p {
+    max-width: 800px;
+  }
+  .legal-policy h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+  }
+  .legal-policy h3 {
+    margin-top: 28px;
+  }
+  .legal-version {
+    color: var(--text);
+  }
+</style>

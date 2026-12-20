@@ -1,0 +1,85 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Tools from "../../components/commercial/Tools.astro";
+import { catalog, money } from "../../../commercial/lib/pricing.mjs";
+---
+
+<Layout
+  title="Optional support. Lasting freedom."
+  description="Choose your own hosting, or ask the studio to help. Recurring services are optional and separate from development."
+>
+  <div class="wrap commercial-head">
+    <p class="eyebrow">Velvet &amp; Pixel · Independent software studio</p><h1>
+      Optional support. <em>Lasting freedom.</em>
+    </h1><p class="intro">
+      Choose your own hosting, or ask the studio to help. Recurring services are
+      optional and separate from development.
+    </p>
+  </div>
+  <div class="wrap">
+    <section class="commercial-section">
+      <h2>Choose your <em>arrangement.</em></h2><div class="table-scroll">
+        <table class="studio-table">
+          <caption>Optional services · USD monthly starting prices</caption
+          ><thead
+            ><tr><th scope="col">Service</th><th scope="col">Monthly</th></tr
+            ></thead
+          ><tbody
+            >{
+              catalog.recurring
+                .filter((r) => !r.restrictedToHeartbreaker)
+                .map((r) => (
+                  <tr>
+                    <>
+                      <td>{r.name}</td>
+                      <td>{money(r.monthlyCents)}</td>
+                    </>
+                  </tr>
+                ))
+            }</tbody
+          >
+        </table>
+      </div><p>
+        Customer-managed hosting is $0 from VP; providers and domains may still
+        charge. Eligible static sites may use free hosting through
+        customer-owned infrastructure accounts.
+      </p><p>
+        Website maintenance includes up to {catalog.maintenance.websiteMinutes} minutes
+        monthly; application maintenance up to {
+          catalog.maintenance.applicationMinutes
+        } minutes. Unused time does not roll over. Hosting does not include ongoing
+        development or content changes. Advanced infrastructure, unusual usage, third-party
+        services and major work are priced separately.
+      </p><p>
+        Heartbreaker-hosted professional websites start at {
+          money(
+            catalog.recurring.find((r) => r.id === "heartbreaker-hosting")!
+              .monthlyCents,
+          )
+        }/month for appropriate affiliated professionals, subject to
+        confirmation; this is not a general public hosting arrangement.
+      </p>
+    </section><section class="commercial-section">
+      <h2>Bundled website services.</h2><div class="commercial-grid">
+        {
+          catalog.bundles.map((b) => (
+            <div class="commercial-panel">
+              <>
+                <h3>{b.name}</h3>
+                <p class="price">
+                  {money(b.monthlyCents)}
+                  <small> / month</small>
+                </p>
+                <p>
+                  {b.confirmed
+                    ? "Managed hosting on your customer-owned domain; ongoing development is separate."
+                    : "Bundle inclusions are being finalized. Request a scoped proposal; this bundle is not automatically included in estimates."}
+                </p>
+              </>
+            </div>
+          ))
+        }
+      </div>
+    </section><Tools tools={["estimator"]} />
+  </div>
+</Layout>

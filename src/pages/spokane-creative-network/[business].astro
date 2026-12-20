@@ -2,7 +2,10 @@
 import Layout from "../../layouts/Layout.astro";
 import BusinessCard from "../../components/community/BusinessCard.astro";
 import NetworkContext from "../../components/community/NetworkContext.astro";
-import { networkBusinesses } from "../../../commercial/lib/community.mjs";
+import {
+  networkBusinesses,
+  businessNetworkBusinesses,
+} from "../../../commercial/lib/community.mjs";
 import "../../styles/community.css";
 export function getStaticPaths() {
   return networkBusinesses.map((business) => ({
@@ -15,7 +18,10 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   url:
-    "https://velvetandpixel.com/spokane-creative-network/" +
+    "https://velvetandpixel.com" +
+    (businessNetworkBusinesses.some((b) => b.id === business.id)
+      ? "/spokane-local-business-network/"
+      : "/spokane-creative-network/") +
     business.slug +
     "/",
   mainEntity: {
@@ -36,8 +42,11 @@ const structuredData = {
 
 <Layout
   title={business.name + " · Spokane Creative Network"}
-  description={business.description}
+  description={business.description + " Creative-focused directory profile."}
   structuredData={structuredData}
+  canonicalPath={businessNetworkBusinesses.some((b) => b.id === business.id)
+    ? "/spokane-local-business-network/" + business.slug + "/"
+    : undefined}
   ><article class="wrap network-page">
     <NetworkContext /><header class="network-section">
       <p class="eyebrow">

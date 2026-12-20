@@ -1,0 +1,163 @@
+---
+import { url } from "../data/apps";
+const sections = [
+  {
+    title: "Explore",
+    links: [
+      ["apps/", "Apps & Games"],
+      ["development-services/", "Development Services"],
+      ["portfolio/", "Our Portfolio"],
+      ["about/", "About the Studio"],
+    ],
+  },
+  {
+    title: "Community",
+    links: [
+      ["spokane-local-business-program/", "Spokane Local Business Program"],
+      ["spokane-local-creative-program/", "For creative professionals"],
+      ["spokane-local-small-business-program/", "For small businesses"],
+      ["spokane-local-business-network/", "Spokane Local Business Network"],
+      ["spokane-creative-network/", "Spokane Creative Network"],
+      ["own-your-website/", "Digital Ownership Promise"],
+    ],
+  },
+  {
+    title: "Support",
+    links: [
+      ["support/", "Application Support"],
+      ["development-support/", "Development Support"],
+      ["mailto:velvetandpixel@gmail.com", "Contact the Studio"],
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      ["privacy/#website-privacy", "Website Privacy Policy"],
+      ["terms/#website-terms", "Website Terms of Use"],
+      ["spokane-local-business-program/terms/", "Local Business Program Terms"],
+      ["privacy/", "Application-specific privacy policies"],
+    ],
+  },
+];
+---
+
+<footer class="wrap studio-footer">
+  <div class="studio-footer-brand">
+    <a class="wordmark" href={url()} aria-label="Velvet & Pixel home"
+      ><span class="wordmark-velvet">Velvet &amp;</span>
+      <span class="wordmark-pixel">Pixel</span></a
+    ><p>Beautifully strange software.</p>
+  </div><div class="studio-footer-groups">
+    {
+      sections.map((section) => (
+        <nav aria-label={section.title + " footer links"}>
+          <>
+            <h2>{section.title}</h2>
+            <ul>
+              {section.links.map(([path, label]) => (
+                <li>
+                  <a href={path.startsWith("mailto:") ? path : url(path)}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        </nav>
+      ))
+    }
+  </div><div class="studio-footer-legal">
+    <p>La Rompe Corazones LLC, doing business as Velvet &amp; Pixel.</p><small
+      >© {new Date().getFullYear()} Velvet &amp; Pixel</small
+    >
+  </div>
+</footer>
+<style>
+  .studio-footer {
+    padding-block: 48px 28px;
+    border-top: 1px solid var(--line);
+    margin-top: 50px;
+  }
+  .studio-footer-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .studio-footer-brand p {
+    margin: 0;
+  }
+  .studio-footer-groups {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 26px;
+  }
+  .studio-footer-groups h2 {
+    font: 500 0.85rem var(--sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 14px;
+  }
+  .studio-footer-groups ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .studio-footer-groups a {
+    display: inline-block;
+    padding: 9px 0;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .studio-footer-groups a:hover {
+    text-decoration: underline;
+  }
+  .studio-footer-legal {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+    margin-top: 30px;
+    font-size: 0.85rem;
+  }
+  .studio-footer-legal p {
+    margin: 0;
+  }
+  @media (max-width: 900px) {
+    .studio-footer-groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .studio-footer {
+      padding-top: 34px;
+    }
+    .studio-footer-brand,
+    .studio-footer-legal {
+      display: block;
+    }
+    .studio-footer-brand p {
+      margin-top: 16px;
+    }
+    .studio-footer-groups {
+      gap: 26px 20px;
+    }
+    .studio-footer-groups a {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      padding-block: 10px;
+    }
+    .studio-footer-legal small {
+      display: block;
+      margin-top: 14px;
+    }
+  }
+  @media (max-width: 370px) {
+    .studio-footer-groups {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

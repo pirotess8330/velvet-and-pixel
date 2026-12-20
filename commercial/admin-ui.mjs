@@ -1,0 +1,254 @@
+const baseAdminHtml =
+  '<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width,initial-scale=1" />\n    <meta name="robots" content="noindex,nofollow" />\n    <title>Studio inquiries · Velvet & Pixel</title>\n    <style>\n      body {\n        margin: 0;\n        background: #09090b;\n        color: #f6f0f3;\n        font: 16px/1.6 system-ui;\n      }\n      main {\n        max-width: 1100px;\n        margin: auto;\n        padding: 28px;\n      }\n      h1,\n      h2 {\n        font-family: Georgia, serif;\n        font-weight: 400;\n      }\n      a {\n        color: #ff65ad;\n      }\n      button,\n      input,\n      textarea,\n      select {\n        font: inherit;\n        color: inherit;\n        background: #171017;\n        border: 1px solid #705666;\n        padding: 12px;\n        max-width: 100%;\n        box-sizing: border-box;\n      }\n      button {\n        cursor: pointer;\n      }\n      button:focus-visible,\n      a:focus-visible,\n      input:focus-visible,\n      select:focus-visible,\n      textarea:focus-visible {\n        outline: 2px solid #ff65ad;\n        outline-offset: 3px;\n      }\n      textarea {\n        display: block;\n        width: 100%;\n        min-height: 130px;\n      }\n      label {\n        display: block;\n        margin: 18px 0;\n      }\n      nav {\n        display: flex;\n        gap: 15px;\n        flex-wrap: wrap;\n      }\n      article {\n        padding: 20px 0;\n        border-top: 1px solid #45323d;\n      }\n      pre {\n        white-space: pre-wrap;\n        overflow-wrap: anywhere;\n      }\n      #status {\n        padding: 16px 0;\n        color: #ffc6e1;\n      }\n      .split {\n        display: grid;\n        grid-template-columns: 1fr 2fr;\n        gap: 28px;\n      }\n      @media (max-width: 760px) {\n        .split {\n          grid-template-columns: 1fr;\n        }\n      }\n    </style>\n    <script src="/admin/marketing/studio/app.js" defer></script>\n  </head>\n  <body>\n    <main>\n      <p>VELVET &amp; PIXEL · OWNER WORKSPACE</p>\n      <h1>Studio inquiries</h1>\n      <p>\n        Private customer information. Preliminary estimates are not formal\n        quotes or agreements. No payments or outbound customer messages are\n        available here.\n      </p>\n      <nav>\n        <a href="/admin/marketing/">Campaign Asset Manager</a\n        ><button id="refresh">Refresh inquiries</button\n        ><button id="customers">Customer records</button\n        ><button id="catalogue">Pricing catalogue</button>\n      </nav>\n      <div id="status" role="status"></div>\n      <div class="split">\n        <section id="list" aria-label="Inquiry list"></section>\n        <section id="detail" aria-label="Selected inquiry"></section>\n      </div>\n    </main>\n  </body>\n</html>\n';
+const baseAdminScript = String.raw`const base = "/admin/marketing/studio/api";
+const $ = (id) => document.getElementById(id);
+let selected;
+let catalogue;
+async function api(path, method = "GET", body) {
+  const res = await fetch(base + path, {
+    method,
+    headers:
+      method === "GET"
+        ? {}
+        : { "Content-Type": "application/json", "X-VP-Admin": "1" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const data = await res.json();
+  if (!res.ok) throw Error(data.error || "Request failed.");
+  return data;
+}
+function el(tag, text, parent) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.append(e);
+  return e;
+}
+function button(text, parent, action) {
+  const b = el("button", text, parent);
+  b.type = "button";
+  b.addEventListener("click", () => run(action));
+  return b;
+}
+async function run(fn) {
+  try {
+    $("status").textContent = "Working…";
+    await fn();
+    $("status").textContent = "Loaded. Changes remain private.";
+  } catch (e) {
+    $("status").textContent = e.message;
+  }
+}
+async function load() {
+  const data = await api("/inquiries");
+  $("list").replaceChildren();
+  if (!data.inquiries.length) el("p", "No inquiries yet.", $("list"));
+  for (const inquiry of data.inquiries) {
+    const article = el("article", undefined, $("list"));
+    button(inquiry.name + " · " + inquiry.status, article, () =>
+      open(inquiry.id),
+    );
+    el("p", inquiry.business_name + " · " + inquiry.email, article);
+    el(
+      "p",
+      inquiry.created_at + " · notification " + inquiry.notification_state,
+      article,
+    );
+  }
+}
+async function open(id) {
+  selected = id;
+  const data = await api("/inquiries/" + id);
+  const target = $("detail");
+  target.replaceChildren();
+  el("h2", "Inquiry " + id, target);
+  const payload = data.inquiry.payload;
+  for (const [key, value] of Object.entries(payload))
+    el("p", key + ": " + String(value), target);
+  const statusLabel = el("label", "Inquiry status", target);
+  const status = el("select", undefined, statusLabel);
+  for (const value of [
+    "new",
+    "reviewing",
+    "awaiting-customer",
+    "quoted-preliminary",
+    "closed",
+  ]) {
+    const o = el("option", value, status);
+    o.value = value;
+    o.selected = data.inquiry.status === value;
+  }
+  button("Save status", target, async () => {
+    await api("/inquiries/" + id, "PUT", { status: status.value });
+    await load();
+  });
+  el("h3", "Internal notes", target);
+  for (const note of data.notes)
+    el("p", note.created_at + " · " + note.author + ": " + note.body, target);
+  const noteLabel = el("label", "New internal note", target);
+  const note = el("textarea", undefined, noteLabel);
+  note.maxLength = 5000;
+  button("Save private note", target, async () => {
+    await api("/inquiries/" + id + "/notes", "POST", { body: note.value });
+    await open(id);
+  });
+  el("h3", "Preliminary estimate", target);
+  el(
+    "p",
+    "Use canonical estimator selections. Totals are recalculated on the server; proposed payment milestones do not form a contract.",
+    target,
+  );
+  const quoteLabel = el("label", "Estimator selection JSON", target);
+  const quote = el("textarea", undefined, quoteLabel);
+  quote.value = JSON.stringify(
+    data.inquiry.estimate?.selection || {
+      packageId: payload.serviceId,
+      professionId: payload.professionId,
+      localRequested: payload.localRequested,
+      upgrades: [],
+      recurringIds: [],
+      months: 12,
+    },
+    null,
+    2,
+  );
+  button("Save preliminary estimate", target, async () => {
+    await api(
+      "/inquiries/" + id + "/estimate",
+      "POST",
+      JSON.parse(quote.value),
+    );
+    await open(id);
+  });
+  for (const item of data.quotes)
+    el(
+      "pre",
+      item.created_at +
+        "\n" +
+        JSON.stringify(JSON.parse(item.estimate), null, 2),
+      target,
+    );
+  button(
+    "Retry internal notification (maximum three attempts)",
+    target,
+    async () => {
+      const result = await api(
+        "/inquiries/" + id + "/retry-notification",
+        "POST",
+        {},
+      );
+      el(
+        "p",
+        result.delivered
+          ? "Notification delivered."
+          : "Not delivered: check configuration, provider or retry limit.",
+        target,
+      );
+    },
+  );
+}
+async function customers() {
+  const data = await api("/customers");
+  $("detail").replaceChildren();
+  el("h2", "Customer records", $("detail"));
+  for (const record of data.customers)
+    el(
+      "p",
+      record.id + " · " + record.name + " · " + record.business_name + " · " + record.email,
+      $("detail"),
+    );
+}
+async function prices() {
+  const data = await api("/catalog");
+  catalogue = data.catalog;
+  const target = $("detail");
+  target.replaceChildren();
+  el("h2", "Canonical pricing and draft proposals", target);
+  el(
+    "p",
+    "Live catalogue " +
+      catalogue.revision +
+      ". Submission " +
+      (data.enabled ? "enabled" : "not active") +
+      ". Price drafts do not change public prices. Export and review the revision in the existing source deployment workflow.",
+    target,
+  );
+  const label = el(
+    "label",
+    "Price-only catalogue proposal JSON (use a new revision)",
+    target,
+  );
+  const editor = el("textarea", undefined, label);
+  editor.value = JSON.stringify(catalogue, null, 2);
+  editor.style.minHeight = "400px";
+  button("Save private price proposal", target, async () => {
+    const result = await api(
+      "/catalog-drafts",
+      "POST",
+      JSON.parse(editor.value),
+    );
+    el("p", "Saved proposal " + result.id + "; not published.", target);
+    const blob = new Blob([JSON.stringify(result.catalog, null, 2)], {
+      type: "application/json",
+    });
+    const a = el("a", "Download proposed catalogue", target);
+    a.href = URL.createObjectURL(blob);
+    a.download = "studio-catalog-" + result.catalog.revision + ".json";
+  });
+}
+$("refresh").addEventListener("click", () => run(load));
+$("customers").addEventListener("click", () => run(customers));
+$("catalogue").addEventListener("click", () => run(prices));
+run(async () => {
+  await load();
+  const id = location.hash.slice(1);
+  if (/^[a-f0-9-]{36}$/.test(id)) await open(id);
+});
+`;
+
+export const adminHtml = baseAdminHtml.replace(
+  "</nav>",
+  '<a href="/admin/marketing/studio/portal">Customer onboarding</a><button id="community-records">Businesses &amp; publication</button><button id="eligibility-records">Local eligibility</button></nav>',
+);
+
+export const adminScript =
+  baseAdminScript +
+  String.raw`
+async function communityRecords(){
+ const data=await api('/community');const target=$('detail');target.replaceChildren();el('h2','Business, project and publication controls',target);el('p','Private administration. Saving changes resets review to draft. Completion and eligibility never publish a listing. Public source export still requires a reviewed website deployment.',target);
+ button('Initialize existing authorized Heartbreaker records',target,async()=>{await api('/community/initialize','POST',{});await communityRecords();});
+ for(const kind of ['businesses','projects']){el('h3',kind,target);for(const row of data[kind]){const record=JSON.parse(row.profile);button((record.name||record.title)+' · '+record.publication.status,target,()=>recordEditor(kind,row));}}
+ const revisionLabel=el('label','New public snapshot revision',target);const revision=el('input',undefined,revisionLabel);revision.value='local-business-network-'+Date.now();
+ button('Export approved public records for source review',target,async()=>{const result=await api('/community/export','POST',{revision:revision.value});downloadJson(result.snapshot,'public-records-'+result.snapshot.revision+'.json',target);el('p','Export is allowlisted. Legal names, eligibility evidence, private notes and contracts are not included. This does not deploy the website.',target);});
+}
+function downloadJson(value,filename,parent){const a=el('a','Download '+filename,parent);a.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));a.download=filename;}
+async function recordEditor(kind,row){
+ const record=JSON.parse(row.profile),target=$('detail');target.replaceChildren();el('h2',record.name||record.title,target);el('p','Version '+row.version+' · '+record.publication.status+'. Permissions and publication channels are independently reviewed. Approved-agreement automation remains disabled until legal templates are approved.',target);
+ const label=el('label','Business/project record JSON',target),editor=el('textarea',undefined,label);editor.value=JSON.stringify(record,null,2);editor.style.minHeight='400px';let legalName;
+ let customerId;
+ if(kind==='businesses'){const customerLabel=el('label','Associated customer record ID (private, optional)',target);customerId=el('input',undefined,customerLabel);customerId.value=row.customer_id||'';}
+ if(kind==='businesses'){const legalLabel=el('label','Legal business name (private)',target);legalName=el('input',undefined,legalLabel);legalName.value=row.legal_name||'';}
+ button('Save private draft (resets approval)',target,async()=>{await api('/'+kind+'/'+row.id,'PUT',{expectedVersion:row.version,record:JSON.parse(editor.value),...(kind==='businesses'?{legalName:legalName.value,customerId:customerId.value||null}:{})});await communityRecords();});
+ const stateLabel=el('label','Next review state',target),state=el('select',undefined,stateLabel);for(const value of ['draft','ready-for-review','approved','published','archived']){const o=el('option',value,state);o.value=value;}
+ const referenceLabel=el('label','Explicit owner authorization reference',target),reference=el('input',undefined,referenceLabel);reference.value=record.publication.authorizationReference||'';
+ const evidenceLabel=el('label','Published-state evidence JSON (source revision and verified URLs)',target),evidence=el('textarea',undefined,evidenceLabel);evidence.value='{}';
+ button('Record publication review',target,async()=>{const body={expectedVersion:row.version,state:state.value,authorizationReference:reference.value};if(state.value==='published')body.releaseEvidence=JSON.parse(evidence.value);await api('/'+kind+'/'+row.id+'/review','POST',body);await communityRecords();});
+ button('View private version history',target,async()=>{const result=await api('/'+kind+'/'+row.id+'/history');el('pre',JSON.stringify(result.history,null,2),target);});
+}
+async function eligibilityRecords(){
+ const data=await api('/community'),target=$('detail');target.replaceChildren();el('h2','Spokane local business eligibility',target);el('p','Manual owner verification. No unapproved geographic boundary is assumed. This review does not publish a business or retroactively change project pricing.',target);
+ if(!data.businesses.length){el('p','Initialize or create business records before reviewing eligibility.',target);return;}
+ const businessLabel=el('label','Associated business',target),business=el('select',undefined,businessLabel);for(const row of data.businesses){const o=el('option',JSON.parse(row.profile).name,business);o.value=row.id;}
+ const professionLabel=el('label','Professional category',target),profession=el('select',undefined,professionLabel);const config=await api('/catalog');for(const p of config.catalog.professions){const o=el('option',p.name,profession);o.value=p.id;}
+ const locationLabel=el('label','Qualifying business location (private)',target),location=el('input',undefined,locationLabel);
+ const stateLabel=el('label','Eligibility status',target),state=el('select',undefined,stateLabel);for(const value of ['pending-review','approved','not-eligible','requires-updated-verification']){const o=el('option',value,state);o.value=value;}
+ const dateLabel=el('label','Verification date',target),date=el('input',undefined,dateLabel);date.type='date';
+ const localLabel=el('label','I manually confirm the business location qualifies under the current owner policy',target),local=el('input',undefined,localLabel);local.type='checkbox';
+ const creativeLabel=el('label','I confirm this is a qualifying independent small business',target),creative=el('input',undefined,creativeLabel);creative.type='checkbox';
+ const quoteLabel=el('label','Associated preliminary quote ID (optional)',target),quote=el('input',undefined,quoteLabel);
+ const notesLabel=el('label','Private verification notes',target),notes=el('textarea',undefined,notesLabel);
+ button('Append eligibility review',target,async()=>{const row=data.businesses.find(row=>row.id===business.value);await api('/eligibility','POST',{businessId:business.value,customerId:row.customer_id||null,professionId:profession.value,location:location.value,state:state.value,verificationMethod:'owner-manual-review',verifiedAt:date.value||null,locationQualifies:local.checked,independentBusiness:creative.checked,quoteId:quote.value||null,notes:notes.value});await eligibilityRecords();});
+ el('h3','Review history',target);for(const review of data.eligibility)el('pre',JSON.stringify(review,null,2),target);
+}
+$('community-records').addEventListener('click',()=>run(communityRecords));
+$('eligibility-records').addEventListener('click',()=>run(eligibilityRecords));
+`;

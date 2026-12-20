@@ -1,0 +1,84 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BusinessCard from "../../components/community/BusinessCard.astro";
+import NetworkContext from "../../components/community/NetworkContext.astro";
+import {
+  businessNetworkBusinesses,
+  networkBusinesses,
+} from "../../../commercial/lib/community.mjs";
+import "../../styles/community.css";
+export function getStaticPaths() {
+  return businessNetworkBusinesses.map((business) => ({
+    params: { business: business.slug },
+    props: { business },
+  }));
+}
+const { business } = Astro.props;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url:
+    "https://velvetandpixel.com/spokane-local-business-network/" +
+    business.slug +
+    "/",
+  mainEntity: {
+    "@type": "LocalBusiness",
+    name: business.name,
+    url: business.websiteUrl,
+    image: "https://velvetandpixel.com" + business.logo.url,
+    description: business.description,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: business.city,
+      addressRegion: business.region,
+    },
+    sameAs: business.socials.map((s: { url: string }) => s.url),
+  },
+};
+---
+
+<Layout
+  title={business.name + " · Spokane Local Business Network"}
+  description={business.description}
+  structuredData={structuredData}
+  ><article class="wrap network-page">
+    <NetworkContext /><header class="network-section">
+      <p class="eyebrow">
+        Spokane Local Business Network · {business.city}, {business.region}
+      </p><h1>{business.name}</h1>
+    </header><BusinessCard
+      business={business}
+      detail
+      networkBase="/spokane-local-business-network/"
+    /><section class="network-section">
+      <h2>Explore the business.</h2><p>
+        Visit the official website for current work, services and contact
+        information. This listing uses authorized public information and a real
+        development project.
+      </p><p>{business.relationshipDisclosure}</p><div class="network-actions">
+        {
+          business.socials.map((s: { url: string; name: string }) => (
+            <a href={s.url} target="_blank" rel="noopener noreferrer">
+              {s.name}
+            </a>
+          ))
+        }
+      </div>{
+        networkBusinesses.some((b) => b.id === business.id) && (
+          <p>
+            <a href={"/spokane-creative-network/" + business.slug + "/"}>
+              Also in the Spokane Creative Network
+            </a>
+          </p>
+        )
+      }
+    </section><aside class="network-note">
+      <p>
+        Network publication and local pricing eligibility are separate
+        decisions. No customer records, private project materials or
+        testimonials are implied by this listing.
+      </p><a href="/spokane-local-business-program/"
+        >Explore the local business program</a>
+    </aside>
+  </article></Layout
+>

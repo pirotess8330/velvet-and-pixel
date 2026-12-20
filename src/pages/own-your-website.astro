@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Ownership from "../components/commercial/Ownership.astro";
+import Tools from "../components/commercial/Tools.astro";
+---
+
+<Layout
+  title="Build it. Own it. Keep it."
+  description="A professional website should support your business without making you permanently dependent on its developer."
+>
+  <div class="wrap commercial-head">
+    <p class="eyebrow">Velvet &amp; Pixel · Independent software studio</p><h1>
+      Build it. Own it. <em>Keep it.</em>
+    </h1><p class="intro">
+      A professional website should support your business without making you
+      permanently dependent on its developer.
+    </p>
+  </div>
+  <Ownership /><div class="wrap">
+    <section class="commercial-section commercial-grid">
+      <div>
+        <h2>A different way <em>to build.</em></h2><p>
+          One-time development pays for an agreed project scope. Domains,
+          infrastructure and optional services can still carry recurring costs.
+          An independent website lets you choose where it runs and who maintains
+          it.
+        </p>
+      </div><div>
+        <h3>Moving from an existing platform?</h3><p>
+          We can individually scope rebuilding, content migration, domain
+          assistance, redirect mapping and SEO preservation. Some proprietary
+          functionality cannot be transferred directly. Platform subscriptions
+          may provide useful ongoing tools; compare the whole arrangement before
+          changing it.
+        </p><a class="button" href="/start-a-project/">Discuss a migration →</a>
+      </div>
+    </section><Tools tools={["ownership"]} />
+  </div>
+</Layout>

@@ -1,0 +1,237 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  noIndex
+  title="Your project · Customer portal"
+  description="Private project onboarding and secure delivery from Velvet & Pixel."
+>
+  <div class="wrap commercial-section portal-shell" id="customer-portal">
+    <p class="eyebrow">Velvet & Pixel · Customer portal</p><h1>
+      Let's build <em>something.</em>
+    </h1>
+    <p id="portal-status" role="status" aria-live="polite">
+      Checking secure access…
+    </p>
+    <noscript
+      >JavaScript is required for secure project access. You can <a
+        href="/start-a-project/">contact the studio directly</a
+      >.</noscript
+    >
+    <section id="portal-signin" hidden>
+      <p>
+        Use your project invitation or request a fresh sign-in link. No Google
+        account or password is required.
+      </p>
+      <p>
+        Your project answers and uploads are stored privately for studio review.
+        A secure session cookie keeps you signed in. <a href="/privacy/"
+          >Website privacy information</a
+        >
+      </p>
+      <button id="portal-redeem" hidden>Continue with invitation</button>
+      <form id="portal-link-form" class="studio-form">
+        <label
+          >Email address<input
+            type="email"
+            name="email"
+            autocomplete="email"
+            required
+            maxlength="254"
+          /></label
+        ><button type="submit">Request a sign-in link</button>
+      </form>
+      <p>
+        If you no longer have access to your invited email address, contact the
+        studio for manual recovery. Never send passwords, recovery codes or
+        private API credentials.
+      </p>
+    </section>
+    <section id="portal-projects" hidden>
+      <label>Your project<select id="portal-project"></select></label><button
+        id="portal-logout">Sign out</button
+      >
+      <nav aria-label="Project sections" class="portal-tabs">
+        <button data-view="overview">Overview</button><button
+          data-view="requirements">Requirements</button
+        ><button data-view="assets">Project assets</button><button
+          data-view="proposals">Proposals</button
+        >
+      </nav>
+      <section id="portal-overview">
+        <h2>Your next <em>steps.</em></h2><ol id="portal-milestones"></ol><div
+          id="portal-messages"
+        >
+        </div><p>
+          Proposals, agreements and payments are arranged by the studio.
+          Submitting requirements does not create a binding agreement.
+        </p>
+      </section>
+      <section id="portal-requirements" hidden>
+        <h2>Project requirements</h2><p>
+          Share requirements only. Do not enter passwords, payment-card
+          information, medical records or other sensitive personal information.
+        </p><p id="portal-progress"></p><progress
+          id="portal-progress-bar"
+          max="10"
+          value="1"
+          aria-label="Questionnaire progress"></progress><form
+          id="portal-questionnaire"
+          class="studio-form"
+        >
+          <div id="portal-fields"></div><p
+            id="portal-save-status"
+            role="status"
+          >
+          </p><div class="portal-actions">
+            <button type="button" id="portal-previous">Previous</button><button
+              type="button"
+              id="portal-save">Save draft</button
+            ><button type="button" id="portal-next">Next</button><button
+              type="submit"
+              id="portal-submit"
+              hidden>Submit requirements for review</button
+            >
+          </div>
+        </form>
+      </section>
+      <section id="portal-proposals" hidden>
+        <h2>Project proposals</h2><p>
+          Review a discussion draft and send questions or request changes. These
+          actions do not accept an agreement, authorize work or make a payment.
+        </p><div id="portal-proposal-list"></div>
+      </section>
+      <section id="portal-assets" hidden>
+        <h2>Brand & project assets</h2><p>
+          PNG, JPEG, WebP, PDF or plain text, up to 10 MB each. Files remain
+          private and await inspection before customer downloads are enabled. Do
+          not upload credentials, confidential customer records or identity
+          documents.
+        </p><form id="portal-upload" class="studio-form">
+          <label
+            >Asset category<select name="category"
+              ><option value="logo">Logo</option><option
+                value="brand-guidelines">Brand guidelines</option
+              ><option value="photograph">Photograph</option><option
+                value="artwork">Artwork</option
+              ><option value="portfolio">Portfolio image</option><option
+                value="written-content">Written content</option
+              ><option value="marketing">Marketing material</option><option
+                value="reference">Design reference</option
+              ><option value="technical-document"
+                >Approved technical document</option
+              ></select
+            ></label
+          ><label
+            >File<input
+              type="file"
+              name="file"
+              accept=".png,.jpg,.jpeg,.webp,.pdf,.txt"
+              required
+            /></label
+          ><button>Upload privately</button>
+        </form><ul id="portal-file-list"></ul>
+      </section>
+    </section>
+    <p>
+      <a href="/development-services/">Development services</a> · <a
+        href="/start-a-project/">Contact the studio</a
+      >
+    </p>
+  </div>
+  <script>
+    import "../scripts/customer-portal.ts";
+  </script>
+</Layout>
+<style>
+  .portal-shell {
+    max-width: 1000px;
+    min-height: 65vh;
+  }
+  .portal-shell h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+  }
+  .portal-shell button {
+    min-height: 44px;
+    padding: 0.7rem 1rem;
+    border: 1px solid #ff5ba3;
+    background: #171018;
+    color: #fff;
+    cursor: pointer;
+  }
+  .portal-shell button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  .portal-shell button:focus-visible,
+  .portal-shell input:focus-visible,
+  .portal-shell select:focus-visible,
+  .portal-shell textarea:focus-visible {
+    outline: 3px solid #ff80b8;
+    outline-offset: 3px;
+  }
+  .portal-shell input,
+  .portal-shell select,
+  .portal-shell textarea {
+    max-width: 100%;
+    padding: 0.7rem;
+    color: #fff;
+    background: #111;
+    border: 1px solid #555;
+  }
+  .portal-shell fieldset {
+    border: 1px solid #444;
+    padding: 1rem;
+  }
+  .portal-shell :global(textarea) {
+    min-height: 100px;
+    height: 110px;
+    resize: vertical;
+  }
+  .portal-shell :global(fieldset) {
+    border: 1px solid #444;
+    padding: 1rem;
+  }
+  .portal-shell :global(fieldset label) {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 44px;
+  }
+  .portal-tabs,
+  .portal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin: 1.4rem 0;
+  }
+  .portal-tabs button[aria-current="true"] {
+    border-color: white;
+    color: #ff80b8;
+  }
+  .portal-shell progress {
+    width: 100%;
+    accent-color: #ff5ba3;
+    margin-bottom: 1rem;
+  }
+  .portal-shell li {
+    margin: 0.8rem 0;
+  }
+  .portal-shell pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .portal-shell label {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.8rem 0;
+  }
+  .portal-shell fieldset label {
+    display: flex;
+    align-items: center;
+  }
+  .portal-shell [hidden] {
+    display: none !important;
+  }
+</style>
