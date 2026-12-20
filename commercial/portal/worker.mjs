@@ -811,6 +811,13 @@ export async function handlePortal(
               project,
             ).all()
           ).results,
+          reviews: (
+            await statement(
+              env,
+              "SELECT r.* FROM studio_portal_reviews r JOIN studio_portal_submissions s ON s.id=r.submission_id WHERE s.project_id=? ORDER BY r.created_at DESC,r.rowid DESC LIMIT 100",
+              project,
+            ).all()
+          ).results,
           assets: (
             await statement(
               env,

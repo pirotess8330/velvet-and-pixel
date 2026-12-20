@@ -802,13 +802,13 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 **Access, export and deletion:** Authorized print-friendly nonbinding records; no general customer-data export/deletion workflow yet. Drafts editable with optimistic concurrency. Withdrawn shared versions retained privately. Dedicated reviewed retention tooling still required.
 
-**User controls:** Explicit sharing separate from autosave; customer questions/request-changes/ready-to-discuss actions are nonbinding. No automatic marketing enrollment, work authorization, electronic acceptance, charges or emails.
+**User controls:** Explicit sharing separate from autosave; customer questions/request-changes/ready-to-discuss actions are nonbinding. No automatic marketing enrollment, work authorization, electronic acceptance, charges or emails. Owner guidance now separates drafts from submitted reviews and hides file approval when no file is pending. A customer-safe owner-only draft print preview does not share, send or create a permanent artifact.
 
 **Security:** Existing same-origin/CSRF, bounded JSON and owner/session guards; server-side catalog/eligibility calculation, immutable snapshots, conditional revision writes, escaped text-only stationery with restrictive CSP, idempotent responses and blocked/deduplicated final-artifact plans.
 
 **Unresolved requirements:** Approved legal masters, actual production retention/export/deletion and processor assessment; final quote/tax/acceptance review. No real customer information should be entered into the sample preview.
 
-**Source evidence:** commercial/conversion/*; commercial/migrations/0004_commercial_conversion.sql; commercial/test/conversion.mjs; src/scripts/customer-portal.ts
+**Source evidence:** commercial/conversion/*; commercial/migrations/0004_commercial_conversion.sql; commercial/test/conversion.mjs; src/scripts/customer-portal.ts; owner usability pass: commercial/portal/owner-guide.mjs and owner-only proposal-preview
 
 
 ## Maintenance and launch gate

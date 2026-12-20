@@ -147,10 +147,34 @@ try {
   const admin = await page.context().newPage();
   await admin.goto(origin + "/admin/marketing/studio/portal");
   await admin.locator("#desk").waitFor({ state: "visible" });
+  await admin.locator("#project").selectOption("alice");
+  await admin
+    .getByRole("button", { name: "Refresh project", exact: true })
+    .click();
+  await admin
+    .getByRole("button", { name: "Requirements", exact: true })
+    .click();
+  assert.equal(await admin.locator("#review").isVisible(), false);
+  await admin.getByRole("button", { name: "Files", exact: true }).click();
+  assert.equal(await admin.locator("#asset-review").isVisible(), false);
+  await admin.getByRole("button", { name: "Overview", exact: true }).click();
+  assert.equal(await admin.locator("#invitations").isVisible(), false);
+  await admin.screenshot({
+    path: out + "/ux-overview-mobile.png",
+    fullPage: true,
+  });
   await admin.locator("#project").selectOption("sample-portfolio");
   await admin
     .getByRole("button", { name: "Refresh project", exact: true })
     .click();
+  await admin
+    .getByRole("button", { name: "Requirements", exact: true })
+    .click();
+  assert.ok(
+    !(await admin.locator("#questionnaire").innerText()).includes(
+      '"schema_version"',
+    ),
+  );
   await admin.locator("#submission option").waitFor({ state: "attached" });
   await admin
     .locator("#review [name=decision]")
@@ -166,6 +190,7 @@ try {
   );
   await admin.getByRole("button", { name: "Record review" }).click();
   assert.equal((await reviewed).status(), 200);
+  await admin.getByRole("button", { name: "Files", exact: true }).click();
   await admin.locator("#asset option").waitFor({ state: "attached" });
   await admin
     .locator("#asset-review [name=note]")
@@ -177,6 +202,18 @@ try {
     .getByRole("button", { name: "Record inspection decision" })
     .click();
   assert.equal((await approved).status(), 200);
+  await admin
+    .getByText("No files need your review.", { exact: true })
+    .waitFor();
+  assert.equal(await admin.locator("#asset-review").isVisible(), false);
+  await admin.screenshot({
+    path: out + "/ux-files-mobile.png",
+    fullPage: true,
+  });
+  await admin
+    .getByRole("button", { name: "Setup checks", exact: true })
+    .click();
+  await admin.getByRole("button", { name: "Next stage", exact: true }).click();
   await admin.locator("#checklist [name=item]").selectOption("brand-assets");
   await admin.locator("#checklist [name=state]").selectOption("complete");
   await admin
@@ -220,6 +257,14 @@ try {
   );
   assert.match(download.disposition, /attachment/);
   // Stage B uses the same authenticated UI and actual database-backed bundle.
+  await admin.getByRole("button", { name: "Proposal", exact: true }).click();
+  await admin
+    .getByRole("button", { name: "2. Define the work", exact: true })
+    .click();
+  await admin
+    .locator("#proposal-form details")
+    .filter({ hasText: "Private notes for you" })
+    .evaluate((n) => (n.open = true));
   await admin
     .locator("#proposal-form [name=title]")
     .fill("Sample portfolio proposal");
@@ -229,6 +274,9 @@ try {
   await admin
     .locator("#proposal-form [name=internalNotes]")
     .fill("PRIVATE-PROPOSAL-NOTE");
+  await admin
+    .getByRole("button", { name: "3. Review pricing", exact: true })
+    .click();
   await admin
     .locator("#proposal-package")
     .selectOption("professional-portfolio");
@@ -247,6 +295,10 @@ try {
     50000,
   );
   await admin.reload();
+  await admin.getByRole("button", { name: "Proposal", exact: true }).click();
+  await admin
+    .getByRole("button", { name: "2. Define the work", exact: true })
+    .click();
   await admin
     .locator("#proposal-form [name=title]")
     .filter({ visible: true })
@@ -255,12 +307,37 @@ try {
     await admin.locator("#proposal-form [name=title]").inputValue(),
     "Sample portfolio proposal",
   );
+  await admin.getByRole("button", { name: "4. Preview", exact: true }).click();
+  const previewTab = context.waitForEvent("page");
+  await admin
+    .getByRole("button", {
+      name: "Open customer-view draft preview",
+      exact: true,
+    })
+    .click();
+  const draftTab = await previewTab;
+  await draftTab.waitForLoadState();
+  assert.ok(
+    !(await draftTab.locator("body").innerText()).includes(
+      "PRIVATE-PROPOSAL-NOTE",
+    ),
+  );
+  await draftTab.close();
+  await admin.screenshot({
+    path: out + "/ux-proposal-preview.png",
+    fullPage: true,
+  });
+  assert.equal(
+    f.sqlite.prepare("SELECT count(*) n FROM studio_proposal_versions").get().n,
+    0,
+  );
+  await admin.getByRole("button", { name: "5. Share", exact: true }).click();
   admin.once("dialog", (d) => d.accept());
   const share = admin.waitForResponse((r) =>
     r.url().endsWith("/api/portal/proposal-share"),
   );
   await admin
-    .getByRole("button", { name: "Share this reviewed discussion revision" })
+    .getByRole("button", { name: "Share proposal in customer portal" })
     .click();
   assert.equal((await share).status(), 200);
   await page.getByRole("button", { name: "Proposals", exact: true }).click();
@@ -312,13 +389,21 @@ try {
   });
   await stationery.close();
   await admin.reload();
+  await admin.getByRole("button", { name: "Proposal", exact: true }).click();
+  await admin.locator("#proposal-history").evaluate((n) => (n.open = true));
   await admin
-    .getByText("questions · Please clarify the content handoff.")
+    .getByText("Customer question · Please clarify the content handoff.")
     .waitFor();
   await admin
     .locator("#proposal-desk")
     .screenshot({ path: out + "/stage-b-owner-proposal.png" });
   for (const width of [360, 390, 768, 1440]) {
+    await admin.setViewportSize({ width, height: 900 });
+    assert.ok(
+      await admin.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
     await page.setViewportSize({ width, height: 900 });
     assert.ok(
       await page.evaluate(
@@ -355,6 +440,9 @@ try {
           "checklist evidence",
           "internal note isolation",
           "proposal autosave/reload and frozen sharing",
+          "guided owner sections and readable questionnaire",
+          "empty file review hidden after approval",
+          "customer-view draft preview before sharing",
           "customer nonbinding discussion",
           "official-wordmark print stationery",
           "authorized download",

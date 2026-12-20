@@ -69,6 +69,13 @@ let r = await admin("proposal-save", {
 });
 assert.equal(r.status, 200, await r.clone().text());
 let saved = await r.json();
+let preview = await admin("proposal-preview?project=alice");
+assert.equal(preview.status, 200);
+assert.ok(!(await preview.text()).includes("DO-NOT-EXPOSE-OWNER"));
+assert.equal(
+  f.sqlite.prepare("SELECT count(*) n FROM studio_proposal_versions").get().n,
+  0,
+);
 assert.equal(saved.pricing.estimate.baseCents, 50000);
 assert.equal(saved.pricing.eligibilityStatus, "standard");
 assert.ok(saved.pricing.proposedUpgradeIds.length);
@@ -91,6 +98,7 @@ assert.deepEqual(
 r = await admin("proposal-share", { projectId: "alice", revision: 1 });
 assert.equal(r.status, 200, await r.clone().text());
 const version = (await r.json()).versionId;
+assert.equal((await f.request("proposal-preview?project=alice")).status, 405);
 let customer = await (await f.request("proposals?project=alice")).json();
 assert.equal(customer.versions.length, 1);
 assert.ok(!JSON.stringify(customer).includes("DO-NOT-EXPOSE"));

@@ -42,6 +42,7 @@ export async function conversion({
       "proposal-share",
       "proposal-withdraw",
       "proposal-print",
+      "proposal-preview",
       "proposals",
       "proposal-response",
       "proposal-template-import",
@@ -111,6 +112,30 @@ export async function conversion({
         snapshot: JSON.parse(v.snapshot),
       })),
     });
+  if (route === "proposal-preview" && admin && request.method === "GET") {
+    const d = await draft();
+    if (!d) throw fail("Save a proposal draft before previewing it.", 404);
+    const snapshot = customerSnapshot(
+      JSON.parse(d.content),
+      JSON.parse(d.pricing),
+    );
+    return new Response(
+      proposalDocument(
+        snapshot,
+        "Private draft revision " +
+          d.revision +
+          " · not shared by this preview",
+      ),
+      {
+        headers: {
+          ...headers,
+          "Content-Type": "text/html; charset=utf-8",
+          "Content-Security-Policy":
+            "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+        },
+      },
+    );
+  }
   if (route === "proposal-print" && request.method === "GET") {
     const v = await q(
       "SELECT v.* FROM studio_proposal_versions v JOIN studio_proposal_publications p ON p.version_id=v.id WHERE v.project_id=? AND v.id=? AND (?=1 OR p.state='shared')",
