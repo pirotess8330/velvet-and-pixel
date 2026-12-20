@@ -1,5 +1,6 @@
 ---
-const enquiry = "mailto:velvetandpixel@gmail.com?subject=Project%20enquiry";
+import { contacts } from "../lib/project-email.mjs";
+const enquiry = "/start-a-project/";
 ---
 
 <section id="hire" class="wrap hire-section" aria-labelledby="hire-title">
@@ -19,7 +20,7 @@ const enquiry = "mailto:velvetandpixel@gmail.com?subject=Project%20enquiry";
       specification.
     </p>
     <a class="button hire-quick-contact" href={enquiry}>
-      Email me about a project{" "}
+      Start a project{" "}
       <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
         <path
           d="M4 16 16 4M4 4h12v12"
@@ -53,7 +54,7 @@ const enquiry = "mailto:velvetandpixel@gmail.com?subject=Project%20enquiry";
     </p>
     <p>A rough budget or deadline is helpful if you have one.</p>
     <a class="button" href={enquiry}>
-      Email me about a project{" "}
+      Start a project{" "}
       <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
         <path
           d="M4 16 16 4M4 4h12v12"
@@ -62,8 +63,8 @@ const enquiry = "mailto:velvetandpixel@gmail.com?subject=Project%20enquiry";
         />
       </svg>
     </a>
-    <a class="hire-email" href="mailto:velvetandpixel@gmail.com">
-      velvetandpixel@gmail.com
+    <a class="hire-email" href={"mailto:" + contacts.projectInquiries}>
+      {contacts.projectInquiries}
     </a>
   </div>
   <div class="developer-background">

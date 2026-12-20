@@ -1,5 +1,16 @@
 # Studio website project handoff
 
+## Start a Project — limited email-first release prepared
+
+The owner authorized publication of working project inquiries and confirmed projects@velvetandpixel.com and support@velvetandpixel.com have been created. A scoped release branches from production main 5df47b10c7ddefb3e9e10267296f13b88e92268c; it does not merge the commercial platform review.
+
+/start-a-project/ prepares an addressed email draft entirely in the browser. Visitors must review and send in their email app. Homepage Hire the Studio buttons and the footer link to this page. No server-side inquiry submission, customer database, email provider, invitations, payments, tracking or new browser storage is activated. Existing app listings, app privacy/terms URLs and general studio contact remain unchanged. Long messages have an explicit complete copy/paste fallback. Without JavaScript a direct email link remains available. This is not automatic form delivery.
+
+Validation: Astro check (81 files, zero diagnostics), production build (28 pages), existing test suite and dedicated email-composition tests pass. Chromium checks pass at 360, 390, 430, 768 and 1440px, including no horizontal overflow, required validation, correct recipient, honest unsent status, draft invalidation after edits, long-message fallback, no-JS contact and homepage links. Screenshots are retained outside source under /workspace/artifacts/customer-portal-review/inquiry-launch-{390,1440}.png. No email was sent. Alias creation is owner-confirmed; actual inbox receipt and outgoing reply identity remain UNVERIFIED. Domain MX routes through Cloudflare Email Routing; this is not individual mailbox receipt proof.
+
+Automatic website submission remains pending production backend/email transport, reviewed privacy/data practices and applicable approved policy content. Do not restore the disabled review form over this working production entry point during a future commercial merge. Publication status and exact source/deployment revision must be recorded after the scoped release deploys.
+
+
 ## Official CGW V4.2 feature graphic published — December 4, 2026
 
 Added owner-selected cgw-feature-graphic at https://velvetandpixel.com/email-media/products/cursed-gem-windows/feature-graphic-v1.jpg . The official1024×500PNG was converted to a291888byte progressive JPEG at quality91/4:4:4, with no crop, resize, recolor or composition edit. Sourcea431f63784689db40012942aa8773e3621287207 deployed successfully in run47243650631; artifact15792151630,85063467bytes,SHA25651579a14fdb51dfbb003bb8f694e71ca6adc4f5f79079d208ca2a45a3f8f53b5.
