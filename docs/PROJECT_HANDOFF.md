@@ -1,5 +1,14 @@
 # Studio website project handoff
 
+## Public/review navigation alignment
+
+Owner expected the previously reviewed mobile menu on the published site. Scoped PR6 source25e130de4e7f00f2b70a8e963c8b981c3c36c265 merged as baccb6b9ae724bf5c9636aae354cb1dddbcbb779 after successful CI50616662341. The production menu links only to available Home, Apps, current #hire services section, Portfolio, Creative Network, Support and Start a Project. The commercial review keeps its fuller destination list. Both Layouts now use the same reusable SiteNavigation behavior, preventing independent menu implementations drifting apart.
+
+Mobile/tablet below1100px has compact logo/Menu header, expanded state, keyboard-native button, Escape/focus return, outside click, close on selected link and visible links without JavaScript. Desktop navigation stays directly visible and marks the current page. Branding, stable app/policy URLs, private portal and live email-first inquiry preserved; no new storage, processor, privacy category, tracking or backend activation.
+
+Public validation:83-file Astro check/zero diagnostics,28-page build,1281localreferences,7browserwidths320–1440, no-JS and inspected mobile/desktop screenshots. Review validation:141-file check/zero diagnostics,63-page build, mobile keyboard/no-JS and no-overflow checks. Production deployment50616781446 succeeded. Live Chromium verifies mobile Menu, Escape/focus, navigation to Start a Project, all7menu destinations HTTP200 and intact projects@ draft preparation; no email sent. Proposal expense editing remains the next nonbinding Stage B item; no expense functionality was falsely marked complete while addressing this owner correction.
+
+
 ## Heartbreaker direct www link correction
 
 Owner mobile screenshots report a certificate warning for the bare Heartbreaker domain. Production PR #5 changes the shared business/project links to https://www.heartbreakerspokane.com/ directly; review source receives the same URL correction and browser expectation update to prevent regression. Production source881c5474eb6af2f6c825da0576287a0d0504bc61 merged as bc26d52bb1eba0da277bb180bc87145e06f4fe6c. CI run50614803197 passes. Build28pages, community permission tests and link/metadata/policy checks1169references pass; all4 generated external Heartbreaker links across4pages use www.

@@ -1,5 +1,6 @@
 ---
 import StudioFooter from "../components/StudioFooter.astro";
+import SiteNavigation from "../components/SiteNavigation.astro";
 import "@fontsource-variable/dm-sans";
 import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/cormorant-garamond/500-italic.css";
@@ -131,32 +132,10 @@ const nav = [
         >
         <i aria-hidden="true">+</i>
       </a>
-      <button
-        class="studio-menu-toggle"
-        aria-expanded="false"
-        aria-controls="studio-nav"
-        >Menu <span aria-hidden="true">☰</span></button
-      >
-      <nav id="studio-nav" aria-label="Main navigation">
-        {
-          nav.map(([path, label]) => (
-            <a
-              href={url(path)}
-              aria-current={
-                (
-                  path
-                    ? Astro.url.pathname.startsWith(url(path))
-                    : Astro.url.pathname === url()
-                )
-                  ? "page"
-                  : undefined
-              }
-            >
-              {label}
-            </a>
-          ))
-        }
-      </nav>
+      <SiteNavigation links={nav.map(([path, label]) => ({
+        href: url(path), label,
+        current: path ? Astro.url.pathname.startsWith(url(path)) : Astro.url.pathname === url(),
+      }))} />
     </header>
     {
       commercialPage && (
@@ -181,43 +160,7 @@ const nav = [
       <slot />
     </main>
     <StudioFooter />
-    <script>
-      const toggle = document.querySelector<HTMLButtonElement>(
-        ".studio-menu-toggle",
-      );
-      const nav = document.querySelector<HTMLElement>("#studio-nav");
-      const close = (focus = false) => {
-        toggle?.setAttribute("aria-expanded", "false");
-        if (focus) toggle?.focus();
-      };
-      toggle?.addEventListener("click", () =>
-        toggle.setAttribute(
-          "aria-expanded",
-          String(toggle.getAttribute("aria-expanded") !== "true"),
-        ),
-      );
-      document.addEventListener("keydown", (e) => {
-        if (
-          e.key === "Escape" &&
-          toggle?.getAttribute("aria-expanded") === "true"
-        )
-          close(true);
-      });
-      document.addEventListener("click", (e) => {
-        if (
-          e.target instanceof Node &&
-          !nav?.contains(e.target) &&
-          !toggle?.contains(e.target)
-        )
-          close();
-      });
-      nav
-        ?.querySelectorAll("a")
-        .forEach((a) => a.addEventListener("click", () => close()));
-      window
-        .matchMedia("(min-width: 1100px)")
-        .addEventListener("change", () => close());
-    </script>
+
     <script>
       import "../scripts/studio-select";
     </script>
