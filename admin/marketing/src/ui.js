@@ -264,7 +264,9 @@ function loadBatchChoices() {
   for (const entry of entries.filter(e => e.validation.canonical)) {
     const label = document.createElement('label'), input = document.createElement('input');
     label.className = 'check'; input.type = 'checkbox'; input.value = entry.id;
-    label.append(input, ' ' + entry.name + ' · ' + (entry.chapel || entry.variant) + (entry.messagePurpose ? ' · ' + entry.messagePurpose : ''));
+    const presentation = entry.chapel ? (entry.chapel === 'general' ? 'General' : entry.chapelChoices?.find(c => c.id === entry.chapel)?.name || entry.chapel) : ({default:'Standard',gaming:'Gaming','creative-learning':'Creative learning'}[entry.variant] || entry.variant);
+    const purpose = entry.messagePurpose ? ({'general-introduction':'Introduction','release-follow-up':'Release follow-up'}[entry.messagePurpose] || entry.messagePurpose) : '';
+    label.append(input, ' ' + entry.name + ' · ' + presentation + (purpose ? ' · ' + purpose : ''));
     $('batchChoices').append(label);
   }
   invalidateBatch();
