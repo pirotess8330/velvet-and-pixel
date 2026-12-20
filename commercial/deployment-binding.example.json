@@ -39,5 +39,18 @@
     "PORTAL_EMAIL_URL": "APPROVED_PURPOSE_SPECIFIC_HTTPS_ADAPTER",
     "required_secret": "PORTAL_EMAIL_TOKEN",
     "note": "Never reuse the refs-only inquiry notifier; review email/privacy/provider first."
+  },
+  "cloudflare_email_option": {
+    "send_email": [
+      {
+        "name": "STUDIO_EMAIL",
+        "destination_address": "projects@velvetandpixel.com"
+      }
+    ],
+    "vars": {
+      "STUDIO_NOTIFY_TRANSPORT": "cloudflare-email",
+      "STUDIO_NOTIFY_FROM": "projects@velvetandpixel.com"
+    },
+    "note": "Merge into the existing configuration only after verifying current Cloudflare support, domain onboarding and the projects@ verified destination. Free plans may require explicit recipient verification. No plan upgrade or billable service is authorized. Native binding replaces the adapter URL/token requirement; does not activate the form or bypass privacy review."
   }
 }

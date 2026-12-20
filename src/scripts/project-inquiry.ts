@@ -1,3 +1,4 @@
+import contacts from "../data/studio-contacts.json";
 import { catalog } from "../../commercial/lib/pricing.mjs";
 import {
   consumeSelection,
@@ -28,7 +29,8 @@ let selection: any = null,
   requestId = crypto.randomUUID(),
   privacyVersion = "",
   siteKey = "",
-  completed = false;
+  completed = false,
+  submitting = false;
 const field = (name: string) =>
   form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement;
 const params = new URLSearchParams(location.search);
@@ -82,7 +84,9 @@ async function configure() {
       "Read the privacy information, then enable online submission when you are ready.";
   } catch {
     status.textContent =
-      "Online inquiries are not available yet. Please email velvetandpixel@gmail.com to discuss your project.";
+      "Online inquiries are not available yet. Please email " +
+      contacts.projectInquiries +
+      " to discuss your project.";
   }
 }
 enable.addEventListener("click", () => {
@@ -138,7 +142,8 @@ enable.addEventListener("click", () => {
 });
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (!token || completed || !form.reportValidity()) return;
+  if (!token || completed || submitting || !form.reportValidity()) return;
+  submitting = true;
   submit.disabled = true;
   status.textContent = "Submitting your inquiry…";
   const data = new FormData(form);
@@ -166,14 +171,29 @@ form.addEventListener("submit", async (event) => {
   body.requestId = requestId;
   body.privacyVersion = privacyVersion;
   if (body.selectionConsent) body.selection = selection;
+  const editable = Array.from(
+    form.querySelectorAll<
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+    >("input,select,textarea"),
+  );
+  const previousDisabled = editable.map((input) => input.disabled);
+  editable.forEach((input) => {
+    input.disabled = true;
+  });
   try {
     const response = await fetch("/api/studio/inquiries", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
+      signal: AbortSignal.timeout(20000),
     });
     const result = await response.json();
-    if (!response.ok || !result.accepted)
+    if (
+      !response.ok ||
+      result.accepted !== true ||
+      typeof result.reference !== "string" ||
+      !/^[a-f0-9-]{36}$/.test(result.reference)
+    )
       throw Error(result.error || "Unable to submit. Please use direct email.");
     completed = true;
     status.textContent =
@@ -189,6 +209,11 @@ form.addEventListener("submit", async (event) => {
     status.textContent =
       (error as Error).message + " Your form details remain here.";
   } finally {
+    submitting = false;
+    if (!completed)
+      editable.forEach((input, index) => {
+        input.disabled = previousDisabled[index];
+      });
     token = "";
     submit.disabled = true;
     if (widget && !completed) window.turnstile?.reset(widget);

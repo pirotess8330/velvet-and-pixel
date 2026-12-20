@@ -3,7 +3,7 @@
   "title": "PRIVACY_DATA_INVENTORY",
   "reviewDate": "2026-12-19",
   "scope": "Velvet & Pixel central public website and commercial review; application-specific practices/policies remain separate.",
-  "publicBaseline": "5df47b10c7ddefb3e9e10267296f13b88e92268c",
+  "publicBaseline": "baccb6b9ae724bf5c9636aae354cb1dddbcbb779",
   "sourceBaseline": "1a644e8 plus owner-approved Local Business Program expansion",
   "policyStatus": "Technical inventory, not an approved legal policy or a claim of regulatory compliance.",
   "features": [
@@ -34,8 +34,8 @@
       "collectionMethod": "Visitor chooses a mailto link or contacts the existing mailbox directly.",
       "purpose": "Respond to support, privacy and project questions. No unrelated marketing enrollment.",
       "processing": "Visitor mail app/email providers and operator mailbox, not a website form database.",
-      "storage": "Existing velvetandpixel@gmail.com mailbox and sender/provider copies; website does not archive mail.",
-      "thirdPartyProcessors": "Google/Gmail for the studio mailbox and the visitor\u2019s chosen email provider.",
+      "storage": "Existing general studio Gmail mailbox; projects@velvetandpixel.com and support@velvetandpixel.com are owner-confirmed created role addresses. Exact alias forwarding destinations, mailbox access, provider retention and receipt remain account-level verification items. Website does not archive email.",
+      "thirdPartyProcessors": "Google/Gmail for the existing general mailbox; domain routing and role-address recipient providers require account confirmation; visitor email provider.",
       "administrativeAccess": "Authorized studio mailbox access; actual delegation/retention rules require confirmation.",
       "retention": "No fixed mailbox retention or guaranteed response deadline is configured or promised.",
       "backupArrangements": "Provider-controlled logs, recovery and retention settings have not been independently verified. No fixed period is asserted.",
@@ -52,14 +52,14 @@
       "informationCollected": "Name, optional business/phone/website, email, profession, city/region, service, project description, optional objectives/functionality/budget/timeline/interests, eligibility request, privacy acknowledgment/version; calculator selections only after explicit attachment choice. Optional campaign attribution (allowlisted utm_source/medium/campaign/content/term) and local-program audience are included only when the visitor intentionally submits an inquiry. No automatic marketing enrollment or new tracking cookies.",
       "collectionMethod": "Intentional JSON POST after acknowledgment and spam check. No customer record from merely browsing or calculating.",
       "purpose": "Evaluate scope, reply about the inquiry and prepare preliminary estimates.",
-      "processing": "Form values stay in browser memory before submission; server validates, recalculates and durably stores accepted data.",
+      "processing": "Form values stay in browser memory before submission; server validates, recalculates and durably stores accepted data. In-flight fields are locked; network failure retains input and the original request ID for safe replay. Same ID with different content is rejected and simultaneous duplicates resolve to one stored record/outbox.",
       "storage": "Proposed isolated Cloudflare STUDIO_DB: studio_customers, studio_inquiries and preliminary quote records. No production D1 provisioned in current source configuration.",
-      "thirdPartyProcessors": "Cloudflare; notification adapter receives references only, separately inventoried.",
+      "thirdPartyProcessors": "Cloudflare Worker/D1/Turnstile; optional Cloudflare Email Service or existing approved adapter receives references only, separately inventoried.",
       "administrativeAccess": "Owner-only studio desk and D1 account access, not a public customer account.",
       "retention": "No automatic inquiry/customer/note/quote expiry is implemented. Category-specific schedule is pending.",
       "backupArrangements": "No project-managed backup job is defined in source. Actual provider snapshots/recovery windows and deletion from backups require account-level verification.",
       "exportDeletion": "Owner can read individual inquiry JSON and limited lists through protected APIs; full operational export/rectification/erasure procedures are not implemented. Manual database procedure requires approval.",
-      "userControls": "Optional fields, selection opt-in/discard, no submission until deliberate action, direct email alternative, visible stored-reference confirmation.",
+      "userControls": "Optional fields, explicit selection opt-in, calculator clear/reset, no data submission until deliberate action, direct projects@ email alternative and stored-reference confirmation. No inquiry-side calculator discard control.",
       "security": "Same-origin JSON, body/field caps, validation, prepared SQL, rate limits, Turnstile, idempotency, durable acceptance, no-store private responses, existing Access authorization.",
       "unresolved": "Approve policy text/version, purposes/legal basis, processors, retention and tested export/deletion/backups procedure before activation. Form wording cannot establish regulatory compliance.",
       "sourceEvidence": "commercial/worker.mjs; commercial/lib/inquiry.mjs; commercial/migrations/0001_studio.sql; src/scripts/project-inquiry.ts"
@@ -257,20 +257,20 @@
     {
       "id": "notifications",
       "feature": "Internal new-inquiry notification adapter",
-      "status": "Prepared; no provider selected or real notification sent",
-      "informationCollected": "Inquiry UUID, internal admin URL, stable outbox/idempotency reference and delivery attempt metadata. No contact/project text in the adapter payload.",
+      "status": "Reviewed-source implementation; production not activated. Optional Cloudflare Email Service binding and legacy reference-only adapter; no actual provider delivery verified.",
+      "informationCollected": "Inquiry/outbox reference and private Studio HQ link; native sender/recipient mailbox identifiers and provider acceptance ID/failure code. Visitor names, email addresses and project descriptions are not included in internal notification content.",
       "collectionMethod": "Durable acceptance creates an outbox row; one event-driven attempt and owner-triggered bounded retries.",
       "purpose": "Alert the studio about an accepted inquiry, not subscribe or market to the visitor.",
-      "processing": "Server-to-server HTTPS with a configured secret.",
-      "storage": "studio_outbox; approved provider would hold its own delivery logs/mail copies.",
-      "thirdPartyProcessors": "Notification provider/adapter remains unselected; Cloudflare Worker/D1.",
+      "processing": "Worker performs an event-driven send after atomic inquiry/outbox persistence. Native structured send uses the existing Cloudflare account when explicitly configured; the previous approved adapter path remains supported. A lease/attempt fence prevents late results overwriting newer evidence. Unknown acceptance requires explicit owner acknowledgment before a possibly duplicate retry.",
+      "storage": "Existing dedicated D1 studio_outbox adds provider_message_id and failure_code through additive migration0005. Actual native delivery also involves Cloudflare Email Service and the configured destination mailbox; no marketing storage or ChatGPT runtime.",
+      "thirdPartyProcessors": "Cloudflare Email Service only if configured/verified; recipient mailbox/routing providers require account-level assessment. Existing custom adapter provider remains configuration-dependent.",
       "administrativeAccess": "Existing signed Cloudflare Access owner allowlist; server verifies issuer, audience, signature, expiry and owner identity. No Heartbreaker staff/customer role or competitive-use integration.",
       "retention": "Outbox has no automatic expiry; provider/recipient retention is not yet established.",
       "backupArrangements": "No project-managed backup job is defined in source. Actual provider snapshots/recovery windows and deletion from backups require account-level verification.",
       "exportDeletion": "Owner can inspect/retry delivery state; no end-to-end provider export/erasure implemented.",
-      "userControls": "UI confirms stored acceptance; no automatic visitor marketing email or promised email confirmation.",
-      "security": "Reference-only payload, server credential, 12-second timeout, lease, same idempotency key and maximum three attempts.",
-      "unresolved": "Select/approve adapter/provider, sender/recipient, processing terms, retention and failure handling before activation.",
+      "userControls": "Owner can see saved inquiries and notification states, inspect provider evidence and retry up to three attempts. Unknown acceptance requires an explicit possible-duplicate acknowledgment. No customer email/invitation or marketing subscription is sent.",
+      "security": "Fixed projects@velvetandpixel.com recipient, verified-domain sender requirement, private references only, owner-authorized retries, no raw provider error messages stored. Service acceptance is distinguished from inbox delivery.",
+      "unresolved": "Cloudflare domain onboarding, recipient verification/free-plan eligibility, credentials/bindings and actual mailbox receipt; approved privacy/processor/retention/export/deletion/backup/contact reviews. No billable upgrade or guaranteed deliverability assumed.",
       "sourceEvidence": "commercial/worker.mjs#deliverNotification; commercial/DEPLOYMENT.md"
     },
     {
@@ -471,5 +471,19 @@
     "Designated privacy contact and any required legal mailing contact; mailbox delegation/retention and service-related reply handling.",
     "Applicable audience/jurisdictions, lawful purposes/bases, rights and any required consent controls based on actual enabled technologies.",
     "Portal Stage A source requires separate authentication/email/private-storage/recovery/retention approval before activation. Later hosted data, payments and signing remain separately gated; the proposed 30-day retrieval window is not a blanket deletion policy."
+  ],
+  "implementationHistory": [
+    {
+      "title": "Prior implementation milestones retained from the readable companion",
+      "text": "## Limited Start a Project production release \u2014 integration boundary\n\nThe owner confirmed that projects@velvetandpixel.com and support@velvetandpixel.com are created and authorized publishing working project inquiries. PR #4 (https://github.com/pirotess8330/velvet-and-pixel/pull/4) isolates an email-first page from production main; source 23c368d249f520a93db26f59240132f2c141814d merged as bdddd677e069a2272e8a5f0b0df76aba587137c0. Deployment run 50614415957 completed successfully. Live https://velvetandpixel.com/start-a-project/ returns HTTPS 200; Chromium verifies its canonical URL, active draft preparation, projects@ recipient, honest unsent status and no HTTP form submission. Homepage entry links, sitemap and sampled existing application/support/privacy routes return the expected content. No email was sent; actual inbox receipt remains UNVERIFIED.\n\nThe production /start-a-project/ prepares an email draft entirely in the browser, addressed to projects@velvetandpixel.com. Visitors review and send in their own email application. No automatic site submission, backend email service, customer record, invitation, payment or marketing enrollment is activated. support@ is used for development support; app-specific policy/contact URLs and general studio Gmail remain unchanged. Full commercial review source and private portal remain separate.\n\nActual processing: name and project description, optional business/location/website/budget/timing, remain in browser page memory. No new cookies/local/session storage or trackers. Explicit Copy writes the prepared message to clipboard. Opening the draft passes the message to the visitor's email application; sending uses their mail provider and the configured domain routing/recipient mailbox. Domain MX is Cloudflare Email Routing; individual forwarding destination, receiving provider, delegated access, retention/backups/export/deletion and reply identity remain UNVERIFIED. Alias creation is owner-confirmed, not delivery proof. No test email was sent.\n\nAstro check passes (82 files, zero diagnostics; this supersedes an earlier provisional 81-file count), production build 28 pages, full tests and dedicated message-composition tests pass. Browser verification covers 360/390/430/768/1440px, no overflow, recipient/draft encoding, honest unsent status, edit invalidation, full long-message fallback, no-JS direct contact and homepage links. PR CI run 50614279065 passes. No legal draft has been published. Automatic HTTP submission remains pending configured runtime/transactional transport and reviewed privacy/legal readiness.\n\nFuture merge requirement: preserve this working production inquiry entry point until automatic submission is production-ready. Do not overwrite it with the commercial review's disabled backend form or revert owner-created aliases to proposed status. Reconcile the two routes explicitly; retain the review's deliberate calculator handoff and other approved UI work. The wider commercial platform has not been authorized for wholesale production deployment."
+    },
+    {
+      "title": "Prior processing note retained from the readable companion",
+      "text": "## Asset Manager batch export \u2014 actual processing addition\n\nOwner-selected JSON exports reuse existing private campaign configuration. Template IDs/catalog revision are POSTed to the existing owner-authenticated Worker; a DO read snapshot prepares canonical HTML/plain/config including campaign signature addresses and existing subject/defaults. No recipient records, personalized message contents, private Drive folders or credentials are included. Generation does not write application storage or contact Outreach/Drive. Explicit browser download uses an in-memory Blob, revoked on selection/settings change; no new cookies, browser persistent storage, processor, tracking or retention policy. The downloaded file is private and remains under owner/browser control. Existing provider request handling/log practices remain as inventoried. Real production Worker deployment and receiving batch-import adoption are pending. Synthetic local tests do not establish live deployment. Source footer hashes identify the actual producer version; no changes to footer content or legal text were made."
+    },
+    {
+      "title": "Direct inquiry delivery implementation \u2014 not activated",
+      "text": "Adds optional Cloudflare native notification, durable provider acceptance/failure evidence, bounded acknowledged ambiguous retries, lease fencing, exact replay/conflict/concurrency handling, in-flight form protection and canonical projects@ contact. All tests use synthetic storage/intercepted email. Public email-first page remains active; production deployment/approved policy and infrastructure acceptance are pending. No real inquiry or email sent."
+    }
   ]
 }

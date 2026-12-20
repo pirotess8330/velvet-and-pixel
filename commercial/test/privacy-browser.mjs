@@ -138,7 +138,7 @@ await page.route("**/api/studio/inquiries", async (route) => {
   submitted.push(route.request().postDataJSON());
   await route.fulfill({
     status: 201,
-    json: { accepted: true, reference: "synthetic-inquiry-reference" },
+    json: { accepted: true, reference: "11111111-1111-4111-8111-111111111111" },
   });
 });
 async function fill() {

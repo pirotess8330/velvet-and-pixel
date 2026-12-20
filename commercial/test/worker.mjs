@@ -21,6 +21,7 @@ sqlite.exec(
     "utf8",
   ),
 );
+sqlite.exec(readFileSync(new URL('../migrations/0005_inquiry_delivery.sql',import.meta.url),'utf8'));
 class Statement {
   constructor(sql, args = []) {
     this.sql = sql;

@@ -10,6 +10,7 @@ export function fixture() {
     "0002_business_publication.sql",
     "0003_customer_portal.sql",
     "0004_commercial_conversion.sql",
+    "0005_inquiry_delivery.sql",
   ])
     sqlite.exec(
       readFileSync(

@@ -10,6 +10,12 @@ import {
   validateCatalogDraft,
 } from "./lib/pricing.mjs";
 import { validateInquiry } from "./lib/inquiry.mjs";
+import contacts from "../src/data/studio-contacts.json" with { type: "json" };
+import {
+  notificationTransport,
+  sendInquiryNotification,
+  notificationFailure,
+} from "./lib/notifications.mjs";
 import { adminHtml, adminScript } from "./admin-ui.mjs";
 const admin = "/admin/marketing/studio";
 const security = {
@@ -34,8 +40,7 @@ const infrastructureReady = (env) =>
       env.STUDIO_TURNSTILE_SITE_KEY &&
       env.STUDIO_TURNSTILE_SECRET &&
       env.STUDIO_RATE_SALT &&
-      env.STUDIO_NOTIFY_URL &&
-      env.STUDIO_NOTIFY_TOKEN,
+      notificationTransport(env),
   );
 const ready = (env, governance) =>
   infrastructureReady(env) && governanceReadiness(governance).ready;
@@ -112,39 +117,50 @@ export async function deliverNotification(
 ) {
   if (!ready(env, governance)) return false;
   const now = Date.now();
+  const leaseUntil = now + 90000;
   const leased = await env.STUDIO_DB.prepare(
-    "UPDATE studio_outbox SET state='sending',attempts=attempts+1,lease_until=?,updated_at=? WHERE id=? AND state!='sent' AND attempts<3 AND (state!='sending' OR lease_until<?) RETURNING inquiry_id",
+    "UPDATE studio_outbox SET state='sending',attempts=attempts+1,lease_until=?,updated_at=?,failure_code=? WHERE id=? AND state!='sent' AND attempts<3 AND (state!='sending' OR lease_until<?) RETURNING inquiry_id,attempts",
   )
-    .bind(now + 90000, new Date(now).toISOString(), id, now)
+    .bind(
+      leaseUntil,
+      new Date(now).toISOString(),
+      notificationTransport(env) === "cloudflare-email"
+        ? "delivery-unknown"
+        : null,
+      id,
+      now,
+    )
     .first();
   if (!leased) return false;
-  let sent = false;
+  let sent = false,
+    messageId = null,
+    failure = null;
   try {
-    const endpoint = new URL(env.STUDIO_NOTIFY_URL);
-    if (endpoint.protocol !== "https:") throw Error();
-    const response = await fetcher(endpoint.href, {
-      method: "POST",
-      redirect: "error",
-      signal: AbortSignal.timeout(12000),
-      headers: {
-        Authorization: "Bearer " + env.STUDIO_NOTIFY_TOKEN,
-        "Content-Type": "application/json",
-        "Idempotency-Key": "vp-studio-" + id,
-      },
-      body: JSON.stringify({
-        type: "studio-inquiry",
-        inquiryId: leased.inquiry_id,
-        adminUrl: env.PUBLIC_ORIGIN + admin + "/#" + leased.inquiry_id,
-      }),
-    });
-    sent = response.ok;
-  } catch {}
-  await env.STUDIO_DB.prepare(
-    "UPDATE studio_outbox SET state=?,lease_until=0,updated_at=? WHERE id=?",
+    const result = await sendInquiryNotification(
+      env,
+      { inquiryId: leased.inquiry_id, outboxId: id },
+      fetcher,
+    );
+    sent = result.accepted;
+    messageId = result.messageId;
+    if (!sent) failure = "adapter-failure";
+  } catch (error) {
+    failure = notificationFailure(error, notificationTransport(env));
+  }
+  const written = await env.STUDIO_DB.prepare(
+    "UPDATE studio_outbox SET state=?,lease_until=0,updated_at=?,provider_message_id=?,failure_code=? WHERE id=? AND state='sending' AND attempts=? AND lease_until=? RETURNING id",
   )
-    .bind(sent ? "sent" : "failed", new Date().toISOString(), id)
-    .run();
-  return sent;
+    .bind(
+      sent ? "sent" : "failed",
+      new Date().toISOString(),
+      messageId,
+      failure,
+      id,
+      leased.attempts,
+      leaseUntil,
+    )
+    .first();
+  return Boolean(written && sent);
 }
 export async function handleStudio(
   request,
@@ -192,7 +208,9 @@ export async function handleStudio(
         throw fail("Same-origin inquiry required.", 403);
       if (!ready(env, governance))
         throw fail(
-          "Online inquiries are not active yet. Please email velvetandpixel@gmail.com.",
+          "Online inquiries are not active yet. Please email " +
+            contacts.projectInquiries +
+            ".",
           503,
         );
       const value = validateInquiry(await json(request));
@@ -206,11 +224,26 @@ export async function handleStudio(
       value.payload.noticeVersion = policy.noticeVersion;
       await rate(env, request);
       const existing = await env.STUDIO_DB.prepare(
-        "SELECT id FROM studio_inquiries WHERE request_id=?",
+        "SELECT id,payload,estimate FROM studio_inquiries WHERE request_id=?",
       )
         .bind(value.requestId)
         .first();
-      if (existing) return reply({ accepted: true, reference: existing.id });
+      const payload = JSON.stringify(value.payload);
+      const estimateRecord = value.computed
+        ? JSON.stringify({
+            selection: value.selection,
+            computed: value.computed,
+          })
+        : null;
+      const replay = (stored) => {
+        if (stored.payload !== payload || stored.estimate !== estimateRecord)
+          throw fail(
+            "This inquiry was already saved with different details. Reload to start a new inquiry.",
+            409,
+          );
+        return reply({ accepted: true, reference: stored.id });
+      };
+      if (existing) return replay(existing);
       const check = await fetcher(
         "https://challenges.cloudflare.com/turnstile/v0/siteverify",
         {
@@ -239,37 +272,52 @@ export async function handleStudio(
         customerId = crypto.randomUUID(),
         created = new Date().toISOString(),
         outboxId = crypto.randomUUID();
-      await env.STUDIO_DB.batch([
-        env.STUDIO_DB.prepare(
-          "INSERT INTO studio_customers(id,email,name,business_name,created_at) VALUES(?,?,?,?,?) ON CONFLICT(email) DO NOTHING",
-        ).bind(
-          customerId,
-          value.payload.email,
-          value.payload.name,
-          value.payload.businessName,
-          created,
-        ),
-        env.STUDIO_DB.prepare(
-          "INSERT INTO studio_inquiries(id,request_id,customer_id,payload,estimate,created_at,updated_at) VALUES(?,?,(SELECT id FROM studio_customers WHERE email=?),?,?,?,?)",
-        ).bind(
-          id,
-          value.requestId,
-          value.payload.email,
-          JSON.stringify(value.payload),
-          value.computed
-            ? JSON.stringify({
-                selection: value.selection,
-                computed: value.computed,
-              })
-            : null,
-          created,
-          created,
-        ),
-        env.STUDIO_DB.prepare(
-          "INSERT INTO studio_outbox(id,inquiry_id,updated_at) VALUES(?,?,?)",
-        ).bind(outboxId, id, created),
-      ]);
-      const task = deliverNotification(env, outboxId, fetcher, governance);
+      try {
+        await env.STUDIO_DB.batch([
+          env.STUDIO_DB.prepare(
+            "INSERT INTO studio_customers(id,email,name,business_name,created_at) VALUES(?,?,?,?,?) ON CONFLICT(email) DO NOTHING",
+          ).bind(
+            customerId,
+            value.payload.email,
+            value.payload.name,
+            value.payload.businessName,
+            created,
+          ),
+          env.STUDIO_DB.prepare(
+            "INSERT INTO studio_inquiries(id,request_id,customer_id,payload,estimate,created_at,updated_at) VALUES(?,?,(SELECT id FROM studio_customers WHERE email=?),?,?,?,?)",
+          ).bind(
+            id,
+            value.requestId,
+            value.payload.email,
+            JSON.stringify(value.payload),
+            value.computed
+              ? JSON.stringify({
+                  selection: value.selection,
+                  computed: value.computed,
+                })
+              : null,
+            created,
+            created,
+          ),
+          env.STUDIO_DB.prepare(
+            "INSERT INTO studio_outbox(id,inquiry_id,updated_at) VALUES(?,?,?)",
+          ).bind(outboxId, id, created),
+        ]);
+      } catch (error) {
+        const stored = await env.STUDIO_DB.prepare(
+          "SELECT id,payload,estimate FROM studio_inquiries WHERE request_id=?",
+        )
+          .bind(value.requestId)
+          .first();
+        if (stored) return replay(stored);
+        throw error;
+      }
+      const task = deliverNotification(
+        env,
+        outboxId,
+        fetcher,
+        governance,
+      ).catch(() => false);
       if (waitUntil) waitUntil(task);
       else await task;
       return reply({ accepted: true, reference: id }, 201);
@@ -361,7 +409,13 @@ export async function handleStudio(
       )
         .bind(row.id)
         .all();
+      const notification = await env.STUDIO_DB.prepare(
+        "SELECT state,attempts,provider_message_id,failure_code FROM studio_outbox WHERE inquiry_id=?",
+      )
+        .bind(row.id)
+        .first();
       return reply({
+        notification,
         inquiry: {
           ...row,
           payload: JSON.parse(row.payload),
@@ -439,17 +493,32 @@ export async function handleStudio(
       return reply(draft, 201);
     }
     if (request.method === "POST" && match[2] === "retry-notification") {
-      if (Object.keys(body).length)
-        throw fail("No notification payload is accepted.");
+      if (
+        Object.keys(body).some((k) => k !== "acknowledgePossibleDuplicate") ||
+        (body.acknowledgePossibleDuplicate !== undefined &&
+          typeof body.acknowledgePossibleDuplicate !== "boolean")
+      )
+        throw fail("Invalid notification retry request.");
       const outbox = await env.STUDIO_DB.prepare(
-        "SELECT id FROM studio_outbox WHERE inquiry_id=?",
+        "SELECT id,state,failure_code FROM studio_outbox WHERE inquiry_id=?",
       )
         .bind(row.id)
         .first();
+      if (
+        outbox?.failure_code === "delivery-unknown" &&
+        body.acknowledgePossibleDuplicate !== true
+      )
+        throw fail(
+          "Check email provider history before retrying; the previous notification may have been accepted.",
+          409,
+        );
+      const acceptedByEmailService = outbox
+        ? await deliverNotification(env, outbox.id, fetcher, governance)
+        : false;
       return reply({
-        delivered: outbox
-          ? await deliverNotification(env, outbox.id, fetcher, governance)
-          : false,
+        acceptedByEmailService,
+        // Compatibility alias: service acceptance only, never inbox delivery evidence.
+        delivered: acceptedByEmailService,
       });
     }
     throw fail("Method not allowed.", 405);

@@ -87,6 +87,7 @@ const migrations = [
   "0002_business_publication.sql",
   "0003_customer_portal.sql",
   "0004_commercial_conversion.sql",
+  "0005_inquiry_delivery.sql",
 ];
 await mkdir(resolve(out, "drizzle/meta"), { recursive: true });
 await mkdir(resolve(out, "dist/server/drizzle/meta"), { recursive: true });

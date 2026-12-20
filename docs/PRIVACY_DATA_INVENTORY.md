@@ -1,25 +1,12 @@
 # PRIVACY_DATA_INVENTORY
 
-## Limited Start a Project production release — integration boundary
-
-The owner confirmed that projects@velvetandpixel.com and support@velvetandpixel.com are created and authorized publishing working project inquiries. PR #4 (https://github.com/pirotess8330/velvet-and-pixel/pull/4) isolates an email-first page from production main; source 23c368d249f520a93db26f59240132f2c141814d merged as bdddd677e069a2272e8a5f0b0df76aba587137c0. Deployment run 50614415957 completed successfully. Live https://velvetandpixel.com/start-a-project/ returns HTTPS 200; Chromium verifies its canonical URL, active draft preparation, projects@ recipient, honest unsent status and no HTTP form submission. Homepage entry links, sitemap and sampled existing application/support/privacy routes return the expected content. No email was sent; actual inbox receipt remains UNVERIFIED.
-
-The production /start-a-project/ prepares an email draft entirely in the browser, addressed to projects@velvetandpixel.com. Visitors review and send in their own email application. No automatic site submission, backend email service, customer record, invitation, payment or marketing enrollment is activated. support@ is used for development support; app-specific policy/contact URLs and general studio Gmail remain unchanged. Full commercial review source and private portal remain separate.
-
-Actual processing: name and project description, optional business/location/website/budget/timing, remain in browser page memory. No new cookies/local/session storage or trackers. Explicit Copy writes the prepared message to clipboard. Opening the draft passes the message to the visitor's email application; sending uses their mail provider and the configured domain routing/recipient mailbox. Domain MX is Cloudflare Email Routing; individual forwarding destination, receiving provider, delegated access, retention/backups/export/deletion and reply identity remain UNVERIFIED. Alias creation is owner-confirmed, not delivery proof. No test email was sent.
-
-Astro check passes (82 files, zero diagnostics; this supersedes an earlier provisional 81-file count), production build 28 pages, full tests and dedicated message-composition tests pass. Browser verification covers 360/390/430/768/1440px, no overflow, recipient/draft encoding, honest unsent status, edit invalidation, full long-message fallback, no-JS direct contact and homepage links. PR CI run 50614279065 passes. No legal draft has been published. Automatic HTTP submission remains pending configured runtime/transactional transport and reviewed privacy/legal readiness.
-
-Future merge requirement: preserve this working production inquiry entry point until automatic submission is production-ready. Do not overwrite it with the commercial review's disabled backend form or revert owner-created aliases to proposed status. Reconcile the two routes explicitly; retain the review's deliberate calculator handoff and other approved UI work. The wider commercial platform has not been authorized for wholesale production deployment.
-
-
 Review: 2026-12-19. Technical inventory, not an approved legal policy or a claim of regulatory compliance.
 
 Velvet & Pixel central public website and commercial review; application-specific practices/policies remain separate.
 
 ## Publication and source boundary
 
-Published baseline: `5df47b10c7ddefb3e9e10267296f13b88e92268c`. The wider commercial implementation and this privacy addendum remain in review. Online inquiries/admin storage are not live; no current general website/program policy text is approved in the source registry. Existing application privacy/terms pages remain authoritative and unchanged.
+Published baseline: `baccb6b9ae724bf5c9636aae354cb1dddbcbb779`. The wider commercial implementation and this privacy addendum remain in review. Online inquiries/admin storage are not live; no current general website/program policy text is approved in the source registry. Existing application privacy/terms pages remain authoritative and unchanged.
 
 The inventory distinguishes source-proven behavior from provider configuration that is UNVERIFIED. No unspecified retention, backup window, consent exemption or legal compliance is assumed. Browser QA and anonymous public snapshots support observations; they cannot prove account-level log settings or all provider internals.
 
@@ -77,9 +64,9 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 **Browser/server processing:** Visitor mail app/email providers and operator mailbox, not a website form database.
 
-**Storage location:** Existing velvetandpixel@gmail.com mailbox and sender/provider copies; website does not archive mail.
+**Storage location:** Existing general studio Gmail mailbox; projects@velvetandpixel.com and support@velvetandpixel.com are owner-confirmed created role addresses. Exact alias forwarding destinations, mailbox access, provider retention and receipt remain account-level verification items. Website does not archive email.
 
-**Third parties:** Google/Gmail for the studio mailbox and the visitor’s chosen email provider.
+**Third parties:** Google/Gmail for the existing general mailbox; domain routing and role-address recipient providers require account confirmation; visitor email provider.
 
 **Administrative access:** Authorized studio mailbox access; actual delegation/retention rules require confirmation.
 
@@ -108,11 +95,11 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 **Purpose:** Evaluate scope, reply about the inquiry and prepare preliminary estimates.
 
-**Browser/server processing:** Form values stay in browser memory before submission; server validates, recalculates and durably stores accepted data.
+**Browser/server processing:** Form values stay in browser memory before submission; server validates, recalculates and durably stores accepted data. In-flight fields are locked; network failure retains input and the original request ID for safe replay. Same ID with different content is rejected and simultaneous duplicates resolve to one stored record/outbox.
 
 **Storage location:** Proposed isolated Cloudflare STUDIO_DB: studio_customers, studio_inquiries and preliminary quote records. No production D1 provisioned in current source configuration.
 
-**Third parties:** Cloudflare; notification adapter receives references only, separately inventoried.
+**Third parties:** Cloudflare Worker/D1/Turnstile; optional Cloudflare Email Service or existing approved adapter receives references only, separately inventoried.
 
 **Administrative access:** Owner-only studio desk and D1 account access, not a public customer account.
 
@@ -122,7 +109,7 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 **Access, export and deletion:** Owner can read individual inquiry JSON and limited lists through protected APIs; full operational export/rectification/erasure procedures are not implemented. Manual database procedure requires approval.
 
-**User controls:** Optional fields, selection opt-in/discard, no submission until deliberate action, direct email alternative, visible stored-reference confirmation.
+**User controls:** Optional fields, explicit selection opt-in, calculator clear/reset, no data submission until deliberate action, direct projects@ email alternative and stored-reference confirmation. No inquiry-side calculator discard control.
 
 **Security:** Same-origin JSON, body/field caps, validation, prepared SQL, rate limits, Turnstile, idempotency, durable acceptance, no-store private responses, existing Access authorization.
 
@@ -463,19 +450,19 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 ## Internal new-inquiry notification adapter
 
-**Status:** Prepared; no provider selected or real notification sent
+**Status:** Reviewed-source implementation; production not activated. Optional Cloudflare Email Service binding and legacy reference-only adapter; no actual provider delivery verified.
 
-**Information:** Inquiry UUID, internal admin URL, stable outbox/idempotency reference and delivery attempt metadata. No contact/project text in the adapter payload.
+**Information:** Inquiry/outbox reference and private Studio HQ link; native sender/recipient mailbox identifiers and provider acceptance ID/failure code. Visitor names, email addresses and project descriptions are not included in internal notification content.
 
 **Collection method:** Durable acceptance creates an outbox row; one event-driven attempt and owner-triggered bounded retries.
 
 **Purpose:** Alert the studio about an accepted inquiry, not subscribe or market to the visitor.
 
-**Browser/server processing:** Server-to-server HTTPS with a configured secret.
+**Browser/server processing:** Worker performs an event-driven send after atomic inquiry/outbox persistence. Native structured send uses the existing Cloudflare account when explicitly configured; the previous approved adapter path remains supported. A lease/attempt fence prevents late results overwriting newer evidence. Unknown acceptance requires explicit owner acknowledgment before a possibly duplicate retry.
 
-**Storage location:** studio_outbox; approved provider would hold its own delivery logs/mail copies.
+**Storage location:** Existing dedicated D1 studio_outbox adds provider_message_id and failure_code through additive migration0005. Actual native delivery also involves Cloudflare Email Service and the configured destination mailbox; no marketing storage or ChatGPT runtime.
 
-**Third parties:** Notification provider/adapter remains unselected; Cloudflare Worker/D1.
+**Third parties:** Cloudflare Email Service only if configured/verified; recipient mailbox/routing providers require account-level assessment. Existing custom adapter provider remains configuration-dependent.
 
 **Administrative access:** Existing signed Cloudflare Access owner allowlist; server verifies issuer, audience, signature, expiry and owner identity. No Heartbreaker staff/customer role or competitive-use integration.
 
@@ -485,11 +472,11 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 **Access, export and deletion:** Owner can inspect/retry delivery state; no end-to-end provider export/erasure implemented.
 
-**User controls:** UI confirms stored acceptance; no automatic visitor marketing email or promised email confirmation.
+**User controls:** Owner can see saved inquiries and notification states, inspect provider evidence and retry up to three attempts. Unknown acceptance requires an explicit possible-duplicate acknowledgment. No customer email/invitation or marketing subscription is sent.
 
-**Security:** Reference-only payload, server credential, 12-second timeout, lease, same idempotency key and maximum three attempts.
+**Security:** Fixed projects@velvetandpixel.com recipient, verified-domain sender requirement, private references only, owner-authorized retries, no raw provider error messages stored. Service acceptance is distinguished from inbox delivery.
 
-**Unresolved requirements:** Select/approve adapter/provider, sender/recipient, processing terms, retention and failure handling before activation.
+**Unresolved requirements:** Cloudflare domain onboarding, recipient verification/free-plan eligibility, credentials/bindings and actual mailbox receipt; approved privacy/processor/retention/export/deletion/backup/contact reviews. No billable upgrade or guaranteed deliverability assumed.
 
 **Source evidence:** commercial/worker.mjs#deliverNotification; commercial/DEPLOYMENT.md
 
@@ -824,6 +811,30 @@ The inventory distinguishes source-proven behavior from provider configuration t
 **Source evidence:** commercial/conversion/*; commercial/migrations/0004_commercial_conversion.sql; commercial/test/conversion.mjs; src/scripts/customer-portal.ts; owner usability pass: commercial/portal/owner-guide.mjs and owner-only proposal-preview
 
 
+## Prior implementation milestones retained from the readable companion
+
+## Limited Start a Project production release — integration boundary
+
+The owner confirmed that projects@velvetandpixel.com and support@velvetandpixel.com are created and authorized publishing working project inquiries. PR #4 (https://github.com/pirotess8330/velvet-and-pixel/pull/4) isolates an email-first page from production main; source 23c368d249f520a93db26f59240132f2c141814d merged as bdddd677e069a2272e8a5f0b0df76aba587137c0. Deployment run 50614415957 completed successfully. Live https://velvetandpixel.com/start-a-project/ returns HTTPS 200; Chromium verifies its canonical URL, active draft preparation, projects@ recipient, honest unsent status and no HTTP form submission. Homepage entry links, sitemap and sampled existing application/support/privacy routes return the expected content. No email was sent; actual inbox receipt remains UNVERIFIED.
+
+The production /start-a-project/ prepares an email draft entirely in the browser, addressed to projects@velvetandpixel.com. Visitors review and send in their own email application. No automatic site submission, backend email service, customer record, invitation, payment or marketing enrollment is activated. support@ is used for development support; app-specific policy/contact URLs and general studio Gmail remain unchanged. Full commercial review source and private portal remain separate.
+
+Actual processing: name and project description, optional business/location/website/budget/timing, remain in browser page memory. No new cookies/local/session storage or trackers. Explicit Copy writes the prepared message to clipboard. Opening the draft passes the message to the visitor's email application; sending uses their mail provider and the configured domain routing/recipient mailbox. Domain MX is Cloudflare Email Routing; individual forwarding destination, receiving provider, delegated access, retention/backups/export/deletion and reply identity remain UNVERIFIED. Alias creation is owner-confirmed, not delivery proof. No test email was sent.
+
+Astro check passes (82 files, zero diagnostics; this supersedes an earlier provisional 81-file count), production build 28 pages, full tests and dedicated message-composition tests pass. Browser verification covers 360/390/430/768/1440px, no overflow, recipient/draft encoding, honest unsent status, edit invalidation, full long-message fallback, no-JS direct contact and homepage links. PR CI run 50614279065 passes. No legal draft has been published. Automatic HTTP submission remains pending configured runtime/transactional transport and reviewed privacy/legal readiness.
+
+Future merge requirement: preserve this working production inquiry entry point until automatic submission is production-ready. Do not overwrite it with the commercial review's disabled backend form or revert owner-created aliases to proposed status. Reconcile the two routes explicitly; retain the review's deliberate calculator handoff and other approved UI work. The wider commercial platform has not been authorized for wholesale production deployment.
+
+## Prior processing note retained from the readable companion
+
+## Asset Manager batch export — actual processing addition
+
+Owner-selected JSON exports reuse existing private campaign configuration. Template IDs/catalog revision are POSTed to the existing owner-authenticated Worker; a DO read snapshot prepares canonical HTML/plain/config including campaign signature addresses and existing subject/defaults. No recipient records, personalized message contents, private Drive folders or credentials are included. Generation does not write application storage or contact Outreach/Drive. Explicit browser download uses an in-memory Blob, revoked on selection/settings change; no new cookies, browser persistent storage, processor, tracking or retention policy. The downloaded file is private and remains under owner/browser control. Existing provider request handling/log practices remain as inventoried. Real production Worker deployment and receiving batch-import adoption are pending. Synthetic local tests do not establish live deployment. Source footer hashes identify the actual producer version; no changes to footer content or legal text were made.
+
+## Direct inquiry delivery implementation — not activated
+
+Adds optional Cloudflare native notification, durable provider acceptance/failure evidence, bounded acknowledged ambiguous retries, lease fencing, exact replay/conflict/concurrency handling, in-flight form protection and canonical projects@ contact. All tests use synthetic storage/intercepted email. Public email-first page remains active; production deployment/approved policy and infrastructure acceptance are pending. No real inquiry or email sent.
+
 ## Maintenance and launch gate
 
 Source authority: `commercial/data/privacy-inventory.json`; this Markdown is its readable companion. Update both when a collection field, processor, cookie/storage key, logging/retention behavior, authorization or deployment changes. Re-run source/egress/private-projection/inquiry tests before activating a feature.
@@ -831,7 +842,3 @@ Source authority: `commercial/data/privacy-inventory.json`; this Markdown is its
 `commercial/data/governance.json` keeps the operational review pending. Even complete infrastructure and STUDIO_ENABLED cannot enable new inquiries unless an approved effective website privacy version and documented owner/processor/retention/deletion/backup/contact review exist. This is an engineering safeguard, not independent proof that a legal assessment was performed. Final legal wording is authored/approved separately.
 
 No marketing outreach, payment activation, new trackers, public registration or binding draft agreements are authorized by this document.
-
-## Asset Manager batch export — actual processing addition
-
-Owner-selected JSON exports reuse existing private campaign configuration. Template IDs/catalog revision are POSTed to the existing owner-authenticated Worker; a DO read snapshot prepares canonical HTML/plain/config including campaign signature addresses and existing subject/defaults. No recipient records, personalized message contents, private Drive folders or credentials are included. Generation does not write application storage or contact Outreach/Drive. Explicit browser download uses an in-memory Blob, revoked on selection/settings change; no new cookies, browser persistent storage, processor, tracking or retention policy. The downloaded file is private and remains under owner/browser control. Existing provider request handling/log practices remain as inventoried. Real production Worker deployment and receiving batch-import adoption are pending. Synthetic local tests do not establish live deployment. Source footer hashes identify the actual producer version; no changes to footer content or legal text were made.

@@ -50,7 +50,7 @@ async function load() {
     el("p", inquiry.business_name + " · " + inquiry.email, article);
     el(
       "p",
-      inquiry.created_at + " · notification " + inquiry.notification_state,
+      inquiry.created_at + " · notification: " + ({pending:"Waiting",sending:"Being submitted",sent:"Accepted by email service",failed:"Needs attention"}[inquiry.notification_state] || "Not configured"),
       article,
     );
   }
@@ -60,10 +60,29 @@ async function open(id) {
   const data = await api("/inquiries/" + id);
   const target = $("detail");
   target.replaceChildren();
-  el("h2", "Inquiry " + id, target);
   const payload = data.inquiry.payload;
-  for (const [key, value] of Object.entries(payload))
-    el("p", key + ": " + String(value), target);
+  el("h2", payload.businessName || payload.name || "Project inquiry", target);
+  el("p", "Received " + data.inquiry.created_at + " · Reference " + id, target);
+  el("h3", "What they would like to build", target);
+  el("p", payload.description, target);
+  const labels = {name:"Name",businessName:"Business",email:"Reply email",phone:"Phone",professionId:"Profession or industry",location:"Location",website:"Existing website",serviceId:"Requested service",objectives:"Business goals",functionality:"Needed functionality",budget:"Approximate budget",timeline:"Desired timing",interests:"Ongoing service interests"};
+  for (const [key, label] of Object.entries(labels)) if (payload[key]) {
+    const p = el("p", undefined, target);
+    el("strong", label + ": ", p);
+    p.append(document.createTextNode(key.endsWith("Id") ? String(payload[key]).replaceAll("-", " ") : String(payload[key])));
+  }
+  if (payload.localRequested) el("p", "Spokane Local Business Program eligibility review requested. This does not approve a discount.", target);
+  el("h3", "Email notification", target);
+  el("p", ({sent:"Accepted by the email service. Inbox delivery is not confirmed here.",failed:"The inquiry is saved. Its email notification needs attention.",pending:"The inquiry is saved. Notification is waiting.",sending:"The inquiry is saved. Notification is being submitted."}[data.notification?.state] || "The inquiry is saved. No notification record is available."), target);
+  if (data.notification?.failure_code === 'delivery-unknown') el("p", "The email service may already have accepted this notice. Check its history before retrying; another attempt could duplicate the notification.", target);
+  const technical = el("details", undefined, target);
+  el("summary", "Submission and notification details", technical);
+  for (const [key,label] of Object.entries({privacyPolicyVersion:"Privacy policy version",noticeVersion:"Inquiry notice version",dataConsent:"Contact acknowledgment",selectionConsent:"Calculator attachment permission"})) if (payload[key] !== undefined) el("p", label + ": " + String(payload[key]), technical);
+  if (data.notification) {
+    el("p", "Notification attempts: " + data.notification.attempts + " of 3", technical);
+    if (data.notification.provider_message_id) el("p", "Email service reference: " + data.notification.provider_message_id, technical);
+    if (data.notification.failure_code) el("p", "Email service status: " + data.notification.failure_code, technical);
+  }
   const statusLabel = el("label", "Inquiry status", target);
   const status = el("select", undefined, statusLabel);
   for (const value of [
@@ -131,16 +150,18 @@ async function open(id) {
     "Retry internal notification (maximum three attempts)",
     target,
     async () => {
+      const uncertain = data.notification?.failure_code === 'delivery-unknown';
+      if (uncertain && !confirm('The email service may already have accepted this notification. Check its history first. Retry anyway, accepting a possible duplicate notification?')) return;
       const result = await api(
         "/inquiries/" + id + "/retry-notification",
         "POST",
-        {},
+        uncertain ? {acknowledgePossibleDuplicate:true} : {},
       );
       el(
         "p",
-        result.delivered
-          ? "Notification delivered."
-          : "Not delivered: check configuration, provider or retry limit.",
+        result.acceptedByEmailService
+          ? "Notification accepted by the email service. Inbox delivery is not confirmed here."
+          : "Not accepted: check configuration, email service or retry limit. The inquiry is still saved.",
         target,
       );
     },

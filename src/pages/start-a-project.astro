@@ -1,4 +1,5 @@
 ---
+import contacts from "../data/studio-contacts.json";
 import Layout from "../layouts/Layout.astro";
 import { catalog } from "../../commercial/lib/pricing.mjs";
 ---
@@ -166,8 +167,9 @@ import { catalog } from "../../commercial/lib/pricing.mjs";
         records or payment-card details.
       </p><p>
         Prefer email? <a
-          href="mailto:velvetandpixel@gmail.com?subject=Project%20inquiry"
-          >velvetandpixel@gmail.com</a
+          href={"mailto:" +
+            contacts.projectInquiries +
+            "?subject=Project%20inquiry"}>{contacts.projectInquiries}</a
         >
       </p><p>
         <a href="/development-services/#estimate"

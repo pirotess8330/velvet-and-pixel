@@ -18,7 +18,7 @@
     "marketing:admin:build": "node admin/marketing/scripts/build.mjs",
     "marketing:admin:test": "node admin/marketing/test/security.mjs",
     "marketing:admin:review": "node admin/marketing/test/browser.mjs",
-    "test:commercial": "node commercial/test/pricing.mjs && node commercial/test/worker.mjs",
+    "test:commercial": "node commercial/test/pricing.mjs && node commercial/test/worker.mjs && node commercial/test/inquiry-delivery.mjs",
     "test:community": "node commercial/test/community.mjs",
     "test:privacy": "node scripts/build-privacy-inventory.mjs --check && node commercial/test/privacy.mjs",
     "test:portal": "node commercial/test/portal.mjs",
