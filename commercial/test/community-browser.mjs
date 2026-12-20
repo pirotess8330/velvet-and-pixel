@@ -85,7 +85,7 @@ const official = page.getByRole("link", {
 });
 assert.equal(
   await official.getAttribute("href"),
-  "https://heartbreakerspokane.com/",
+  "https://www.heartbreakerspokane.com/",
 );
 await official.focus();
 assert(await official.evaluate((e) => document.activeElement === e));

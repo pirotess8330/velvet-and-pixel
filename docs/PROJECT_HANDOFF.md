@@ -1,5 +1,12 @@
 # Studio website project handoff
 
+## Heartbreaker direct www link correction
+
+Owner mobile screenshots report a certificate warning for the bare Heartbreaker domain. Production PR #5 changes the shared business/project links to https://www.heartbreakerspokane.com/ directly; review source receives the same URL correction and browser expectation update to prevent regression. Production source881c5474eb6af2f6c825da0576287a0d0504bc61 merged as bc26d52bb1eba0da277bb180bc87145e06f4fe6c. CI run50614803197 passes. Build28pages, community permission tests and link/metadata/policy checks1169references pass; all4 generated external Heartbreaker links across4pages use www.
+
+Chromium opens the www homepage HTTP200 without ignoring certificate errors. Origin certificate health remains UNVERIFIED: raw TLS connections were unavailable and Chromium observes the environment's TLS proxy certificate. This is a Velvet & Pixel link correction, not a bare-domain certificate repair. No DNS, Heartbreaker hosting, assets, policy URLs, inquiry backend, payment or invitation changes. Production deployment run50614914588 succeeded. Live Chromium confirms HTTPS200 for all4 portfolio/network pages, each links directly to www, and an actual Visit the live website click opens the Heartbreaker www homepage. No certificate-error bypass. Origin TLS remains independently UNVERIFIED as above.
+
+
 ## Limited Start a Project production release — integration boundary
 
 The owner confirmed that projects@velvetandpixel.com and support@velvetandpixel.com are created and authorized publishing working project inquiries. PR #4 (https://github.com/pirotess8330/velvet-and-pixel/pull/4) isolates an email-first page from production main; source 23c368d249f520a93db26f59240132f2c141814d merged as bdddd677e069a2272e8a5f0b0df76aba587137c0. Deployment run 50614415957 completed successfully. Live https://velvetandpixel.com/start-a-project/ returns HTTPS 200; Chromium verifies its canonical URL, active draft preparation, projects@ recipient, honest unsent status and no HTTP form submission. Homepage entry links, sitemap and sampled existing application/support/privacy routes return the expected content. No email was sent; actual inbox receipt remains UNVERIFIED.

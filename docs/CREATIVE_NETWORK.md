@@ -17,7 +17,7 @@ The extended commercial review also links the Network from the program/services 
 
 Verified December19 via actual HTTPS200 pages:
 
-- https://heartbreakerspokane.com/ (canonical business link; live website uses www)
+- https://www.heartbreakerspokane.com/ (direct official www address; avoids the bare-domain TLS redirect)
 - https://www.heartbreakerspokane.com/tattoo-artists/
 - https://www.heartbreakerspokane.com/piercings/
 - https://www.heartbreakerspokane.com/hiring/
