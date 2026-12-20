@@ -18,7 +18,10 @@ if (
     "Use the separately registered private sample Site with DB/BUCKET bindings.",
   );
 const map = {},
-  queue = ["/portal/index.html"];
+  queue = [
+    "/portal/index.html",
+    "/email-media/global/velvet-and-pixel-wordmark.png",
+  ];
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -83,6 +86,7 @@ const migrations = [
   "0001_studio.sql",
   "0002_business_publication.sql",
   "0003_customer_portal.sql",
+  "0004_commercial_conversion.sql",
 ];
 await mkdir(resolve(out, "drizzle/meta"), { recursive: true });
 await mkdir(resolve(out, "dist/server/drizzle/meta"), { recursive: true });

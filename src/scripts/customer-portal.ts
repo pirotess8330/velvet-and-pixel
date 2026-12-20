@@ -85,6 +85,10 @@ async function overview() {
       p.textContent = m.customer_message;
       el("portal-messages").append(p);
     }
+    el("portal-proposal-list").replaceChildren();
+    for (const v of ["requirements", "assets", "proposals"])
+      show("portal-" + v, false);
+    show("portal-overview", true);
     render();
   } finally {
     el("portal-projects").inert = false;
@@ -335,11 +339,12 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
     try {
       await save();
       if (blocked) return;
-      for (const v of ["overview", "requirements", "assets"])
+      for (const v of ["overview", "requirements", "assets", "proposals"])
         show("portal-" + v, v === button.dataset.view);
       for (const b of document.querySelectorAll("[data-view]"))
         b.setAttribute("aria-current", String(b === button));
       if (button.dataset.view === "assets") await assets();
+      if (button.dataset.view === "proposals") await proposals();
     } catch (e) {
       fail(e);
     }
@@ -407,3 +412,100 @@ void (async () => {
     fail(e);
   }
 })();
+
+async function proposals() {
+  const selected = project,
+    b = await api(path("proposals"));
+  if (selected !== project) return;
+  const list = el("portal-proposal-list");
+  list.replaceChildren();
+  if (!b.versions.length) {
+    list.textContent = "The studio has not shared a proposal yet.";
+    return;
+  }
+  for (const v of b.versions) {
+    const box = document.createElement("section"),
+      heading = document.createElement("h3"),
+      details = document.createElement("p"),
+      link = document.createElement("a"),
+      form = document.createElement("form"),
+      label = document.createElement("label"),
+      select = document.createElement("select"),
+      messageLabel = document.createElement("label"),
+      message = document.createElement("textarea"),
+      submit = document.createElement("button"),
+      result = document.createElement("p");
+    heading.textContent =
+      v.snapshot.content.title + " · revision " + v.draft_revision;
+    details.textContent = v.snapshot.content.summary;
+    const pricing = document.createElement("p"),
+      estimate = v.snapshot.pricing.estimate;
+    pricing.textContent =
+      (estimate.oneTimeCents === null
+        ? "Individually scoped"
+        : new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD",
+          }).format(estimate.oneTimeCents / 100)) +
+      " preliminary development estimate. Tax not calculated. Optional monthly services: " +
+      new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      }).format(estimate.monthlyCents / 100) +
+      ".";
+    link.href =
+      "/api/portal/" +
+      path("proposal-print") +
+      "&version=" +
+      encodeURIComponent(v.id);
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Read the full discussion record";
+    for (const [value, text] of [
+      ["questions", "I have questions"],
+      ["request-changes", "Request changes"],
+      ["ready-to-discuss", "Ready to discuss next steps"],
+    ]) {
+      const o = document.createElement("option");
+      o.value = value;
+      o.textContent = text;
+      select.append(o);
+    }
+    label.textContent = "Your response";
+    label.append(select);
+    messageLabel.textContent = "Questions or feedback";
+    message.maxLength = 4000;
+    messageLabel.append(message);
+    submit.textContent = "Send discussion response";
+    result.setAttribute("role", "status");
+    form.className = "studio-form";
+    form.append(label, messageLabel, submit, result);
+    let requestId = crypto.randomUUID();
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      submit.disabled = true;
+      try {
+        await api(
+          "proposal-response?project=" + encodeURIComponent(selected),
+          "POST",
+          {
+            versionId: v.id,
+            action: select.value,
+            message: message.value,
+            requestId,
+          },
+        );
+        result.textContent =
+          "Response saved. No agreement accepted or payment made.";
+        requestId = crypto.randomUUID();
+      } catch (e) {
+        result.textContent =
+          e instanceof Error ? e.message : "Unable to save response.";
+      } finally {
+        submit.disabled = false;
+      }
+    };
+    box.append(heading, details, pricing, link, form);
+    list.append(box);
+  }
+}

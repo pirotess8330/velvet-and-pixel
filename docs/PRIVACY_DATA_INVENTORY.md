@@ -778,6 +778,39 @@ The inventory distinguishes source-proven behavior from provider configuration t
 **Source evidence:** /workspace/artifacts/privacy-review/live-audit.json; anonymous public HTML snapshots
 
 
+## Versioned proposals, customer discussion and template preparation
+
+**Status:** Implemented in review source and isolated sample preview only; production conversion not activated
+
+**Information:** Project scope, selected services, server-calculated preliminary prices, manually reviewed eligibility reference (owner-only), internal notes, customer discussion responses, actor IDs/timestamps; imported structured master text/version/hash and blocked document intents. No payment-card data or signature acceptance.
+
+**Collection method:** Intentional owner draft editing/autosave, explicit share/withdraw and customer discussion submission through existing authenticated portal APIs. Planning-master JSON import is explicit owner action.
+
+**Purpose:** Prepare scoped nonbinding proposals, preserve pricing and review history, validate future approved-template integration.
+
+**Browser/server processing:** Server-side validation/pricing and project authorization; browser form state in memory. Existing client calculators remain browser-local until intentionally associated with an inquiry or project.
+
+**Storage location:** Private studio D1 tables in migration 0004. Customer projections exclude draft-only notes, eligibility evidence and selection inputs. Draft print HTML generated on demand; no permanent PDF/object storage writes. Private review uses existing isolated sample D1/R2.
+
+**Third parties:** Existing Cloudflare deployment/database infrastructure; owner-private Sites review boundary for synthetic sample only. No new email, payment or document provider. Google Drive masters are source references, not runtime data dependencies.
+
+**Administrative access:** Existing single-owner Cloudflare Access authorization; existing customer session plus active project membership checked on every customer request.
+
+**Retention:** No approved fixed retention period. Shared versions/catalog snapshots/template versions are immutable through ordinary workflows; require an authorized retention/export/deletion procedure before production activation.
+
+**Backups:** No new backup job. Actual provider backup/recovery behavior remains subject to infrastructure review; immutable history is not a backup.
+
+**Access, export and deletion:** Authorized print-friendly nonbinding records; no general customer-data export/deletion workflow yet. Drafts editable with optimistic concurrency. Withdrawn shared versions retained privately. Dedicated reviewed retention tooling still required.
+
+**User controls:** Explicit sharing separate from autosave; customer questions/request-changes/ready-to-discuss actions are nonbinding. No automatic marketing enrollment, work authorization, electronic acceptance, charges or emails.
+
+**Security:** Existing same-origin/CSRF, bounded JSON and owner/session guards; server-side catalog/eligibility calculation, immutable snapshots, conditional revision writes, escaped text-only stationery with restrictive CSP, idempotent responses and blocked/deduplicated final-artifact plans.
+
+**Unresolved requirements:** Approved legal masters, actual production retention/export/deletion and processor assessment; final quote/tax/acceptance review. No real customer information should be entered into the sample preview.
+
+**Source evidence:** commercial/conversion/*; commercial/migrations/0004_commercial_conversion.sql; commercial/test/conversion.mjs; src/scripts/customer-portal.ts
+
+
 ## Maintenance and launch gate
 
 Source authority: `commercial/data/privacy-inventory.json`; this Markdown is its readable companion. Update both when a collection field, processor, cookie/storage key, logging/retention behavior, authorization or deployment changes. Re-run source/egress/private-projection/inquiry tests before activating a feature.

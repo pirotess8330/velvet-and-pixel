@@ -81,3 +81,48 @@ Preview implementation: `edb3248`; client readiness correction: `40a4cf56904b412
 Live verification found a startup race: controls were shown before the draft/revision finished loading, allowing an immediate action to submit revision0 against an existing draft. The workspace now waits for that response and remains inert during project refresh; unchanged/empty fields no longer trigger redundant saves. The delayed-response browser regression and full local review flow pass. Live Chromium HTTPS checks verify the actual database schema, one-use session, draft write/reload, private R2 upload/quarantine, owner inspection and authorized download. Evidence: `/workspace/artifacts/customer-portal-review/live-verification.json` and live mobile/desktop captures. A non-browser HTTP client was rejected by the hosting edge; verification used normal Chromium with native owner-authorized service access. No production authentication control was weakened.
 
 The private Site is a development review boundary, not a replacement for production authentication, processor/privacy approval, real invitation delivery, customer storage/retention acceptance or Stages B–D. Sites access was confirmed owner-only with no external viewers. Its schema is migration-managed; no request handler creates tables. Source publication does not merge/deploy the public website.
+
+## Workstream alignment and Stage B milestone
+
+Business authority is the consolidated Services & Pricing Catalog v0.1 (Drive document ID `1rSjYThw-k8q0bHgBY1nDAf7ffEo8w9oG-2u2IM_Uodg`). Planning owns its prices/scopes, commercial policy, legal content and approval; implementation owns executable validation, records, security and rendering. The existing catalog remains the single runtime pricing source. `commercial/data/catalog-governance.json` records reconciliation/status only, not a competing price list. Runtime does not call Drive, ChatGPT or Codex.
+
+### Requirements reconciliation
+
+| Workstream | Status and evidence | Remaining work or gate |
+| --- | --- | --- |
+| Public commercial website | Implemented on review branch: navigation, services/industry pages, ownership/local program, calculators/wizard, portfolio/network and Heartbreaker disclosure | Broader commercial publication is not authorized by this milestone; approved website/program legal content and production inquiry configuration remain required |
+| Public legal and privacy | Routes, version/publication gates and technical inventory implemented; application policy URLs preserved | Final approved website privacy/terms/program terms from Planning; actual production processor/retention review |
+| Inquiries and HQ | Existing validation, rate controls, owner-protected records, preliminary estimates, manual eligibility/publication controls | Production resources and legal/privacy readiness remain gated; public/private separation must be revalidated before activation |
+| Stage A | Existing isolated D1/R2 preview, passwordless tokens/sessions, conditional questionnaire autosave/versioning, uploads/quarantine, owner checklist/review/history retained | Real transactional provider/invitations, production recovery/security/retention approvals not activated. Checklist evidence uses explicit save; not every future operational workflow is implemented |
+| Stage B proposal preparation | Implemented now: private autosave/CAS draft, canonical server pricing, stored eligibility check, explicit immutable discussion sharing/withdrawal, authorized customer questions/change requests, print-friendly draft | Nonbinding only. Individually scoped price overrides, formal quote validity/approval, full proposal expense editing and proposal-to-contract conversion remain pending |
+| Stage B template/document foundation | Existing 14-family register extended with six verified draft-master references; immutable structured imports, declared-field resolution, hash/version approval check, reusable US Letter draft stationery, deduplicated blocked final-artifact intents | Six masters are v0.2 reconstructed working drafts. No binding execution, signature collection, final PDF engine, immutable accepted agreement or invoice issuance claimed complete |
+| Stage C | Requirements review and existing activity/checklist foundation only | Full project-state/milestone model, deliverable feedback, revision/change-order workflow, inactivity/cancellation settlement and ownership handoff not complete |
+| Stage D | Central service definitions and architectural records exist | Service schedules, labor logs, SEO reporting, hosting termination, customer ownership/download dashboard pending; no polling or automatic notices/closure |
+| Payments, tax, accounting | Architecture/gates only | Owner-approved provider, verified service tax classifications/location/exemptions and approved commercial terms before live processing |
+| Privacy/security | Existing owner Access/customer session guards reused; bounded payloads, tenant checks, escaped rendering, conditional writes and historical-price immutability tested | Production retention/export/deletion tools, processor/recovery acceptance and broader independent security review remain required |
+
+### Catalog reconciliation — no monetary changes applied
+
+All seven fixed package price pairs, existing upgrade amounts, recurring amounts and four bundle totals match v0.1. Existing accepted/preliminary quote records are untouched. New shared discussion versions retain a catalog hash and frozen amounts; subsequent draft changes cannot rewrite them.
+
+- Modular upgrade details are proposed, except established Search Visibility Setup and hourly development. The public table is now explicitly labeled proposed; no amount changed.
+- Three bundle component mappings remain inferred and disabled in automatic estimates. Only confirmed Hosting Only is configured.
+- Monitoring's new up-to-30-minute limit is absent from the runtime service definition; SEO Growth needs a clear $150+ base qualifier. Do not impose a new contractual limit silently.
+- Nine newly catalogued SEO services lack scoped runtime definitions: profile setup $100, profile optimization $75, directory assistance $100, keyword research $75, competitor review $100, SEO audit $150, troubleshooting $100/hour, SEO landing page $100 and migration SEO $200. Planning must confirm deliverable boundaries, local-price applicability and compatibility before adding quoteable options.
+- Existing Business Website scope includes booking integration from the earlier approved assignment; v0.1 does not repeat it. Preserve the existing inclusion pending clarification.
+- Exact geographic boundary remains configurable/manual, not an invented Spokane County rule. The proposal service uses standard rates until a current business/customer/profession eligibility review is approved. A calculator request alone cannot authorize a discount.
+
+### Exact Planning handoff
+
+1. Supply approved execution versions, source revisions and approval references for MSA, SOW, Quote/Payment Schedule, Change Order, IP/Licensing and Acceptance/Handoff. The legal register identifies current v0.2 documents as reconstructed drafts, not final approved originals. Approved imports must match their registered content hash; imports cannot approve themselves.
+2. Finalize recurring service agreements, portfolio/program terms and website privacy/terms content in the existing masters. No replacement legal language has been generated.
+3. Resolve the scoped catalog discrepancies above, proposed upgrade approval and three inferred bundle component mappings. No established price needs reapproval merely to continue nonbinding preparation.
+4. Before formal issuance: approve final quote validity, applicable cancellation/acceptance terms and tax handling. Before operational activation: approve actual hosting resources/recovery/retention, transactional provider and privacy disclosures. No live payment provider is selected or activated here.
+
+### Data and document behavior
+
+Migration `0004_commercial_conversion.sql` is additive. Drafts use optimistic revisions; sharing claims the reviewed revision atomically and creates an immutable public-safe snapshot plus a separate owner-only context. Customers see only actively shared versions within their project. Withdrawal changes visibility, not historical amounts. Discussion responses are append-only and idempotent, never electronic acceptance. Concurrent catalog/eligibility changes require saving/reviewing refreshed draft pricing before sharing.
+
+Operational state lives in D1, not PDFs or Drive. Structured template imports are plain text with declared fields, bounded size and immutable version/content identities. All six current master references remain unapproved. A formal-document plan records blockers and a deduplication fingerprint; it does not write an R2 object or pretend to generate an accepted PDF. Draft HTML stationery uses the canonical wordmark on a compact dark strip for legibility, white US Letter layout, serif titles and restrained pink. Browser print is a discussion preview, not a signed or issued document. Permanent rendering/acceptance are separately gated future work.
+
+Source checks are `npm run test:conversion`, the existing full `npm test`, `npm run check` and `npm run build`. Browser evidence and private review deployment provenance are recorded in the existing handoff. No production deployment, real invitation, email, live charge, refund, automatic closure or public customer publication is part of this milestone.

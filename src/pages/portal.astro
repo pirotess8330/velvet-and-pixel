@@ -55,7 +55,9 @@ import Layout from "../layouts/Layout.astro";
       <nav aria-label="Project sections" class="portal-tabs">
         <button data-view="overview">Overview</button><button
           data-view="requirements">Requirements</button
-        ><button data-view="assets">Project assets</button>
+        ><button data-view="assets">Project assets</button><button
+          data-view="proposals">Proposals</button
+        >
       </nav>
       <section id="portal-overview">
         <h2>Your next <em>steps.</em></h2><ol id="portal-milestones"></ol><div
@@ -93,6 +95,12 @@ import Layout from "../layouts/Layout.astro";
             >
           </div>
         </form>
+      </section>
+      <section id="portal-proposals" hidden>
+        <h2>Project proposals</h2><p>
+          Review a discussion draft and send questions or request changes. These
+          actions do not accept an agreement, authorize work or make a payment.
+        </p><div id="portal-proposal-list"></div>
       </section>
       <section id="portal-assets" hidden>
         <h2>Brand & project assets</h2><p>

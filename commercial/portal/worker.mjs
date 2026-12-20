@@ -1,3 +1,4 @@
+import { conversion } from "../conversion/worker.mjs";
 import { authorize, requireMutation } from "../../admin/marketing/src/auth.mjs";
 import { governanceReadiness } from "../lib/governance.mjs";
 import review from "../data/portal-governance.json" with { type: "json" };
@@ -781,6 +782,14 @@ export async function handlePortal(
         ).first())
       )
         throw err("Project unavailable.", 404);
+      const converted = await conversion({
+        request,
+        env,
+        project,
+        actor,
+        body: b,
+      });
+      if (converted) return converted;
       if (u.pathname === admin + "/onboarding" && request.method === "GET")
         return reply({
           invitations: (
@@ -969,6 +978,15 @@ export async function handlePortal(
     }
     const project = u.searchParams.get("project");
     await membership(env, project, s.customer_id);
+    const converted = await conversion({
+      request,
+      env,
+      project,
+      actor: s.customer_id,
+      customer: s.customer_id,
+      readBody: body,
+    });
+    if (converted) return converted;
     if (u.pathname === base + "/overview" && request.method === "GET") {
       const items = (
         await statement(

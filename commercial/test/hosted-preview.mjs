@@ -219,6 +219,105 @@ try {
     "Harmless private sample upload for preview verification.",
   );
   assert.match(download.disposition, /attachment/);
+  // Stage B uses the same authenticated UI and actual database-backed bundle.
+  await admin
+    .locator("#proposal-form [name=title]")
+    .fill("Sample portfolio proposal");
+  await admin
+    .locator("#proposal-form [name=summary]")
+    .fill("A private, nonbinding project discussion.");
+  await admin
+    .locator("#proposal-form [name=internalNotes]")
+    .fill("PRIVATE-PROPOSAL-NOTE");
+  await admin
+    .locator("#proposal-package")
+    .selectOption("professional-portfolio");
+  await admin
+    .locator("#proposal-status")
+    .filter({ hasText: "Saved privately" })
+    .waitFor();
+  assert.equal(
+    JSON.parse(
+      f.sqlite
+        .prepare(
+          "SELECT pricing FROM studio_proposal_drafts WHERE project_id='sample-portfolio'",
+        )
+        .get().pricing,
+    ).estimate.oneTimeCents,
+    50000,
+  );
+  await admin.reload();
+  await admin
+    .locator("#proposal-form [name=title]")
+    .filter({ visible: true })
+    .waitFor();
+  assert.equal(
+    await admin.locator("#proposal-form [name=title]").inputValue(),
+    "Sample portfolio proposal",
+  );
+  admin.once("dialog", (d) => d.accept());
+  const share = admin.waitForResponse((r) =>
+    r.url().endsWith("/api/portal/proposal-share"),
+  );
+  await admin
+    .getByRole("button", { name: "Share this reviewed discussion revision" })
+    .click();
+  assert.equal((await share).status(), 200);
+  await page.getByRole("button", { name: "Proposals", exact: true }).click();
+  await page
+    .getByRole("heading", { name: "Sample portfolio proposal · revision 1" })
+    .waitFor();
+  assert.ok(
+    !(await page.locator("#portal-proposals").innerText()).includes(
+      "PRIVATE-PROPOSAL-NOTE",
+    ),
+  );
+  await page
+    .locator("#portal-proposals textarea")
+    .fill("Please clarify the content handoff.");
+  await page.getByRole("button", { name: "Send discussion response" }).click();
+  await page
+    .getByText("Response saved. No agreement accepted or payment made.", {
+      exact: true,
+    })
+    .waitFor();
+  await page.screenshot({
+    path: out + "/stage-b-mobile-proposal.png",
+    fullPage: true,
+  });
+  const printUrl = await page
+    .getByRole("link", { name: "Read the full discussion record" })
+    .getAttribute("href");
+  const stationery = await context.newPage();
+  await stationery.goto(origin + printUrl);
+  assert.equal(
+    await stationery
+      .locator(".brand img")
+      .evaluate((n) => n.complete && n.naturalWidth > 0),
+    true,
+  );
+  assert.ok(
+    !(await stationery.locator("body").innerText()).includes(
+      "PRIVATE-PROPOSAL-NOTE",
+    ),
+  );
+  await stationery.screenshot({
+    path: out + "/stage-b-stationery.png",
+    fullPage: true,
+  });
+  await stationery.pdf({
+    path: out + "/stage-b-discussion-draft.pdf",
+    format: "Letter",
+    printBackground: true,
+  });
+  await stationery.close();
+  await admin.reload();
+  await admin
+    .getByText("questions · Please clarify the content handoff.")
+    .waitFor();
+  await admin
+    .locator("#proposal-desk")
+    .screenshot({ path: out + "/stage-b-owner-proposal.png" });
   for (const width of [360, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     assert.ok(
@@ -255,6 +354,9 @@ try {
           "asset inspection approval",
           "checklist evidence",
           "internal note isolation",
+          "proposal autosave/reload and frozen sharing",
+          "customer nonbinding discussion",
+          "official-wordmark print stationery",
           "authorized download",
           "responsive widths360/390/768/1440",
         ],

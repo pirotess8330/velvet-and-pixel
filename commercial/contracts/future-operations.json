@@ -17,7 +17,15 @@
         "manualPdfEditingRequired": false,
         "bindingUse": true,
         "contentAuthority": "approved-versioned-template-and-authoritative-records",
-        "pdfRecordAt": "formal-agreement-finalization"
+        "pdfRecordAt": "formal-agreement-finalization",
+        "planningMaster": {
+          "documentId": "1mN8mv1T4VXT8_ZtrIgiorjAavFaSZ4TQml4WNqroQ",
+          "reportedVersion": "v0.2",
+          "state": "reconstructed-working-draft-not-for-execution"
+        },
+        "approvedContentHash": null,
+        "approvedMasterRevision": null,
+        "approvalReference": null
       },
       {
         "id": "vp-commercial-02",
@@ -29,7 +37,15 @@
         "manualPdfEditingRequired": false,
         "bindingUse": true,
         "contentAuthority": "approved-versioned-template-and-authoritative-records",
-        "pdfRecordAt": "formal-agreement-finalization"
+        "pdfRecordAt": "formal-agreement-finalization",
+        "planningMaster": {
+          "documentId": "18XLjRlTx1un93mwy3tzoK0yliHX21WLrJxk3vqXS8zY",
+          "reportedVersion": "v0.2",
+          "state": "reconstructed-working-draft-not-for-execution"
+        },
+        "approvedContentHash": null,
+        "approvedMasterRevision": null,
+        "approvalReference": null
       },
       {
         "id": "vp-commercial-03",
@@ -41,7 +57,15 @@
         "manualPdfEditingRequired": false,
         "bindingUse": true,
         "contentAuthority": "approved-versioned-template-and-authoritative-records",
-        "pdfRecordAt": "accepted-quote"
+        "pdfRecordAt": "accepted-quote",
+        "planningMaster": {
+          "documentId": "1XHBl3kdYH5-za9Hk-N0bDx2oo_UwKpYZYJfvPZyPADg",
+          "reportedVersion": "v0.2",
+          "state": "reconstructed-working-draft-not-for-execution"
+        },
+        "approvedContentHash": null,
+        "approvedMasterRevision": null,
+        "approvalReference": null
       },
       {
         "id": "vp-commercial-04",
@@ -53,7 +77,15 @@
         "manualPdfEditingRequired": false,
         "bindingUse": true,
         "contentAuthority": "approved-versioned-template-and-authoritative-records",
-        "pdfRecordAt": "approved-binding-change-order"
+        "pdfRecordAt": "approved-binding-change-order",
+        "planningMaster": {
+          "documentId": "1-ZEXC8CjeKQFPI8m55TstuPQsCLeEKwn1-bmBMXQn2k",
+          "reportedVersion": "v0.2",
+          "state": "reconstructed-working-draft-not-for-execution"
+        },
+        "approvedContentHash": null,
+        "approvedMasterRevision": null,
+        "approvalReference": null
       },
       {
         "id": "vp-commercial-05",
@@ -65,7 +97,15 @@
         "manualPdfEditingRequired": false,
         "bindingUse": true,
         "contentAuthority": "approved-versioned-template-and-authoritative-records",
-        "pdfRecordAt": "formal-agreement-finalization"
+        "pdfRecordAt": "formal-agreement-finalization",
+        "planningMaster": {
+          "documentId": "1fuKvs0M7nmtyfYwXuOB0NRglng355teUWm34eteKivA",
+          "reportedVersion": "v0.2",
+          "state": "reconstructed-working-draft-not-for-execution"
+        },
+        "approvedContentHash": null,
+        "approvedMasterRevision": null,
+        "approvalReference": null
       },
       {
         "id": "vp-commercial-06",
@@ -77,7 +117,15 @@
         "manualPdfEditingRequired": false,
         "bindingUse": true,
         "contentAuthority": "approved-versioned-template-and-authoritative-records",
-        "pdfRecordAt": "approved-ownership-transfer-or-final-handoff"
+        "pdfRecordAt": "approved-ownership-transfer-or-final-handoff",
+        "planningMaster": {
+          "documentId": "1jUOB9uoa0DT_XX84AvnPrcLgTJ7kqTeTSBeNFHcXdt0",
+          "reportedVersion": "v0.2",
+          "state": "reconstructed-working-draft-not-for-execution"
+        },
+        "approvedContentHash": null,
+        "approvedMasterRevision": null,
+        "approvalReference": null
       },
       {
         "id": "vp-commercial-07",
@@ -301,12 +349,7 @@
       "historicalTaxSnapshot"
     ],
     "immutableInvoiceTaxSnapshot": true,
-    "revenueCategories": [
-      "development",
-      "hosting",
-      "maintenance",
-      "seo"
-    ]
+    "revenueCategories": ["development", "hosting", "maintenance", "seo"]
   },
   "recurringServices": {
     "enabled": false,
