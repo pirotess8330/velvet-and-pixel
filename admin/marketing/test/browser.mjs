@@ -166,6 +166,29 @@ try {
     await page.getByRole('button', { name: 'Desktop preview', exact: true }).click();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.getByRole('button', { name: 'Mobile preview', exact: true }).click();
+    await page.locator('#batchSection summary').click();
+    assert(await page.locator('#batchGenerate').isDisabled());
+    await page.locator('#batchChoices input[value="wheres-my-stuff:default"]').check();
+    await page.locator('#batchChoices input').filter({visible:true}).first().check();
+    await page.locator('#batchGenerate').click();
+    await page.locator('#batchDownload a').waitFor();
+    const batchDownloading=page.waitForEvent('download');
+    await page.locator('#batchDownload a').click();
+    const batchFile=await batchDownloading;
+    assert.equal(batchFile.suggestedFilename(),'VP_TEMPLATE_BATCH.json');
+    const batch=JSON.parse(fs.readFileSync(await batchFile.path(),'utf8'));
+    const wms=batch.templates.find(t=>t.templateId==='wheres-my-stuff:default');
+    assert.equal(JSON.parse(wms.files['CAMPAIGN_CONFIG.json']).vpExport.subject,'Reviewed private subject');
+    assert(wms.files['OUTREACH_TEMPLATE.html'].includes('{{intro_paragraph}}'));
+    assert(!JSON.stringify(batch).includes('folder_1234567890'));
+    await page.locator('#batchNone').click();
+    assert.equal(await page.locator('#batchDownload a').count(),0);
+    assert(await page.locator('#batchGenerate').isDisabled());
+    await page.locator('#batchAll').click();
+    assert.equal(await page.locator('#batchChoices input:checked').count(),await page.locator('#batchChoices input').count());
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.screenshot({path:out+'/batch-'+width+'.png',fullPage:true});
+    await page.locator('#batchSection summary').click();
     await page.screenshot({ path: out + '/admin-' + width + '.png', fullPage: true });
     await page
       .locator('.preview-scroll')
