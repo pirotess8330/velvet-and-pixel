@@ -1,5 +1,14 @@
 # Studio website project handoff
 
+## Asset Manager batch handoff — producer implemented
+
+Scoped producer PR7 https://github.com/pirotess8330/velvet-and-pixel/pull/7, source3b66bfe0db1c5ff02fe8ef8cb66cea292699f414, extends current production without merging unfinished commercial functionality. Review source receives the same changes while retaining handleStudio/portal integration. The owner can select registered presentations and download one private VP_TEMPLATE_BATCH.json. It contains the unchanged legacy three-file packages, stable catalog template/product/presentation IDs, separate Gothic chapel/purpose, settings/source/footer revisions, exact file hashes, deterministic package/batch fingerprints and existing readiness results. No footer/header copy changes. Contract: marketing/template-batch.schema.json; consumer handoff is maintained in existing admin/marketing/README.md.
+
+Owner Access/exact origin/private DO are reused. Bounded1–100unique selection, current catalog, unknown/recipient override rejection and lock-protected read snapshot; no settings writes. No selection by default; local selection/settings edits invalidate the download. Private folder IDs/credentials/recipient content are not exported. Existing individual exports and confirmed Drive workflow remain unchanged. Complete-template snapshots may contain body changes; the receiver must diff all content, never assume footer-only.
+
+Main-source validation:84-file Astro check zero diagnostics,28-page build/full regression; exact legacy files, schema/hash/all26identity/determinism/immutable-settings/auth/origin/stale/unknown/duplicate tests. Browser320/390/768/1440 verifies single JSON download, saved subject/placeholders, selection/reset and no overflow; isolated synthetic fixtures only. New plain-language labels preserve technical identifiers in the file. Receiving Outreach batch matching/diff/approved apply, history/conflicts/idempotency and separately protected draft refresh remain pending. No new endpoint is invented on Outreach, no live campaign/draft/Drive mutation or sends, and no production Worker deployment is claimed. Authoritative records note an unpublished footer source75e2277 outside this checkout; do not overwrite or claim its adoption. Heartbreaker mobile capture replacement remains authorized and next after workflow coordination.
+
+
 ## Public/review navigation alignment
 
 Owner expected the previously reviewed mobile menu on the published site. Scoped PR6 source25e130de4e7f00f2b70a8e963c8b981c3c36c265 merged as baccb6b9ae724bf5c9636aae354cb1dddbcbb779 after successful CI50616662341. The production menu links only to available Home, Apps, current #hire services section, Portfolio, Creative Network, Support and Start a Project. The commercial review keeps its fuller destination list. Both Layouts now use the same reusable SiteNavigation behavior, preventing independent menu implementations drifting apart.

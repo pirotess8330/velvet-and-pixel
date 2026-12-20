@@ -1,5 +1,6 @@
 const base = '/admin/marketing';
 const $ = (id) => document.getElementById(id);
+let catalogRevision, batchUrl;
 let entries = [],
   selected,
   settings,
@@ -139,6 +140,7 @@ function action(fn) {
 }
 $('campaign').addEventListener('change', action(select));
 $('generate').addEventListener('click', action(generate));
+$('settings').addEventListener('input', invalidateBatch);
 $('settings').addEventListener('submit', (event) => {
   event.preventDefault();
   action(async () => {
@@ -217,6 +219,8 @@ $('commit').addEventListener(
 action(async () => {
   const data = await api('products');
   entries = data.entries;
+  catalogRevision = data.revision;
+  loadBatchChoices();
   $('identity').textContent = 'Signed in as ' + data.owner;
   $('driveSection').hidden = !data.drive;
   $('driveFolder').hidden = !data.drive;
@@ -245,3 +249,42 @@ for(const id of ['chapelTheme','messagePurpose']) $(id).addEventListener('change
  if(!entry)throw Error('This presentation is unavailable. Refresh the tool.');
  await select(entry.id);
 }));
+
+function invalidateBatch() {
+  if (batchUrl) URL.revokeObjectURL(batchUrl);
+  batchUrl = null;
+  $('batchDownload').replaceChildren();
+  $('batchStatus').textContent = '';
+  const count = $('batchChoices').querySelectorAll('input:checked').length;
+  $('batchCount').textContent = count + ' templates selected';
+  $('batchGenerate').disabled = count === 0;
+}
+function loadBatchChoices() {
+  $('batchChoices').replaceChildren();
+  for (const entry of entries.filter(e => e.validation.canonical)) {
+    const label = document.createElement('label'), input = document.createElement('input');
+    label.className = 'check'; input.type = 'checkbox'; input.value = entry.id;
+    const presentation = entry.chapel ? (entry.chapel === 'general' ? 'General' : entry.chapelChoices?.find(c => c.id === entry.chapel)?.name || entry.chapel) : ({default:'Standard',gaming:'Gaming','creative-learning':'Creative learning'}[entry.variant] || entry.variant);
+    const purpose = entry.messagePurpose ? ({'general-introduction':'Introduction','release-follow-up':'Release follow-up'}[entry.messagePurpose] || entry.messagePurpose) : '';
+    label.append(input, ' ' + entry.name + ' · ' + presentation + (purpose ? ' · ' + purpose : ''));
+    $('batchChoices').append(label);
+  }
+  invalidateBatch();
+}
+$('batchChoices').addEventListener('change', invalidateBatch);
+for (const [id, checked] of [['batchAll', true], ['batchNone', false]]) $(id).onclick = () => {
+  for (const input of $('batchChoices').querySelectorAll('input')) input.checked = checked;
+  invalidateBatch();
+};
+$('batchGenerate').onclick = action(async () => {
+  if (settings && dirty()) throw Error('Save your private settings before preparing an update.');
+  const templateIds = [...$('batchChoices').querySelectorAll('input:checked')].map(n => n.value);
+  invalidateBatch();
+  const batch = await api('template-batch', 'POST', { catalogRevision, templateIds });
+  const link = document.createElement('a');
+  batchUrl = URL.createObjectURL(new Blob([JSON.stringify(batch, null, 2) + '\n'], {type: 'application/json;charset=utf-8'}));
+  link.href = batchUrl; link.download = 'VP_TEMPLATE_BATCH.json'; link.textContent = 'Download template update (' + batch.templates.length + ' templates)';
+  $('batchDownload').append(link);
+  const review = batch.templates.filter(t => !t.productionReady).length;
+  $('batchStatus').textContent = 'Prepared ' + batch.templates.length + ' complete templates; ' + review + ' still require production review. This private file includes campaign signatures and settings. Outreach Manager batch import must be implemented before it can apply this file. No templates or drafts were changed.';
+});

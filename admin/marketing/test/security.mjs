@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import Ajv2020 from 'ajv/dist/2020.js';
 import { inCidr } from '../../../scripts/domain-edge.mjs';
 import { authorize, requireMutation } from '../src/auth.mjs';
 import { handle, CampaignState } from '../src/worker.mjs';
 import catalog from '../.generated/catalog.mjs';
 import { assemble, validSettings, escapeHtml } from '../src/export.mjs';
 import { planDrive, writeDrive } from '../src/drive.mjs';
+import { canonicalJson } from '../src/batch.mjs';
+import { digest } from '../src/export.mjs';
 const env = {
   PUBLIC_ORIGIN: 'https://velvetandpixel.com',
   ACCESS_TEAM_DOMAIN: 'vp-test.cloudflareaccess.com',
@@ -176,6 +180,34 @@ assert(result.files['OUTREACH_TEMPLATE.txt'].includes('{{collaboration_paragraph
 assert(!result.files['OUTREACH_TEMPLATE.html'].includes('vp-export-signature@example.invalid'));
 assert(result.files['OUTREACH_TEMPLATE.html'].includes(value.signatureEmail));
 assert.equal(result.ready,true,'Existing approved WMS becomes ready only after exact actual importer acceptance');
+// Batch export is an owner-only read snapshot: exact legacy packages, never a settings update.
+const batchRequest = data => req('api/template-batch', {method:'POST',headers:mutationHeaders,body:JSON.stringify(data)});
+const batchInput = {catalogRevision:catalog.revision,templateIds:['wheres-my-stuff:default',catalog.entries.find(e=>e.chapel==='general'&&e.messagePurpose==='release-follow-up').id]};
+assert.equal((await handle(new Request(env.PUBLIC_ORIGIN+'/admin/marketing/api/template-batch',{method:'POST',headers:mutationHeaders,body:JSON.stringify(batchInput)}),env,{fetcher})).status,401);
+assert.equal((await handle(batchRequest(batchInput),env,{fetcher})).status,200);
+const beforeBatch=JSON.stringify([...map]);
+const batch = await (await handle(batchRequest(batchInput),env,{fetcher})).json();
+assert.equal(JSON.stringify([...map]),beforeBatch,'Batch generation must not change private settings/storage');
+assert.equal(batch.templates.length,2);
+const validateBatch=new Ajv2020().compile(JSON.parse(fs.readFileSync('marketing/template-batch.schema.json')));
+assert(validateBatch(batch),JSON.stringify(validateBatch.errors));
+const fullBatch=await (await handle(batchRequest({catalogRevision:catalog.revision,templateIds:catalog.entries.filter(e=>e.html).map(e=>e.id)}),env,{fetcher})).json();
+assert(validateBatch(fullBatch),JSON.stringify(validateBatch.errors));
+assert.equal(fullBatch.templates.length,catalog.entries.filter(e=>e.html).length);
+assert.equal(new Set(fullBatch.templates.map(t=>t.templateId)).size,fullBatch.templates.length);
+const selectedBatch=batch.templates.find(t=>t.templateId==='wheres-my-stuff:default');
+assert.deepEqual(selectedBatch.files,result.files,'Single and batch exports must contain byte-identical legacy files');
+assert.equal(selectedBatch.revisions.settings,(await state.settings('wheres-my-stuff:default')).revision);
+assert.ok(!JSON.stringify(batch).includes(value.folderId),'Do not include private Drive folder IDs');
+assert.equal(batch.producer.sharedComponents.footer.htmlSha256,catalog.revisions['marketing/templates/shared-footer.html']);
+for(const t of batch.templates)for(const [name,body]of Object.entries(t.files))assert.equal(t.fileHashes[name],await digest(body));
+const {batchRevision,...snapshot}=batch;
+assert.equal(batchRevision,await digest(canonicalJson(snapshot)));
+assert.equal((await (await handle(batchRequest({...batchInput,templateIds:[...batchInput.templateIds].reverse()}),env,{fetcher})).json()).batchRevision,batchRevision,'Selection ordering must not create a new batch');
+for(const invalid of [{...batchInput,catalogRevision:'stale'},{...batchInput,templateIds:[]},{...batchInput,templateIds:['missing:default']},{...batchInput,templateIds:['wheres-my-stuff:default','wheres-my-stuff:default']},{...batchInput,recipient_name:'Do not accept recipients'},{...batchInput,templateIds:Array(101).fill('wheres-my-stuff:default')}])assert.ok([400,409].includes((await handle(batchRequest(invalid),env,{fetcher})).status));
+assert.equal((await handle(req('api/template-batch'),env,{fetcher})).status,405);
+assert.equal((await handle(req('api/template-batch',{method:'POST',headers:{...mutationHeaders,Origin:'https://evil.example'},body:JSON.stringify(batchInput)}),env,{fetcher})).status,403);
+console.log('PASS private deterministic batch, exact legacy packages, stable purpose IDs, hashes, immutable settings, stale/duplicate/unknown input rejection and owner/origin protection.');
 const knownIssue=structuredClone(catalog.entries.find(e=>e.slug==='wheres-my-stuff'));knownIssue.validation.importer.status='changed';assert.equal(assemble(knownIssue,value,catalog).ready,false,'An actual importer fidelity issue must still block readiness');
 await assert.rejects(
   () => state.plan('wheres-my-stuff:default'),

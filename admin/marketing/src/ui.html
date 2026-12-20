@@ -33,6 +33,18 @@
             <option>Loading products…</option>
           </select></label
         >
+        <details id="batchSection">
+          <summary>Prepare a batch template update</summary>
+          <p>Select the templates to include, then download one update file for Outreach Manager. This contains complete templates, not just their footers. Outreach Manager must review the differences before applying them.</p>
+          <p>Saved campaign settings and personalization placeholders are retained. Unsaved changes must be saved first. Nothing is uploaded, applied or sent by downloading this file.</p>
+          <button type="button" id="batchAll">Select all registered templates</button>
+          <button type="button" id="batchNone">Clear selection</button>
+          <div id="batchChoices"></div>
+          <p id="batchCount" role="status"></p>
+          <button type="button" id="batchGenerate">Prepare selected template update</button>
+          <div id="batchDownload"></div>
+          <p id="batchStatus" role="status"></p>
+        </details>
         <section id="chapelControls" hidden>
           <label>Chapel theme<select id="chapelTheme"><option value="general">General/default Gothic Gem Windows</option></select></label>
           <label>Message purpose<select id="messagePurpose"><option value="general-introduction">General introduction</option><option value="release-follow-up">Release follow-up</option></select></label>
