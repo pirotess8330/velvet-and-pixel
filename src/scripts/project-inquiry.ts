@@ -42,14 +42,14 @@ function discard() {
   selection = null;
   controls.hidden = true;
   (field("selectionConsent") as HTMLInputElement).checked = false;
-  summary.textContent =
-    "Calculator selections are not attached. You can describe your project in your own words.";
+  summary.textContent = "";
   try {
     clearSelection(sessionStorage);
   } catch {}
 }
 try {
-  selection = consumeSelection(sessionStorage);
+  selection =
+    params.get("estimate") === "1" ? consumeSelection(sessionStorage) : null;
   if (selection) {
     field("serviceId").value = selection.packageId;
     field("professionId").value = selection.professionId;
@@ -57,15 +57,11 @@ try {
       selection.localRequested;
     controls.hidden = false;
     summary.textContent =
-      "Your calculator selections are available in this tab. They will be sent only if you choose to include them and submit this inquiry.";
+      "You brought a preliminary estimate from the calculator. Include it only if you want us to review those choices with your project.";
   }
 } catch {
-  summary.textContent =
-    "Calculator selections could not be restored. You can still describe your project.";
+  controls.hidden = true;
 }
-document
-  .querySelector("#discard-selection")
-  ?.addEventListener("click", discard);
 for (const name of ["serviceId", "professionId", "localRequested"])
   field(name).addEventListener("change", () => {
     if (selection) discard();
@@ -86,12 +82,12 @@ async function configure() {
       "Read the privacy information, then enable online submission when you are ready.";
   } catch {
     status.textContent =
-      "Online inquiries are not active on this version. Please email velvetandpixel@gmail.com to discuss your project.";
+      "Online inquiries are not available yet. Please email velvetandpixel@gmail.com to discuss your project.";
   }
 }
 enable.addEventListener("click", () => {
   enable.disabled = true;
-  status.textContent = "Loading Cloudflare spam protection…";
+  status.textContent = "Preparing secure submission…";
   const script = document.createElement("script");
   script.src =
     "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";

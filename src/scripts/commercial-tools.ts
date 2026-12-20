@@ -162,11 +162,17 @@ if (estimator) {
   estimator
     .querySelector("[name=packageId]")!
     .addEventListener("change", updateUpgrades);
-  document.querySelector("[data-transfer]")?.addEventListener("click", () => {
-    try {
-      saveSelection(sessionStorage, readEstimate());
-    } catch {}
-  });
+  document
+    .querySelector<HTMLAnchorElement>("[data-transfer]")
+    ?.addEventListener("click", (event) => {
+      try {
+        saveSelection(sessionStorage, readEstimate());
+        const link = event.currentTarget as HTMLAnchorElement;
+        const target = new URL(link.href);
+        target.searchParams.set("estimate", "1");
+        link.href = target.pathname + target.search;
+      } catch {}
+    });
   showEstimate();
 }
 form("recommend")?.addEventListener("submit", (event) => {

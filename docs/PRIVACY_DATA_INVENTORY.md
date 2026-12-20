@@ -194,7 +194,7 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 **Purpose:** Carry the visitor’s chosen estimate into a draft inquiry without a server lead.
 
-**Browser/server processing:** Browser-side; consumed and removed when the inquiry page reads it. It is transmitted only after separate include-selection opt-in and intentional submission.
+**Browser/server processing:** Browser-side; consumed and removed only when an inquiry is reached with the explicit estimate-transfer marker. Ordinary inquiries ignore stale tab selections. It is transmitted only after separate include-selection opt-in and intentional submission.
 
 **Storage location:** Current origin/tab sessionStorage plus transient inquiry-page memory.
 
@@ -206,9 +206,9 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 **Backups:** No studio backup; browser session restoration is browser controlled.
 
-**Access, export and deletion:** Clear calculator selections, discard transferred selections, reset or browser storage controls.
+**Access, export and deletion:** Clear calculator selections at the calculator, change inquiry choices to remove an incompatible transferred attachment, or use browser storage controls.
 
-**User controls:** Transfer is optional; attachment checkbox starts unchecked; expired/malformed values are discarded.
+**User controls:** Transfer is optional and explicitly marked in the navigation URL; the attachment checkbox starts unchecked and is grouped with its explanation. The entire section is hidden without a deliberate transfer. Expired/malformed values are discarded.
 
 **Security:** Storage payload is validated with the same estimator; no personal form data or bearer tokens stored.
 

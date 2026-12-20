@@ -38,30 +38,46 @@ const structuredData = {
     <p class="eyebrow">{page.name}</p><h1>
       {page.headline}{" "}
       <em>{page.emphasis}</em>
-    </h1><p class="intro">{page.intro}</p><nav
-      aria-label="Local program audiences"
-      class="network-context"
-    >
-      {
-        Object.entries(localAudiences).map(([key, p]) => (
-          <a
-            href={p.route}
-            aria-current={key === audience ? "page" : undefined}
-          >
-            {p.name}
+    </h1><p class="intro">{page.intro}</p>{
+      audience !== "business" && (
+        <p class="program-parent-link">
+          <a href="/spokane-local-business-program/">
+            Part of the Spokane Local Business Program
           </a>
-        ))
-      }
-    </nav>
+        </p>
+      )
+    }
   </header>
   <div class="wrap">
     <section class="commercial-section">
+      {
+        audience === "business" && (
+          <p>
+            Explore examples for your work. These are guides within the same
+            local program, with the same prices and eligibility.
+          </p>
+        )
+      }
       <h2>{page.heading}</h2><div class="commercial-grid">
         {
-          page.points.map(([title, text]) => (
+          page.points.map(([title, text], index) => (
             <article>
               <>
-                <h3>{title}</h3>
+                <h3>
+                  {audience === "business" && index < 2 ? (
+                    <a
+                      href={
+                        index === 0
+                          ? "/spokane-local-creative-program/"
+                          : "/spokane-local-small-business-program/"
+                      }
+                    >
+                      {title} →
+                    </a>
+                  ) : (
+                    title
+                  )}
+                </h3>
                 <p>{text}</p>
               </>
             </article>
@@ -151,6 +167,12 @@ const structuredData = {
   import "../../scripts/local-program-links";
 </script>
 <style>
+  .program-audience-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+  }
   .commercial-head h1 em {
     white-space: normal;
   }

@@ -7,20 +7,20 @@ export const localAudiences = {
     description:
       "Preferential website and software development starting prices for qualifying independent Spokane-area small businesses.",
     intro:
-      "Build the technology your business needs without giving up control. Our permanent local initiative supports independent Spokane-area small businesses across industries—not just creative professions.",
-    heading: "One local initiative. Two ways to explore.",
+      "Build the technology your business needs without giving up control. Our permanent local initiative supports independent Spokane-area small businesses across industries.",
+    heading: "Built for your kind of business.",
     points: [
       [
-        "Creative professionals",
+        "Creative work",
         "Portfolios, commissions, galleries and the practical systems behind creative work.",
       ],
       [
-        "Independent small businesses",
+        "Everyday business",
         "Menus, service catalogs, estimates, scheduling and everyday operations.",
       ],
       [
         "One shared qualification process",
-        "The same local starting prices and manual business/location review apply to both audiences.",
+        "One program, with the same local starting prices and manual business/location review across industries.",
       ],
     ],
     examples: [

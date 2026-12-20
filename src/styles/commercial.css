@@ -367,3 +367,160 @@
   outline: 2px solid var(--pink);
   outline-offset: 4px;
 }
+
+/* Branded choices with a native-select fallback and native dialog focus handling. */
+.studio-select-field {
+  min-width: 0;
+  margin: 18px 0;
+}
+.studio-select-field > label {
+  margin: 0 0 8px;
+}
+.studio-form select[data-enhanced-select][hidden] {
+  display: none !important;
+}
+.studio-select-trigger {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  min-height: 48px;
+  background: #110c12 !important;
+  border: 1px solid #765469 !important;
+  color: var(--text) !important;
+}
+.studio-select-trigger::after {
+  content: "⌄";
+  color: var(--pink);
+  font-size: 1.3rem;
+}
+.studio-select-trigger[aria-expanded="true"] {
+  border-color: var(--pink) !important;
+}
+.studio-choice-dialog {
+  box-sizing: border-box;
+  width: min(36rem, calc(100% - 32px));
+  max-height: 80dvh;
+  background: #120d13;
+  color: #f5edf2;
+  border: 1px solid #ef5c9e;
+  padding: 24px;
+  box-shadow: 0 24px 80px #0009;
+}
+.studio-choice-dialog::backdrop {
+  background: #060308c9;
+}
+.studio-choice-dialog h2 {
+  font:
+    500 2rem/1.15 "Cormorant Garamond",
+    Georgia,
+    serif;
+  margin: 0 0 16px;
+}
+.studio-choice-close {
+  font: inherit;
+  color: #ff97c4;
+  background: transparent;
+  border: 1px solid #765469;
+  min-height: 44px;
+  padding: 8px 16px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+.studio-choice-list {
+  display: grid;
+  gap: 8px;
+}
+.studio-choice-option {
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  white-space: normal;
+  font: inherit;
+  line-height: 1.5;
+  padding: 14px 16px;
+  color: #eee5ec;
+  border: 1px solid #4b3445;
+  background: #1a111a;
+  cursor: pointer;
+}
+.studio-choice-option[aria-selected="true"] {
+  border-color: #ff6daf;
+  background: #351426;
+  color: #ffb6d6;
+}
+.studio-choice-option:focus-visible,
+.studio-choice-close:focus-visible {
+  outline: 3px solid #ff93c3;
+  outline-offset: 2px;
+}
+.studio-choice-option:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.studio-form label.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 20px 0;
+  line-height: 1.6;
+}
+.studio-form label.checkbox-row input[type="checkbox"] {
+  flex: 0 0 20px;
+  margin: 4px 0 0;
+}
+.checkbox-copy {
+  display: block;
+}
+.inquiry-estimate-attachment {
+  border-left: 3px solid var(--pink);
+  padding: 16px 18px;
+  margin: 22px 0;
+  background: #171017;
+}
+.inquiry-estimate-attachment p {
+  margin: 0 0 12px;
+}
+.inquiry-estimate-attachment .checkbox-row {
+  margin-bottom: 0 !important;
+}
+@media (max-width: 600px) {
+  .studio-choice-dialog {
+    position: fixed;
+    inset: auto 0 12px;
+    margin: 0 auto;
+    max-height: 78dvh;
+    padding: 20px;
+  }
+  .studio-choice-dialog h2 {
+    font-size: 1.8rem;
+  }
+}
+.studio-form input[type="checkbox"] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  background: #100b11;
+  border: 1px solid #99758c;
+  border-radius: 0;
+  cursor: pointer;
+}
+.studio-form input[type="checkbox"]:checked {
+  border-color: #ff79b5;
+  background: #351426;
+}
+.studio-form input[type="checkbox"]:checked::before {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid #ffc4df;
+  border-bottom: 2px solid #ffc4df;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.studio-form input[type="checkbox"]:disabled {
+  opacity: 0.45;
+}
+@media (forced-colors:active){.studio-form input[type="checkbox"]{appearance:auto}.studio-form input[type="checkbox"]:checked::before{content:none}.studio-choice-dialog,.studio-choice-option,.studio-select-trigger{border-color:ButtonText!important}}

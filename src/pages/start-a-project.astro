@@ -102,9 +102,11 @@ import { catalog } from "../../commercial/lib/pricing.mjs";
           name="timeline"
           maxlength="200"
         /></label
-      ><label
-        ><input name="localRequested" type="checkbox" />Request Spokane Local
-        Business Program eligibility review</label
+      ><label class="checkbox-row"
+        ><input name="localRequested" type="checkbox" /><span
+          class="checkbox-copy"
+          >Request Spokane Local Business Program eligibility review</span
+        ></label
       ><label
         >Hosting, maintenance or search visibility interests (optional)<input
           name="interests"
@@ -118,26 +120,29 @@ import { catalog } from "../../commercial/lib/pricing.mjs";
             autocomplete="off"
           /></label
         >
-      </div><p id="estimator-summary" class="fine-print"></p><div
+      </div><div
         id="selection-controls"
+        class="inquiry-estimate-attachment"
         hidden
       >
-        <label
-          ><input type="checkbox" name="selectionConsent" />Include my
-          calculator selections with this inquiry</label
-        ><button type="button" id="discard-selection"
-          >Discard calculator selections</button
+        <p id="estimator-summary"></p><label class="checkbox-row"
+          ><input type="checkbox" name="selectionConsent" /><span
+            class="checkbox-copy"
+            >Include the estimate I brought from the calculator with this
+            inquiry.</span
+          ></label
         >
-      </div><label
-        ><input name="dataConsent" type="checkbox" required />I understand the <a
-          href="/project-inquiry-privacy/">project inquiry data notice</a
-        > and <a href="/privacy/#website-privacy">website privacy information</a
-        >, and would like the studio to contact me about this inquiry. This does
-        not subscribe me to promotional email.</label
-      ><p class="fine-print">
-        Online submission uses Cloudflare Turnstile for spam prevention. It
-        loads only when you enable online submission below.
-      </p><button type="button" id="enable-online-inquiry" hidden
+      </div><label class="checkbox-row"
+        ><input name="dataConsent" type="checkbox" required /><span
+          class="checkbox-copy"
+          >I understand the <a href="/project-inquiry-privacy/"
+            >project inquiry data notice</a
+          > and <a href="/privacy/#website-privacy"
+            >website privacy information</a
+          >, and would like the studio to contact me about this inquiry. This
+          does not subscribe me to promotional email.</span
+        ></label
+      ><button type="button" id="enable-online-inquiry" hidden
         >Enable secure online submission</button
       ><div id="studio-challenge"></div><p id="inquiry-status" role="status">
         Checking online inquiry availability. Direct email is available below.
@@ -153,8 +158,8 @@ import { catalog } from "../../commercial/lib/pricing.mjs";
         Your business. <em>Your rules.</em>
       </h2><p>
         We will review scope, compatibility and any local eligibility before
-        preparing a formal quote. Calculator results and starting prices are
-        preliminary and nonbinding.
+        preparing a formal quote. Starting prices are preliminary and
+        nonbinding.
       </p><p>
         No payment is collected here. Do not include passwords, sign-in tokens,
         government identification numbers, medical records, sensitive customer
