@@ -13,6 +13,7 @@ const { local = true } = Astro.props;
       const saving = localSavings(item.id);
       return (
         <article class="commercial-panel">
+          <h3>{item.name}</h3>
           <div class="price-pair">
             <div class="price">
               <span>Standard · starting at</span>
