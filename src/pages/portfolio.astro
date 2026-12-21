@@ -1,4 +1,5 @@
 ---
+import ConceptSection from "../components/concepts/ConceptSection.astro";
 import Layout from "../layouts/Layout.astro";
 import BusinessCard from "../components/community/BusinessCard.astro";
 import NetworkContext from "../components/community/NetworkContext.astro";
@@ -27,7 +28,7 @@ const businesses = publicRecordSnapshot.businesses
     </header>{
       businesses.map((business) => <BusinessCard business={business} />)
     }
-  </div><CaseStudies /><section class="wrap network-section">
+  </div><CaseStudies /><ConceptSection limit={3}/><section class="wrap network-section">
     <h2>Useful tools. <em>Original worlds.</em></h2><p>
       Where’s My Stuff? Inventory, Before &amp; After Studio and Tattoo Flash
       Sheet Maker demonstrate practical software built around organization,

@@ -1,4 +1,5 @@
 ---
+import ConceptInquiryContext from "../components/concepts/ConceptInquiryContext.astro";
 import Layout from "../layouts/Layout.astro";
 import { contacts } from "../lib/project-email.mjs";
 ---
@@ -22,7 +23,7 @@ import { contacts } from "../lib/project-email.mjs";
           href={"mailto:" + contacts.projectInquiries}
           >{contacts.projectInquiries}</a
         >. Review and send it in your email app.
-      </p><form
+      </p><ConceptInquiryContext/><form
         id="project-email-form"
         method="post"
         action="/start-a-project/"
@@ -141,6 +142,8 @@ import { contacts } from "../lib/project-email.mjs";
   </div>
 </Layout>
 <script>
+  import { applyConceptContext } from "../scripts/concept-inquiry";
+  applyConceptContext();
   import { projectEmail } from "../lib/project-email.mjs";
   const form = document.querySelector<HTMLFormElement>("#project-email-form")!,
     status = document.querySelector<HTMLElement>("#email-status")!,

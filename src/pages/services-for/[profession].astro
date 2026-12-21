@@ -1,0 +1,16 @@
+---
+import ProfessionPage from "../../components/commercial/ProfessionPage.astro";
+import { categories } from "../../data/design-concepts/index.mjs";
+import { catalog } from "../../../commercial/lib/pricing.mjs";
+export function getStaticPaths() {
+  return categories.map((category) => {
+    const profession = catalog.professions.find((p) => p.id === category.id);
+    if (!profession)
+      throw Error("A concept collection requires a known profession record.");
+    return { params: { profession: category.id }, props: { profession } };
+  });
+}
+const { profession } = Astro.props;
+---
+
+<ProfessionPage profession={profession} showNetwork={false} />

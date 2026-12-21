@@ -1,0 +1,48 @@
+---
+import {
+  concepts,
+  conceptPath,
+  inquiryPath,
+  functionalityTags,
+} from "../../data/design-concepts/index.mjs";
+interface Props {
+  concept: (typeof concepts)[number];
+}
+const { concept } = Astro.props;
+---
+
+<article
+  class="concept-card"
+  data-concept-id={concept.id}
+  data-professions={concept.professionIds.join(" ")}
+>
+  <a
+    class="concept-image"
+    href={concept.image.src}
+    data-concept-preview
+    data-concept-title={concept.title}
+    aria-label={"Enlarge " + concept.title + " illustrative design concept"}
+  >
+    <img
+      src={concept.image.small}
+      srcset={`${concept.image.small} 640w, ${concept.image.medium} 960w`}
+      sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 46vw, 586px"
+      width={concept.image.width}
+      height={concept.image.height}
+      alt={concept.image.alt}
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="concept-enlarge" aria-hidden="true">Enlarge image +</span>
+  </a>
+  <p class="eyebrow">Illustrative design concept</p>
+  <h3><a href={conceptPath(concept.id)}>{concept.title}</a></h3>
+  <p>{concept.description}</p>
+  <ul class="concept-tags" aria-label="Functionality illustrated">
+    {concept.functionalityTags.map((tag) => <li>{functionalityTags[tag]}</li>)}
+  </ul>
+  <div class="concept-actions">
+    <a href={conceptPath(concept.id)}>Explore this concept →</a><a
+      href={inquiryPath(concept)}>Discuss your project →</a>
+  </div>
+</article>

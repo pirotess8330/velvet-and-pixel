@@ -1,0 +1,17 @@
+---
+import {
+  conceptReferences,
+  categories,
+} from "../../data/design-concepts/index.mjs";
+const data = JSON.stringify({
+  concepts: conceptReferences,
+  categories: categories.map((c) => ({ id: c.id, name: c.name })),
+}).replace(/</g, "\\u003c");
+---
+
+<script
+  type="application/json"
+  id="approved-concept-references"
+  set:html={data}
+/>
+<p id="concept-inquiry-context" class="inquiry-note" hidden></p>
