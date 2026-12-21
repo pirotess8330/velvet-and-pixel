@@ -10,13 +10,15 @@ const parsed = ts.parseConfigFileTextToJson(
 if (parsed.error) throw Error("Cannot parse the deployment configuration.");
 const c = parsed.config,
   issues = [];
-for (const key of [
-  "CLOUDFLARE_API_TOKEN",
-  "CLOUDFLARE_ACCOUNT_ID",
-  "STUDIO_TURNSTILE_SECRET",
-  "STUDIO_RATE_SALT",
-])
-  if (!process.env[key]?.trim()) issues.push("Secret needed: " + key);
+// Workers Builds deploys from the existing GitHub connection using Cloudflare-managed
+// build authorization. Local environment variables do not describe that authorization
+// or installed Worker secrets, and must not be treated as activation prerequisites.
+const remoteChecks = [
+  "Verify the existing vp-marketing-admin GitHub-connected Workers Builds project and successful build history",
+  "Verify Worker secret STUDIO_TURNSTILE_SECRET in Cloudflare, not this workspace",
+  "Verify Worker secret STUDIO_RATE_SALT in Cloudflare, not this workspace",
+  "Verify preserved dashboard runtime variables and resource bindings before deployment",
+];
 if (
   !c.d1_databases?.some(
     (d) => d.binding === "STUDIO_DB" && /^[a-f0-9-]{36}$/.test(d.database_id),
@@ -32,7 +34,9 @@ if (
 )
   issues.push("Add public /api/studio/* route to the existing Worker");
 if (!c.vars?.STUDIO_TURNSTILE_SITE_KEY)
-  issues.push("Configure the approved Turnstile site key");
+  remoteChecks.push(
+    "Verify the approved Turnstile site key in Cloudflare; its absence from local vars does not prove it is missing remotely",
+  );
 if (c.vars?.STUDIO_NOTIFY_TRANSPORT === "cloudflare-email") {
   if (
     !c.send_email?.some(
@@ -47,14 +51,30 @@ if (c.vars?.STUDIO_NOTIFY_TRANSPORT === "cloudflare-email") {
   issues.push(
     "Verify Email Service domain, recipient, free-plan eligibility/limits and actual inbox receipt in the owner account",
   );
-} else if (!c.vars?.STUDIO_NOTIFY_URL || !process.env.STUDIO_NOTIFY_TOKEN)
-  issues.push("Choose/configure an approved notification transport");
+} else {
+  if (!c.vars?.STUDIO_NOTIFY_URL)
+    remoteChecks.push(
+      "Verify an approved notification transport in Cloudflare; dashboard variables may be preserved by keep_vars",
+    );
+  remoteChecks.push(
+    "If using the adapter transport, verify Worker secret STUDIO_NOTIFY_TOKEN in Cloudflare",
+  );
+}
 for (const missing of governanceReadiness().missing)
   issues.push("Approval/readiness: " + missing);
 console.log(
   JSON.stringify(
     {
       configuration: file,
+      deployment: {
+        provider: "cloudflare-workers-builds",
+        worker: "vp-marketing-admin",
+        authorization:
+          "Existing GitHub connection and Cloudflare-managed build token",
+        localEnvironmentCredentialsRequired: false,
+        remoteConfigurationVerified: false,
+      },
+      remoteChecks,
       enabled: c.vars?.STUDIO_ENABLED === "true",
       ready: false,
       missing: issues,

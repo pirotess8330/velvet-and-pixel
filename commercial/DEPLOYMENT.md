@@ -2,11 +2,27 @@
 
 Source is integrated into the existing `vp-marketing-admin` Worker; existing campaign and legacy-host handling remain in place. No new authentication system, email renderer, payment system or scheduled job is added.
 
+## Established deployment connection (no Codex environment setup)
+
+The canonical project history records successful Workers Builds deployments of `vp-marketing-admin` from this repository, including build33290413-0e28-4683-ab7f-254c65723856 and later production source843e55d57ff9b6ef4b957e052e8a5f91d1af69a3. The existing owner setup already specifies:
+
+- Repository root `/`, existing connected GitHub repository and existing production branch.
+- Build command: `npm run marketing:admin:build`.
+- Deploy command: `npx wrangler@4.171.0 deploy --config admin/marketing/wrangler.jsonc`.
+- Cloudflare-managed build token, with preview builds disabled.
+- Worker runtime secrets/settings configured **in Cloudflare**, separate from build authorization and from this development workspace.
+
+Keep the public static site on its existing GitHub Pages workflow. Merge only the reviewed inquiry change when ready; do not merge the unfinished commercial branch or unrelated Asset Manager work just to trigger a build. The current account configuration and successful inquiry deployment still need remote verification; historical deployment evidence is not proof that D1, Turnstile or email have been configured.
+
+`keep_vars: true` preserves dashboard text variables; it does **not** promise preservation of every dashboard resource binding. Before the next deploy, reconcile the actual D1/email/R2 binding inventory with Wrangler configuration. Keep `CAMPAIGN_STATE`, its migration, Access settings and existing routes. Never replace production configuration with the example file or placeholder IDs. New inquiry storage must be dedicated, not the campaign Durable Object or another app's database.
+
+Do not request credentials in chat, copy another app's private token, or require this workspace's environment-variable feature. If account-side configuration needs owner input, provide the exact Cloudflare dashboard action and non-secret resource identifier needed. The supported alternative to unavailable local CLI authorization is the existing native build connection.
+
 ## Before live activation
 
-1. Authenticate Wrangler to the existing owner-managed Cloudflare account. Confirm the existing Worker, Access application and owner allowlist. Do not deploy through a temporary account or weaken Access.
+1. Reuse the existing **Cloudflare Workers Builds → vp-marketing-admin** GitHub connection. This is the established deployment path used by the live Asset Manager, not a new deployment system. Cloudflare manages its build authorization; no `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_ACCOUNT_ID` is required in Codex. Confirm the existing Worker, Access application, owner allowlist, production branch and successful build history before changing its source. Do not create another account or weaken Access.
 2. Provision one dedicated D1 database (suggested name `vp-studio-inquiries`). Add its returned ID to a `d1_databases` binding named `STUDIO_DB` in `admin/marketing/wrangler.jsonc`, using `migrations_dir: "../../commercial/migrations"`. Preserve the existing Durable Object binding/migrations and all existing vars/routes.
-3. Apply the ordered migrations `commercial/migrations/0001_studio.sql` and `commercial/migrations/0002_business_publication.sql` to that new database using the existing account's normal D1 migration procedure. Test first against an isolated staging database. Do not point this migration at campaign storage or another application database.
+3. Apply every existing ordered migration in `commercial/migrations/` through `0005_inquiry_delivery.sql`, using Cloudflare account-side D1 migration execution or the existing authorized build tooling. Track applied migrations and apply only pending versions; do not replay/reset customer tables. Test first against an isolated staging database. Do not point this migration at campaign storage or another application database.
 4. Configure Turnstile for the approved public website hostname. Set `STUDIO_TURNSTILE_SITE_KEY` (public) and the secret `STUDIO_TURNSTILE_SECRET`. Use a real approved hostname; test keys are limited to isolated tests.
 5. Generate and store `STUDIO_RATE_SALT` as a private high-entropy secret using an established secret generator. Rate keys are keyed hashes of the edge-provided network address and hourly slot, not raw addresses. Five validated submission attempts per network/hour; expired counters are removed on demand.
 6. Confirm the transactional notification provider and sender/recipient. Configure `STUDIO_NOTIFY_URL` and secret `STUDIO_NOTIFY_TOKEN` only after its adapter is approved. The adapter contract below must be implemented by that provider integration; an arbitrary mail-provider endpoint is not interchangeable.
@@ -75,7 +91,7 @@ Apply additive migration0005_inquiry_delivery.sql after the existing ordered mig
 
 Native requests have a bounded12-second acceptance wait. Ambiguous errors/timeouts and interrupted native sends retain `delivery-unknown`; before retrying, inspect provider history. The owner-only retry UI requires explicit acknowledgment of a possible duplicate. Three total attempts remain the cap. Late attempts cannot overwrite a newer attempt's evidence. There is no automatic resend polling, customer email, invitation or marketing enrollment. Always monitor saved inquiries even when notification delivery fails.
 
-`node commercial/scripts/inquiry-preflight.mjs` reads local configuration and reports missing secrets/bindings/routes/approval references without printing values or contacting providers. It does not prove remote account configuration, policy approval, backups or actual delivery. Environment secrets are not the same as installed Worker secrets; inspect existing remote names/settings once authenticated. Current source intentionally still has STUDIO_ENABLED disabled, no production D1 ID or sending binding, and unapproved privacy/governance records.
+`node commercial/scripts/inquiry-preflight.mjs` reads local configuration and reports missing secrets/bindings/routes/approval references without printing values or contacting providers. It does not prove remote account configuration, policy approval, backups or actual delivery. Development environment variables are not installed Worker secrets. The preflight intentionally does not infer Cloudflare runtime/build readiness from local credentials; verify remote names/settings through the existing Cloudflare project. Current source intentionally still has STUDIO_ENABLED disabled, no production D1 ID or sending binding, and unapproved privacy/governance records.
 
 Before activation obtain the approved effective website privacy content from Planning (current known draft: https://docs.google.com/document/d/1bRN2iXr5qr8wAsAcOeJkC_Cn9UoY-I5f-2T55Gu-944/edit), document actual Cloudflare/D1/Turnstile/Email Service/mailbox processing, record-category retention, export/deletion, recovery/backup and contact verification. Do not treat a general instruction to implement the feature as approval of draft legal wording. Once configured and approved, run an owner-authorized synthetic live inquiry, verify durable storage/idempotency, actual projects@ receipt and private HQ access, and then enable public collection. Do not claim that local fixtures establish delivery.
 
