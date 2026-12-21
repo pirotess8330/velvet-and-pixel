@@ -3,6 +3,8 @@
 }
 .concept-page h1 {
   max-width: 1000px;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  overflow-wrap: anywhere;
 }
 .concept-intro {
   max-width: 800px;
