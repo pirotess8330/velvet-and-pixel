@@ -1,0 +1,813 @@
+{
+  "schemaVersion": 1,
+  "revision": "commercial-local-business-2",
+  "currency": "USD",
+  "packages": [
+    {
+      "id": "essential-website",
+      "name": "Essential single-page website",
+      "kind": "website",
+      "standardCents": 30000,
+      "localCreativeCents": 25000,
+      "scope": [
+        "One responsive scrolling page with up to five content sections.",
+        "Personalized styling and up to 10 gallery images.",
+        "Business and contact information, social links and existing booking or purchasing links.",
+        "Technical SEO readiness and initial deployment."
+      ],
+      "includedUpgrades": []
+    },
+    {
+      "id": "professional-portfolio",
+      "name": "Professional website",
+      "kind": "website",
+      "standardCents": 50000,
+      "localCreativeCents": 40000,
+      "scope": [
+        "Up to five standard pages, 30 initial gallery images and three portfolio categories.",
+        "Services, pricing, biography and customer-supplied testimonials.",
+        "One standard inquiry form, responsive design, technical SEO readiness and initial deployment."
+      ],
+      "includedUpgrades": []
+    },
+    {
+      "id": "business-website",
+      "name": "Expanded website",
+      "kind": "website",
+      "standardCents": 100000,
+      "localCreativeCents": 85000,
+      "scope": [
+        "Up to 10 standard pages and 75 initial gallery images.",
+        "Team profiles, multiple service categories, FAQ and customer-supplied testimonials.",
+        "Standard inquiry forms and booking integrations; basic analytics integration.",
+        "Responsive design, technical SEO readiness and initial deployment."
+      ],
+      "includedUpgrades": ["booking", "analytics"]
+    },
+    {
+      "id": "interactive-web-tool",
+      "name": "Interactive web tool",
+      "kind": "webapp",
+      "standardCents": 50000,
+      "localCreativeCents": 40000,
+      "scope": [
+        "One primary workflow and up to three primary interface views.",
+        "Custom branding and a responsive interface.",
+        "Calculations or interactive controls, filtering and basic validation.",
+        "Local browser storage where appropriate."
+      ],
+      "includedUpgrades": []
+    },
+    {
+      "id": "advanced-web-application",
+      "name": "Advanced web application",
+      "kind": "webapp",
+      "standardCents": 150000,
+      "localCreativeCents": 125000,
+      "scope": [
+        "Up to three related workflows and six primary interface views.",
+        "Structured data management, record creation/editing, search, filtering and sorting.",
+        "Basic reporting, local persistent storage and standard import/export where appropriate."
+      ],
+      "includedUpgrades": ["import-export"]
+    },
+    {
+      "id": "standalone-mobile-app",
+      "name": "Standalone mobile application",
+      "kind": "mobile",
+      "standardCents": 125000,
+      "localCreativeCents": 100000,
+      "scope": [
+        "One mobile platform, up to three related workflows and six primary screens.",
+        "Custom branding and icon, local storage and standard device functionality.",
+        "Search, organization, settings and testing.",
+        "Release build and initial app-store submission assistance; store accounts and approval remain separate."
+      ],
+      "includedUpgrades": []
+    },
+    {
+      "id": "connected-application",
+      "name": "Connected application or client portal",
+      "kind": "connected",
+      "standardCents": 250000,
+      "localCreativeCents": 200000,
+      "scope": [
+        "One primary customer-facing platform with standard authentication and up to two basic user roles.",
+        "One structured cloud database and up to three related workflows.",
+        "Basic administrative functionality, appropriate access controls and synchronization.",
+        "Deployment and documentation."
+      ],
+      "includedUpgrades": ["authentication", "admin-dashboard", "cloud-sync"]
+    },
+    {
+      "id": "complex-software",
+      "name": "Complex custom software",
+      "kind": "custom",
+      "standardCents": null,
+      "localCreativeCents": null,
+      "scope": [
+        "Individually scoped multi-platform systems, extensive integrations and automation.",
+        "Business management suites and specialized development.",
+        "Custom quote; qualifying independent Spokane-area small businesses receive preferential quoting."
+      ],
+      "includedUpgrades": []
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "website-page",
+      "name": "Additional standard website page",
+      "standardCents": 7500,
+      "localCreativeCents": 7500,
+      "kinds": ["website"],
+      "reviewRequired": false,
+      "unit": "item",
+      "maxQuantity": 20
+    },
+    {
+      "id": "portfolio-category",
+      "name": "Additional portfolio category",
+      "standardCents": 5000,
+      "localCreativeCents": 5000,
+      "kinds": ["website"],
+      "reviewRequired": false,
+      "unit": "item",
+      "maxQuantity": 20
+    },
+    {
+      "id": "gallery-images",
+      "name": "Additional 25 gallery images",
+      "standardCents": 5000,
+      "localCreativeCents": 5000,
+      "kinds": ["website"],
+      "reviewRequired": false,
+      "unit": "set of 25 images",
+      "maxQuantity": 20
+    },
+    {
+      "id": "inquiry-form",
+      "name": "Additional standard inquiry form",
+      "standardCents": 7500,
+      "localCreativeCents": 7500,
+      "kinds": ["website"],
+      "reviewRequired": false,
+      "unit": "item",
+      "maxQuantity": 20
+    },
+    {
+      "id": "map",
+      "name": "Interactive map integration",
+      "standardCents": 2500,
+      "localCreativeCents": 2500,
+      "kinds": ["website"],
+      "reviewRequired": false,
+      "unit": "item",
+      "maxQuantity": 20
+    },
+    {
+      "id": "booking",
+      "name": "Existing booking integration",
+      "standardCents": 5000,
+      "localCreativeCents": 5000,
+      "kinds": ["website"],
+      "reviewRequired": false,
+      "unit": "item",
+      "maxQuantity": 20
+    },
+    {
+      "id": "newsletter",
+      "name": "Newsletter integration",
+      "standardCents": 5000,
+      "localCreativeCents": 5000,
+      "kinds": ["website"],
+      "reviewRequired": false,
+      "unit": "item",
+      "maxQuantity": 20
+    },
+    {
+      "id": "analytics",
+      "name": "Basic analytics integration",
+      "standardCents": 5000,
+      "localCreativeCents": 5000,
+      "kinds": ["website", "webapp", "connected"],
+      "reviewRequired": false,
+      "unit": "item",
+      "maxQuantity": 1
+    },
+    {
+      "id": "blog-cms",
+      "name": "Blog or CMS setup",
+      "standardCents": 20000,
+      "localCreativeCents": 20000,
+      "kinds": ["website"],
+      "reviewRequired": true,
+      "unit": "item",
+      "maxQuantity": 1
+    },
+    {
+      "id": "storefront",
+      "name": "Standard storefront integration",
+      "standardCents": 25000,
+      "localCreativeCents": 25000,
+      "kinds": ["website"],
+      "reviewRequired": true,
+      "unit": "item",
+      "maxQuantity": 1
+    },
+    {
+      "id": "workflow",
+      "name": "Additional application workflow",
+      "standardCents": 20000,
+      "localCreativeCents": 20000,
+      "kinds": ["webapp", "mobile", "connected"],
+      "reviewRequired": false,
+      "unit": "item",
+      "maxQuantity": 20
+    },
+    {
+      "id": "screen",
+      "name": "Additional application screen",
+      "standardCents": 10000,
+      "localCreativeCents": 10000,
+      "kinds": ["webapp", "mobile", "connected"],
+      "reviewRequired": false,
+      "unit": "item",
+      "maxQuantity": 20
+    },
+    {
+      "id": "import-export",
+      "name": "Standard import/export feature",
+      "standardCents": 15000,
+      "localCreativeCents": 15000,
+      "kinds": ["webapp", "mobile", "connected"],
+      "reviewRequired": false,
+      "unit": "item",
+      "maxQuantity": 20
+    },
+    {
+      "id": "pdf",
+      "name": "PDF report generation",
+      "standardCents": 15000,
+      "localCreativeCents": 15000,
+      "kinds": ["webapp", "mobile", "connected"],
+      "reviewRequired": false,
+      "unit": "item",
+      "maxQuantity": 20
+    },
+    {
+      "id": "pwa",
+      "name": "Installable PWA configuration",
+      "standardCents": 15000,
+      "localCreativeCents": 15000,
+      "kinds": ["website", "webapp", "connected"],
+      "reviewRequired": true,
+      "unit": "item",
+      "maxQuantity": 1
+    },
+    {
+      "id": "authentication",
+      "name": "Authentication and accounts",
+      "standardCents": 40000,
+      "localCreativeCents": 40000,
+      "kinds": ["webapp", "connected"],
+      "reviewRequired": true,
+      "unit": "item",
+      "maxQuantity": 1
+    },
+    {
+      "id": "admin-dashboard",
+      "name": "Basic administrative dashboard",
+      "standardCents": 40000,
+      "localCreativeCents": 40000,
+      "kinds": ["webapp", "connected"],
+      "reviewRequired": true,
+      "unit": "item",
+      "maxQuantity": 1
+    },
+    {
+      "id": "cloud-sync",
+      "name": "Cloud synchronization",
+      "standardCents": 50000,
+      "localCreativeCents": 50000,
+      "kinds": ["webapp", "mobile", "connected"],
+      "reviewRequired": true,
+      "unit": "item",
+      "maxQuantity": 1
+    },
+    {
+      "id": "payments",
+      "name": "Standard payment integration",
+      "standardCents": 35000,
+      "localCreativeCents": 35000,
+      "kinds": ["website", "webapp", "mobile", "connected"],
+      "reviewRequired": true,
+      "unit": "item",
+      "maxQuantity": 1
+    },
+    {
+      "id": "mobile-platform",
+      "name": "Additional mobile platform",
+      "standardCents": 50000,
+      "localCreativeCents": 50000,
+      "kinds": ["mobile"],
+      "reviewRequired": true,
+      "unit": "item",
+      "maxQuantity": 1
+    },
+    {
+      "id": "development-hours",
+      "name": "Additional development",
+      "standardCents": 10000,
+      "localCreativeCents": 10000,
+      "kinds": ["website", "webapp", "mobile", "connected", "custom"],
+      "reviewRequired": false,
+      "unit": "hour",
+      "maxQuantity": 80
+    },
+    {
+      "id": "search-setup",
+      "name": "Search Visibility Setup",
+      "standardCents": 12500,
+      "localCreativeCents": 10000,
+      "kinds": ["website", "webapp", "connected"],
+      "reviewRequired": false,
+      "unit": "item",
+      "maxQuantity": 1
+    }
+  ],
+  "recurring": [
+    {
+      "id": "customer-hosting",
+      "name": "Customer-managed hosting",
+      "monthlyCents": 0,
+      "group": "hosting",
+      "kinds": ["website", "webapp", "mobile", "connected", "custom"],
+      "restrictedToHeartbreaker": false
+    },
+    {
+      "id": "managed-domain-hosting",
+      "name": "Managed hosting on your own domain",
+      "monthlyCents": 1500,
+      "group": "hosting",
+      "kinds": ["website", "webapp", "mobile", "connected", "custom"],
+      "restrictedToHeartbreaker": false
+    },
+    {
+      "id": "vp-subdomain",
+      "name": "Velvet & Pixel hosted subdomain",
+      "monthlyCents": 2000,
+      "group": "hosting",
+      "kinds": ["website", "webapp", "mobile", "connected", "custom"],
+      "restrictedToHeartbreaker": false
+    },
+    {
+      "id": "heartbreaker-hosting",
+      "name": "Heartbreaker hosted professional website",
+      "monthlyCents": 2500,
+      "group": "hosting",
+      "kinds": ["website", "webapp", "mobile", "connected", "custom"],
+      "restrictedToHeartbreaker": true
+    },
+    {
+      "id": "website-maintenance",
+      "name": "Website Care",
+      "monthlyCents": 5000,
+      "group": "maintenance",
+      "kinds": ["website", "webapp"],
+      "restrictedToHeartbreaker": false
+    },
+    {
+      "id": "app-maintenance",
+      "name": "Application Care",
+      "monthlyCents": 10000,
+      "group": "maintenance",
+      "kinds": ["webapp", "mobile", "connected"],
+      "restrictedToHeartbreaker": false
+    },
+    {
+      "id": "search-monitoring",
+      "name": "Search Health Monitoring",
+      "monthlyCents": 5000,
+      "group": "visibility",
+      "kinds": ["website", "webapp", "connected"],
+      "restrictedToHeartbreaker": false
+    },
+    {
+      "id": "seo-growth",
+      "name": "SEO Growth",
+      "monthlyCents": 15000,
+      "group": "visibility",
+      "kinds": ["website", "webapp", "connected"],
+      "restrictedToHeartbreaker": false
+    }
+  ],
+  "bundles": [
+    {
+      "id": "hosting-only",
+      "name": "Hosting Only",
+      "monthlyCents": 1500,
+      "confirmed": true,
+      "includes": ["managed-domain-hosting"]
+    },
+    {
+      "id": "website-essentials",
+      "name": "Website Essentials",
+      "monthlyCents": 6000,
+      "confirmed": false,
+      "includes": []
+    },
+    {
+      "id": "website-visibility",
+      "name": "Website & Visibility",
+      "monthlyCents": 10000,
+      "confirmed": false,
+      "includes": []
+    },
+    {
+      "id": "business-growth",
+      "name": "Business Growth",
+      "monthlyCents": 20000,
+      "confirmed": false,
+      "includes": []
+    }
+  ],
+  "professions": [
+    {
+      "id": "visual-artists",
+      "name": "Visual artists",
+      "creative": true,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Portfolios",
+        "Exhibition websites",
+        "Artwork catalogs",
+        "Commission calculators",
+        "Commission inquiry tools",
+        "Artwork inventory",
+        "Exhibition management",
+        "Collector portals"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "beauty-professionals",
+      "name": "Beauty professionals",
+      "creative": true,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Service websites",
+        "Portfolios",
+        "Service selectors",
+        "Package calculators",
+        "Aftercare tools",
+        "Before-and-after applications",
+        "Supply inventory",
+        "Customer portals"
+      ],
+      "priority": 2
+    },
+    {
+      "id": "photographers",
+      "name": "Photographers",
+      "creative": true,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Portfolio websites",
+        "Session planners",
+        "Pricing calculators",
+        "Watermarking applications",
+        "Project managers",
+        "Private client galleries"
+      ],
+      "priority": 3
+    },
+    {
+      "id": "barbers-hairstylists",
+      "name": "Barbers & hairstylists",
+      "creative": true,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Professional websites",
+        "Hairstyle catalogs",
+        "Service calculators",
+        "Reference organizers",
+        "Loyalty systems",
+        "Appointment portals"
+      ],
+      "priority": 4
+    },
+    {
+      "id": "jewelry-makers",
+      "name": "Jewelry makers",
+      "creative": true,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Product catalogs",
+        "Product configurators",
+        "Pricing and profit calculators",
+        "Custom order tools",
+        "Materials inventory",
+        "Wholesale portals"
+      ],
+      "priority": 5
+    },
+    {
+      "id": "clothing-designers",
+      "name": "Clothing designers & seamstresses",
+      "creative": true,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Collection portfolios",
+        "Garment configurators",
+        "Alteration calculators",
+        "Measurement organizers",
+        "Fabric inventory",
+        "Custom order management"
+      ],
+      "priority": 6
+    },
+    {
+      "id": "craft-makers",
+      "name": "Craft makers & vendors",
+      "creative": true,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Product catalogs",
+        "Materials inventory",
+        "Pricing tools",
+        "Craft fair sales trackers",
+        "Production management",
+        "Ordering systems"
+      ],
+      "priority": 7
+    },
+    {
+      "id": "event-planners",
+      "name": "Event planners",
+      "creative": true,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Professional websites",
+        "Budget calculators",
+        "Package configurators",
+        "Event questionnaires",
+        "Vendor organizers",
+        "Event portals"
+      ],
+      "priority": 8
+    },
+    {
+      "id": "creative-organizations",
+      "name": "Creative organizations",
+      "creative": true,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Organization websites",
+        "Artist directories",
+        "Event directories",
+        "Resource finders",
+        "Exhibition management",
+        "Membership portals",
+        "Opportunity submission systems"
+      ],
+      "priority": 9
+    },
+    {
+      "id": "independent-businesses",
+      "name": "Independent businesses",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Service websites",
+        "Project portfolios",
+        "Estimate calculators",
+        "Customer inquiry tools",
+        "Before-and-after applications",
+        "Inventory management",
+        "Job tracking",
+        "Customer portals"
+      ],
+      "priority": 10
+    },
+    {
+      "id": "tattoo-professionals",
+      "name": "Tattoo professionals",
+      "creative": true,
+      "outreachEligible": false,
+      "publicLocalPrices": true,
+      "examples": [
+        "Portfolios",
+        "Interactive flash catalogs",
+        "Consultation planners",
+        "Reference organizers",
+        "Client portals",
+        "Studio management software"
+      ],
+      "priority": 11
+    },
+    {
+      "id": "restaurants-cafes",
+      "name": "Restaurants and caf\u00e9s",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Menu websites",
+        "Seasonal menu management",
+        "Booking integrations",
+        "Stock and purchasing tools"
+      ],
+      "priority": 12
+    },
+    {
+      "id": "food-trucks",
+      "name": "Food trucks",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Location and menu websites",
+        "Event booking inquiry tools",
+        "Ingredient inventory",
+        "Service scheduling tools"
+      ],
+      "priority": 13
+    },
+    {
+      "id": "retail-stores",
+      "name": "Retail stores",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Product catalogs",
+        "Standard storefront integrations",
+        "Inventory tools",
+        "Customer portals"
+      ],
+      "priority": 14
+    },
+    {
+      "id": "contractors-trades",
+      "name": "Contractors and trades",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Service websites",
+        "Estimate calculators",
+        "Job tracking",
+        "Customer project portals"
+      ],
+      "priority": 15
+    },
+    {
+      "id": "automotive-services",
+      "name": "Automotive services",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Service catalogs",
+        "Booking integrations",
+        "Estimate tools",
+        "Job status and inventory tools"
+      ],
+      "priority": 16
+    },
+    {
+      "id": "cleaning-services",
+      "name": "Cleaning services",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Service websites",
+        "Estimate calculators",
+        "Scheduling tools",
+        "Customer portals"
+      ],
+      "priority": 17
+    },
+    {
+      "id": "fitness-wellness",
+      "name": "Fitness and wellness",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Class and service websites",
+        "Booking integrations",
+        "Membership administration tools",
+        "Customer portals"
+      ],
+      "priority": 18
+    },
+    {
+      "id": "pet-services",
+      "name": "Pet services",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Service catalogs",
+        "Booking integrations",
+        "Scheduling tools",
+        "Customer communication portals"
+      ],
+      "priority": 19
+    },
+    {
+      "id": "local-nonprofits",
+      "name": "Local nonprofit organizations",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Organization websites",
+        "Event and resource directories",
+        "Volunteer coordination tools",
+        "Supporter administration tools"
+      ],
+      "priority": 20
+    }
+  ],
+  "localProgram": {
+    "name": "Spokane Local Business Program",
+    "geographicBoundary": null,
+    "requiresManualConfirmation": true,
+    "standardForNonlocal": true,
+    "standardForNoncreative": false,
+    "heartbreakerAffiliationRequired": false,
+    "id": "spokane-local-business",
+    "requiresIndependentSmallBusiness": true,
+    "audiences": [
+      {
+        "id": "creative",
+        "name": "Spokane Local Creative Program",
+        "route": "/spokane-local-creative-program/"
+      },
+      {
+        "id": "small-business",
+        "name": "Spokane Local Small Business Program",
+        "route": "/spokane-local-small-business-program/"
+      }
+    ],
+    "route": "/spokane-local-business-program/",
+    "eligibilityRevision": "local-business-expansion-1",
+    "approvalBasis": "owner-approved-local-business-expansion"
+  },
+  "maintenance": {
+    "websiteMinutes": 30,
+    "applicationMinutes": 60,
+    "rollover": false
+  },
+  "comparisonDefaults": {
+    "subscriptionMonthlyCents": 3000,
+    "domainAnnualCents": 2000,
+    "years": 3,
+    "maxYears": 10
+  },
+  "policies": {
+    "status": "proposed-not-contractual",
+    "revisionRounds": 2,
+    "additionalHourlyCents": 10000,
+    "warrantyDays": 30,
+    "exclusiveIPSeparatelyQuoted": true,
+    "portfolioPermission": "standard-public-rights-subject-to-approved-agreement-and-exceptions",
+    "writtenChangeOrders": true,
+    "contentProvidedByCustomerUnlessQuoted": true,
+    "documentedAcceptance": true,
+    "ongoingServicesOptional": true,
+    "commissionedSourcePortable": true,
+    "customerMaterialsAndData": "customer-owned",
+    "reusableComponents": "studio-retained; usage and modification rights defined by agreement",
+    "currentPublicationBasis": "explicit-owner-authorization",
+    "invoiceCalendarDays": 7,
+    "customerReviewBusinessDays": 10,
+    "inactivityReviewDays": 30,
+    "administrativeClosureDays": 90,
+    "closureRequiresNotice": true,
+    "automaticDepositForfeiture": false,
+    "warrantyUsesRevisionOrMaintenanceAllowance": false,
+    "hiddenRemoteDisabling": false,
+    "recurringCancellationEndsOwnership": false,
+    "equivalentLocalCustomerProtections": true
+  },
+  "tax": {
+    "advertisedPrices": "exclusive",
+    "collectionEnabled": false,
+    "provider": null,
+    "classificationReviewRequired": true
+  }
+}

@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "masterLocation": "Existing Creative Business Development / 05 \u2014 Marketing & Outreach campaign folders; originals and sharing unchanged.",
+  "fullSizePolicy": "Full-size WebP is lossless at original dimensions; decoded RGBA pixels verified equal to the approved PNG.",
+  "assets": [
+    {
+      "conceptId": "fine-artist",
+      "master": {
+        "id": "1Lcygp4VwgijZxNDlxPMRQoflePCjNU0l",
+        "folderId": "1RkE-aS6nda0YMPOJwTU3Fv0XmN7bBj9Y",
+        "name": "VP-Concept-Fine-Artist.png",
+        "size": 1816810,
+        "width": 1448,
+        "height": 1090,
+        "sha256": "bbdad2098e5df8c96dc18c4a4beebf8368f2fe19b7c1564a628612224518b8ef"
+      },
+      "approvalBasis": "Owner identifies the initial 15 branded PNG concepts as approved and authorizes their gallery publication.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/fine-artist-640.webp",
+          "width": 640,
+          "height": 482,
+          "bytes": 65626,
+          "sha256": "bae777e84f3b4e1bb9a1838f57a92fa3948f21e6652ea7adb2c7ebd129ae2bde",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/fine-artist-960.webp",
+          "width": 960,
+          "height": 723,
+          "bytes": 131660,
+          "sha256": "e7246f1d62d2f93d9d556a6cbf6b1b7857de71a24678bfb6b3c0b6eba5061115",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/fine-artist-full.webp",
+          "width": 1448,
+          "height": 1090,
+          "bytes": 1315874,
+          "sha256": "599347d95fb04f2b3dde56466446e9cd93eb2cffe273315aff89c0f98710cbe8",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "conceptId": "illustrator",
+      "master": {
+        "id": "1qy7bp4ObHynYU11lbHHhg53IlBMXcc7H",
+        "folderId": "1RkE-aS6nda0YMPOJwTU3Fv0XmN7bBj9Y",
+        "name": "VP-Concept-Illustrator.png",
+        "size": 2491028,
+        "width": 1448,
+        "height": 1099,
+        "sha256": "ebc857444b397540f026eb9024fc0e5514f54463aedc5a9bae78388f475ab7ff"
+      },
+      "approvalBasis": "Owner identifies the initial 15 branded PNG concepts as approved and authorizes their gallery publication.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/illustrator-640.webp",
+          "width": 640,
+          "height": 486,
+          "bytes": 111902,
+          "sha256": "b2c53ee728dc7e63f873a837a2096e71385a8cf6ccbe7c4b7c2f35236f87601f",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/illustrator-960.webp",
+          "width": 960,
+          "height": 729,
+          "bytes": 219874,
+          "sha256": "4f9f21e9052f09c350057928a2b6db097bc186f210d4504380e81906d1f50d4b",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/illustrator-full.webp",
+          "width": 1448,
+          "height": 1099,
+          "bytes": 1872322,
+          "sha256": "52b47654ea2ab913dc7b547655ea3344a2ca8a45a9cd7d43b9d948db39bcbb52",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "conceptId": "ceramics",
+      "master": {
+        "id": "1i59hAOuCUad20peY_Xo6ryN9s0noXixU",
+        "folderId": "1RkE-aS6nda0YMPOJwTU3Fv0XmN7bBj9Y",
+        "name": "VP-Concept-Ceramics.png",
+        "size": 1682519,
+        "width": 1448,
+        "height": 928,
+        "sha256": "72638e86cc5eeb95591f2504f6cf6eb8fa1724bd437db847e83ecce53a6b2b7f"
+      },
+      "approvalBasis": "Owner identifies the initial 15 branded PNG concepts as approved and authorizes their gallery publication.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/ceramics-640.webp",
+          "width": 640,
+          "height": 410,
+          "bytes": 62374,
+          "sha256": "51803005a490f28c74b98c96213a2cbc3054e07f9a3dc38ff7569d42adc625c5",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/ceramics-960.webp",
+          "width": 960,
+          "height": 615,
+          "bytes": 120674,
+          "sha256": "a957affdb942f19cfdc879daabf8911d13f24e48d5e92a4118f33bcaf89de587",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/ceramics-full.webp",
+          "width": 1448,
+          "height": 928,
+          "bytes": 1239330,
+          "sha256": "92595837e4ab08f14477d066956ea27885f76ced349b627d048e773d1bcdb0c5",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "conceptId": "lash-artist",
+      "master": {
+        "id": "1I_p2Rfb4qfEqSvoRk7TZGi9203vmDSGK",
+        "folderId": "1W_YRNN0mKvHiEiCb_bj6D79J7dsc9Kzh",
+        "name": "VP-Concept-Lash-Artist.png",
+        "size": 1642147,
+        "width": 1448,
+        "height": 1111,
+        "sha256": "3169c82a346ad1e3ec022ec0b27c08a4c88bd84112cd0264725cb5087fd4ad50"
+      },
+      "approvalBasis": "Owner identifies the initial 15 branded PNG concepts as approved and authorizes their gallery publication.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/lash-artist-640.webp",
+          "width": 640,
+          "height": 491,
+          "bytes": 57020,
+          "sha256": "d5387e3496b099907c3160d7dea4f5a7d874d60f01f03c9870e7b6d1b171be79",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/lash-artist-960.webp",
+          "width": 960,
+          "height": 737,
+          "bytes": 106826,
+          "sha256": "67518e9c072c0ad2cc6e1544bfec41ce6c469c7a4e0516be70bea594f913d422",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/lash-artist-full.webp",
+          "width": 1448,
+          "height": 1111,
+          "bytes": 1175856,
+          "sha256": "359198e06f40cc20b09966201d5ff9f6d3e42866e0254a55ab5c1810ec27fc80",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "conceptId": "permanent-makeup",
+      "master": {
+        "id": "1nDPzSKFVG0hvUn6RMx_rdfVyHmCBPGpf",
+        "folderId": "1W_YRNN0mKvHiEiCb_bj6D79J7dsc9Kzh",
+        "name": "VP-Concept-Permanent-Makeup.png",
+        "size": 1432111,
+        "width": 1448,
+        "height": 970,
+        "sha256": "bc5ff28bc807cc988f710343b0ffc4a826c04c09fd0ed5e7d29da2ba41b30bf6"
+      },
+      "approvalBasis": "Owner identifies the initial 15 branded PNG concepts as approved and authorizes their gallery publication.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/permanent-makeup-640.webp",
+          "width": 640,
+          "height": 429,
+          "bytes": 48998,
+          "sha256": "40211c59b6a3814cccfd9fd40769b8957fa6ca34b9e9e4914f6f92e25309985b",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/permanent-makeup-960.webp",
+          "width": 960,
+          "height": 643,
+          "bytes": 90944,
+          "sha256": "1e4b494d1412b7a8a4357eb896034dacdb149a4ff74354ec28291772712e6b6b",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/permanent-makeup-full.webp",
+          "width": 1448,
+          "height": 970,
+          "bytes": 1028224,
+          "sha256": "ae52ff237f3dda0af9f8e2e2b2ed61e764f97bc44edd09f67c71b32b2ec22e30",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "conceptId": "esthetician",
+      "master": {
+        "id": "1iBQjiFJ5Oq7KlR0VT3v1F_3Na1gZh3BW",
+        "folderId": "1W_YRNN0mKvHiEiCb_bj6D79J7dsc9Kzh",
+        "name": "VP-Concept-Esthetician.png",
+        "size": 1523225,
+        "width": 1448,
+        "height": 970,
+        "sha256": "37d5b44f318ebe870e5a14574c05729ca6496f1a3d83e8bbdf97bcda7831058f"
+      },
+      "approvalBasis": "Owner identifies the initial 15 branded PNG concepts as approved and authorizes their gallery publication.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/esthetician-640.webp",
+          "width": 640,
+          "height": 429,
+          "bytes": 60044,
+          "sha256": "4cc0d92a0c7dcf8d3128493e33e24c5d89c29341c99bdc00d0c2db1d5dc6cbd5",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/esthetician-960.webp",
+          "width": 960,
+          "height": 643,
+          "bytes": 109932,
+          "sha256": "29625db3b0c8cba8f4d48f6af9699749f74d0fa1ed3e7d5529e40c9da1b1444f",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/esthetician-full.webp",
+          "width": 1448,
+          "height": 970,
+          "bytes": 1115138,
+          "sha256": "fbecbdbc0f378743136677f85c1c8ef279a8763e31371aada3608729536fbaa1",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "conceptId": "wedding-photography",
+      "master": {
+        "id": "135JWRHxPtY0s-YvZ3HMlCKH9yUiTSkFa",
+        "folderId": "1Onb3z_1-KR1w_nRlZjgmMHeRvPKkDIRj",
+        "name": "VP-Concept-Wedding-Photography.png",
+        "size": 1778282,
+        "width": 1448,
+        "height": 970,
+        "sha256": "0f47d49ec4149db2ceb9bc7d20ad9dd66cd2406e109c5daf6fd400b224322c87"
+      },
+      "approvalBasis": "Owner identifies the initial 15 branded PNG concepts as approved and authorizes their gallery publication.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/wedding-photography-640.webp",
+          "width": 640,
+          "height": 429,
+          "bytes": 64402,
+          "sha256": "d4fdc5dfa99a334e05c887ab3548233f14334b64b47d155f98490de5f3b97a34",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/wedding-photography-960.webp",
+          "width": 960,
+          "height": 643,
+          "bytes": 125676,
+          "sha256": "11cee5370bdbad20265ac933be30fd25cb2cc01edea0dbe3177ad2b537339167",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/wedding-photography-full.webp",
+          "width": 1448,
+          "height": 970,
+          "bytes": 1296786,
+          "sha256": "c7d332cf37273b8b3322ec7e5e80546267c0dbd2cab2c80e36eb9831e8c52360",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "conceptId": "portrait-photography",
+      "master": {
+        "id": "1FlHbq69dmif91unUkG2EPnLgRK26UgNO",
+        "folderId": "1Onb3z_1-KR1w_nRlZjgmMHeRvPKkDIRj",
+        "name": "VP-Concept-Portrait-Photography.png",
+        "size": 1594080,
+        "width": 1448,
+        "height": 970,
+        "sha256": "470bd6585587316dd7be308a06baff54366f9f56b36d5f673706a810cfc11ea8"
+      },
+      "approvalBasis": "Owner identifies the initial 15 branded PNG concepts as approved and authorizes their gallery publication.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/portrait-photography-640.webp",
+          "width": 640,
+          "height": 429,
+          "bytes": 45480,
+          "sha256": "97b1e49b10e5458479255e6ad072d19fa224bbf7707d97595daf61e5ded28984",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/portrait-photography-960.webp",
+          "width": 960,
+          "height": 643,
+          "bytes": 85876,
+          "sha256": "7e7a5d526d642f08a410640d9c950813c7664acf90c66d48a4f2186ea5290e01",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/portrait-photography-full.webp",
+          "width": 1448,
+          "height": 970,
+          "bytes": 1080056,
+          "sha256": "39e49041fb0c3f3f4a0974dcc6822aae344bc8fb071832ccfc2f690bfa8acd2d",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "conceptId": "commercial-photography",
+      "master": {
+        "id": "1noU-u7CsC7K8zeuepIwu6AmqJkBPB_ng",
+        "folderId": "1Onb3z_1-KR1w_nRlZjgmMHeRvPKkDIRj",
+        "name": "VP-Concept-Commercial-Photography.png",
+        "size": 1420364,
+        "width": 1448,
+        "height": 970,
+        "sha256": "b075dde874f76a39a1063a166d74cde877bd635fd24cf05d6c7309365116e4dd"
+      },
+      "approvalBasis": "Owner identifies the initial 15 branded PNG concepts as approved and authorizes their gallery publication.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/commercial-photography-640.webp",
+          "width": 640,
+          "height": 429,
+          "bytes": 57056,
+          "sha256": "41b50322a9d41a81755956cd0029794f46bc5ff04017b303c802efd3025bbcea",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/commercial-photography-960.webp",
+          "width": 960,
+          "height": 643,
+          "bytes": 103982,
+          "sha256": "b6ad46b8771a1febbae6a1f5cf067950f6ff621a589ef72e92db89dd571a31f2",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/commercial-photography-full.webp",
+          "width": 1448,
+          "height": 970,
+          "bytes": 1047748,
+          "sha256": "8e3ccba070aadffe0e42fc2665f93f83efb87491afea2a681dd4c320be8068be",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "conceptId": "hair-stylist",
+      "master": {
+        "id": "1x-LQP8dVxM9K2M_5vjo8YCKl2dwvdXck",
+        "folderId": "103aGeZzoe7XGRu2vjvN6Jshjrwc95Uj5",
+        "name": "VP-Concept-Hair-Stylist.png",
+        "size": 1827141,
+        "width": 1448,
+        "height": 976,
+        "sha256": "4da9545537ddb63c9db0eb08ae871cd102c4c44750fdda912237c65d8e7a3f59"
+      },
+      "approvalBasis": "Owner identifies the initial 15 branded PNG concepts as approved and authorizes their gallery publication.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/hair-stylist-640.webp",
+          "width": 640,
+          "height": 431,
+          "bytes": 62970,
+          "sha256": "58f6b7d3050bf9fc5b6be65cf87400602515414e5e921edeb651fa274a10013f",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/hair-stylist-960.webp",
+          "width": 960,
+          "height": 647,
+          "bytes": 121894,
+          "sha256": "9bdf7e580df717474c07277142b4f08163ecf2021d137f12e9431e95da7011af",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/hair-stylist-full.webp",
+          "width": 1448,
+          "height": 976,
+          "bytes": 1306278,
+          "sha256": "f1f2bb2cf1e2e8febe4794f2a4841dc4f47b7f6b56289ee025623d7a1ff6b0e0",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "conceptId": "barbershop",
+      "master": {
+        "id": "1VcDpzIZBR0vw4oilnXK2ccqBLwdkTCS0",
+        "folderId": "103aGeZzoe7XGRu2vjvN6Jshjrwc95Uj5",
+        "name": "VP-Concept-Barbershop.png",
+        "size": 1748376,
+        "width": 1448,
+        "height": 975,
+        "sha256": "d0caeb0fbaa15cd46f9f4b3550a22c5c656bf883c2620823fd898bfb367e4d92"
+      },
+      "approvalBasis": "Owner identifies the initial 15 branded PNG concepts as approved and authorizes their gallery publication.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/barbershop-640.webp",
+          "width": 640,
+          "height": 431,
+          "bytes": 57396,
+          "sha256": "fb2562b4a9e67b471917c3383ab2fca2566356d726cf10a3099078dff2247ddc",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/barbershop-960.webp",
+          "width": 960,
+          "height": 646,
+          "bytes": 108576,
+          "sha256": "ceabf3b52a50af8f3668b00cc3cf1108096fb9af472d466215478f30ed5f4b52",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/barbershop-full.webp",
+          "width": 1448,
+          "height": 975,
+          "bytes": 1256788,
+          "sha256": "bc3f3aeea4ff72e197e3d2c188d41c5ada501abea130e46dc56934c1246c0f53",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "conceptId": "salon",
+      "master": {
+        "id": "1C8guMIICBTYnvQ9GcxKWkM2jcrUogHAl",
+        "folderId": "103aGeZzoe7XGRu2vjvN6Jshjrwc95Uj5",
+        "name": "VP-Concept-Salon.png",
+        "size": 1582507,
+        "width": 1448,
+        "height": 975,
+        "sha256": "e5cb692f0927dce5a03e0890cbeb1d9e5c927fc761119768658ce56947ef96b3"
+      },
+      "approvalBasis": "Owner identifies the initial 15 branded PNG concepts as approved and authorizes their gallery publication.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/salon-640.webp",
+          "width": 640,
+          "height": 431,
+          "bytes": 60576,
+          "sha256": "445e8a4c54ad04a76d6f5929d2acb87304cab54cd374ba45bc9d8b79f68a3474",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/salon-960.webp",
+          "width": 960,
+          "height": 646,
+          "bytes": 108686,
+          "sha256": "4b671d3f8d83780f118e2c1119b68facc048ce733cf2437cbcb277e2de583643",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/salon-full.webp",
+          "width": 1448,
+          "height": 975,
+          "bytes": 1172062,
+          "sha256": "17ce5266722d28f062ef060349abf1b53d5ded9a67c96c33c2ce6f62ec7591da",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "conceptId": "luxury-jewelry",
+      "master": {
+        "id": "1dfOauhIPYLIgF_-_iTL1j_JcoNUfo2qJ",
+        "folderId": "1-SVlXNlBTk_ltP0aAuv8D6-zjLW_xhlk",
+        "name": "VP-Concept-Luxury-Jewelry.png",
+        "size": 1647841,
+        "width": 1448,
+        "height": 976,
+        "sha256": "0006ea8111ad7defeecbfb13e242d0cb3333ab9e15d60f63e5566e9227abf824"
+      },
+      "approvalBasis": "Owner identifies the initial 15 branded PNG concepts as approved and authorizes their gallery publication.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/luxury-jewelry-640.webp",
+          "width": 640,
+          "height": 431,
+          "bytes": 58934,
+          "sha256": "7b774f8a2ce8663c77d7ed8adf8391a86178ba23b22d61eb7e42914e0e64b67b",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/luxury-jewelry-960.webp",
+          "width": 960,
+          "height": 647,
+          "bytes": 107974,
+          "sha256": "6cd02783d19df51849227cdd2305ce4344707778327ac38285b285a1447426c3",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/luxury-jewelry-full.webp",
+          "width": 1448,
+          "height": 976,
+          "bytes": 1188860,
+          "sha256": "0e0eaa8d952b070f60f07be8bc263d70a31fa849b23ef62f65a5709465557a85",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "conceptId": "handmade-jewelry",
+      "master": {
+        "id": "1-w0JKe4XdwutPBA-OQU72-X1oYFCOXE-",
+        "folderId": "1-SVlXNlBTk_ltP0aAuv8D6-zjLW_xhlk",
+        "name": "VP-Concept-Handmade-Jewelry.png",
+        "size": 2094749,
+        "width": 1448,
+        "height": 976,
+        "sha256": "9b6c6de540708c655957d2145370cbcc5dfe684621a6d45d9501c6fcc8c10647"
+      },
+      "approvalBasis": "Owner identifies the initial 15 branded PNG concepts as approved and authorizes their gallery publication.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/handmade-jewelry-640.webp",
+          "width": 640,
+          "height": 431,
+          "bytes": 89154,
+          "sha256": "ebe54dd13c4e11f8330c5f213fa490b115e51dc943263a42e4be4eb490588d69",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/handmade-jewelry-960.webp",
+          "width": 960,
+          "height": 647,
+          "bytes": 170630,
+          "sha256": "4fcdd3d975aa8906f67cf55952bc60fc46f39a88f4d96224b0ca25eac39aeb64",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/handmade-jewelry-full.webp",
+          "width": 1448,
+          "height": 976,
+          "bytes": 1599946,
+          "sha256": "ff5986cbb9e08c4887dd5eafd0831a2e15837a405361633cce49bf371600ea59",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "conceptId": "custom-jewelry",
+      "master": {
+        "id": "1LA-hI06VlOOE-Z2w5CWGmkgzV2hE6Xsk",
+        "folderId": "1-SVlXNlBTk_ltP0aAuv8D6-zjLW_xhlk",
+        "name": "VP-Concept-Custom-Jewelry.png",
+        "size": 1686466,
+        "width": 1448,
+        "height": 975,
+        "sha256": "1efa610c7fed11d9b6120c1e5d3cb0eff976881fe5c95b99186cd986116aaed8"
+      },
+      "approvalBasis": "Owner identifies the initial 15 branded PNG concepts as approved and authorizes their gallery publication.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/custom-jewelry-640.webp",
+          "width": 640,
+          "height": 431,
+          "bytes": 65978,
+          "sha256": "8fceacccaea8c12005b4632b8eb5b698e31b0fb072165ce88096bbcbd54b574d",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/custom-jewelry-960.webp",
+          "width": 960,
+          "height": 646,
+          "bytes": 121606,
+          "sha256": "6dd3d888e4b9422d8d42f54d6d0185ba332a0b60e7dfe61f6b5d13c9d1de7e97",
+          "lossless": false
+        },
+        {
+          "path": "/images/design-concepts/v1/custom-jewelry-full.webp",
+          "width": 1448,
+          "height": 975,
+          "bytes": 1228892,
+          "sha256": "5fb559b9c324aeae8abd522ff5bc9e1d98a91772a207253417748ab1f3756c1a",
+          "lossless": true
+        }
+      ]
+    }
+  ]
+}

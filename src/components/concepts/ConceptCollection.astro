@@ -1,0 +1,112 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ConceptCard from "./ConceptCard.astro";
+import ConceptPreview from "./ConceptPreview.astro";
+import {
+  concepts,
+  categories,
+  conceptsFor,
+  conceptPath,
+  collectionPath,
+  disclosure,
+} from "../../data/design-concepts/index.mjs";
+import "../../styles/concepts.css";
+const { professionId } = Astro.props;
+const category = categories.find((c) => c.id === professionId);
+const items = category ? conceptsFor(category.id) : concepts;
+const title = category
+  ? category.name + " — Website Design Concepts"
+  : "Velvet & Pixel Design Concepts";
+const description = category
+  ? category.intro +
+    " Browse illustrative website mockups, not completed client projects."
+  : "Explore illustrative website design concepts for artists, beauty professionals, photographers, hair and barbering, and jewelry makers.";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: title,
+  description,
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: items.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.title,
+      url: "https://velvetandpixel.com" + conceptPath(c.id),
+    })),
+  },
+};
+---
+
+<Layout title={title} description={description} structuredData={structuredData}>
+  <div class="wrap concept-page">
+    <nav class="concept-breadcrumbs" aria-label="Portfolio navigation">
+      <a href="/portfolio/">Completed development work</a><a
+        href="/portfolio/design-concepts/">Design Concepts</a>
+    </nav>
+    <p class="eyebrow">Velvet &amp; Pixel · Design Concepts</p>
+    <h1>
+      {category ? category.name : "Design"}
+      <em>{category ? "possibilities." : "concepts."}</em>
+    </h1>
+    <p class="concept-intro">
+      {
+        category
+          ? category.intro
+          : `${concepts.length} website directions. Different professions, distinct visual personalities and ideas for what your technology could do.`
+      }
+    </p>
+    <p class="concept-disclosure">{disclosure}</p>
+    <nav aria-label="Filter concepts by profession">
+      <ul class="concept-filters">
+        <li>
+          <a
+            href="/portfolio/design-concepts/"
+            aria-current={!category ? "page" : undefined}
+            >All concepts · {concepts.length}</a>
+        </li>{
+          categories.map((c) => (
+            <li>
+              <a
+                href={collectionPath(c.id)}
+                aria-current={category?.id === c.id ? "page" : undefined}
+              >
+                {c.name} · {conceptsFor(c.id).length}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <p>
+      {items.length} illustrative design concepts{
+        category ? " in this collection" : ""
+      }. Select an image to enlarge it, or explore its description and
+      illustrated functionality.
+    </p>
+    <div class="concept-grid">
+      {items.map((concept) => <ConceptCard concept={concept} />)}
+    </div>
+    <section class="concept-interest">
+      <h2>Your idea. <em>Your direction.</em></h2><p>
+        Use a concept as a starting point for a conversation. Your commissioned
+        website would be scoped around your business, content and requirements.
+      </p><div class="concept-actions">
+        <a
+          class="button"
+          href={category
+            ? "/start-a-project/?profession=" + category.id
+            : "/start-a-project/"}>Start a project →</a
+        >{
+          category && (
+            <a href={"/services-for/" + category.id + "/"}>
+              Websites and software for {category.name.toLowerCase()} →
+            </a>
+          )
+        }<a href="/spokane-local-business-program/"
+          >Spokane Local Business Program →</a>
+      </div>
+    </section>
+    <ConceptPreview />
+  </div>
+</Layout>

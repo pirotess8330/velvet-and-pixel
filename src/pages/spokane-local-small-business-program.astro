@@ -1,0 +1,12 @@
+---
+import LocalProgram from "../components/commercial/LocalProgram.astro";
+import { categories } from "../data/design-concepts/index.mjs";
+---
+
+<LocalProgram
+  audience="small-business"
+  showTools={false}
+  availableProfessionIds={categories.map((c) => c.id)}
+  fullServicesAvailable={false}
+  businessNetworkAvailable={false}
+/>

@@ -1,0 +1,13 @@
+---
+import ConceptCollection from "../../../../components/concepts/ConceptCollection.astro";
+import { categories } from "../../../../data/design-concepts/index.mjs";
+export function getStaticPaths() {
+  return categories.map((c) => ({
+    params: { profession: c.id },
+    props: { professionId: c.id },
+  }));
+}
+const { professionId } = Astro.props;
+---
+
+<ConceptCollection professionId={professionId} />

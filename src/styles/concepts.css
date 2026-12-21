@@ -1,0 +1,178 @@
+.concept-page {
+  padding-block: 60px 80px;
+}
+.concept-page h1 {
+  max-width: 1000px;
+}
+.concept-intro {
+  max-width: 800px;
+  font-size: 1.15rem;
+  line-height: 1.75;
+}
+.concept-disclosure {
+  border-left: 3px solid var(--pink);
+  padding: 16px 22px;
+  margin: 28px 0;
+  color: var(--muted);
+  max-width: 950px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.concept-section {
+  padding-block: 44px;
+  border-top: 1px solid var(--line);
+}
+.concept-section h2 {
+  max-width: 850px;
+}
+.concept-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 30px 0;
+  padding: 0;
+  list-style: none;
+}
+.concept-filters a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+.concept-filters a:hover,
+.concept-filters a[aria-current="page"] {
+  border-color: var(--pink);
+  color: var(--pink);
+  background: #ff5ca810;
+}
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 28px;
+  margin-block: 28px;
+}
+.concept-card {
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 26px;
+}
+.concept-card h3 {
+  font: 400 clamp(1.8rem, 3vw, 2.35rem) / 1.15 var(--serif);
+  margin: 12px 0 16px;
+}
+.concept-card h3 a {
+  text-decoration: none;
+}
+.concept-card p {
+  line-height: 1.7;
+}
+.concept-image {
+  display: block;
+  position: relative;
+  border: 1px solid var(--line);
+  background: #100d12;
+  text-decoration: none;
+}
+.concept-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.concept-enlarge {
+  display: block;
+  padding: 11px 14px;
+  text-align: right;
+  color: var(--pink);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+.concept-card .eyebrow {
+  margin-top: 24px;
+  color: var(--pink);
+}
+.concept-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+.concept-tags li {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.concept-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  align-items: center;
+  margin: 24px 0;
+}
+.concept-actions a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.concept-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 28px;
+}
+.concept-breadcrumbs a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.concept-detail-image {
+  margin-block: 30px;
+}
+.concept-detail-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.concept-detail-image a {
+  display: block;
+  border: 1px solid var(--line);
+}
+.concept-detail-image figcaption {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.concept-interest {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 700px) {
+  .concept-page {
+    padding-block: 34px 60px;
+  }
+  .concept-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .concept-filters {
+    gap: 8px;
+  }
+  .concept-filters a {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+  }
+  .concept-disclosure {
+    padding: 14px 18px;
+  }
+  .concept-detail-image {
+    margin-inline: 0;
+  }
+  .concept-actions .button {
+    white-space: normal;
+    text-align: center;
+  }
+}
