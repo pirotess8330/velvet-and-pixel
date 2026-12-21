@@ -242,3 +242,22 @@ Owner supplied VG_yh284hEc. Canonical watch URL https://www.youtube.com/watch?v=
 Anonymous browser embed loads the public title Gothic Gem Windows: Color Sort | Official Gameplay Trailer and Velvet & Pixel channel. Direct CLI watch/oEmbed/thumbnail hosts are restricted by this environment; browser streaming did not start (readyState0), so full playback is not independently certified. No old70-second duration is carried into new metadata; runtime/upload date omitted until verified. Owner's new official upload resolves the prior need to transfer/host the Drive MP4. No new raw video hosting, media generation, game changes or email sending.
 
 Astro/static/media/release checks pass. Updated canonical three-file exports pass actual Outreach Manager v146 sourcebb45564 package/config/escaping/sanitizer tests across7presentations; existing fidelity acceptance and productionReadyfalse are unchanged. Shared footer, layouts, variable contract, release status and all other products preserved.
+
+
+## Design Concepts publication verified — December21,2026
+
+Public release merged via PR8 and PR9; final content commit a730b3d41277ccd9ff072d001727635c0466650c. GitHub Actions50720722795 build/deploy succeeded including domain DNS, configured custom domain and HTTPS checks. Live Chromium confirms31 routes HTTPS200, correct canonical/H1/sitemap, all15 thumbnails decoded, mobile layout, full-size dialog and contextual project email inquiry. No email sent. Full review gallery integration source374021a keeps84-page build, existing twenty profession routes and all portal/inquiry gates; full test suite, privacy inventory checks, mobile/desktop/no-JS behavior and all21 gallery/detail/collection layouts at320/390/1440 pass.
+
+Marketing destinations (no tracking parameters required):
+- Gallery: https://velvetandpixel.com/portfolio/design-concepts/
+- Visual artists: https://velvetandpixel.com/portfolio/design-concepts/professions/visual-artists/
+- Beauty professionals: https://velvetandpixel.com/portfolio/design-concepts/professions/beauty-professionals/
+- Photography: https://velvetandpixel.com/portfolio/design-concepts/professions/photographers/
+- Hair & barbering: https://velvetandpixel.com/portfolio/design-concepts/professions/barbers-hairstylists/
+- Jewelry: https://velvetandpixel.com/portfolio/design-concepts/professions/jewelry-makers/
+- Local program: https://velvetandpixel.com/spokane-local-business-program/
+- Local program: https://velvetandpixel.com/spokane-local-creative-program/
+- Local program: https://velvetandpixel.com/spokane-local-small-business-program/
+- Project inquiry: https://velvetandpixel.com/start-a-project/
+
+Each concept card links to its own permanent shareable detail URL. Profession collection pages link to relevant services pages. Start a Project remains working email-first composition to projects@velvetandpixel.com, not automatic server delivery. Approved-only inquiry reference prefill adds no cookie, storage or automatic lead collection. Final technical privacy source marks actual public/static vs gated/private behavior. Future full commercial merge must retain these public additions, review functionality and accepted historical prices. Original Drive masters and sharing unchanged; no outreach initiated.

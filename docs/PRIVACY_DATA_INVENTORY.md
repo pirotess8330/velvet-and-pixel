@@ -1,12 +1,12 @@
 # PRIVACY_DATA_INVENTORY
 
-Review: 2026-12-19. Technical inventory, not an approved legal policy or a claim of regulatory compliance.
+Review: 2026-12-21. Technical inventory, not an approved legal policy or a claim of regulatory compliance.
 
 Velvet & Pixel central public website and commercial review; application-specific practices/policies remain separate.
 
 ## Publication and source boundary
 
-Published baseline: `baccb6b9ae724bf5c9636aae354cb1dddbcbb779`. The wider commercial implementation and this privacy addendum remain in review. Online inquiries/admin storage are not live; no current general website/program policy text is approved in the source registry. Existing application privacy/terms pages remain authoritative and unchanged.
+Published baseline: `a730b3d41277ccd9ff072d001727635c0466650c`. The wider commercial implementation and this privacy addendum remain in review. Online inquiries/admin storage are not live; no current general website/program policy text is approved in the source registry. Existing application privacy/terms pages remain authoritative and unchanged.
 
 The inventory distinguishes source-proven behavior from provider configuration that is UNVERIFIED. No unspecified retention, backup window, consent exemption or legal compliance is assumed. Browser QA and anonymous public snapshots support observations; they cannot prove account-level log settings or all provider internals.
 
@@ -21,7 +21,7 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 ## Public website infrastructure and request logs
 
-**Status:** Published static site; wider commercial pages remain private review
+**Status:** Published static site including approved concept gallery, five profession pages and three informational local-program pages; broader commercial operations remain private review
 
 **Information:** Network/request metadata needed to serve requests, potentially IP address, user agent, requested URL, timestamps, referrer and edge security events. Actual retained provider fields are unverified.
 
@@ -813,7 +813,7 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 ## Illustrative design concepts gallery and inquiry reference
 
-**Status:** Implemented approved public static release; mirrored in commercial review without activating its gated inquiry API
+**Status:** Published public static gallery and informational local/profession pages; mirrored in commercial review without activating its gated inquiry API
 
 **Information:** Gallery has no personal-input collection. An optional known concept/profession query parameter can prefill an editable inquiry description with a public reference URL.
 

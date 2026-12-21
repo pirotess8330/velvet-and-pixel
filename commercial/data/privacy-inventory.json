@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "title": "PRIVACY_DATA_INVENTORY",
-  "reviewDate": "2026-12-19",
+  "reviewDate": "2026-12-21",
   "scope": "Velvet & Pixel central public website and commercial review; application-specific practices/policies remain separate.",
-  "publicBaseline": "baccb6b9ae724bf5c9636aae354cb1dddbcbb779",
+  "publicBaseline": "a730b3d41277ccd9ff072d001727635c0466650c",
   "sourceBaseline": "1a644e8 plus owner-approved Local Business Program expansion",
   "policyStatus": "Technical inventory, not an approved legal policy or a claim of regulatory compliance.",
   "features": [
     {
       "id": "infrastructure",
       "feature": "Public website infrastructure and request logs",
-      "status": "Published static site; wider commercial pages remain private review",
+      "status": "Published static site including approved concept gallery, five profession pages and three informational local-program pages; broader commercial operations remain private review",
       "informationCollected": "Network/request metadata needed to serve requests, potentially IP address, user agent, requested URL, timestamps, referrer and edge security events. Actual retained provider fields are unverified.",
       "collectionMethod": "HTTPS requests for static HTML, locally hosted fonts, artwork and scripts.",
       "purpose": "Deliver and secure the website.",
@@ -466,7 +466,7 @@
     {
       "id": "design-concepts",
       "feature": "Illustrative design concepts gallery and inquiry reference",
-      "status": "Implemented approved public static release; mirrored in commercial review without activating its gated inquiry API",
+      "status": "Published public static gallery and informational local/profession pages; mirrored in commercial review without activating its gated inquiry API",
       "informationCollected": "Gallery has no personal-input collection. An optional known concept/profession query parameter can prefill an editable inquiry description with a public reference URL.",
       "collectionMethod": "Visitor chooses concept/profession links; approved public reference data is embedded at build time. Unknown IDs are ignored. No automatic submission.",
       "purpose": "Explore illustrative design directions and optionally identify a design reference when contacting the studio.",
