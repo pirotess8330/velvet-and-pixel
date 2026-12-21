@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "visual-artists",
+      "name": "Visual artists",
+      "intro": "Artist websites with room for the work, the story and the next commission."
+    },
+    {
+      "id": "beauty-professionals",
+      "name": "Beauty professionals",
+      "intro": "Service-led concepts exploring treatment choices, portfolios and appointment journeys."
+    },
+    {
+      "id": "photographers",
+      "name": "Photography",
+      "intro": "Different visual directions for wedding, portrait and commercial photography."
+    },
+    {
+      "id": "barbers-hairstylists",
+      "name": "Hair & barbering",
+      "intro": "Concepts for independent stylists, barber shops and multi-stylist salons."
+    },
+    {
+      "id": "jewelry-makers",
+      "name": "Jewelry",
+      "intro": "Collection-led shops, maker stories and bespoke product configuration ideas."
+    }
+  ],
+  "functionalityTags": {
+    "portfolio": "Portfolio",
+    "gallery": "Image gallery",
+    "exhibitions": "Exhibitions",
+    "commissions": "Commission inquiries",
+    "shop": "Online shop concept",
+    "licensing": "Licensing inquiries",
+    "collections": "Collections",
+    "custom-orders": "Custom orders",
+    "services": "Service menu",
+    "booking": "Booking journey",
+    "consultations": "Consultations",
+    "aftercare": "Aftercare information",
+    "service-selector": "Service selector",
+    "inquiries": "Project inquiries",
+    "search-filter": "Search & filtering",
+    "team": "Team profiles",
+    "memberships": "Memberships",
+    "product-catalog": "Product catalog",
+    "maker-story": "Maker story",
+    "configurator": "Product configurator"
+  },
+  "concepts": [
+    {
+      "id": "fine-artist",
+      "title": "Fine artist portfolio",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": ["visual-artists"],
+      "functionalityTags": ["portfolio", "exhibitions", "commissions"],
+      "description": "An editorial fine-art portfolio with a large painting showcase, exhibition information and a commission inquiry path.",
+      "image": {
+        "src": "/images/design-concepts/v1/fine-artist-full.webp",
+        "small": "/images/design-concepts/v1/fine-artist-640.webp",
+        "medium": "/images/design-concepts/v1/fine-artist-960.webp",
+        "width": 1448,
+        "height": 1090,
+        "alt": "Cream and burgundy fine-art website concept with a raven painting, exhibition panel and commission invitation."
+      }
+    },
+    {
+      "id": "illustrator",
+      "title": "Illustrator & printmaker",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": ["visual-artists"],
+      "functionalityTags": ["portfolio", "shop", "licensing"],
+      "description": "A graphic, print-led direction combining an illustration portfolio, prints for sale and commercial licensing ideas.",
+      "image": {
+        "src": "/images/design-concepts/v1/illustrator-full.webp",
+        "small": "/images/design-concepts/v1/illustrator-640.webp",
+        "medium": "/images/design-concepts/v1/illustrator-960.webp",
+        "width": 1448,
+        "height": 1099,
+        "alt": "Illustrative illustrator website with bold pink and teal typography, animal prints and a licensing panel."
+      }
+    },
+    {
+      "id": "ceramics",
+      "title": "Ceramics & pottery shop",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": ["visual-artists"],
+      "functionalityTags": ["shop", "collections", "custom-orders"],
+      "description": "An earthy ceramics shop concept with product collections, a maker story and a path for custom orders.",
+      "image": {
+        "src": "/images/design-concepts/v1/ceramics-full.webp",
+        "small": "/images/design-concepts/v1/ceramics-640.webp",
+        "medium": "/images/design-concepts/v1/ceramics-960.webp",
+        "width": 1448,
+        "height": 928,
+        "alt": "Illustrative ceramics website with handmade mugs, product categories and a warm cream and burgundy palette."
+      }
+    },
+    {
+      "id": "lash-artist",
+      "title": "Lash artist studio",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": ["beauty-professionals"],
+      "functionalityTags": ["services", "gallery", "booking"],
+      "description": "A dark service-focused direction pairing a lash gallery and service menu with an appointment-selection concept.",
+      "image": {
+        "src": "/images/design-concepts/v1/lash-artist-full.webp",
+        "small": "/images/design-concepts/v1/lash-artist-640.webp",
+        "medium": "/images/design-concepts/v1/lash-artist-960.webp",
+        "width": 1448,
+        "height": 1111,
+        "alt": "Illustrative lash artist website with a service menu, eye photography gallery and appointment controls."
+      }
+    },
+    {
+      "id": "permanent-makeup",
+      "title": "Permanent makeup studio",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": ["beauty-professionals"],
+      "functionalityTags": [
+        "services",
+        "gallery",
+        "consultations",
+        "aftercare"
+      ],
+      "description": "A clean studio concept presenting procedures, example results imagery, consultations and aftercare information.",
+      "image": {
+        "src": "/images/design-concepts/v1/permanent-makeup-full.webp",
+        "small": "/images/design-concepts/v1/permanent-makeup-640.webp",
+        "medium": "/images/design-concepts/v1/permanent-makeup-960.webp",
+        "width": 1448,
+        "height": 970,
+        "alt": "Illustrative permanent makeup website with procedure navigation, example before-and-after imagery and consultation links."
+      }
+    },
+    {
+      "id": "esthetician",
+      "title": "Esthetician & skincare",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": ["beauty-professionals"],
+      "functionalityTags": ["services", "service-selector", "booking"],
+      "description": "A calm skincare direction illustrating treatment discovery, service cards and a personalized skin-plan journey.",
+      "image": {
+        "src": "/images/design-concepts/v1/esthetician-full.webp",
+        "small": "/images/design-concepts/v1/esthetician-640.webp",
+        "medium": "/images/design-concepts/v1/esthetician-960.webp",
+        "width": 1448,
+        "height": 970,
+        "alt": "Illustrative esthetician website in cream and sage with treatment cards, a treatment selector and booking invitation."
+      }
+    },
+    {
+      "id": "wedding-photography",
+      "title": "Wedding photographer",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": ["photographers"],
+      "functionalityTags": ["gallery", "services", "inquiries"],
+      "description": "A documentary-inspired photography concept with immersive imagery, gallery categories and date inquiries.",
+      "image": {
+        "src": "/images/design-concepts/v1/wedding-photography-full.webp",
+        "small": "/images/design-concepts/v1/wedding-photography-640.webp",
+        "medium": "/images/design-concepts/v1/wedding-photography-960.webp",
+        "width": 1448,
+        "height": 970,
+        "alt": "Illustrative wedding photography website with a woodland couple portrait, gallery links and a date inquiry."
+      }
+    },
+    {
+      "id": "portrait-photography",
+      "title": "Portrait photographer",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": ["photographers"],
+      "functionalityTags": ["portfolio", "gallery", "inquiries"],
+      "description": "A monochrome editorial portfolio direction with vertical navigation and a project-led portrait grid.",
+      "image": {
+        "src": "/images/design-concepts/v1/portrait-photography-full.webp",
+        "small": "/images/design-concepts/v1/portrait-photography-640.webp",
+        "medium": "/images/design-concepts/v1/portrait-photography-960.webp",
+        "width": 1448,
+        "height": 970,
+        "alt": "Illustrative portrait photography website with black-and-white portraits, vertical navigation and editorial project tiles."
+      }
+    },
+    {
+      "id": "commercial-photography",
+      "title": "Commercial photographer",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": ["photographers"],
+      "functionalityTags": ["portfolio", "search-filter", "inquiries"],
+      "description": "A project-library concept illustrating search and filters by industry, format and location for a commercial photography portfolio.",
+      "image": {
+        "src": "/images/design-concepts/v1/commercial-photography-full.webp",
+        "small": "/images/design-concepts/v1/commercial-photography-640.webp",
+        "medium": "/images/design-concepts/v1/commercial-photography-960.webp",
+        "width": 1448,
+        "height": 970,
+        "alt": "Illustrative commercial photography website with a product photograph, project search and industry filters; project examples are conceptual."
+      }
+    },
+    {
+      "id": "hair-stylist",
+      "title": "Independent hair stylist",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": ["barbers-hairstylists"],
+      "functionalityTags": ["gallery", "services", "booking"],
+      "description": "A fashion-led stylist concept with color work, a portfolio gallery, services and an appointment invitation.",
+      "image": {
+        "src": "/images/design-concepts/v1/hair-stylist-full.webp",
+        "small": "/images/design-concepts/v1/hair-stylist-640.webp",
+        "medium": "/images/design-concepts/v1/hair-stylist-960.webp",
+        "width": 1448,
+        "height": 976,
+        "alt": "Illustrative independent hair stylist website with vivid hair-color imagery, a work gallery and booking links."
+      }
+    },
+    {
+      "id": "barbershop",
+      "title": "Barbershop",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": ["barbers-hairstylists"],
+      "functionalityTags": ["services", "team", "booking"],
+      "description": "A dark, graphic barbering direction connecting services and pricing with team information and appointment discovery.",
+      "image": {
+        "src": "/images/design-concepts/v1/barbershop-full.webp",
+        "small": "/images/design-concepts/v1/barbershop-640.webp",
+        "medium": "/images/design-concepts/v1/barbershop-960.webp",
+        "width": 1448,
+        "height": 975,
+        "alt": "Illustrative barbershop website with bold typography, a barber portrait, service icons and appointment navigation."
+      }
+    },
+    {
+      "id": "salon",
+      "title": "Multi-stylist salon",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": ["barbers-hairstylists"],
+      "functionalityTags": ["team", "services", "booking", "memberships"],
+      "description": "An airy salon concept illustrating stylist profiles, service choices, memberships and an appointment selector.",
+      "image": {
+        "src": "/images/design-concepts/v1/salon-full.webp",
+        "small": "/images/design-concepts/v1/salon-640.webp",
+        "medium": "/images/design-concepts/v1/salon-960.webp",
+        "width": 1448,
+        "height": 975,
+        "alt": "Illustrative salon website with a bright studio interior, stylist profiles and service and appointment selectors."
+      }
+    },
+    {
+      "id": "luxury-jewelry",
+      "title": "Luxury jewelry collections",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": ["jewelry-makers"],
+      "functionalityTags": ["collections", "product-catalog", "custom-orders"],
+      "description": "A dramatic collection-led jewelry direction with editorial imagery, product discovery and bespoke inquiry ideas.",
+      "image": {
+        "src": "/images/design-concepts/v1/luxury-jewelry-full.webp",
+        "small": "/images/design-concepts/v1/luxury-jewelry-640.webp",
+        "medium": "/images/design-concepts/v1/luxury-jewelry-960.webp",
+        "width": 1448,
+        "height": 976,
+        "alt": "Illustrative luxury jewelry website with dark gold styling, collection cards and a custom-design invitation."
+      }
+    },
+    {
+      "id": "handmade-jewelry",
+      "title": "Handmade jewelry shop",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": ["jewelry-makers"],
+      "functionalityTags": ["shop", "collections", "maker-story"],
+      "description": "A warm artisan shop concept combining gemstone collections, product categories and the maker’s story.",
+      "image": {
+        "src": "/images/design-concepts/v1/handmade-jewelry-full.webp",
+        "small": "/images/design-concepts/v1/handmade-jewelry-640.webp",
+        "medium": "/images/design-concepts/v1/handmade-jewelry-960.webp",
+        "width": 1448,
+        "height": 976,
+        "alt": "Illustrative handmade jewelry website with copper and turquoise pieces, product categories and a maker-story link."
+      }
+    },
+    {
+      "id": "custom-jewelry",
+      "title": "Custom jewelry configurator",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": ["jewelry-makers"],
+      "functionalityTags": ["configurator", "product-catalog", "custom-orders"],
+      "description": "A bespoke jewelry concept illustrating ring styles, metals and gemstone choices alongside a product catalog.",
+      "image": {
+        "src": "/images/design-concepts/v1/custom-jewelry-full.webp",
+        "small": "/images/design-concepts/v1/custom-jewelry-640.webp",
+        "medium": "/images/design-concepts/v1/custom-jewelry-960.webp",
+        "width": 1448,
+        "height": 975,
+        "alt": "Illustrative custom jewelry website with a ring close-up and pictured style, metal and gemstone configuration controls."
+      }
+    }
+  ]
+}

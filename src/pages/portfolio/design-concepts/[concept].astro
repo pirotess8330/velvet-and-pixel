@@ -1,0 +1,102 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ConceptPreview from "../../../components/concepts/ConceptPreview.astro";
+import {
+  concepts,
+  categories,
+  conceptPath,
+  collectionPath,
+  inquiryPath,
+  functionalityTags,
+  disclosure,
+} from "../../../data/design-concepts/index.mjs";
+import "../../../styles/concepts.css";
+export function getStaticPaths() {
+  return concepts.map((concept) => ({
+    params: { concept: concept.id },
+    props: { concept },
+  }));
+}
+interface Props {
+  concept: (typeof concepts)[number];
+}
+const { concept } = Astro.props;
+const category = categories.find((c) => c.id === concept.professionIds[0]);
+if (!category)
+  throw Error("A published concept must have a published profession.");
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: concept.title,
+  genre: "Illustrative website design concept",
+  description: concept.description + " " + disclosure,
+  url: "https://velvetandpixel.com" + conceptPath(concept.id),
+  image: "https://velvetandpixel.com" + concept.image.src,
+  creator: {
+    "@type": "Organization",
+    name: "Velvet & Pixel",
+    url: "https://velvetandpixel.com/",
+  },
+};
+---
+
+<Layout
+  title={concept.title + " — Illustrative Design Concept"}
+  description={concept.description +
+    " An illustrative mockup, not a completed client project."}
+  socialImage={concept.image.src}
+  socialImageAlt={concept.image.alt}
+  structuredData={structuredData}
+>
+  <article class="wrap concept-page">
+    <nav class="concept-breadcrumbs" aria-label="Concept navigation">
+      <a href="/portfolio/">Portfolio</a><a href="/portfolio/design-concepts/"
+        >Design Concepts</a
+      ><a href={collectionPath(category.id)}>{category.name}</a>
+    </nav>
+    <p class="eyebrow">Illustrative design concept</p><h1>{concept.title}</h1><p
+      class="concept-intro"
+    >
+      {concept.description}
+    </p><p class="concept-disclosure">{disclosure}</p>
+    <figure class="concept-detail-image">
+      <a
+        href={concept.image.src}
+        data-concept-preview
+        data-concept-title={concept.title}
+        aria-label={"Enlarge " + concept.title + " illustrative design concept"}
+        ><img
+          src={concept.image.src}
+          width={concept.image.width}
+          height={concept.image.height}
+          alt={concept.image.alt}
+          fetchpriority="high"
+        /><span class="concept-enlarge" aria-hidden="true">Enlarge image +</span
+        ></a
+      ><figcaption>
+        Illustrative website design concept. Select the image to explore it at
+        full size.
+      </figcaption>
+    </figure>
+    <section class="concept-interest">
+      <h2>Functionality <em>illustrated.</em></h2><ul class="concept-tags">
+        {
+          concept.functionalityTags.map((tag) => (
+            <li>{functionalityTags[tag]}</li>
+          ))
+        }
+      </ul><p>
+        These are design ideas shown in a static mockup. Booking, checkout,
+        configurators and other controls pictured here are not live demos.
+        Implementation, content and integrations would be agreed as part of your
+        project scope.
+      </p><div class="concept-actions">
+        <a class="button" href={inquiryPath(concept)}
+          >Discuss a project inspired by this concept →</a
+        ><a href={collectionPath(category.id)}
+          >Explore the {category.name.toLowerCase()} collection →</a>
+      </div>
+    </section>
+    <ConceptPreview />
+  </article>
+</Layout>

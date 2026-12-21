@@ -811,6 +811,39 @@ The inventory distinguishes source-proven behavior from provider configuration t
 **Source evidence:** commercial/conversion/*; commercial/migrations/0004_commercial_conversion.sql; commercial/test/conversion.mjs; src/scripts/customer-portal.ts; owner usability pass: commercial/portal/owner-guide.mjs and owner-only proposal-preview
 
 
+## Illustrative design concepts gallery and inquiry reference
+
+**Status:** Implemented approved public static release; mirrored in commercial review without activating its gated inquiry API
+
+**Information:** Gallery has no personal-input collection. An optional known concept/profession query parameter can prefill an editable inquiry description with a public reference URL.
+
+**Collection method:** Visitor chooses concept/profession links; approved public reference data is embedded at build time. Unknown IDs are ignored. No automatic submission.
+
+**Purpose:** Explore illustrative design directions and optionally identify a design reference when contacting the studio.
+
+**Browser/server processing:** Static HTML/images and browser-only filtering navigation, dialog zoom and optional description prefill. Public email-first inquiry is sent only through visitor mail app; existing gated review submission is unchanged.
+
+**Storage location:** Public Git catalog and web derivatives, deployed to existing Pages/edge. Original approved masters remain in existing Drive campaign folders. No new cookie, local/session storage, D1/R2 record, tracker or runtime Drive access.
+
+**Third parties:** Existing GitHub Pages and Cloudflare request delivery. Email providers only if visitor sends inquiry. Google Drive is authoring/master storage, not visitor runtime.
+
+**Administrative access:** Existing repository/deployment and Drive authorized editors. Public catalog contains only approved concept descriptions and artwork, no private business/customer fields.
+
+**Retention:** Public assets/versioned source remain until editorial removal or version replacement; existing provider log retention unresolved as infrastructure entry. Optional submitted inquiry follows its existing retention workflow.
+
+**Backups:** Existing Git source history and Drive master storage; no new asset backup job or duplicate original archive. Existing provider deletion/recovery behavior requires account review.
+
+**Access, export and deletion:** Full-size public images accessible; editorial removal requires catalog/deployment change. No gallery customer record to export/delete. Submitted inquiry follows inquiry process.
+
+**User controls:** Browse without JavaScript, open/enlarge image, dismiss modal, edit/remove reference before sending, direct email alternative. No automatic lead or marketing enrollment.
+
+**Security:** Approved-only build projection, allowlisted catalog reference lookup, textContent/textarea assignment, no private endpoints or credentials. Images have checksum provenance; immutable full-size derivatives verified pixel-equal.
+
+**Unresolved requirements:** Existing provider log/privacy/account-level settings remain subject to infrastructure review; no new legal-policy approval is inferred.
+
+**Source evidence:** src/data/design-concepts; src/components/concepts; src/scripts/concept-inquiry.ts; scripts/design-concept-sources.json; scripts/test-design-concepts.mjs
+
+
 ## Prior implementation milestones retained from the readable companion
 
 ## Limited Start a Project production release — integration boundary

@@ -1,0 +1,56 @@
+---
+import ConceptCard from "./ConceptCard.astro";
+import ConceptPreview from "./ConceptPreview.astro";
+import {
+  concepts,
+  conceptsFor,
+  collectionPath,
+} from "../../data/design-concepts/index.mjs";
+import "../../styles/concepts.css";
+interface Props {
+  professionId?: string;
+  limit?: number;
+}
+const { professionId, limit } = Astro.props;
+const items = (professionId ? conceptsFor(professionId) : concepts).slice(
+  0,
+  limit,
+);
+---
+
+{
+  items.length > 0 && (
+    <section
+      class="wrap concept-section"
+      aria-label="Illustrative website design concepts"
+    >
+      <>
+        <p class="eyebrow">Design Concepts · Illustrative work</p>
+        <h2>
+          A direction for <em>your next website.</em>
+        </h2>
+      </>
+      <p>
+        Explore visual possibilities. These static mockups are illustrative
+        design concepts, not completed client projects. Features pictured would
+        be scoped and built separately.
+      </p>
+      <div class="concept-grid">
+        {items.map((concept) => (
+          <ConceptCard concept={concept} />
+        ))}
+      </div>
+      <a
+        class="button"
+        href={
+          professionId
+            ? collectionPath(professionId)
+            : "/portfolio/design-concepts/"
+        }
+      >
+        Explore {professionId ? "this collection" : "all design concepts"} →
+      </a>
+      <ConceptPreview />
+    </section>
+  )
+}

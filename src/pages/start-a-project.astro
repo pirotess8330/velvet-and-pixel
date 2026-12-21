@@ -1,5 +1,6 @@
 ---
 import contacts from "../data/studio-contacts.json";
+import ConceptInquiryContext from "../components/concepts/ConceptInquiryContext.astro";
 import Layout from "../layouts/Layout.astro";
 import { catalog } from "../../commercial/lib/pricing.mjs";
 ---
@@ -16,6 +17,7 @@ import { catalog } from "../../commercial/lib/pricing.mjs";
       frustrating.
     </p>
   </div><div class="wrap commercial-section commercial-grid">
+    <ConceptInquiryContext />
     <form
       class="studio-form"
       id="project-inquiry"
@@ -181,5 +183,8 @@ import { catalog } from "../../commercial/lib/pricing.mjs";
         >
       </p>
     </aside>
-  </div><script src="../scripts/project-inquiry.ts"></script></Layout
+  </div><script src="../scripts/project-inquiry.ts"></script><script>
+    import { applyConceptContext } from "../scripts/concept-inquiry";
+    applyConceptContext();
+  </script></Layout
 >
