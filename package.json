@@ -15,7 +15,7 @@
     "marketing:validate": "node scripts/test-marketing-email.mjs",
     "marketing:render": "node scripts/render-marketing-email.mjs",
     "test:domain:live": "node scripts/verify-domain.mjs --live",
-    "marketing:admin:build": "node admin/marketing/scripts/build.mjs",
+    "marketing:admin:build": "node admin/marketing/scripts/build.mjs && node commercial/scripts/native-build.mjs",
     "marketing:admin:test": "node admin/marketing/test/security.mjs",
     "marketing:admin:review": "node admin/marketing/test/browser.mjs",
     "test:commercial": "node commercial/test/pricing.mjs && node commercial/test/worker.mjs && node commercial/test/inquiry-delivery.mjs",
@@ -25,7 +25,7 @@
     "test:conversion": "node commercial/test/conversion.mjs",
     "test:local-business": "node commercial/test/local-business.mjs",
     "test:concepts": "node scripts/test-design-concepts.mjs",
-    "test:deployment": "node commercial/test/deployment.mjs"
+    "test:deployment": "node commercial/test/deployment.mjs && node commercial/test/native-build.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

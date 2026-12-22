@@ -48,8 +48,10 @@ async function readJson(request) {
   }
 }
 export async function handle(request, env, { fetcher = fetch, waitUntil } = {}) {
-  const studio = await handleStudio(request, env, { fetcher, waitUntil });
-  if (studio) return studio;
+  if (new URL(request.url).origin === env.PUBLIC_ORIGIN) {
+    const studio = await handleStudio(request, env, { fetcher, waitUntil });
+    if (studio) return studio;
+  }
   try {
     const url = new URL(request.url);
     // Public legacy game host only. Authentication below still protects every admin route.
