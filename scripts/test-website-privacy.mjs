@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {approvedPolicy} from '../commercial/lib/legal.mjs';
+import governance from '../commercial/data/governance.json' with {type:'json'};
+const p=approvedPolicy('website-privacy');assert.equal(p.version,'1.0');assert.equal(p.route,'/privacy/website/');assert.equal(p.sections.length,25);
+const content=[p.title,p.versionLabel,...p.metadata,...p.sections.flatMap(s=>[s.heading,...s.paragraphs])].join('\n')+'\n';assert.equal(createHash('sha256').update(content).digest('hex'),p.contentSha256);
+assert(!content.includes('date of publication'));assert(!content.includes('INTERNAL DRAFT'));assert.equal(p.publicationTimeZone,'America/Los_Angeles');
+const html=fs.readFileSync('dist/privacy/website/index.html','utf8');assert(html.includes('data-approved-website-policy'));assert(html.includes(p.effectiveDate));assert(html.includes('Version 1.0'));assert(html.includes('velvetandpixel@gmail.com'));assert(html.includes('601 W Maxwell Ave, Suite 2, Spokane, WA 99201'));assert(html.includes('Cloudflare Web Analytics'));
+assert(fs.readFileSync('dist/privacy/index.html','utf8').includes('/privacy/website/'));assert(fs.readFileSync('dist/start-a-project/index.html','utf8').includes('/privacy/website/'));assert(fs.readFileSync('dist/sitemap-0.xml','utf8').includes('https://velvetandpixel.com/privacy/website/'));
+for(const path of ['before-after-studio','cursed-gem-mosaics','cursed-gem-windows','indexpilot','social-media-manager','tattoo-flash-organizer','wheres-my-stuff'])assert(fs.existsSync('dist/privacy/'+path+'/index.html'));assert(fs.existsSync('dist/spinreel/privacy/index.html'));
+assert.equal(governance.reviewStatus,'pending');assert(fs.readFileSync('src/pages/start-a-project.astro','utf8').includes('project-email-form'));
+console.log('PASS approved1.0 wording hash,25sections, publication date/contact/address, policy/index/footer/inquiry/sitemap links and preserved app policies; direct collection remains pending.');
