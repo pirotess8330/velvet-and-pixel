@@ -5,6 +5,7 @@ import path from "node:path";
 import {
   nativeMigrationPlan,
   runNativeBootstrap,
+  readinessSchemaSql,
 } from "../scripts/native-build.mjs";
 const root = process.cwd();
 const native = {
@@ -35,10 +36,32 @@ const commands = [],
 runNativeBootstrap({
   root,
   env: { ...native, CLOUDFLARE_API_TOKEN: "synthetic-secret" },
-  execute: (cmd, args, options) => commands.push({ cmd, args, options }),
+  execute: (cmd, args, options) => {
+    commands.push({ cmd, args, options });
+    return JSON.stringify([
+      {
+        success: true,
+        results: [
+          {
+            customers: 1,
+            inquiries: 1,
+            outbox: 1,
+            unique_request_id: 1,
+            notification_recovery: 1,
+          },
+        ],
+      },
+    ]);
+  },
   log: (s) => logs.push(s),
 });
-assert.equal(commands.length, 1);
+assert.equal(commands.length, 2);
+assert(commands[1].args.includes(readinessSchemaSql));
+assert(/^SELECT\b/.test(readinessSchemaSql));
+assert(
+  !/\b(INSERT|UPDATE|DELETE|DROP|CREATE|ALTER)\b/i.test(readinessSchemaSql),
+);
+assert.equal(commands[1].options.stdio[1], "pipe");
 assert.deepEqual(commands[0].args.slice(2, 7), [
   "d1",
   "migrations",
@@ -49,6 +72,17 @@ assert.deepEqual(commands[0].args.slice(2, 7), [
 assert(!commands[0].args.some((a) => /reset|delete|execute/.test(a)));
 assert.equal(commands[0].options.env.CI, "true");
 assert(!logs.join("").includes("synthetic-secret"));
+assert.throws(
+  () =>
+    runNativeBootstrap({
+      root,
+      env: native,
+      execute: () =>
+        JSON.stringify([{ success: true, results: [{ customers: 0 }] }]),
+      log: () => {},
+    }),
+  /schema verification failed/,
+);
 assert.throws(
   () =>
     runNativeBootstrap({
