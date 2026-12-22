@@ -92,7 +92,7 @@ assert.equal(
     ).json()
   ).enabled,
   false,
-  "Real unapproved policy must keep production disabled",
+  "Pending operational review must keep production disabled even after policy publication",
 );
 const first = payload();
 let r = await submit(first);

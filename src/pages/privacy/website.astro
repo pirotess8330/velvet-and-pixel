@@ -1,0 +1,59 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { approvedPolicy } from "../../../commercial/lib/legal.mjs";
+const policy = approvedPolicy("website-privacy");
+if (!policy)
+  throw Error(
+    "Website privacy publication requires approved effective content.",
+  );
+---
+
+<Layout
+  title={policy.title}
+  description="This Privacy Policy describes how information is collected, used, maintained and disclosed in connection with the Velvet & Pixel website and its associated commercial service features."
+>
+  <div class="wrap policy-shell">
+    <nav aria-label="Privacy navigation">
+      <a href="/privacy/">All privacy policies</a>
+    </nav>
+    <article
+      class="prose"
+      data-approved-website-policy
+      data-policy-version={policy.version}
+      data-policy-effective-date={policy.effectiveDate}
+    >
+      <h1>{policy.title}</h1><p>{policy.versionLabel}</p>{
+        policy.metadata.map((line) => <p>{line}</p>)
+      }
+      {
+        policy.sections.map((section, index) => (
+          <section aria-labelledby={"policy-section-" + (index + 1)}>
+            <h2 id={"policy-section-" + (index + 1)}>{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </section>
+        ))
+      }
+    </article>
+  </div>
+</Layout>
+<style>
+  .policy-shell {
+    padding-block: 40px 64px;
+  }
+  .policy-shell nav {
+    margin-bottom: 30px;
+  }
+  .policy-shell nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .prose {
+    overflow-wrap: anywhere;
+  }
+  .prose h2 {
+    scroll-margin-top: 24px;
+  }
+</style>

@@ -197,10 +197,11 @@ for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];
   assert.ok(footer.includes(`href="${base}privacy/"`));
+  assert.ok(footer.includes(`href="${base}privacy/website/"`), "Footer must link the approved website policy");
   assert.equal(
-    (footer.match(/privacy\//g) || []).length,
+    (footer.match(/href="[^\"]*privacy\/"/g) || []).length,
     1,
-    "Footer must use one privacy directory link",
+    "Footer must retain one app privacy directory link",
   );
 }
 console.log(

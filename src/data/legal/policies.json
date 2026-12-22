@@ -6,10 +6,187 @@
     {
       "id": "website-privacy",
       "title": "Website Privacy Policy",
-      "route": "/privacy/",
-      "status": "awaiting-approved-content",
-      "currentVersion": null,
-      "versions": []
+      "route": "/privacy/website/",
+      "status": "approved",
+      "currentVersion": "1.0",
+      "versions": [
+        {
+          "version": "1.0",
+          "status": "approved",
+          "approvedAt": "2026-12-22T03:50:49.635656Z",
+          "effectiveDate": "2026-12-21",
+          "publicationTimeZone": "America/Los_Angeles",
+          "approvalReference": "owner-explicit-website-privacy-v1.0-publication",
+          "legalReviewReference": "owner-approved-content-v1.0",
+          "approvalType": "owner-content-approval; no independent counsel review asserted",
+          "versionLabel": "Version 1.0",
+          "metadata": [
+            "Effective date: December 21, 2026",
+            "Business operator: La Rompe Corazones LLC, doing business as Velvet & Pixel",
+            "Website: www.velvetandpixel.com"
+          ],
+          "contentSha256": "35529ed71029d567b73c774f720743745e7e7bb89d833a784535e7b8b9128fbe",
+          "sections": [
+            {
+              "heading": "1. Introduction",
+              "paragraphs": [
+                "Velvet & Pixel is an independent software studio offering published applications, games, professional website development, custom software development and related technical services.",
+                "We respect the privacy of our website visitors, customers and creative business partners.",
+                "This Privacy Policy describes how information is collected, used, maintained and disclosed in connection with the Velvet & Pixel website and its associated commercial service features."
+              ]
+            },
+            {
+              "heading": "2. Scope of This Policy",
+              "paragraphs": [
+                "This policy applies to the public website, project inquiries, Spokane Local Business Program (including its Creative and Small Business audiences), public network listings and website support. Production calculators, customer login, uploads and payment processing are not currently active.",
+                "Individual Velvet & Pixel applications and games may maintain separate privacy policies describing their specific data practices. Websites and applications developed for independent customers may be governed by those customers' own privacy policies."
+              ]
+            },
+            {
+              "heading": "3. Information You Provide",
+              "paragraphs": [
+                "The current inquiry form prepares an email draft on your device. It requests your name and project description, with optional business name, location, website, budget and timing. Form entries are not uploaded by the form; you choose whether to send the draft through your email application. When you send an inquiry, your email provider and our receiving email services process the message, sender address, ordinary email headers and any attachments you choose to include. Direct website submissions are currently disabled.",
+                "We request information appropriate to the service being provided. Please do not submit passwords, payment card details, government identification numbers, medical records or other sensitive personal information through ordinary website inquiry forms."
+              ]
+            },
+            {
+              "heading": "4. Automatically Collected Information",
+              "paragraphs": [
+                "The public site is hosted on GitHub Pages behind Cloudflare. These services process technical information needed for delivery, security and performance, which may include IP addresses, browser information, requested pages and diagnostic information."
+              ]
+            },
+            {
+              "heading": "5. Interactive Website Tools",
+              "paragraphs": [
+                "Pricing estimators, website ownership calculators and service recommendation tools are planned features and are not currently available in the public website experience. We will update this policy before introducing features that materially change how personal information is processed."
+              ]
+            },
+            {
+              "heading": "6. How We Use Information",
+              "paragraphs": [
+                "We may use collected information to operate and maintain the website, respond to inquiries, recommend appropriate development services, prepare project estimates and formal quotes, evaluate Local Business Program eligibility, provide contracted services, manage customer relationships, maintain project and agreement records, process authorized transactions, provide technical support, improve website functionality, protect infrastructure and prevent abuse, maintain appropriate business and accounting records, and comply with applicable legal obligations. Information will not knowingly be used for materially unrelated purposes without an appropriate legal basis or authorization."
+              ]
+            },
+            {
+              "heading": "7. Customer Information and Project Materials",
+              "paragraphs": [
+                "Information supplied in connection with commissioned development may include business documents, artwork, photographs, technical requirements, software configurations and other project materials. We use these materials to perform authorized services and administer the applicable customer relationship. Confidential project materials are not treated as ordinary public portfolio content. Additional confidentiality, security and data-handling obligations may be established in individual development agreements."
+              ]
+            },
+            {
+              "heading": "8. Separation of Business Operations",
+              "paragraphs": [
+                "Velvet & Pixel and Heartbreaker operate under La Rompe Corazones LLC. Information provided to Velvet & Pixel for development or technical services will not be used to obtain an unauthorized competitive advantage for Heartbreaker. Confidential customer records, business strategies, financial information, customer lists, unpublished artwork and other restricted materials will not be repurposed for unrelated Heartbreaker marketing or competitive activities."
+              ]
+            },
+            {
+              "heading": "9. Spokane Local Business Program",
+              "paragraphs": [
+                "Information submitted for program eligibility may be used to verify qualifying professional activity and geographic presence. Verification may involve reviewing publicly available professional websites, business listings, portfolios and other appropriate information. Eligibility records may be retained for administrative purposes, quote preparation and future eligibility reviews. Private verification records are not automatically published in the Spokane Local Business Network (including its creative-focused view)."
+              ]
+            },
+            {
+              "heading": "10. Spokane Local Business Network and Portfolio",
+              "paragraphs": [
+                "Velvet & Pixel may publish authorized information about completed development projects and participating creative businesses. Public listings may include public business names and logos, professional categories, city or regional locations, public business descriptions, website and professional social media links, authorized project screenshots and descriptions of development services performed. Publication is governed by applicable portfolio agreements and documented permissions. Confidential information, private customer records and restricted project materials will not be published as ordinary portfolio content."
+              ]
+            },
+            {
+              "heading": "11. Cookies and Browser Storage",
+              "paragraphs": [
+                "The current public inquiry form does not use application cookies or browser storage to save your answers. Your browser may independently retain autofill or history information. Protected administrative login uses essential Cloudflare Access session cookies. Turnstile is configured for future direct submissions but is not active on the current public inquiry form."
+              ]
+            },
+            {
+              "heading": "12. Analytics",
+              "paragraphs": [
+                "We use Cloudflare Web Analytics and real-user monitoring (RUM) to understand website usage and performance. This processes page locations, loading and performance measurements, browser and technical metadata, and page-load identifiers. Hosting and security providers may separately process IP addresses and request URLs, including query parameters. We do not currently use Google Analytics, Meta Pixel or advertising tracking pixels on the public studio website."
+              ]
+            },
+            {
+              "heading": "13. Service Providers",
+              "paragraphs": [
+                "We use GitHub Pages and Cloudflare for website hosting, delivery, security and analytics. Incoming domain email uses Cloudflare Email Routing and receiving mailbox services. Protected administrative infrastructure uses Cloudflare Workers, Access and D1; direct public inquiry collection and automated inquiry notifications are not currently active. We may share information with service providers as needed to operate our services, respond to inquiries and fulfill authorized agreements."
+              ]
+            },
+            {
+              "heading": "14. Payment Information",
+              "paragraphs": [
+                "The website does not currently process online payments. Payment provider disclosures will be updated before online payment functionality is enabled."
+              ]
+            },
+            {
+              "heading": "15. Marketing Communications",
+              "paragraphs": [
+                "We may contact customers, inquiry respondents and professional business contacts using appropriate public business contact channels for relevant commercial communications, subject to applicable law. Recipients may opt out by replying with an unsubscribe request. We will maintain suppression information to honor opt-outs across commercial outreach accounts. Necessary service communications may continue where appropriate."
+              ]
+            },
+            {
+              "heading": "16. Sale and Advertising Use of Personal Information",
+              "paragraphs": [
+                "Velvet & Pixel does not operate a personal information brokerage business or sell personal information. We do not currently share personal information for cross-context behavioral advertising on the public studio website."
+              ]
+            },
+            {
+              "heading": "17. Data Retention",
+              "paragraphs": [
+                "Information is retained as reasonably necessary for inquiries, customer relationships, business records, disputes and legal obligations. We do not currently use an automatic deletion schedule for inquiry and customer records. We handle privacy requests manually. Retention may vary according to the purpose of the record, contractual and legal obligations, security needs and provider backup or logging practices."
+              ]
+            },
+            {
+              "heading": "18. Hosted Customer Data",
+              "paragraphs": [
+                "Where Velvet & Pixel provides hosting services, applicable data retention, backup, export and deletion arrangements will be established in the relevant Hosting Services Agreement. Unless otherwise agreed, applicable hosted customer data may remain available for retrieval for 30 calendar days following service termination. Legal obligations and backup retention requirements may affect final deletion timing."
+              ]
+            },
+            {
+              "heading": "19. Information Security",
+              "paragraphs": [
+                "Administrative access is protected by Cloudflare Access and application authorization. We use reasonable safeguards appropriate to the information involved, but no internet service can guarantee absolute security."
+              ]
+            },
+            {
+              "heading": "20. Privacy Requests",
+              "paragraphs": [
+                "Individuals may contact Velvet & Pixel regarding their personal information, including requests for access to applicable information, correction of inaccurate information, deletion of eligible information, withdrawal of applicable consent, removal from promotional communications and information regarding relevant data practices. Requests will be evaluated in accordance with applicable law, contractual obligations, identity verification requirements and legitimate record-retention needs."
+              ]
+            },
+            {
+              "heading": "21. Children's Privacy",
+              "paragraphs": [
+                "The commercial development services and project inquiry features of this website are intended for adults and authorized business representatives. We do not knowingly solicit commercial project inquiries from children under 13. Individual applications and games may have separate age-related requirements and privacy disclosures. If we become aware that personal information has been collected from a child in circumstances requiring removal, we will take appropriate action."
+              ]
+            },
+            {
+              "heading": "22. External Websites",
+              "paragraphs": [
+                "The Velvet & Pixel website may link to application stores, customer websites, creative businesses, professional resources and other third-party websites. External websites operate under their own privacy practices. A link to another website does not establish Velvet & Pixel's control over that website's information-handling practices."
+              ]
+            },
+            {
+              "heading": "23. Legal Disclosures",
+              "paragraphs": [
+                "Information may be disclosed where reasonably necessary to comply with applicable law, respond to lawful legal requests, protect legal rights, investigate security incidents or address unlawful activity."
+              ]
+            },
+            {
+              "heading": "24. Policy Changes",
+              "paragraphs": [
+                "We may update this Privacy Policy as our services, website technologies and legal obligations evolve. The effective date and current policy version will identify the applicable published policy. Material changes will be communicated where required by law."
+              ]
+            },
+            {
+              "heading": "25. Contact Information",
+              "paragraphs": [
+                "Privacy inquiries may be directed to La Rompe Corazones LLC, doing business as Velvet & Pixel.",
+                "Website: www.velvetandpixel.com",
+                "Email: velvetandpixel@gmail.com",
+                "Business mailing address: 601 W Maxwell Ave, Suite 2, Spokane, WA 99201"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "website-terms",
@@ -26,7 +203,9 @@
       "status": "awaiting-approved-content",
       "currentVersion": null,
       "versions": [],
-      "legacyRoutes": ["/spokane-local-creative-program/terms/"]
+      "legacyRoutes": [
+        "/spokane-local-creative-program/terms/"
+      ]
     }
   ]
 }
