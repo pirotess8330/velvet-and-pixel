@@ -39,6 +39,16 @@
           "bytes": 1315874,
           "sha256": "599347d95fb04f2b3dde56466446e9cd93eb2cffe273315aff89c0f98710cbe8",
           "lossless": true
+        },
+        {
+          "path": "/images/design-concepts/v1/fine-artist-email-640.jpg",
+          "width": 640,
+          "height": 482,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally, no tracking identifiers.",
+          "bytes": 111923,
+          "sha256": "6bde80c7d9ed89b74cfe465876afc64722ed2457fc860cf59d98bcf105467288"
         }
       ]
     },
@@ -78,6 +88,16 @@
           "bytes": 1872322,
           "sha256": "52b47654ea2ab913dc7b547655ea3344a2ca8a45a9cd7d43b9d948db39bcbb52",
           "lossless": true
+        },
+        {
+          "path": "/images/design-concepts/v1/illustrator-email-640.jpg",
+          "width": 640,
+          "height": 486,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally, no tracking identifiers.",
+          "bytes": 185155,
+          "sha256": "49e6f4af214e741fa93e3a6f438517214c350e9d02ee7bf46ce7ce98a8ae8327"
         }
       ]
     },
@@ -117,6 +137,16 @@
           "bytes": 1239330,
           "sha256": "92595837e4ab08f14477d066956ea27885f76ced349b627d048e773d1bcdb0c5",
           "lossless": true
+        },
+        {
+          "path": "/images/design-concepts/v1/ceramics-email-640.jpg",
+          "width": 640,
+          "height": 410,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally, no tracking identifiers.",
+          "bytes": 108327,
+          "sha256": "74947e9988c5fb933d95a45f1292465dcbe326d16e0b531e41933788d14549ab"
         }
       ]
     },
@@ -156,6 +186,16 @@
           "bytes": 1175856,
           "sha256": "359198e06f40cc20b09966201d5ff9f6d3e42866e0254a55ab5c1810ec27fc80",
           "lossless": true
+        },
+        {
+          "path": "/images/design-concepts/v1/lash-artist-email-640.jpg",
+          "width": 640,
+          "height": 491,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally, no tracking identifiers.",
+          "bytes": 102351,
+          "sha256": "07cb59371e6b62bee5022dbcbdd5634fa25ecb19aff787349e415034289a6bd6"
         }
       ]
     },
@@ -195,6 +235,16 @@
           "bytes": 1028224,
           "sha256": "ae52ff237f3dda0af9f8e2e2b2ed61e764f97bc44edd09f67c71b32b2ec22e30",
           "lossless": true
+        },
+        {
+          "path": "/images/design-concepts/v1/permanent-makeup-email-640.jpg",
+          "width": 640,
+          "height": 429,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally, no tracking identifiers.",
+          "bytes": 90701,
+          "sha256": "f8977ec7238beda3c3ebe9979565eb6ab1735f4b2bb7b80d3b9760e13f616d83"
         }
       ]
     },
@@ -234,6 +284,16 @@
           "bytes": 1115138,
           "sha256": "fbecbdbc0f378743136677f85c1c8ef279a8763e31371aada3608729536fbaa1",
           "lossless": true
+        },
+        {
+          "path": "/images/design-concepts/v1/esthetician-email-640.jpg",
+          "width": 640,
+          "height": 429,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally, no tracking identifiers.",
+          "bytes": 102455,
+          "sha256": "43cd6c4cd066087db25d3a056c1f56d2be3060af7433779b815cebaf464e3999"
         }
       ]
     },
@@ -273,6 +333,16 @@
           "bytes": 1296786,
           "sha256": "c7d332cf37273b8b3322ec7e5e80546267c0dbd2cab2c80e36eb9831e8c52360",
           "lossless": true
+        },
+        {
+          "path": "/images/design-concepts/v1/wedding-photography-email-640.jpg",
+          "width": 640,
+          "height": 429,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally, no tracking identifiers.",
+          "bytes": 107227,
+          "sha256": "ee988cf95b16a3a8ab77ef2968d4707e696b9f8af6b96c7a42d18613934fcc47"
         }
       ]
     },
@@ -312,6 +382,16 @@
           "bytes": 1080056,
           "sha256": "39e49041fb0c3f3f4a0974dcc6822aae344bc8fb071832ccfc2f690bfa8acd2d",
           "lossless": true
+        },
+        {
+          "path": "/images/design-concepts/v1/portrait-photography-email-640.jpg",
+          "width": 640,
+          "height": 429,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally, no tracking identifiers.",
+          "bytes": 80613,
+          "sha256": "7a9a2dab4396db52a0e3b542c07c7673287521d3a8c43cb1f6c8226eef863337"
         }
       ]
     },
@@ -351,6 +431,16 @@
           "bytes": 1047748,
           "sha256": "8e3ccba070aadffe0e42fc2665f93f83efb87491afea2a681dd4c320be8068be",
           "lossless": true
+        },
+        {
+          "path": "/images/design-concepts/v1/commercial-photography-email-640.jpg",
+          "width": 640,
+          "height": 429,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally, no tracking identifiers.",
+          "bytes": 102160,
+          "sha256": "b19c5c3b32c93fa010a65ee695a06ed41520b6fdcd772c57cec1f1e194ed6f39"
         }
       ]
     },
@@ -390,6 +480,16 @@
           "bytes": 1306278,
           "sha256": "f1f2bb2cf1e2e8febe4794f2a4841dc4f47b7f6b56289ee025623d7a1ff6b0e0",
           "lossless": true
+        },
+        {
+          "path": "/images/design-concepts/v1/hair-stylist-email-640.jpg",
+          "width": 640,
+          "height": 431,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally, no tracking identifiers.",
+          "bytes": 105458,
+          "sha256": "bdcb5f2be7b8928f8983ba5b59a6db356ba52f3477eecfda61c392dfecbfeff9"
         }
       ]
     },
@@ -429,6 +529,16 @@
           "bytes": 1256788,
           "sha256": "bc3f3aeea4ff72e197e3d2c188d41c5ada501abea130e46dc56934c1246c0f53",
           "lossless": true
+        },
+        {
+          "path": "/images/design-concepts/v1/barbershop-email-640.jpg",
+          "width": 640,
+          "height": 431,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally, no tracking identifiers.",
+          "bytes": 99889,
+          "sha256": "a33a81f4b0cfc1d2d46e3f534f2e054a93f80bce59658babf8ec1e07b03762f8"
         }
       ]
     },
@@ -468,6 +578,16 @@
           "bytes": 1172062,
           "sha256": "17ce5266722d28f062ef060349abf1b53d5ded9a67c96c33c2ce6f62ec7591da",
           "lossless": true
+        },
+        {
+          "path": "/images/design-concepts/v1/salon-email-640.jpg",
+          "width": 640,
+          "height": 431,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally, no tracking identifiers.",
+          "bytes": 106042,
+          "sha256": "517dc24522494db6a6047a46b927b55a6186d9152453e14fad895981017f1ed7"
         }
       ]
     },
@@ -507,6 +627,16 @@
           "bytes": 1188860,
           "sha256": "0e0eaa8d952b070f60f07be8bc263d70a31fa849b23ef62f65a5709465557a85",
           "lossless": true
+        },
+        {
+          "path": "/images/design-concepts/v1/luxury-jewelry-email-640.jpg",
+          "width": 640,
+          "height": 431,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally, no tracking identifiers.",
+          "bytes": 99814,
+          "sha256": "244c21f2dad27d6ee299cd8200352d7f182daa1de26dc0eff870486d8794daf7"
         }
       ]
     },
@@ -546,6 +676,16 @@
           "bytes": 1599946,
           "sha256": "ff5986cbb9e08c4887dd5eafd0831a2e15837a405361633cce49bf371600ea59",
           "lossless": true
+        },
+        {
+          "path": "/images/design-concepts/v1/handmade-jewelry-email-640.jpg",
+          "width": 640,
+          "height": 431,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally, no tracking identifiers.",
+          "bytes": 146994,
+          "sha256": "38269ed0fc457700614297334d71b0ec4fc7fa3fdefa6e3a688d69a8cdd579c4"
         }
       ]
     },
@@ -585,6 +725,16 @@
           "bytes": 1228892,
           "sha256": "5fb559b9c324aeae8abd522ff5bc9e1d98a91772a207253417748ab1f3756c1a",
           "lossless": true
+        },
+        {
+          "path": "/images/design-concepts/v1/custom-jewelry-email-640.jpg",
+          "width": 640,
+          "height": 431,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally, no tracking identifiers.",
+          "bytes": 109558,
+          "sha256": "2e64f18cac778ffc2a28cde8b9491b424dfdbee9859e6e11805526a828dbb51e"
         }
       ]
     }
