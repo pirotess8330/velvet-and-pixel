@@ -7,11 +7,25 @@
   "keep_vars": true,
   "preview_urls": false,
   "routes": [
+    { "pattern": "velvetandpixel.com/api/studio/*", "zone_name": "velvetandpixel.com" },
     { "pattern": "velvetandpixel.com/admin/marketing*", "zone_name": "velvetandpixel.com" },
     { "pattern": "cursedgemwindows.velvetandpixel.com/*", "zone_name": "velvetandpixel.com" },
   ],
+  "d1_databases": [{
+    "binding": "STUDIO_DB",
+    "database_name": "vp-studio-inquiries",
+    "database_id": "8a167656-e56a-4ec3-9ded-b9634d24d458",
+    "migrations_dir": "../../commercial/migrations"
+  }],
+  "send_email": [{ "name": "STUDIO_EMAIL", "destination_address": "projects@velvetandpixel.com" }],
   "durable_objects": { "bindings": [{ "name": "CAMPAIGN_STATE", "class_name": "CampaignState" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CampaignState"] }],
-  "vars": { "PUBLIC_ORIGIN": "https://velvetandpixel.com", "GAME_SITE_REDIRECT_ENABLED": "true" },
+  "vars": { "PUBLIC_ORIGIN": "https://velvetandpixel.com", "GAME_SITE_REDIRECT_ENABLED": "true",
+    "STUDIO_TURNSTILE_SITE_KEY": "0x4AAAAAAG7j97TjiGwlu-Uc",
+    "STUDIO_NOTIFY_TRANSPORT": "cloudflare-email",
+    "STUDIO_NOTIFY_FROM": "projects@velvetandpixel.com",
+    "STUDIO_ENABLED": "false",
+    "PORTAL_ENABLED": "false",
+    "PORTAL_EMAIL_ENABLED": "false" },
   "observability": { "enabled": false },
 }

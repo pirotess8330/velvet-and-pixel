@@ -868,6 +868,10 @@ Owner-selected JSON exports reuse existing private campaign configuration. Templ
 
 Adds optional Cloudflare native notification, durable provider acceptance/failure evidence, bounded acknowledged ambiguous retries, lease fencing, exact replay/conflict/concurrency handling, in-flight form protection and canonical projects@ contact. All tests use synthetic storage/intercepted email. Public email-first page remains active; production deployment/approved policy and infrastructure acceptance are pending. No real inquiry or email sent.
 
+## Owner Cloudflare identifiers integrated — collection remains disabled
+
+Owner supplied nonsecret D1 ID and Turnstile site key; candidate configuration uses dedicated STUDIO_DB and recipient-restricted STUDIO_EMAIL to projects@. No remote migration or send occurred. Owner screenshots show no onboarded sending domain and only Gmail verified; projects@ verification and domain onboarding remain. Worker secrets are owner-reported, not read back. Existing pending policy/governance and collection gates remain; no new processor, customer record or data collection activated.
+
 ## Maintenance and launch gate
 
 Source authority: `commercial/data/privacy-inventory.json`; this Markdown is its readable companion. Update both when a collection field, processor, cookie/storage key, logging/retention behavior, authorization or deployment changes. Re-run source/egress/private-projection/inquiry tests before activating a feature.
