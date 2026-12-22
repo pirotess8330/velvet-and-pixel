@@ -64,7 +64,8 @@
         "medium": "/images/design-concepts/v1/fine-artist-960.webp",
         "width": 1448,
         "height": 1090,
-        "alt": "Cream and burgundy fine-art website concept with a raven painting, exhibition panel and commission invitation."
+        "alt": "Cream and burgundy fine-art website concept with a raven painting, exhibition panel and commission invitation.",
+        "emailThumbnail": "/images/design-concepts/v1/fine-artist-email-640.jpg"
       }
     },
     {
@@ -81,7 +82,8 @@
         "medium": "/images/design-concepts/v1/illustrator-960.webp",
         "width": 1448,
         "height": 1099,
-        "alt": "Illustrative illustrator website with bold pink and teal typography, animal prints and a licensing panel."
+        "alt": "Illustrative illustrator website with bold pink and teal typography, animal prints and a licensing panel.",
+        "emailThumbnail": "/images/design-concepts/v1/illustrator-email-640.jpg"
       }
     },
     {
@@ -98,7 +100,8 @@
         "medium": "/images/design-concepts/v1/ceramics-960.webp",
         "width": 1448,
         "height": 928,
-        "alt": "Illustrative ceramics website with handmade mugs, product categories and a warm cream and burgundy palette."
+        "alt": "Illustrative ceramics website with handmade mugs, product categories and a warm cream and burgundy palette.",
+        "emailThumbnail": "/images/design-concepts/v1/ceramics-email-640.jpg"
       }
     },
     {
@@ -115,7 +118,8 @@
         "medium": "/images/design-concepts/v1/lash-artist-960.webp",
         "width": 1448,
         "height": 1111,
-        "alt": "Illustrative lash artist website with a service menu, eye photography gallery and appointment controls."
+        "alt": "Illustrative lash artist website with a service menu, eye photography gallery and appointment controls.",
+        "emailThumbnail": "/images/design-concepts/v1/lash-artist-email-640.jpg"
       }
     },
     {
@@ -137,7 +141,8 @@
         "medium": "/images/design-concepts/v1/permanent-makeup-960.webp",
         "width": 1448,
         "height": 970,
-        "alt": "Illustrative permanent makeup website with procedure navigation, example before-and-after imagery and consultation links."
+        "alt": "Illustrative permanent makeup website with procedure navigation, example before-and-after imagery and consultation links.",
+        "emailThumbnail": "/images/design-concepts/v1/permanent-makeup-email-640.jpg"
       }
     },
     {
@@ -154,7 +159,8 @@
         "medium": "/images/design-concepts/v1/esthetician-960.webp",
         "width": 1448,
         "height": 970,
-        "alt": "Illustrative esthetician website in cream and sage with treatment cards, a treatment selector and booking invitation."
+        "alt": "Illustrative esthetician website in cream and sage with treatment cards, a treatment selector and booking invitation.",
+        "emailThumbnail": "/images/design-concepts/v1/esthetician-email-640.jpg"
       }
     },
     {
@@ -171,7 +177,8 @@
         "medium": "/images/design-concepts/v1/wedding-photography-960.webp",
         "width": 1448,
         "height": 970,
-        "alt": "Illustrative wedding photography website with a woodland couple portrait, gallery links and a date inquiry."
+        "alt": "Illustrative wedding photography website with a woodland couple portrait, gallery links and a date inquiry.",
+        "emailThumbnail": "/images/design-concepts/v1/wedding-photography-email-640.jpg"
       }
     },
     {
@@ -188,7 +195,8 @@
         "medium": "/images/design-concepts/v1/portrait-photography-960.webp",
         "width": 1448,
         "height": 970,
-        "alt": "Illustrative portrait photography website with black-and-white portraits, vertical navigation and editorial project tiles."
+        "alt": "Illustrative portrait photography website with black-and-white portraits, vertical navigation and editorial project tiles.",
+        "emailThumbnail": "/images/design-concepts/v1/portrait-photography-email-640.jpg"
       }
     },
     {
@@ -205,7 +213,8 @@
         "medium": "/images/design-concepts/v1/commercial-photography-960.webp",
         "width": 1448,
         "height": 970,
-        "alt": "Illustrative commercial photography website with a product photograph, project search and industry filters; project examples are conceptual."
+        "alt": "Illustrative commercial photography website with a product photograph, project search and industry filters; project examples are conceptual.",
+        "emailThumbnail": "/images/design-concepts/v1/commercial-photography-email-640.jpg"
       }
     },
     {
@@ -222,7 +231,8 @@
         "medium": "/images/design-concepts/v1/hair-stylist-960.webp",
         "width": 1448,
         "height": 976,
-        "alt": "Illustrative independent hair stylist website with vivid hair-color imagery, a work gallery and booking links."
+        "alt": "Illustrative independent hair stylist website with vivid hair-color imagery, a work gallery and booking links.",
+        "emailThumbnail": "/images/design-concepts/v1/hair-stylist-email-640.jpg"
       }
     },
     {
@@ -239,7 +249,8 @@
         "medium": "/images/design-concepts/v1/barbershop-960.webp",
         "width": 1448,
         "height": 975,
-        "alt": "Illustrative barbershop website with bold typography, a barber portrait, service icons and appointment navigation."
+        "alt": "Illustrative barbershop website with bold typography, a barber portrait, service icons and appointment navigation.",
+        "emailThumbnail": "/images/design-concepts/v1/barbershop-email-640.jpg"
       }
     },
     {
@@ -256,7 +267,8 @@
         "medium": "/images/design-concepts/v1/salon-960.webp",
         "width": 1448,
         "height": 975,
-        "alt": "Illustrative salon website with a bright studio interior, stylist profiles and service and appointment selectors."
+        "alt": "Illustrative salon website with a bright studio interior, stylist profiles and service and appointment selectors.",
+        "emailThumbnail": "/images/design-concepts/v1/salon-email-640.jpg"
       }
     },
     {
@@ -273,7 +285,8 @@
         "medium": "/images/design-concepts/v1/luxury-jewelry-960.webp",
         "width": 1448,
         "height": 976,
-        "alt": "Illustrative luxury jewelry website with dark gold styling, collection cards and a custom-design invitation."
+        "alt": "Illustrative luxury jewelry website with dark gold styling, collection cards and a custom-design invitation.",
+        "emailThumbnail": "/images/design-concepts/v1/luxury-jewelry-email-640.jpg"
       }
     },
     {
@@ -283,14 +296,15 @@
       "status": "approved",
       "professionIds": ["jewelry-makers"],
       "functionalityTags": ["shop", "collections", "maker-story"],
-      "description": "A warm artisan shop concept combining gemstone collections, product categories and the maker’s story.",
+      "description": "A warm artisan shop concept combining gemstone collections, product categories and the maker\u2019s story.",
       "image": {
         "src": "/images/design-concepts/v1/handmade-jewelry-full.webp",
         "small": "/images/design-concepts/v1/handmade-jewelry-640.webp",
         "medium": "/images/design-concepts/v1/handmade-jewelry-960.webp",
         "width": 1448,
         "height": 976,
-        "alt": "Illustrative handmade jewelry website with copper and turquoise pieces, product categories and a maker-story link."
+        "alt": "Illustrative handmade jewelry website with copper and turquoise pieces, product categories and a maker-story link.",
+        "emailThumbnail": "/images/design-concepts/v1/handmade-jewelry-email-640.jpg"
       }
     },
     {
@@ -307,7 +321,8 @@
         "medium": "/images/design-concepts/v1/custom-jewelry-960.webp",
         "width": 1448,
         "height": 975,
-        "alt": "Illustrative custom jewelry website with a ring close-up and pictured style, metal and gemstone configuration controls."
+        "alt": "Illustrative custom jewelry website with a ring close-up and pictured style, metal and gemstone configuration controls.",
+        "emailThumbnail": "/images/design-concepts/v1/custom-jewelry-email-640.jpg"
       }
     }
   ]

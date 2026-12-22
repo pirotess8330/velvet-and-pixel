@@ -25,7 +25,13 @@ for asset in manifest['assets']:
    continue
   resized=image if derivative['lossless'] else image.resize((width,height),Image.Resampling.LANCZOS)
   options={'icc_profile':original.info['icc_profile']} if original.info.get('icc_profile') else {}
-  buffer=io.BytesIO();resized.save(buffer,'WEBP',lossless=derivative['lossless'],quality=100 if derivative['lossless'] else 88,method=6,exact=True,**options);data=buffer.getvalue();digest=hashlib.sha256(data).hexdigest()
+  buffer=io.BytesIO()
+  if derivative.get('format')=='jpeg':
+   assert not derivative['lossless']
+   if 'A' in image.getbands():assert image.getchannel('A').getextrema()==(255,255),'JPEG requires an opaque approved master; do not invent a background.'
+   resized.convert('RGB').save(buffer,'JPEG',quality=90,subsampling=0,optimize=True,progressive=True,**options)
+  else:resized.save(buffer,'WEBP',lossless=derivative['lossless'],quality=100 if derivative['lossless'] else 88,method=6,exact=True,**options)
+  data=buffer.getvalue();digest=hashlib.sha256(data).hexdigest()
   if derivative.get('sha256') and digest!=derivative['sha256']:raise ValueError('Encoder/source differs from pinned derivative; create a new versioned path rather than overwrite '+str(target))
   if target.exists():assert target.read_bytes()==data,'Historical web file differs; use a new versioned path.'
   else:target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(data)

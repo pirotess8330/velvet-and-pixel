@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "disclosure": "Illustrative design concepts, not completed client projects. Public generic thumbnails contain no recipient tracking identifiers.",
+  "concepts": [
+    {
+      "id": "fine-artist",
+      "title": "Fine artist portfolio",
+      "professionIds": [
+        "visual-artists"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/fine-artist-email-640.jpg",
+      "width": 640,
+      "height": 482,
+      "bytes": 111923,
+      "alt": "Cream and burgundy fine-art website concept with a raven painting, exhibition panel and commission invitation.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/fine-artist/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/visual-artists/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=visual-artists&concept=fine-artist"
+    },
+    {
+      "id": "illustrator",
+      "title": "Illustrator & printmaker",
+      "professionIds": [
+        "visual-artists"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/illustrator-email-640.jpg",
+      "width": 640,
+      "height": 486,
+      "bytes": 185155,
+      "alt": "Illustrative illustrator website with bold pink and teal typography, animal prints and a licensing panel.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/illustrator/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/visual-artists/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=visual-artists&concept=illustrator"
+    },
+    {
+      "id": "ceramics",
+      "title": "Ceramics & pottery shop",
+      "professionIds": [
+        "visual-artists"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/ceramics-email-640.jpg",
+      "width": 640,
+      "height": 410,
+      "bytes": 108327,
+      "alt": "Illustrative ceramics website with handmade mugs, product categories and a warm cream and burgundy palette.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/ceramics/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/visual-artists/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=visual-artists&concept=ceramics"
+    },
+    {
+      "id": "lash-artist",
+      "title": "Lash artist studio",
+      "professionIds": [
+        "beauty-professionals"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/lash-artist-email-640.jpg",
+      "width": 640,
+      "height": 491,
+      "bytes": 102351,
+      "alt": "Illustrative lash artist website with a service menu, eye photography gallery and appointment controls.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/lash-artist/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/beauty-professionals/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=beauty-professionals&concept=lash-artist"
+    },
+    {
+      "id": "permanent-makeup",
+      "title": "Permanent makeup studio",
+      "professionIds": [
+        "beauty-professionals"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/permanent-makeup-email-640.jpg",
+      "width": 640,
+      "height": 429,
+      "bytes": 90701,
+      "alt": "Illustrative permanent makeup website with procedure navigation, example before-and-after imagery and consultation links.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/permanent-makeup/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/beauty-professionals/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=beauty-professionals&concept=permanent-makeup"
+    },
+    {
+      "id": "esthetician",
+      "title": "Esthetician & skincare",
+      "professionIds": [
+        "beauty-professionals"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/esthetician-email-640.jpg",
+      "width": 640,
+      "height": 429,
+      "bytes": 102455,
+      "alt": "Illustrative esthetician website in cream and sage with treatment cards, a treatment selector and booking invitation.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/esthetician/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/beauty-professionals/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=beauty-professionals&concept=esthetician"
+    },
+    {
+      "id": "wedding-photography",
+      "title": "Wedding photographer",
+      "professionIds": [
+        "photographers"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/wedding-photography-email-640.jpg",
+      "width": 640,
+      "height": 429,
+      "bytes": 107227,
+      "alt": "Illustrative wedding photography website with a woodland couple portrait, gallery links and a date inquiry.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/wedding-photography/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/photographers/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=photographers&concept=wedding-photography"
+    },
+    {
+      "id": "portrait-photography",
+      "title": "Portrait photographer",
+      "professionIds": [
+        "photographers"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/portrait-photography-email-640.jpg",
+      "width": 640,
+      "height": 429,
+      "bytes": 80613,
+      "alt": "Illustrative portrait photography website with black-and-white portraits, vertical navigation and editorial project tiles.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/portrait-photography/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/photographers/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=photographers&concept=portrait-photography"
+    },
+    {
+      "id": "commercial-photography",
+      "title": "Commercial photographer",
+      "professionIds": [
+        "photographers"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/commercial-photography-email-640.jpg",
+      "width": 640,
+      "height": 429,
+      "bytes": 102160,
+      "alt": "Illustrative commercial photography website with a product photograph, project search and industry filters; project examples are conceptual.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/commercial-photography/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/photographers/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=photographers&concept=commercial-photography"
+    },
+    {
+      "id": "hair-stylist",
+      "title": "Independent hair stylist",
+      "professionIds": [
+        "barbers-hairstylists"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/hair-stylist-email-640.jpg",
+      "width": 640,
+      "height": 431,
+      "bytes": 105458,
+      "alt": "Illustrative independent hair stylist website with vivid hair-color imagery, a work gallery and booking links.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/hair-stylist/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/barbers-hairstylists/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=barbers-hairstylists&concept=hair-stylist"
+    },
+    {
+      "id": "barbershop",
+      "title": "Barbershop",
+      "professionIds": [
+        "barbers-hairstylists"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/barbershop-email-640.jpg",
+      "width": 640,
+      "height": 431,
+      "bytes": 99889,
+      "alt": "Illustrative barbershop website with bold typography, a barber portrait, service icons and appointment navigation.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/barbershop/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/barbers-hairstylists/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=barbers-hairstylists&concept=barbershop"
+    },
+    {
+      "id": "salon",
+      "title": "Multi-stylist salon",
+      "professionIds": [
+        "barbers-hairstylists"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/salon-email-640.jpg",
+      "width": 640,
+      "height": 431,
+      "bytes": 106042,
+      "alt": "Illustrative salon website with a bright studio interior, stylist profiles and service and appointment selectors.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/salon/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/barbers-hairstylists/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=barbers-hairstylists&concept=salon"
+    },
+    {
+      "id": "luxury-jewelry",
+      "title": "Luxury jewelry collections",
+      "professionIds": [
+        "jewelry-makers"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/luxury-jewelry-email-640.jpg",
+      "width": 640,
+      "height": 431,
+      "bytes": 99814,
+      "alt": "Illustrative luxury jewelry website with dark gold styling, collection cards and a custom-design invitation.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/luxury-jewelry/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/jewelry-makers/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=jewelry-makers&concept=luxury-jewelry"
+    },
+    {
+      "id": "handmade-jewelry",
+      "title": "Handmade jewelry shop",
+      "professionIds": [
+        "jewelry-makers"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/handmade-jewelry-email-640.jpg",
+      "width": 640,
+      "height": 431,
+      "bytes": 146994,
+      "alt": "Illustrative handmade jewelry website with copper and turquoise pieces, product categories and a maker-story link.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/handmade-jewelry/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/jewelry-makers/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=jewelry-makers&concept=handmade-jewelry"
+    },
+    {
+      "id": "custom-jewelry",
+      "title": "Custom jewelry configurator",
+      "professionIds": [
+        "jewelry-makers"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/custom-jewelry-email-640.jpg",
+      "width": 640,
+      "height": 431,
+      "bytes": 109558,
+      "alt": "Illustrative custom jewelry website with a ring close-up and pictured style, metal and gemstone configuration controls.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/custom-jewelry/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/jewelry-makers/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=jewelry-makers&concept=custom-jewelry"
+    }
+  ]
+}
