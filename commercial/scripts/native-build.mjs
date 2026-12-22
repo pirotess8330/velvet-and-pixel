@@ -6,6 +6,13 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import ts from "typescript";
+// Return only schema checks, never customer rows or request payloads.
+export const readinessSchemaSql = `SELECT
+EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='studio_customers') AS customers,
+EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='studio_inquiries') AS inquiries,
+EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='studio_outbox') AS outbox,
+EXISTS(SELECT 1 FROM pragma_index_list('studio_inquiries') l JOIN pragma_index_info(l.name) i WHERE l.[unique]=1 AND i.name='request_id' AND (SELECT count(*) FROM pragma_index_info(l.name))=1) AS unique_request_id,
+(SELECT count(*)=5 FROM pragma_table_info('studio_outbox') WHERE name IN ('attempts','lease_until','provider_message_id','failure_code','state')) AS notification_recovery`;
 export function nativeMigrationPlan(root = process.cwd(), env = process.env) {
   if (env.WORKERS_CI !== "1")
     return {
@@ -124,6 +131,52 @@ export function runNativeBootstrap({
   }
   log(
     "Pending migration command succeeded. This is not proof of form activation, runtime settings, backup recovery or email receipt.",
+  );
+  const output = execute(
+    plan.command,
+    [
+      "--yes",
+      "wrangler@4.171.0",
+      "d1",
+      "execute",
+      "STUDIO_DB",
+      "--remote",
+      "--config",
+      "admin/marketing/wrangler.jsonc",
+      "--command",
+      readinessSchemaSql,
+      "--json",
+    ],
+    {
+      cwd: root,
+      env: { ...env, CI: "true" },
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    },
+  );
+  let checks;
+  try {
+    const result = JSON.parse(output);
+    checks = result[0]?.results?.[0];
+    if (
+      !result[0]?.success ||
+      !checks ||
+      [
+        "customers",
+        "inquiries",
+        "outbox",
+        "unique_request_id",
+        "notification_recovery",
+      ].some((k) => checks[k] !== 1)
+    )
+      throw Error();
+  } catch {
+    throw Error(
+      "Remote inquiry schema verification failed; deployment stopped. No customer records were queried or changed.",
+    );
+  }
+  log(
+    "PASS remote D1 inquiry/customer/outbox tables, unique request IDs and notification recovery columns. Read-only schema verification; no customer data accessed. Not an end-to-end submission or delivery test.",
   );
   return plan;
 }
