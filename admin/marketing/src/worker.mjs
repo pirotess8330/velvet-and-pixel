@@ -1,3 +1,4 @@
+import { handleStudio } from '../../../commercial/worker.mjs';
 import catalog from '../.generated/catalog.mjs';
 import html from '../.generated/ui-html.mjs';
 import script from '../.generated/ui-js.mjs';
@@ -45,7 +46,12 @@ async function readJson(request) {
     throw error('Invalid JSON.', 400);
   }
 }
-export async function handle(request, env, { fetcher = fetch } = {}) {
+export async function handle(request, env, { fetcher = fetch, waitUntil } = {}) {
+  // Preserve the established legacy-host redirect before dispatching studio routes.
+  if (new URL(request.url).origin === env.PUBLIC_ORIGIN) {
+    const studio = await handleStudio(request, env, { fetcher, waitUntil });
+    if (studio) return studio;
+  }
   try {
     const url = new URL(request.url);
     // Public legacy game host only. Authentication below still protects every admin route.
@@ -131,7 +137,7 @@ export async function handle(request, env, { fetcher = fetch } = {}) {
     );
   }
 }
-export default { fetch: handle };
+export default { fetch(request, env, ctx) { return handle(request, env, { waitUntil: ctx.waitUntil.bind(ctx) }); } };
 export class CampaignState {
   constructor(ctx, env) {
     this.ctx = ctx;

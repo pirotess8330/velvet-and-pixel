@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "pending",
+  "reviewedAt": null,
+  "approvalReference": null,
+  "processorAssessmentReference": null,
+  "retentionScheduleReference": null,
+  "exportDeletionProcedureReference": null,
+  "backupRecoveryAssessmentReference": null,
+  "contactVerificationReference": null,
+  "privacyPolicyId": "website-privacy",
+  "inquiryNoticeVersion": "studio-inquiry-v2",
+  "marketingEnrollmentFromInquiries": false,
+  "heartbreakerCompetitiveReuse": false
+}

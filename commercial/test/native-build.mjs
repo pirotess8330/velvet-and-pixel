@@ -1,0 +1,111 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import {
+  nativeMigrationPlan,
+  runNativeBootstrap,
+} from "../scripts/native-build.mjs";
+const root = process.cwd();
+const native = {
+  WORKERS_CI: "1",
+  WORKERS_CI_BRANCH: "main",
+  WORKERS_CI_BUILD_UUID: "11111111-1111-4111-8111-111111111111",
+  WORKERS_CI_COMMIT_SHA: "a".repeat(40),
+};
+assert.equal(nativeMigrationPlan(root, {}).run, false);
+assert.equal(
+  nativeMigrationPlan(root, { CI: "true", GITHUB_ACTIONS: "true" }).run,
+  false,
+);
+assert.equal(
+  nativeMigrationPlan(root, { ...native, WORKERS_CI_BRANCH: "preview" }).run,
+  false,
+);
+assert.throws(
+  () => nativeMigrationPlan(root, { ...native, WORKERS_CI_BRANCH: "" }),
+  /branch is missing/,
+);
+assert.throws(
+  () => nativeMigrationPlan(root, { ...native, WORKERS_CI_COMMIT_SHA: "" }),
+  /identity/,
+);
+const commands = [],
+  logs = [];
+runNativeBootstrap({
+  root,
+  env: { ...native, CLOUDFLARE_API_TOKEN: "synthetic-secret" },
+  execute: (cmd, args, options) => commands.push({ cmd, args, options }),
+  log: (s) => logs.push(s),
+});
+assert.equal(commands.length, 1);
+assert.deepEqual(commands[0].args.slice(2, 7), [
+  "d1",
+  "migrations",
+  "apply",
+  "STUDIO_DB",
+  "--remote",
+]);
+assert(!commands[0].args.some((a) => /reset|delete|execute/.test(a)));
+assert.equal(commands[0].options.env.CI, "true");
+assert(!logs.join("").includes("synthetic-secret"));
+assert.throws(
+  () =>
+    runNativeBootstrap({
+      root,
+      env: native,
+      execute: () => {
+        throw Error("Provider denied");
+      },
+      log: () => {},
+    }),
+  /deployment stopped/,
+);
+const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "vp-native-"));
+try {
+  for (const dir of [
+    "commercial/data",
+    "commercial/migrations",
+    "admin/marketing",
+  ])
+    fs.mkdirSync(path.join(fixture, dir), { recursive: true });
+  for (const file of [
+    "commercial/data/native-build.json",
+    "admin/marketing/wrangler.jsonc",
+    ...fs
+      .readdirSync("commercial/migrations")
+      .map((n) => "commercial/migrations/" + n),
+  ])
+    fs.copyFileSync(file, path.join(fixture, file));
+  const conf = path.join(fixture, "admin/marketing/wrangler.jsonc"),
+    original = fs.readFileSync(conf, "utf8");
+  fs.writeFileSync(
+    conf,
+    original.replace(
+      "8a167656-e56a-4ec3-9ded-b9634d24d458",
+      "22222222-2222-4222-8222-222222222222",
+    ),
+  );
+  assert.throws(() => nativeMigrationPlan(fixture, native), /Unexpected/);
+  fs.writeFileSync(
+    conf,
+    original.replace('"STUDIO_ENABLED": "false"', '"STUDIO_ENABLED": "true"'),
+  );
+  assert.throws(() => nativeMigrationPlan(fixture, native), /disabled/);
+  fs.writeFileSync(conf, original);
+  fs.appendFileSync(
+    path.join(fixture, "commercial/migrations/0001_studio.sql"),
+    "\n-- modified",
+  );
+  assert.throws(() => nativeMigrationPlan(fixture, native), /content/);
+  const planFile = path.join(fixture, "commercial/data/native-build.json"),
+    m = JSON.parse(fs.readFileSync(planFile));
+  m.enabled = false;
+  fs.writeFileSync(planFile, JSON.stringify(m));
+  assert.equal(nativeMigrationPlan(fixture, native).run, false);
+} finally {
+  fs.rmSync(fixture, { recursive: true, force: true });
+}
+console.log(
+  "PASS native-only main-branch migration bootstrap, exact database and hash inventory, disabled gates, no local/GitHub operations, no destructive commands or leaked credentials, failure stops deployment and explicit retirement.",
+);

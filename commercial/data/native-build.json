@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "worker": "vp-marketing-admin",
+  "databaseId": "8a167656-e56a-4ec3-9ded-b9634d24d458",
+  "purpose": "Owner-authorized inquiry backend bootstrap with submissions and invitations disabled. Apply only pending, hash-pinned migrations; never reset storage.",
+  "migrations": [
+    {
+      "file": "0001_studio.sql",
+      "sha256": "68ae846da8b2f6e585ffe4b46b2b94967fd507bb13768b569d5e28cc62718f73"
+    },
+    {
+      "file": "0002_business_publication.sql",
+      "sha256": "ee9a28a6a26f1c0a1bb194c0589e14f9177f07c33fffa986b074ea538f8bb528"
+    },
+    {
+      "file": "0003_customer_portal.sql",
+      "sha256": "81f349c27ad6be33e392992b5877b50777e39d2506f9477b84288ff9b3dfc58c"
+    },
+    {
+      "file": "0004_commercial_conversion.sql",
+      "sha256": "3d72205bfea2485cd76dbfac546f486a80b065fa1c707d71ea91e78cedeced1f"
+    },
+    {
+      "file": "0005_inquiry_delivery.sql",
+      "sha256": "00f040a7085477907ad98f743072949e05eef7a5693d06d607daa8f21853df20"
+    }
+  ]
+}
