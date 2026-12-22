@@ -1,12 +1,12 @@
 # PRIVACY_DATA_INVENTORY
 
-Review: 2026-12-21. Technical inventory, not an approved legal policy or a claim of regulatory compliance.
+Review: 2026-12-22. Technical inventory, not an approved legal policy or a claim of regulatory compliance.
 
 Velvet & Pixel central public website and commercial review; application-specific practices/policies remain separate.
 
 ## Publication and source boundary
 
-Published baseline: `a730b3d41277ccd9ff072d001727635c0466650c`. The wider commercial implementation and this privacy addendum remain in review. Online inquiries/admin storage are not live; no current general website/program policy text is approved in the source registry. Existing application privacy/terms pages remain authoritative and unchanged.
+Published baseline: `0e90b7c2e7579c1f38ccbbb14f2f6ac3f932bfa6`. The wider commercial frontend and operational workflows remain in review. A scoped Cloudflare inquiry backend and Access-protected Studio HQ are deployed with public collection and invitations disabled; the public inquiry remains email-first. Actual authenticated database operations and inbox receipt remain unverified. No current general website/program policy text is approved in the source registry. Existing application privacy/terms pages remain authoritative and unchanged.
 
 The inventory distinguishes source-proven behavior from provider configuration that is UNVERIFIED. No unspecified retention, backup window, consent exemption or legal compliance is assumed. Browser QA and anonymous public snapshots support observations; they cannot prove account-level log settings or all provider internals.
 
@@ -21,7 +21,7 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 ## Public website infrastructure and request logs
 
-**Status:** Published static site including approved concept gallery, five profession pages and three informational local-program pages; broader commercial operations remain private review
+**Status:** Published57-page static site and scoped disabled Cloudflare inquiry backend; broader commercial frontend/operations remain private review
 
 **Information:** Network/request metadata needed to serve requests, potentially IP address, user agent, requested URL, timestamps, referrer and edge security events. Actual retained provider fields are unverified.
 
@@ -87,7 +87,7 @@ The inventory distinguishes source-proven behavior from provider configuration t
 
 ## Structured commercial project inquiry
 
-**Status:** Implemented in review; production submission disabled
+**Status:** Backend deployed with public collection disabled; live config returns enabledfalse and inquiry POST503; public inquiry remains email-first
 
 **Information:** Name, optional business/phone/website, email, profession, city/region, service, project description, optional objectives/functionality/budget/timeline/interests, eligibility request, privacy acknowledgment/version; calculator selections only after explicit attachment choice. Optional campaign attribution (allowlisted utm_source/medium/campaign/content/term) and local-program audience are included only when the visitor intentionally submits an inquiry. No automatic marketing enrollment or new tracking cookies.
 
@@ -875,6 +875,10 @@ Owner supplied nonsecret D1 ID and Turnstile site key; candidate configuration u
 ## Owner email setup confirmed; disabled backend deployment prepared
 
 Owner confirms Email Sending domain onboarding and projects@ verification. Scoped backend uses the existing Cloudflare Worker/Access and native build connection with dedicated D1. Source-only staged release, public submissions/invitations disabled, public email-first page unchanged. Native-build-only, main-branch, identity/database/hash-pinned pending migrations are prepared; no runtime migrations. No real email, customer record, production migration or activation is claimed before actual remote verification. Approved privacy content still absent; no draft published. Native build token must authorize D1 operations; no workspace credentials requested.
+
+## Disabled inquiry backend deployed through native Cloudflare build
+
+Owner confirms domain onboarding and projects@ verification. Native build26b42e62-0305-42f4-9df3-c9013c781585 and Worker deployment succeeded from0e90b7c; configured phase applies only pending exact/hash-pinned migrations. Public config200 enabledfalse; empty inquiry POST503; private HQ/Asset Manager require Access; email-first page and15 concepts preserved. No inquiry or email generated in live check. D1 schema/journal, runtime secrets, owner HQ operations, inbox receipt and account retention/recovery remain not separately verified. Draft privacy/governance gates remain; public collection and invitations disabled. No additional processor, tracker, scheduled polling or paid service.
 
 ## Maintenance and launch gate
 
