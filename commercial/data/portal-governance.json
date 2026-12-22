@@ -1,0 +1,10 @@
+{
+  "status": "pending",
+  "approvalReference": null,
+  "authenticationReviewReference": null,
+  "transactionalEmailProvider": null,
+  "processorReviewReference": null,
+  "retentionAndDeletionReference": null,
+  "privateStorageReviewReference": null,
+  "recoveryProcedureReference": null
+}

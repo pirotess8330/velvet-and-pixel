@@ -1,0 +1,37 @@
+{
+  "sourceDocumentId": "1rSjYThw-k8q0bHgBY1nDAf7ffEo8w9oG-2u2IM_Uodg",
+  "sourceVersion": "v0.1",
+  "sourceRole": "authoritative-business-reference",
+  "implementationCatalog": "src/data/commercial/catalog.json",
+  "reviewStatus": "reconciled-with-open-scope-questions",
+  "monetaryChangesApplied": false,
+  "modularUpgradeSchedule": "proposed-awaiting-final-scope-and-approval",
+  "establishedUpgradeExceptions": ["search-setup", "development-hours"],
+  "inferredBundleComponentsActivated": false,
+  "missingServiceIds": [
+    "business-profile-setup",
+    "business-profile-optimization",
+    "directory-assistance",
+    "keyword-research",
+    "competitor-review",
+    "seo-audit",
+    "seo-troubleshooting",
+    "seo-landing-page",
+    "migration-seo"
+  ],
+  "scopeQuestions": [
+    "monitoring-30-minute-limit-not-modeled",
+    "seo-growth-base-starting-price-qualifier",
+    "business-website-booking-inclusion-not-repeated-in-new-reference",
+    "three-bundle-component-mappings-remain-inferred",
+    "geographic-boundary-not-approved",
+    "hosting-and-service-operational-schedules-not-approved"
+  ],
+  "ownerApprovedAmendment": {
+    "id": "local-business-expansion-1",
+    "status": "implemented-in-review",
+    "supersedes": "creative-only-local-eligibility",
+    "planningMasterUpdate": "pending-planning-workstream",
+    "monetaryChanges": false
+  }
+}
