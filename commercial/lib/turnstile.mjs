@@ -43,22 +43,28 @@ export async function verifyTurnstile(
   } catch {
     return failed("turnstile-provider-unreachable");
   }
-  if (!response.ok) return failed("turnstile-provider-http-error");
+  const httpFailure = () =>
+    failed(`turnstile-provider-http-${response.status}`);
   try {
     verdict = await response.json();
   } catch {
-    return failed("turnstile-provider-invalid-response");
+    return response.ok
+      ? failed("turnstile-provider-invalid-response")
+      : httpFailure();
   }
   if (!verdict || typeof verdict !== "object" || Array.isArray(verdict))
-    return failed("turnstile-provider-invalid-response");
+    return response.ok
+      ? failed("turnstile-provider-invalid-response")
+      : httpFailure();
   if (verdict.success !== true) {
     const codes = Array.isArray(verdict["error-codes"])
       ? verdict["error-codes"]
       : [];
     for (const [provider, code] of providerCodes)
       if (codes.includes(provider)) return failed(code);
-    return failed("turnstile-provider-rejected");
+    return response.ok ? failed("turnstile-provider-rejected") : httpFailure();
   }
+  if (!response.ok) return httpFailure();
   if (verdict.hostname !== new URL(request.url).hostname)
     return failed("turnstile-hostname-mismatch");
   if (verdict.action !== "studio-inquiry")

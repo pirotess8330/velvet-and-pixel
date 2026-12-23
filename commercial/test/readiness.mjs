@@ -234,7 +234,7 @@ const noFollow = await verifyTurnstile(
       headers: { Location: "https://wrong.invalid/" },
     }),
 );
-assert.equal(noFollow.code, "turnstile-provider-http-error");
+assert.equal(noFollow.code, "turnstile-provider-http-302");
 const unavailable = await verifyTurnstile(
   f.env,
   req(),
@@ -258,3 +258,38 @@ assert(readinessScript.includes("$('email').onclick"));
 console.log(
   "PASS owner-only readiness, CSRF, secret redaction, durable operational records without fake customers, atomic email claims/cooldown/replay, ambiguous and definite failures, strict Turnstile verdicts and unchanged public collection gates. Synthetic providers only.",
 );
+
+const actualProtocol = await verifyTurnstile(
+  f.env,
+  req(),
+  "PRIVATE-token",
+  crypto.randomUUID(),
+  async () =>
+    Response.json(
+      {
+        success: false,
+        "error-codes": ["invalid-input-secret"],
+        private: "PRIVATE-verdict",
+      },
+      { status: 400 },
+    ),
+);
+assert.equal(actualProtocol.code, "turnstile-secret-invalid");
+assert(!JSON.stringify(actualProtocol).includes("PRIVATE-"));
+const falseSuccess = await verifyTurnstile(
+  f.env,
+  req(),
+  "PRIVATE-token",
+  crypto.randomUUID(),
+  async () =>
+    Response.json(
+      {
+        success: true,
+        hostname: new URL(f.env.PUBLIC_ORIGIN).hostname,
+        action: "studio-inquiry",
+      },
+      { status: 503 },
+    ),
+);
+assert.equal(falseSuccess.passed, false);
+assert.equal(falseSuccess.code, "turnstile-provider-http-503");

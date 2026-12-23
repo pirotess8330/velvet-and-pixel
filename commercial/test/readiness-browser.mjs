@@ -41,6 +41,7 @@ const fetcher = async (u, opts) =>
               hostname: "127.0.0.1",
               action: "studio-inquiry",
             },
+        { status: rejectChallenge ? 400 : 200 },
       )
     : owner.fetcher(u, opts);
 const server = createServer(async (req, res) => {
@@ -169,8 +170,10 @@ try {
         await p.locator("#challenge").isHidden(),
         "A successful browser badge must not remain visible after a failed server verification",
       );
-      assert(
-        (await p.locator("#status").innerText()).includes("needs attention"),
+      await p.waitForFunction(() =>
+        document
+          .getElementById("status")
+          .textContent.includes("needs attention"),
       );
       assert(
         (await p.locator("#release-state").innerText()).includes(

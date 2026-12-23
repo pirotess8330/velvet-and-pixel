@@ -263,7 +263,8 @@ export async function handleStudio(
             "turnstile-provider-http-error",
             "turnstile-provider-invalid-response",
             "turnstile-provider-internal-error",
-          ].includes(verdict.code)
+          ].includes(verdict.code) ||
+            verdict.code.startsWith("turnstile-provider-http-")
             ? 503
             : 400,
         );
