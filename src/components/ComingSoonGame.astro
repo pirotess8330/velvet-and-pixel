@@ -19,6 +19,7 @@ interface Props {
   contentNote: string;
   closing: string;
   supportEmail?: string;
+  privacyUrl?: string;
 }
 const {
   slug,
@@ -34,6 +35,7 @@ const {
   contentNote,
   closing,
   supportEmail,
+  privacyUrl,
 } = Astro.props;
 const app = apps.find((entry) => entry.slug === slug)!;
 const poster = await getImage({ src: banner, width: 1280, format: "webp" });
@@ -68,6 +70,7 @@ const software = {
     <p>{introduction}</p>
     <ProductWebsiteLink id={slug} prominent={slug==='cursed-potion-lab'} />
     {supportEmail && <p><a href={`mailto:${supportEmail}`}>Support: {supportEmail}</a></p>}
+    {privacyUrl && <p><a href={privacyUrl}>Privacy policy</a></p>}
     <p class="availability">
       {app.storeUrl ? 'Free with optional permanent one-time purchases. No advertisements or subscriptions.' : slug==='cursed-potion-lab'?'Coming soon to Android.':'In development for Android. These previews show the current development game; a Google Play link will appear here when it is publicly available.'}
     </p>

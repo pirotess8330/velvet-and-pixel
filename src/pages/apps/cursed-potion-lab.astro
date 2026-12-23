@@ -1,5 +1,6 @@
 ---
 import product from "../../../marketing/products/cursed-potion-lab.json";
+import { privacyPolicies } from "../../data/privacy-policies";
 import ComingSoonGame from "../../components/ComingSoonGame.astro";
 import banner from "../../assets/cursed-potion-lab/epl-gaming-banner-v2.png";
 import apothecary from "../../assets/cursed-potion-lab/epl-desktop-apothecary-v149.webp";
@@ -9,6 +10,7 @@ import grimoire from "../../assets/cursed-potion-lab/epl-desktop-grimoire-v149.w
 ---
 
 <ComingSoonGame
+  privacyUrl={privacyPolicies.find(policy => policy.name === product.name)?.path}
   supportEmail={product.supportEmail}
   slug="cursed-potion-lab"
   title="Enchanted Potion Lab — Pour. Stir. Discover."

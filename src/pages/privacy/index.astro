@@ -27,7 +27,7 @@ import { privacyPolicies } from "../../data/privacy-policies";
     <ul>
       {privacyPolicies.map(({ name, path }) => (
         <li>
-          <a href={url(path)}>
+          <a href={path.startsWith("https://") ? path : url(path)}>
             <span>{name}</span>
             <svg
               class="arrow"
