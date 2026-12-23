@@ -182,6 +182,9 @@ console.log(
 );
 
 const directory = await readFile(path.join(root, "privacy/index.html"), "utf8");
+const potionPrivacyUrl = "https://potionlab.velvetandpixel.com/privacy/";
+assert.ok(directory.includes(`href="${potionPrivacyUrl}"`), "Enchanted Potion Lab must link directly to its existing canonical policy");
+assert.ok((await readFile(path.join(root, "apps/cursed-potion-lab/index.html"), "utf8")).includes(`href="${potionPrivacyUrl}"`), "Game product page must expose its privacy policy");
 for (const file of htmlFiles) {
   const relative = path.relative(root, file).replaceAll(path.sep, "/");
   if (
