@@ -24,6 +24,10 @@
     {
       "file": "0005_inquiry_delivery.sql",
       "sha256": "00f040a7085477907ad98f743072949e05eef7a5693d06d607daa8f21853df20"
+    },
+    {
+      "file": "0006_readiness_checks.sql",
+      "sha256": "12a1d9f901fe85b521f82bd43938ffd9d1b2fdad48b703b150eef51f1f381286"
     }
   ]
 }

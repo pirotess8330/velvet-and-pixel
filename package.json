@@ -20,7 +20,7 @@
     "marketing:admin:review": "node admin/marketing/test/browser.mjs",
     "test:community": "node commercial/test/community.mjs",
     "test:concepts": "node scripts/test-design-concepts.mjs",
-    "test:commercial": "node commercial/test/pricing.mjs && node commercial/test/worker.mjs && node commercial/test/inquiry-delivery.mjs",
+    "test:commercial": "node commercial/test/pricing.mjs && node commercial/test/worker.mjs && node commercial/test/inquiry-delivery.mjs && node commercial/test/readiness.mjs",
     "test:deployment": "node commercial/test/deployment.mjs && node commercial/test/native-build.mjs",
     "test:privacy": "node scripts/build-privacy-inventory.mjs --check && node commercial/test/privacy.mjs",
     "test:backend-boundaries": "node commercial/test/portal.mjs && node commercial/test/conversion.mjs",
