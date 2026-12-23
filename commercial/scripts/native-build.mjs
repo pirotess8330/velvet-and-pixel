@@ -11,6 +11,7 @@ export const readinessSchemaSql = `SELECT
 EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='studio_customers') AS customers,
 EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='studio_inquiries') AS inquiries,
 EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='studio_outbox') AS outbox,
+EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='studio_readiness_checks') AS readiness_checks,
 EXISTS(SELECT 1 FROM pragma_index_list('studio_inquiries') l JOIN pragma_index_info(l.name) i WHERE l.[unique]=1 AND i.name='request_id' AND (SELECT count(*) FROM pragma_index_info(l.name))=1) AS unique_request_id,
 (SELECT count(*)=5 FROM pragma_table_info('studio_outbox') WHERE name IN ('attempts','lease_until','provider_message_id','failure_code','state')) AS notification_recovery`;
 export function nativeMigrationPlan(root = process.cwd(), env = process.env) {
@@ -165,6 +166,7 @@ export function runNativeBootstrap({
         "customers",
         "inquiries",
         "outbox",
+        "readiness_checks",
         "unique_request_id",
         "notification_recovery",
       ].some((k) => checks[k] !== 1)

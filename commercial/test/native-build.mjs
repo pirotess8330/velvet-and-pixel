@@ -46,6 +46,7 @@ runNativeBootstrap({
             customers: 1,
             inquiries: 1,
             outbox: 1,
+            readiness_checks: 1,
             unique_request_id: 1,
             notification_recovery: 1,
           },

@@ -17,6 +17,8 @@ import {
   notificationFailure,
 } from "./lib/notifications.mjs";
 import { adminHtml, adminScript } from "./admin-ui.mjs";
+import { readinessHtml, readinessScript } from "./readiness-ui.mjs";
+import { readinessStatus, runReadinessCheck } from "./lib/readiness.mjs";
 const admin = "/admin/marketing/studio";
 const security = {
   "Cache-Control": "private, no-store",
@@ -248,7 +250,7 @@ export async function handleStudio(
         "https://challenges.cloudflare.com/turnstile/v0/siteverify",
         {
           method: "POST",
-          redirect: "error",
+          redirect: "manual",
           signal: AbortSignal.timeout(10000),
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body: new URLSearchParams({
@@ -326,6 +328,24 @@ export async function handleStudio(
     if (!["GET", "POST", "PUT"].includes(request.method))
       throw fail("Method not allowed.", 405);
     if (request.method !== "GET") requireMutation(request, env.PUBLIC_ORIGIN);
+    if (request.method === "GET" && url.pathname === admin + "/readiness") {
+      const response = reply(readinessHtml, 200, "text/html");
+      response.headers.set(
+        "Content-Security-Policy",
+        security["Content-Security-Policy"]
+          .replace(
+            "script-src 'self'",
+            "script-src 'self' https://challenges.cloudflare.com",
+          )
+          .replace(
+            "connect-src 'self'",
+            "connect-src 'self' https://challenges.cloudflare.com",
+          ) + "; frame-src https://challenges.cloudflare.com",
+      );
+      return response;
+    }
+    if (request.method === "GET" && url.pathname === admin + "/readiness.js")
+      return reply(readinessScript, 200, "text/javascript");
     if (request.method === "GET" && url.pathname === admin + "/portal")
       return reply(portalAdminHtml, 200, "text/html");
     if (request.method === "GET" && url.pathname === admin + "/portal/app.js")
@@ -343,6 +363,21 @@ export async function handleStudio(
       });
     if (!env.STUDIO_DB)
       throw fail("Commercial database is not configured.", 503);
+    if (url.pathname === admin + "/api/readiness") {
+      if (request.method === "GET")
+        return reply(await readinessStatus(env, owner, governance));
+      if (request.method === "POST")
+        return reply(
+          await runReadinessCheck(
+            env,
+            owner,
+            await json(request),
+            request,
+            fetcher,
+          ),
+        );
+      throw fail("Method not allowed.", 405);
+    }
     if (
       /^\/api\/(community|businesses|projects|eligibility)(?:\/|$)/.test(
         url.pathname.slice(admin.length),
