@@ -1,4 +1,5 @@
 import { governanceReadiness } from "./governance.mjs";
+import { verifyTurnstile } from "./turnstile.mjs";
 import {
   notificationTransport,
   sendReadinessNotification,
@@ -154,28 +155,17 @@ export async function runReadinessCheck(
       const result = await sendReadinessNotification(env, value.id);
       provider = result.messageId;
     } else {
-      const response = await fetcher(
-        "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-        {
-          method: "POST",
-          redirect: "manual",
-          signal: AbortSignal.timeout(10000),
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams({
-            secret: env.STUDIO_TURNSTILE_SECRET,
-            response: value.token,
-            idempotency_key: value.id,
-          }),
-        },
+      const verdict = await verifyTurnstile(
+        env,
+        request,
+        value.token,
+        value.id,
+        fetcher,
       );
-      if (!response.ok) throw fail("Spam check provider unavailable.");
-      const verdict = await response.json();
-      if (
-        verdict.success !== true ||
-        verdict.hostname !== new URL(request.url).hostname ||
-        verdict.action !== "studio-inquiry"
-      )
-        throw fail("Spam check failed.");
+      if (!verdict.passed) {
+        state = "failed";
+        failure = verdict.code;
+      }
     }
   } catch (error) {
     if (value.kind === "email") {

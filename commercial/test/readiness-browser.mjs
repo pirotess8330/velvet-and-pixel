@@ -30,13 +30,18 @@ Object.assign(f.env, {
     },
   },
 });
+let rejectChallenge = false;
 const fetcher = async (u, opts) =>
   String(u).includes("/turnstile/")
-    ? Response.json({
-        success: true,
-        hostname: "127.0.0.1",
-        action: "studio-inquiry",
-      })
+    ? Response.json(
+        rejectChallenge
+          ? { success: false, "error-codes": ["invalid-input-secret"] }
+          : {
+              success: true,
+              hostname: "127.0.0.1",
+              action: "studio-inquiry",
+            },
+      )
     : owner.fetcher(u, opts);
 const server = createServer(async (req, res) => {
   try {
@@ -146,6 +151,26 @@ try {
         document
           .getElementById("turnstile-result")
           .textContent.includes("Passed"),
+      );
+      assert(await p.locator("#challenge").isHidden());
+      rejectChallenge = true;
+      await p
+        .getByRole("button", {
+          name: "Start spam-prevention check",
+          exact: true,
+        })
+        .click();
+      await p.waitForFunction(() =>
+        document
+          .getElementById("turnstile-result")
+          .textContent.includes("Cloudflare rejected the server secret"),
+      );
+      assert(
+        await p.locator("#challenge").isHidden(),
+        "A successful browser badge must not remain visible after a failed server verification",
+      );
+      assert(
+        (await p.locator("#status").innerText()).includes("needs attention"),
       );
       assert(
         (await p.locator("#release-state").innerText()).includes(
