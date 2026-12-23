@@ -19,6 +19,7 @@ import {
 import { adminHtml, adminScript } from "./admin-ui.mjs";
 import { readinessHtml, readinessScript } from "./readiness-ui.mjs";
 import { readinessStatus, runReadinessCheck } from "./lib/readiness.mjs";
+import { verifyTurnstile } from "./lib/turnstile.mjs";
 const admin = "/admin/marketing/studio";
 const security = {
   "Cache-Control": "private, no-store",
@@ -246,30 +247,26 @@ export async function handleStudio(
         return reply({ accepted: true, reference: stored.id });
       };
       if (existing) return replay(existing);
-      const check = await fetcher(
-        "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-        {
-          method: "POST",
-          redirect: "manual",
-          signal: AbortSignal.timeout(10000),
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams({
-            secret: env.STUDIO_TURNSTILE_SECRET,
-            response: value.turnstileToken,
-            remoteip: request.headers.get("CF-Connecting-IP"),
-            idempotency_key: value.requestId,
-          }),
-        },
+      const verdict = await verifyTurnstile(
+        env,
+        request,
+        value.turnstileToken,
+        value.requestId,
+        fetcher,
+        { includeRemoteIp: true },
       );
-      if (!check.ok)
-        throw fail("Spam verification is temporarily unavailable.", 503);
-      const verdict = await check.json();
-      if (
-        verdict.success !== true ||
-        verdict.hostname !== url.hostname ||
-        verdict.action !== "studio-inquiry"
-      )
-        throw fail("Spam check failed. Please try again.");
+      if (!verdict.passed)
+        throw fail(
+          "Spam verification could not be completed. Please try again or email the studio.",
+          [
+            "turnstile-provider-unreachable",
+            "turnstile-provider-http-error",
+            "turnstile-provider-invalid-response",
+            "turnstile-provider-internal-error",
+          ].includes(verdict.code)
+            ? 503
+            : 400,
+        );
       const id = crypto.randomUUID(),
         customerId = crypto.randomUUID(),
         created = new Date().toISOString(),

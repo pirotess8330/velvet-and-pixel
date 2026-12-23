@@ -3,6 +3,7 @@ import vm from "node:vm";
 import { fixture, ownerFixture } from "./fixtures/portal.mjs";
 import { handleStudio } from "../worker.mjs";
 import { readinessScript, readinessHtml } from "../readiness-ui.mjs";
+import { verifyTurnstile } from "../lib/turnstile.mjs";
 const f = fixture(),
   owner = await ownerFixture(f.env),
   sent = [];
@@ -174,6 +175,80 @@ for (const bad of [
   assert.equal((await (await call(api, turn())).json()).state, "failed");
 }
 assert.equal(verifyCalls, 4);
+const check = (verdict, env = f.env) =>
+  verifyTurnstile(env, req(), "PRIVATE-token", crypto.randomUUID(), async () =>
+    Response.json(verdict),
+  );
+for (const [provider, expected] of [
+  ["invalid-input-secret", "turnstile-secret-invalid"],
+  ["missing-input-secret", "turnstile-secret-missing"],
+  ["invalid-input-response", "turnstile-token-invalid"],
+  ["timeout-or-duplicate", "turnstile-token-expired-or-used"],
+  ["internal-error", "turnstile-provider-internal-error"],
+]) {
+  const result = await check({
+    success: false,
+    "error-codes": [provider],
+    private: "PRIVATE-verdict",
+  });
+  assert.equal(result.code, expected);
+  assert(!JSON.stringify(result).includes("PRIVATE-"));
+}
+assert.equal(
+  (await check({ success: false, "error-codes": ["PRIVATE-unrecognized"] }))
+    .code,
+  "turnstile-provider-rejected",
+);
+assert.equal(
+  (
+    await check({
+      success: true,
+      hostname: "wrong.invalid",
+      action: "studio-inquiry",
+    })
+  ).code,
+  "turnstile-hostname-mismatch",
+);
+assert.equal(
+  (
+    await check({
+      success: true,
+      hostname: new URL(f.env.PUBLIC_ORIGIN).hostname,
+    })
+  ).code,
+  "turnstile-action-mismatch",
+);
+assert.equal((await check(null)).code, "turnstile-provider-invalid-response");
+assert.equal(
+  (await check({}, { ...f.env, STUDIO_TURNSTILE_SECRET: " padded " })).code,
+  "turnstile-secret-whitespace",
+);
+const noFollow = await verifyTurnstile(
+  f.env,
+  req(),
+  "PRIVATE-token",
+  crypto.randomUUID(),
+  async () =>
+    new Response("", {
+      status: 302,
+      headers: { Location: "https://wrong.invalid/" },
+    }),
+);
+assert.equal(noFollow.code, "turnstile-provider-http-error");
+const unavailable = await verifyTurnstile(
+  f.env,
+  req(),
+  "PRIVATE-token",
+  crypto.randomUUID(),
+  async () => {
+    throw Error("PRIVATE-network-error");
+  },
+);
+assert.equal(unavailable.code, "turnstile-provider-unreachable");
+verdict = { success: false, "error-codes": ["invalid-input-secret"] };
+const diagnosed = await (await call(api, turn())).json();
+assert.equal(diagnosed.failure_code, "turnstile-secret-invalid");
+assert(!JSON.stringify(diagnosed).includes("PRIVATE-"));
 assert.equal((await (await call("/api/studio/config")).json()).enabled, false);
 assert.equal((await call("/api/studio/inquiries", {})).status, 503);
 new vm.Script(readinessScript);
