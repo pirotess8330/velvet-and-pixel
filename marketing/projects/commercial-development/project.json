@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slug": "velvet-and-pixel-commercial-development",
+  "name": "Velvet & Pixel — Commercial Development",
+  "reviewStatus": "approved",
+  "variants": [
+    {
+      "id": "spokane-visual-artists",
+      "label": "Spokane Visual Artists",
+      "html": "VP-Spokane-Artists-Outreach-Manager.html",
+      "text": "VP-Spokane-Artists-Outreach-Manager.txt",
+      "htmlSha256": "a7da9113479bd2045f8ed63db83de5f2b1d11d46015d13096fc8d19a1b93f09c",
+      "textSha256": "94652c7d64f04c9b3c70e7e1db31ea6d094e0270934789a94fa752617b7e653b",
+      "subject": "Velvet & Pixel — Artist outreach",
+      "websiteUrl": "https://velvetandpixel.com/services-for/visual-artists/"
+    },
+    {
+      "id": "spokane-beauty",
+      "label": "Spokane Beauty Professionals",
+      "html": "VP-Spokane-Beauty-Outreach-Manager.html",
+      "text": "VP-Spokane-Beauty-Outreach-Manager.txt",
+      "htmlSha256": "a8c1b9fb9cc000104d004549149a2f458a052610d218b8f004f61b4937dc3a76",
+      "textSha256": "fc0075187a48141e0b38e27539a696a7ea7cb7e633bba50f78243f2a3bb2f99f",
+      "subject": "Velvet & Pixel — Beauty outreach",
+      "websiteUrl": "https://velvetandpixel.com/services-for/beauty-professionals/"
+    },
+    {
+      "id": "nationwide-visual-artists",
+      "label": "Nationwide Visual Artists",
+      "html": "VP-Nationwide-Artists-Outreach-Manager.html",
+      "text": "VP-Nationwide-Artists-Outreach-Manager.txt",
+      "htmlSha256": "de2ee10f2bda642e1684d070f5106b09a6bcdd5b8ff1a2f200a8fad2d0a80c41",
+      "textSha256": "0e43374271bb2d068fcdde0cd1f1753688d36f82f6f51076dc0b05b7a317eba6",
+      "subject": "Velvet & Pixel — Artist outreach",
+      "websiteUrl": "https://velvetandpixel.com/services-for/visual-artists/"
+    }
+  ]
+}
