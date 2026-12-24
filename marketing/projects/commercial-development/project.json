@@ -12,17 +12,12 @@
       "htmlSha256": "a7da9113479bd2045f8ed63db83de5f2b1d11d46015d13096fc8d19a1b93f09c",
       "textSha256": "94652c7d64f04c9b3c70e7e1db31ea6d094e0270934789a94fa752617b7e653b",
       "subject": "Velvet & Pixel — Artist outreach",
-      "websiteUrl": "https://velvetandpixel.com/services-for/visual-artists/"
-    },
-    {
-      "id": "spokane-beauty",
-      "label": "Spokane Beauty Professionals",
-      "html": "VP-Spokane-Beauty-Outreach-Manager.html",
-      "text": "VP-Spokane-Beauty-Outreach-Manager.txt",
-      "htmlSha256": "a8c1b9fb9cc000104d004549149a2f458a052610d218b8f004f61b4937dc3a76",
-      "textSha256": "fc0075187a48141e0b38e27539a696a7ea7cb7e633bba50f78243f2a3bb2f99f",
-      "subject": "Velvet & Pixel — Beauty outreach",
-      "websiteUrl": "https://velvetandpixel.com/services-for/beauty-professionals/"
+      "websiteUrl": "https://velvetandpixel.com/services-for/visual-artists/",
+      "professionId": "visual-artists",
+      "conceptIds": [
+        "fine-artist",
+        "illustrator"
+      ]
     },
     {
       "id": "nationwide-visual-artists",
@@ -32,7 +27,160 @@
       "htmlSha256": "de2ee10f2bda642e1684d070f5106b09a6bcdd5b8ff1a2f200a8fad2d0a80c41",
       "textSha256": "0e43374271bb2d068fcdde0cd1f1753688d36f82f6f51076dc0b05b7a317eba6",
       "subject": "Velvet & Pixel — Artist outreach",
-      "websiteUrl": "https://velvetandpixel.com/services-for/visual-artists/"
+      "websiteUrl": "https://velvetandpixel.com/services-for/visual-artists/",
+      "professionId": "visual-artists",
+      "conceptIds": [
+        "fine-artist",
+        "illustrator"
+      ]
+    },
+    {
+      "id": "spokane-beauty",
+      "label": "Spokane Beauty Professionals",
+      "html": "VP-Spokane-Beauty-Outreach-Manager.html",
+      "text": "VP-Spokane-Beauty-Outreach-Manager.txt",
+      "htmlSha256": "a8c1b9fb9cc000104d004549149a2f458a052610d218b8f004f61b4937dc3a76",
+      "textSha256": "fc0075187a48141e0b38e27539a696a7ea7cb7e633bba50f78243f2a3bb2f99f",
+      "subject": "Velvet & Pixel — Beauty outreach",
+      "websiteUrl": "https://velvetandpixel.com/services-for/beauty-professionals/",
+      "professionId": "beauty-professionals",
+      "conceptIds": [
+        "lash-artist",
+        "permanent-makeup"
+      ]
+    },
+    {
+      "id": "nationwide-beauty",
+      "label": "Nationwide Beauty Professionals",
+      "html": "VP-Nationwide-Beauty-Outreach-Manager.html",
+      "text": "VP-Nationwide-Beauty-Outreach-Manager.txt",
+      "htmlSha256": "82caaef53dfd77764d9807f25ed1fc9ccba6af68402a8cf84c3647c502b438e6",
+      "textSha256": "11fb7baa3111412ac1fe2cd8f9ded58d7c7f36e773915a09df123655a3629ffa",
+      "subject": "Velvet & Pixel — Beauty outreach",
+      "websiteUrl": "https://velvetandpixel.com/services-for/beauty-professionals/",
+      "professionId": "beauty-professionals",
+      "conceptIds": [
+        "lash-artist",
+        "permanent-makeup"
+      ]
+    },
+    {
+      "id": "spokane-photography",
+      "label": "Spokane Photography",
+      "html": "VP-Spokane-Photography-Outreach-Manager.html",
+      "text": "VP-Spokane-Photography-Outreach-Manager.txt",
+      "htmlSha256": "7f6f59e6e85ef1387238bd55d4d0c853acdd30691d32aaad209d78164a3683cc",
+      "textSha256": "00c28ff84ea4d3c7bae46cad0798893eccc13dea063891274b841de18c0112d3",
+      "subject": "Velvet & Pixel — Artist outreach",
+      "websiteUrl": "https://velvetandpixel.com/services-for/photographers/",
+      "professionId": "photographers",
+      "conceptIds": [
+        "wedding-photography",
+        "portrait-photography"
+      ]
+    },
+    {
+      "id": "nationwide-photography",
+      "label": "Nationwide Photography",
+      "html": "VP-Nationwide-Photography-Outreach-Manager.html",
+      "text": "VP-Nationwide-Photography-Outreach-Manager.txt",
+      "htmlSha256": "a1b3c8c1675354e0be2a2fb80f2dd07974189f6d4032b7eeb6bc2aafdea529e2",
+      "textSha256": "513d9c3b4765880c9d9ee6df4766e05551b5d7aa5bf7e23af0b621f7323154e6",
+      "subject": "Velvet & Pixel — Artist outreach",
+      "websiteUrl": "https://velvetandpixel.com/services-for/photographers/",
+      "professionId": "photographers",
+      "conceptIds": [
+        "wedding-photography",
+        "portrait-photography"
+      ]
+    },
+    {
+      "id": "spokane-hair-barbering",
+      "label": "Spokane Hair & Barbering",
+      "html": "VP-Spokane-Hair-Barbering-Outreach-Manager.html",
+      "text": "VP-Spokane-Hair-Barbering-Outreach-Manager.txt",
+      "htmlSha256": "fc275b7032c7326cd21bdc60cf49255c117d9580d974184ff09598971328907d",
+      "textSha256": "100c866a9d47e7c2ccdba6f726b789ea0d5104bfe6c33738ba29b42e18b55343",
+      "subject": "Velvet & Pixel — Artist outreach",
+      "websiteUrl": "https://velvetandpixel.com/services-for/barbers-hairstylists/",
+      "professionId": "barbers-hairstylists",
+      "conceptIds": [
+        "hair-stylist",
+        "barbershop"
+      ]
+    },
+    {
+      "id": "nationwide-hair-barbering",
+      "label": "Nationwide Hair & Barbering",
+      "html": "VP-Nationwide-Hair-Barbering-Outreach-Manager.html",
+      "text": "VP-Nationwide-Hair-Barbering-Outreach-Manager.txt",
+      "htmlSha256": "937351f69b210bd34231be4de294587fad086a29d15f0821d79a4d2264486dcc",
+      "textSha256": "0005ab3dbab90f802ac3235f0e554d09d03abe21b3e95ee9b0e0bf490185b104",
+      "subject": "Velvet & Pixel — Artist outreach",
+      "websiteUrl": "https://velvetandpixel.com/services-for/barbers-hairstylists/",
+      "professionId": "barbers-hairstylists",
+      "conceptIds": [
+        "hair-stylist",
+        "barbershop"
+      ]
+    },
+    {
+      "id": "spokane-jewelry",
+      "label": "Spokane Jewelry",
+      "html": "VP-Spokane-Jewelry-Outreach-Manager.html",
+      "text": "VP-Spokane-Jewelry-Outreach-Manager.txt",
+      "htmlSha256": "ae78323364263a183c3ddc88a7192f7b3ae6e855a35260727a0f543de661ebb9",
+      "textSha256": "f97ee363d7b692c5ae1444c8bae135080d731cba5f76130c90f7570bccd74321",
+      "subject": "Velvet & Pixel — Artist outreach",
+      "websiteUrl": "https://velvetandpixel.com/services-for/jewelry-makers/",
+      "professionId": "jewelry-makers",
+      "conceptIds": [
+        "handmade-jewelry",
+        "custom-jewelry"
+      ]
+    },
+    {
+      "id": "nationwide-jewelry",
+      "label": "Nationwide Jewelry",
+      "html": "VP-Nationwide-Jewelry-Outreach-Manager.html",
+      "text": "VP-Nationwide-Jewelry-Outreach-Manager.txt",
+      "htmlSha256": "da4db561caa9f25d6996c836b7fe4cfec43da14ed98cdbeac8e0ac9b9cea63bd",
+      "textSha256": "60d7c79686cf74bc3715c592e8987e172a16f67594532576e490a3edc7013f1d",
+      "subject": "Velvet & Pixel — Artist outreach",
+      "websiteUrl": "https://velvetandpixel.com/services-for/jewelry-makers/",
+      "professionId": "jewelry-makers",
+      "conceptIds": [
+        "handmade-jewelry",
+        "custom-jewelry"
+      ]
+    },
+    {
+      "id": "spokane-pottery-ceramics",
+      "label": "Spokane Pottery & Ceramics",
+      "html": "VP-Spokane-Pottery-Ceramics-Outreach-Manager.html",
+      "text": "VP-Spokane-Pottery-Ceramics-Outreach-Manager.txt",
+      "htmlSha256": "685d6a36ac3cc3bb7fd19a36e57694379fb6f91a0dba8649f531b3a905ae898e",
+      "textSha256": "6c154adbe53af4953f654b8f97cafa6a314a9a4ecc38ce1b0b4537c1935d2718",
+      "subject": "Velvet & Pixel — Artist outreach",
+      "websiteUrl": "https://velvetandpixel.com/services-for/visual-artists/",
+      "professionId": "visual-artists",
+      "conceptIds": [
+        "ceramics"
+      ]
+    },
+    {
+      "id": "nationwide-pottery-ceramics",
+      "label": "Nationwide Pottery & Ceramics",
+      "html": "VP-Nationwide-Pottery-Ceramics-Outreach-Manager.html",
+      "text": "VP-Nationwide-Pottery-Ceramics-Outreach-Manager.txt",
+      "htmlSha256": "debb51d26f19a7114ebf9a03869954a6ab7515fdafa1d5d68189c77e2d3ec7e9",
+      "textSha256": "f81fdf9e51cd9ba0ddbcfdf0b1e59fa992f0758eaeae52728b69d165b35ce9d5",
+      "subject": "Velvet & Pixel — Artist outreach",
+      "websiteUrl": "https://velvetandpixel.com/services-for/visual-artists/",
+      "professionId": "visual-artists",
+      "conceptIds": [
+        "ceramics"
+      ]
     }
   ]
 }

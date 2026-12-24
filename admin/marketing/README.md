@@ -47,8 +47,26 @@ until their canonical product manifest exists.
 ## Approved commercial development sources
 
 The existing picker also registers **Velvet & Pixel — Commercial Development**
-(`velvet-and-pixel-commercial-development`) with independent variants
-`spokane-visual-artists`, `spokane-beauty` and `nationwide-visual-artists`.
+(`velvet-and-pixel-commercial-development`) with twelve independent variants. Each row has separate Spokane and Nationwide
+sources; the selected identifier determines the exact approved HTML, not a broader
+industry fallback.
+
+| Audience | Spokane identifier | Nationwide identifier |
+| --- | --- | --- |
+| Visual artists | `spokane-visual-artists` | `nationwide-visual-artists` |
+| Beauty professionals | `spokane-beauty` | `nationwide-beauty` |
+| Photography | `spokane-photography` | `nationwide-photography` |
+| Hair & barbering | `spokane-hair-barbering` | `nationwide-hair-barbering` |
+| Jewelry | `spokane-jewelry` | `nationwide-jewelry` |
+| Pottery & ceramics | `spokane-pottery-ceramics` | `nationwide-pottery-ceramics` |
+
+Pottery remains its own campaign even though its approved links point to the
+visual-artists website collection and its single ceramics concept. Hair/barbering
+uses barbers-hairstylists destinations, independently of general beauty. All source
+URLs remain unchanged; professionId/conceptIds in the source record document those
+approved destinations without adding export/CSV requirements. Existing three
+campaign IDs/defaults and saved Durable Object keys are preserved.
+
 `marketing/projects/commercial-development/project.json` pins the approved HTML
 masters and plain-text derivatives by SHA-256. The build adapter
 `src/commercial-project.mjs` adds them to the same protected catalog, preview,
@@ -69,7 +87,7 @@ Plain text was derived using the current Outreach `plainTextFromEmailHtml`
 function and is pinned alongside each master. Replacing an approved master requires
 an approved replacement, matching text and updated hashes. Do not format or rewrite
 the HTML during conversion. Local prices remain $250/$400 (normally $300/$500);
-the nationwide template retains $300/$500 and no local eligibility claim.
+the nationwide templates retain $300/$500 and no local eligibility claim.
 
 Validation: `OUTREACH_SOURCE=<read-only-consumer-checkout> node
 admin/marketing/test/commercial.mjs` exercises actual package/config parsing,

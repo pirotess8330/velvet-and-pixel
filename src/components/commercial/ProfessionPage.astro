@@ -48,7 +48,7 @@ const title = "Independent technology for " + profession.name.toLowerCase();
         or completed products. No speculative application is required to begin a
         conversation.
       </p>
-    </section><section class="commercial-section">
+    </section><section class="commercial-section profession-pricing">
       <h2>A clear place <em>to begin.</em></h2><Pricing
         local={profession.publicLocalPrices}
       />{
@@ -65,3 +65,11 @@ const title = "Independent technology for " + profession.name.toLowerCase();
     </section>
   </div>{showNetwork && <NetworkInvitation />}</Layout
 >
+
+<style>
+  .profession-pricing :global(.price-pair > .price) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+</style>

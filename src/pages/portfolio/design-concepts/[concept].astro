@@ -1,8 +1,10 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import ConceptPreview from "../../../components/concepts/ConceptPreview.astro";
+import ConceptCard from "../../../components/concepts/ConceptCard.astro";
 import {
   concepts,
+  conceptsFor,
   categories,
   conceptPath,
   collectionPath,
@@ -95,6 +97,13 @@ const structuredData = {
           >Discuss a project inspired by this concept →</a
         ><a href={collectionPath(category.id)}
           >Explore the {category.name.toLowerCase()} collection →</a>
+        <a href={"/services-for/" + category.id + "/"}>Development services for {category.name.toLowerCase()} →</a>
+      </div>
+    </section>
+    <section class="concept-section" aria-labelledby="related-concepts">
+      <h2 id="related-concepts">More {category.name.toLowerCase()} <em>concepts.</em></h2>
+      <div class="concept-grid">
+        {conceptsFor(category.id).filter((related) => related.id !== concept.id).map((related) => <ConceptCard concept={related} />)}
       </div>
     </section>
     <ConceptPreview />

@@ -24,3 +24,25 @@ const emailManifest=JSON.parse(fs.readFileSync('public/images/design-concepts/em
 assert.equal(emailManifest.concepts.length,concepts.length);
 for(const c of concepts){const thumbnail=emailManifest.concepts.find(t=>t.id===c.id);assert(thumbnail);assert.equal(thumbnail.imageUrl,'https://velvetandpixel.com'+c.image.emailThumbnail);assert.equal(thumbnail.width,640);assert.equal(thumbnail.conceptUrl,'https://velvetandpixel.com'+conceptPath(c.id));assert(!thumbnail.imageUrl.includes('?'));assert(sources.assets.find(a=>a.conceptId===c.id).webDerivatives.some(v=>v.path===c.image.emailThumbnail&&v.format==='jpeg'));}
 console.log('PASS generic approved JPEG email thumbnails, stable public URLs and shared catalog correspondence.');
+
+// Published discovery graph: collection cards, related concepts, services and sitemap.
+assert.deepEqual(categories.map(c=>c.id), ['visual-artists','beauty-professionals','photographers','barbers-hairstylists','jewelry-makers']);
+assert.equal(concepts.length,15);
+assert.equal((gallery.match(/data-collection-id=/g)||[]).length,5);
+const sitemap=fs.readFileSync('dist/sitemap-0.xml','utf8');
+for(const category of categories){
+ assert(gallery.includes('data-collection-id="'+category.id+'"'));
+ assert(gallery.includes(collectionPath(category.id)));
+ assert.equal(conceptsFor(category.id).length,3);
+ for(const path of [collectionPath(category.id),'/services-for/'+category.id+'/'])assert(sitemap.includes('https://velvetandpixel.com'+path));
+}
+for(const c of concepts){
+ const page=fs.readFileSync('dist'+conceptPath(c.id)+'index.html','utf8');
+ assert(page.includes('id="related-concepts"'));
+ assert(page.includes('/services-for/'+c.professionIds[0]+'/'));
+ assert(page.includes(inquiryPath(c).replaceAll('&','&amp;')));
+ assert(sitemap.includes('https://velvetandpixel.com'+conceptPath(c.id)));
+ for(const related of conceptsFor(c.professionIds[0]).filter(r=>r.id!==c.id))assert(page.includes('data-concept-id="'+related.id+'"'));
+}
+assert(conceptsFor('visual-artists').some(c=>c.id==='ceramics'));
+console.log('PASS all five collection cards, fifteen concepts including ceramics, related profession links, precise inquiry context and existing sitemap coverage.');
