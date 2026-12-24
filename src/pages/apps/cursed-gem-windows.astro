@@ -1,12 +1,12 @@
 ---
 import { Image } from "astro:assets";
 import GamePlayBadge from "../../components/GamePlayBadge.astro";
-import ProductWebsiteLink from "../../components/ProductWebsiteLink.astro";
+import AppActions from "../../components/AppActions.astro";
 import AppVideo from "../../components/AppVideo.astro";
 import AppIcon from "../../components/AppIcon.astro";
 import icon from "../../assets/cursed-gem-windows/ggw-app-icon-v3.png";
 import Layout from "../../layouts/Layout.astro";
-import { url } from "../../data/apps";
+import { apps, url } from "../../data/apps";
 import {
   officialTrailer,
   chapelShowcases,
@@ -49,7 +49,7 @@ const software = {
 >
   <section class="wrap page-head game-intro">
     <p class="eyebrow">Puzzle Game / Android</p>
-    <span class="status">Available on Google Play</span>
+    <GamePlayBadge />
     <div class="product-title">
       <AppIcon src={icon} app="cursed-gem-windows" variant="product" />
       <h1>
@@ -68,8 +68,7 @@ const software = {
     <p class="availability">
       Available now on Google Play for Android.
     </p>
-    <GamePlayBadge />
-    <ProductWebsiteLink id="cursed-gem-windows" prominent />
+    <div class="product-download"><AppActions app={apps.find(app => app.slug === "cursed-gem-windows")!} includeExplore={false} /></div>
   </section>
   <figure class="wrap game-banner">
     <Image

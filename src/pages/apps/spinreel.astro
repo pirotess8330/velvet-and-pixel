@@ -1,4 +1,6 @@
 ---
+import GooglePlayBadge from "../../components/GooglePlayBadge.astro";
+import AppActions from "../../components/AppActions.astro";
 import { Image } from "astro:assets";
 import AppIcon from "../../components/AppIcon.astro";
 import AppVideo from "../../components/AppVideo.astro";
@@ -63,7 +65,7 @@ const software = {
 >
   <section class="wrap page-head product-head">
     <p class="eyebrow">Video &amp; Creative Tools / Android</p>
-    <span class="status">Available on Google Play</span>
+    <GooglePlayBadge href={storeUrl} name='SpinReel' />
     <div class="product-title">
       <AppIcon src={icon} app="spinreel" variant="product" />
       <h1>SpinReel <em class="spinreel-subtitle">Photo Video Maker.</em></h1>
@@ -74,9 +76,7 @@ const software = {
       into roulette-style videos with the pace, sound, and ending you choose.
     </p>
     <div class="product-download">
-      <a class="button" href={storeUrl}>
-        Get it on Google Play <span aria-hidden="true">→</span>
-      </a>
+      <AppActions app={apps.find(app => app.slug === "spinreel")!} includeExplore={false} />
       <p class="fine">
         Available now for Android. Free download with an optional one-time Pro
         unlock.

@@ -1,0 +1,18 @@
+---
+import ProductWebsiteLink from "./ProductWebsiteLink.astro";
+import type { App } from "../data/apps";
+import { url } from "../data/apps";
+interface Props { app: App; includeExplore?: boolean; }
+const { app, includeExplore = true } = Astro.props;
+---
+<div class="app-actions">
+  {app.storeUrl && <a class="button app-store-link" href={app.storeUrl}>Get it on Google Play <span aria-hidden="true">→</span></a>}
+  <ProductWebsiteLink id={app.slug} prominent secondary />
+  {includeExplore && app.href && <a class="text-link app-explore-link" href={url(app.href)}>Explore the app <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5" /></svg></a>}
+</div>
+<style>
+  .app-actions { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: 100%; max-width: 580px; }
+  .app-actions > :global(a) { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; max-width: 100%; margin: 0; font-size: .9rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .app-actions > :global(.button) { padding: 14px 18px; }
+  .app-actions > :global(.app-explore-link) { align-self: flex-start; padding: 10px 0; }
+</style>

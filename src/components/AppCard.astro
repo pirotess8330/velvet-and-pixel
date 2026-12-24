@@ -1,17 +1,17 @@
 ---
-import ProductWebsiteLink from "./ProductWebsiteLink.astro";
+import GooglePlayBadge from "./GooglePlayBadge.astro";
+import AppActions from "./AppActions.astro";
 import AppIcon from "./AppIcon.astro";
 import { Image } from "astro:assets";
 import type { App } from "../data/apps";
-import { url } from "../data/apps";
 interface Props {
   app: App;
 }
 const { app } = Astro.props;
-const headerPlayBadge = ["cursed-gem-windows","cursed-potion-lab"].includes(app.slug) && app.storeUrl;
+
 ---
 
-<article class="app-card">
+<article class="app-card" data-app-slug={app.slug}>
   <div
     class:list={["app-art", app.slug, { "app-art-image": app.artwork }]}
     aria-hidden="true"
@@ -37,53 +37,27 @@ const headerPlayBadge = ["cursed-gem-windows","cursed-potion-lab"].includes(app.
     )}
     {!app.artwork && <span class="art-caption">{app.category}</span>}
   </div>
-  <div class:list={["card-content", { "has-header-play": headerPlayBadge }]} >
+  <div class="card-content">
     <div class="meta">
       <span>{app.platform}</span>
-      {headerPlayBadge ? (
-        <a class="card-play-badge" href={app.storeUrl} aria-label={`Get ${app.name} on Google Play`}>
-          <img src={url("email-media/global/google-play-badge.png")} alt="Get it on Google Play" width="646" height="250" />
-        </a>
-      ) : <span class="status">{app.status}</span>}
+      {app.storeUrl ? <GooglePlayBadge href={app.storeUrl} name={app.name} /> : <span class="status">{app.status}</span>}
     </div>
     <div class="card-app-title">
       {app.icon && <AppIcon src={app.icon} app={app.slug} />}
       <h3>{app.wordmark ? <Image src={app.wordmark} alt={app.name} width={720} widths={[360,720]} sizes="(max-width:760px) 65vw, 360px" format="webp" class="product-wordmark" loading="lazy"/> : app.name}</h3>
     </div>
     <p>{app.description}</p>
-    <ProductWebsiteLink id={app.slug} />
-    {app.storeUrl && !headerPlayBadge && (
-      <a class="button app-store-link" href={app.storeUrl}>
-        Get it on Google Play <span aria-hidden="true">→</span>
-      </a>
-    )}
-    {app.href ? (
-      <a class="text-link" href={url(app.href)}>
-        Explore the app{" "}
-        <span aria-hidden="true">
-          <svg class="arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-            <path
-              d="M4 16 16 4M4 4h12v12"
-              stroke="currentColor"
-              stroke-width="1.5"
-            />
-          </svg>
-        </span>
-      </a>
-    ) : (
-      <span class="quiet">
-        {app.status === "Planned"
-          ? "On the studio roadmap"
-          : "Taking shape in the studio"}
-      </span>
-    )}
+    <AppActions app={app} />
+    {!app.href && <span class="quiet">{app.status === "Planned" ? "On the studio roadmap" : "Taking shape in the studio"}</span>}
   </div>
 </article>
 
 <style>
   h3 :global(.product-wordmark){display:block;width:100%;max-width:360px;height:auto;object-fit:contain}
 
-  .card-play-badge { display: inline-flex; align-items: center; width: 164px; max-width: 65%; min-height: 44px; padding: 0; background: transparent; border: 0; }
-  .card-play-badge img { display: block; width: 100%; height: auto; }
-  .has-header-play :global(.product-website-link) { display: flex; width: fit-content; margin-bottom: 16px; }
+  .app-card { display: flex; flex-direction: column; }
+  .card-content { display: flex; flex-direction: column; flex: 1; }
+  .meta :global(.google-play-badge) { max-width: 65%; }
+  .card-app-title h3 { min-width: 0; line-height: 1.05; letter-spacing: -.02em; }
+  .card-content :global(.app-actions) { margin-top: auto; padding-top: 8px; }
 </style>

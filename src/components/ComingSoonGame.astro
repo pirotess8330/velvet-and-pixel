@@ -2,7 +2,8 @@
 import { Image, getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import AppIcon from "./AppIcon.astro";
-import ProductWebsiteLink from "./ProductWebsiteLink.astro";
+import GooglePlayBadge from "./GooglePlayBadge.astro";
+import AppActions from "./AppActions.astro";
 import Layout from "../layouts/Layout.astro";
 import { apps, url } from "../data/apps";
 interface Props {
@@ -61,20 +62,20 @@ const software = {
 >
   <section class:list={["wrap", "page-head", "product-head", {"potion-product-head":slug==='cursed-potion-lab'}]}>
     <p class="eyebrow">Games / Android</p>
-    <span class="status">{app.status}</span>
+    <div class="product-release-status">{app.storeUrl ? <GooglePlayBadge href={app.storeUrl} name={app.name} /> : <span class="status">{app.status}</span>}</div>
     <div class="product-title">
       {app.icon && <AppIcon src={app.icon} app={slug} variant="product" />}
       <h1>{app.wordmark ? <Image src={app.wordmark} alt={app.name} width={1000} widths={[480,1000]} sizes="(max-width:760px) 70vw, 600px" format="webp" class="product-wordmark" loading="eager"/> : app.name}</h1>
     </div>
     <p class="intro">{tagline}</p>
     <p>{introduction}</p>
-    <ProductWebsiteLink id={slug} prominent={slug==='cursed-potion-lab'} />
+    <div class="product-download"><AppActions app={app} includeExplore={false} /></div>
     {supportEmail && <p><a href={`mailto:${supportEmail}`}>Support: {supportEmail}</a></p>}
     {privacyUrl && <p><a href={privacyUrl}>Privacy policy</a></p>}
     <p class="availability">
       {app.storeUrl ? 'Free with optional permanent one-time purchases. No advertisements or subscriptions.' : slug==='cursed-potion-lab'?'Coming soon to Android.':'In development for Android. These previews show the current development game; a Google Play link will appear here when it is publicly available.'}
     </p>
-    {app.storeUrl && <a href={app.storeUrl}><img src={url("email-media/global/google-play-badge.png")} width="180" height="70" alt="Get it on Google Play" style="display:block;width:180px;height:auto"/></a>}
+
   </section>
   <figure class="wrap game-banner">
     <Image

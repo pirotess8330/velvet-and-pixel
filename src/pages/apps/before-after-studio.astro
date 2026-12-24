@@ -1,4 +1,6 @@
 ---
+import GooglePlayBadge from "../../components/GooglePlayBadge.astro";
+import AppActions from "../../components/AppActions.astro";
 import { Image } from "astro:assets";
 import appIcon from "../../assets/before-after-studio/app-icon.png";
 import comparison from "../../assets/before-after-studio/01_show_the_difference.png";
@@ -74,7 +76,7 @@ const features = [
 >
   <section class="wrap page-head product-head">
     <p class="eyebrow">Photo & Creative Tools / Android</p>
-    <span class="status">Available on Google Play</span>
+    <GooglePlayBadge href={storeUrl} name='Before & After Studio' />
     <div class="product-title">
       <AppIcon src={appIcon} app="before-after-studio" variant="product" />
       <h1>
@@ -89,9 +91,7 @@ const features = [
       app does not generate an “after” image.
     </p>
     <div class="product-download">
-      <a class="button" href={storeUrl}>
-        Get it on Google Play <span aria-hidden="true">→</span>
-      </a>
+      <AppActions app={apps.find(app => app.slug === "before-after-studio")!} includeExplore={false} />
       <p class="fine">
         Available now for Android. Free download with an optional one-time Pro
         unlock.

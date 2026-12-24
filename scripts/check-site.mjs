@@ -215,7 +215,8 @@ const gameWebsitePage = await readFile(
   path.join(root, "apps/cursed-gem-windows/index.html"),
   "utf8",
 );
-assert.ok(gameWebsitePage.includes("Available on Google Play"));
+assert.ok(gameWebsitePage.includes('alt="Get it on Google Play"'), "Released game uses the official Google Play badge");
+assert.ok(gameWebsitePage.includes("app-store-link"), "Released game retains the pink Google Play action");
 assert.ok(
   gameWebsitePage.includes(
     "play.google.com/store/apps/details?id=com.velvetandpixel.cursedgemwindows",

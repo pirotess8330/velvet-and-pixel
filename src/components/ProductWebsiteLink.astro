@@ -3,19 +3,16 @@ import { getProductWebsite, isPublicWebsite } from "../data/product-websites";
 interface Props {
   id: string;
   prominent?: boolean;
+  secondary?: boolean;
 }
-const { id, prominent = false } = Astro.props;
+const { id, prominent = false, secondary = false } = Astro.props;
 const website = getProductWebsite(id);
 ---
 
 {website &&
   (isPublicWebsite(website) ? (
     <a
-      class={
-        prominent
-          ? "button product-website-link"
-          : "text-link product-website-link"
-      }
+      class:list={["product-website-link", prominent ? "button" : "text-link", {"product-website-secondary": secondary}]}
       href={website.url}
       aria-label={`Visit the official website for ${website.name}`}
     >
@@ -32,3 +29,8 @@ const website = getProductWebsite(id);
       <span>Public launch coming soon.</span>
     </p>
   ))}
+
+<style>
+  .product-website-secondary { background: transparent; border-color: var(--pink); color: var(--pink); }
+  .product-website-secondary:hover { background: #ff65ad1a; color: var(--pink); }
+</style>
