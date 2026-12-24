@@ -12,7 +12,24 @@ const project = JSON.parse(
   fs.readFileSync('marketing/projects/commercial-development/project.json'),
 );
 const entries = catalog.entries.filter((e) => e.slug === slug);
-assert.equal(entries.length, 3);
+const expectedVariants = [
+  'spokane-visual-artists',
+  'nationwide-visual-artists',
+  'spokane-beauty',
+  'nationwide-beauty',
+  'spokane-photography',
+  'nationwide-photography',
+  'spokane-hair-barbering',
+  'nationwide-hair-barbering',
+  'spokane-jewelry',
+  'nationwide-jewelry',
+  'spokane-pottery-ceramics',
+  'nationwide-pottery-ceramics',
+];
+assert.deepEqual(
+  entries.map((e) => e.variant),
+  expectedVariants,
+);
 const map = new Map(),
   storage = {
     get: async (k) => map.get(k),
@@ -69,7 +86,7 @@ for (const entry of entries) {
   assert.equal(config.vpExport.campaignName, entry.variant);
   validateConsumerVariables(config.variables);
   assert(html.length < 20000 && text.trim().length < 4000);
-  if (entry.variant === 'nationwide-visual-artists') {
+  if (entry.variant.startsWith('nationwide-')) {
     assert(html.includes('$300') && html.includes('$500'));
     assert(!html.includes('$250') && !html.includes('$400'));
     assert(
@@ -82,6 +99,17 @@ for (const entry of entries) {
   }
   assert(html.includes(spec.websiteUrl));
   assert(text.includes(spec.websiteUrl));
+  assert(html.includes('/start-a-project/?profession=' + spec.professionId));
+  assert(html.includes('/portfolio/design-concepts/professions/' + spec.professionId + '/'));
+  for (const concept of spec.conceptIds) {
+    const url = 'https://velvetandpixel.com/portfolio/design-concepts/' + concept + '/';
+    assert(html.includes(url) && text.includes(url));
+  }
+  assert(spec.conceptIds.length > 0);
+  if (entry.variant.endsWith('pottery-ceramics')) assert.deepEqual(spec.conceptIds, ['ceramics']);
+  if (entry.variant.endsWith('hair-barbering'))
+    assert.deepEqual(spec.conceptIds, ['hair-stylist', 'barbershop']);
+
   const customized = {
     ...initial.value,
     campaignName: 'My independent ' + entry.variant,
@@ -133,13 +161,16 @@ for (const entry of entries) {
     htmlCharacters: html.length,
     textCharacters: text.length,
     sourceHash: sha(html),
+    profession: spec.professionId,
+    conceptIds: spec.conceptIds,
+    prices: entry.variant.startsWith('spokane-') ? [250, 400] : [300, 500],
     threeFiles: true,
     collaborationOmitted: true,
     consumer: consumer ? 'passed' : 'pinned audit: ' + entry.validation.importer.status,
   });
 }
-// The three settings keys remain independent, including after one variant is edited.
-assert.equal(new Set(entries.map((e) => e.id)).size, 3);
+// The twelve settings keys remain independent, including after one variant is edited.
+assert.equal(new Set(entries.map((e) => e.id)).size, 12);
 for (const entry of entries)
   assert.equal(
     (await state.settings(entry.id)).value.campaignName,
@@ -162,7 +193,7 @@ const reportDir = process.env.COMMERCIAL_REPORT_DIR || '.internal/commercial-tem
 fs.mkdirSync(reportDir, { recursive: true });
 fs.writeFileSync(path.join(reportDir, 'export-validation.json'), JSON.stringify(report, null, 2));
 console.log(
-  'PASS all three approved commercial sources, independent settings/defaults, exact HTML bytes, text/prices/links, two-slot contract, fixed signature and unchanged existing saved settings. ' +
+  'PASS all twelve approved commercial sources, independent settings/defaults, exact HTML bytes, text/prices/links, two-slot contract, fixed signature and unchanged existing saved settings. ' +
     (consumer
       ? 'Current consumer package/render/CSV/fallback/escaping/fidelity checks passed.'
       : 'Current consumer audit pinned; run with OUTREACH_SOURCE for direct validation.'),

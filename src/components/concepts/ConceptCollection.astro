@@ -57,6 +57,31 @@ const structuredData = {
       }
     </p>
     <p class="concept-disclosure">{disclosure}</p>
+    {!category && (
+      <section class="concept-section" aria-labelledby="profession-collections">
+        <h2 id="profession-collections">Explore by <em>profession.</em></h2>
+        <div class="concept-grid">
+          {categories.map((profession) => {
+            const examples = conceptsFor(profession.id);
+            const image = examples[0].image;
+            return (
+              <article class="concept-card" data-collection-id={profession.id}>
+                <a class="concept-image" href={collectionPath(profession.id)} aria-label={"Explore " + profession.name + " design concepts"}>
+                  <img src={image.small} width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async" />
+                </a>
+                <p class="eyebrow">{examples.length} illustrative design concepts</p>
+                <h3><a href={collectionPath(profession.id)}>{profession.name}</a></h3>
+                <p>{profession.intro}</p>
+                <div class="concept-actions">
+                  <a href={collectionPath(profession.id)}>Explore this collection →</a>
+                  <a href={"/services-for/" + profession.id + "/"}>Development services →</a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    )}
     <nav aria-label="Filter concepts by profession">
       <ul class="concept-filters">
         <li>

@@ -23,7 +23,7 @@ const storage = {
 const state = new CampaignState({ storage }, env);
 env.CAMPAIGN_STATE = { idFromName: (id) => id, get: () => state };
 const entries = catalog.entries.filter((e) => e.sourceType === 'approved-html'),
-  output = '/workspace/artifacts/commercial-template-tool';
+  output = process.env.COMMERCIAL_REPORT_DIR || '/workspace/artifacts/commercial-collections';
 fs.mkdirSync(output, { recursive: true });
 let origin;
 const errors = [];
@@ -94,7 +94,8 @@ try {
         if (await frame.locator('img').evaluateAll((xs) => xs.every((x) => x.complete))) break;
         await p.waitForTimeout(250);
       }
-      assert.equal(await frame.locator('img').count(), 8);
+      const expectedImages = [...entry.html.matchAll(/<img\b/g)].length;
+      assert.equal(await frame.locator('img').count(), expectedImages);
       assert(
         await frame
           .locator('img')
@@ -106,7 +107,10 @@ try {
         .locator('html')
         .evaluate((el) => ({ viewport: innerWidth, content: el.scrollWidth }));
       console.log('Preview width', previewSize);
-      assert(previewSize.content <= Math.max(297, previewSize.viewport), 'Approved master may retain its 297px minimum table width; wider previews must fit.');
+      assert(
+        previewSize.content <= Math.max(297, previewSize.viewport),
+        'Approved master may retain its 297px minimum table width; wider previews must fit.',
+      );
       if (width === 390 || width === 1440)
         await p.screenshot({
           path: output + '/' + entry.variant + '-' + width + '.png',
@@ -131,7 +135,7 @@ try {
       report.push({
         width,
         variant: entry.variant,
-        realImages: 8,
+        realImages: expectedImages,
         threeFiles: true,
         previewSize,
         overflow: previewSize.content > previewSize.viewport,
@@ -185,7 +189,7 @@ try {
   assert.equal(errors.length, 0, errors.join('\n'));
   fs.writeFileSync(output + '/browser-validation.json', JSON.stringify(report, null, 2));
   console.log(
-    'PASS all three tool selections/settings/complete downloads, actual eight hosted images per variant and four viewport widths, plus consumer-rendered fallback/conversational intro escaping. No campaigns, contacts or emails created.',
+    'PASS all twelve tool selections/settings/complete downloads, all actual hosted images per variant and four viewport widths, plus consumer-rendered fallback/conversational intro escaping. No campaigns, contacts or emails created.',
   );
 } finally {
   await b.close();

@@ -380,6 +380,20 @@
       "packageImporter": true,
       "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
     },
+    "velvet-and-pixel-commercial-development:nationwide-visual-artists": {
+      "htmlSha256": "de2ee10f2bda642e1684d070f5106b09a6bcdd5b8ff1a2f200a8fad2d0a80c41",
+      "fidelity": {
+        "source": "74e58db42aaffad36e449e843eba90d27bd27ba70a19f150599a5e6c3724b246",
+        "imported": "74e58db42aaffad36e449e843eba90d27bd27ba70a19f150599a5e6c3724b246",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+    },
     "velvet-and-pixel-commercial-development:spokane-beauty": {
       "htmlSha256": "a8c1b9fb9cc000104d004549149a2f458a052610d218b8f004f61b4937dc3a76",
       "fidelity": {
@@ -394,11 +408,123 @@
       "packageImporter": true,
       "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
     },
-    "velvet-and-pixel-commercial-development:nationwide-visual-artists": {
-      "htmlSha256": "de2ee10f2bda642e1684d070f5106b09a6bcdd5b8ff1a2f200a8fad2d0a80c41",
+    "velvet-and-pixel-commercial-development:nationwide-beauty": {
+      "htmlSha256": "82caaef53dfd77764d9807f25ed1fc9ccba6af68402a8cf84c3647c502b438e6",
       "fidelity": {
-        "source": "74e58db42aaffad36e449e843eba90d27bd27ba70a19f150599a5e6c3724b246",
-        "imported": "74e58db42aaffad36e449e843eba90d27bd27ba70a19f150599a5e6c3724b246",
+        "source": "171ddcaea63bd520a23c977163487d78434b7adb59960035c2f01e3a774bb459",
+        "imported": "171ddcaea63bd520a23c977163487d78434b7adb59960035c2f01e3a774bb459",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+    },
+    "velvet-and-pixel-commercial-development:spokane-photography": {
+      "htmlSha256": "7f6f59e6e85ef1387238bd55d4d0c853acdd30691d32aaad209d78164a3683cc",
+      "fidelity": {
+        "source": "9fb04a4c5296940f9829dd52cdb2700066f1c81be35ca09b3f6556b41e68c6a1",
+        "imported": "9fb04a4c5296940f9829dd52cdb2700066f1c81be35ca09b3f6556b41e68c6a1",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+    },
+    "velvet-and-pixel-commercial-development:nationwide-photography": {
+      "htmlSha256": "a1b3c8c1675354e0be2a2fb80f2dd07974189f6d4032b7eeb6bc2aafdea529e2",
+      "fidelity": {
+        "source": "2e3c42c74c1e0425b6bd3e607e844f7d03a68f693b09e4c6e59604c683abcfef",
+        "imported": "2e3c42c74c1e0425b6bd3e607e844f7d03a68f693b09e4c6e59604c683abcfef",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+    },
+    "velvet-and-pixel-commercial-development:spokane-hair-barbering": {
+      "htmlSha256": "fc275b7032c7326cd21bdc60cf49255c117d9580d974184ff09598971328907d",
+      "fidelity": {
+        "source": "233239af3fa81851e9420cc0d26afeb957adec42d6c238aa17f1df3372affe65",
+        "imported": "233239af3fa81851e9420cc0d26afeb957adec42d6c238aa17f1df3372affe65",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+    },
+    "velvet-and-pixel-commercial-development:nationwide-hair-barbering": {
+      "htmlSha256": "937351f69b210bd34231be4de294587fad086a29d15f0821d79a4d2264486dcc",
+      "fidelity": {
+        "source": "543b2a349f34f8923e7e3f0d120ef6f85d4e95ac55ef7cc0c542304f6e193011",
+        "imported": "543b2a349f34f8923e7e3f0d120ef6f85d4e95ac55ef7cc0c542304f6e193011",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+    },
+    "velvet-and-pixel-commercial-development:spokane-jewelry": {
+      "htmlSha256": "ae78323364263a183c3ddc88a7192f7b3ae6e855a35260727a0f543de661ebb9",
+      "fidelity": {
+        "source": "c14b5a101e68e3dd965f9ad16f68a05da433098a24d053ec9a70c0b6b2bba2cf",
+        "imported": "c14b5a101e68e3dd965f9ad16f68a05da433098a24d053ec9a70c0b6b2bba2cf",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+    },
+    "velvet-and-pixel-commercial-development:nationwide-jewelry": {
+      "htmlSha256": "da4db561caa9f25d6996c836b7fe4cfec43da14ed98cdbeac8e0ac9b9cea63bd",
+      "fidelity": {
+        "source": "61f07fc7b9bf0352ac806e637678fb620155e3185ccce4f3f75565afa2af44ae",
+        "imported": "61f07fc7b9bf0352ac806e637678fb620155e3185ccce4f3f75565afa2af44ae",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+    },
+    "velvet-and-pixel-commercial-development:spokane-pottery-ceramics": {
+      "htmlSha256": "685d6a36ac3cc3bb7fd19a36e57694379fb6f91a0dba8649f531b3a905ae898e",
+      "fidelity": {
+        "source": "bb1151b4683aea7a71a9ad0ba4e1c419afe6231c23638d4418a69e3b4da181f4",
+        "imported": "bb1151b4683aea7a71a9ad0ba4e1c419afe6231c23638d4418a69e3b4da181f4",
+        "passed": true
+      },
+      "status": "passed",
+      "message": "Actual importer preserves audited structure, text, images, styles, document metadata and Outlook wrappers.",
+      "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
+      "removedStyles": [],
+      "packageImporter": true,
+      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+    },
+    "velvet-and-pixel-commercial-development:nationwide-pottery-ceramics": {
+      "htmlSha256": "debb51d26f19a7114ebf9a03869954a6ab7515fdafa1d5d68189c77e2d3ec7e9",
+      "fidelity": {
+        "source": "4a70f08908413c4281419062a46a1a685597e562d65998006281b8416c8f094a",
+        "imported": "4a70f08908413c4281419062a46a1a685597e562d65998006281b8416c8f094a",
         "passed": true
       },
       "status": "passed",
