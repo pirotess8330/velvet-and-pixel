@@ -16,7 +16,7 @@ const { chromium } = await import(
     '/workspace/cursed-gem-windows-website/node_modules/playwright/index.mjs'
 );
 const root = path.resolve('dist'),
-  output = process.env.CONCEPT_REPORT_DIR || '/workspace/artifacts/commercial-collections';
+  output = process.env.CONCEPT_REPORT_DIR || '/workspace/artifacts/food-beverage-concepts';
 fs.mkdirSync(output, { recursive: true });
 const mime = {
   '.html': 'text/html',
@@ -75,8 +75,8 @@ try {
     console.log('Gallery viewport', width);
     await page.setViewportSize({ width, height: 900 });
     await visit('/portfolio/design-concepts/');
-    assert.equal(await page.locator('[data-collection-id]').count(), 5);
-    assert.equal(await page.locator('[data-concept-id]').count(), 15);
+    assert.equal(await page.locator('[data-collection-id]').count(), 6);
+    assert.equal(await page.locator('[data-concept-id]').count(), 18);
     await images();
     for (const category of categories)
       assert.equal(
@@ -110,9 +110,9 @@ try {
     }
     report.push({
       width,
-      collections: 5,
-      concepts: 15,
-      services: 5,
+      collections: 6,
+      concepts: 18,
+      services: 6,
       imagesDecoded: true,
       preview: true,
       overflow: false,
@@ -157,7 +157,7 @@ try {
   assert.deepEqual(errors, []);
   fs.writeFileSync(output + '/gallery-browser.json', JSON.stringify(report, null, 2));
   console.log(
-    'PASS 5 collection cards/collections/services at four widths, all15 full images/detail/related/inquiry references, enlargement/zoom/Escape/focus, and no-JS discovery. No submissions.',
+    'PASS 6 collection cards/collections/services at four widths, all18 full images/detail/related/inquiry references, enlargement/zoom/Escape/focus, and no-JS discovery. No submissions.',
   );
 } finally {
   await browser.close();

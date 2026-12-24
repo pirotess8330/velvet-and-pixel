@@ -25,6 +25,11 @@
       "id": "jewelry-makers",
       "name": "Jewelry",
       "intro": "Collection-led shops, maker stories and bespoke product configuration ideas."
+    },
+    {
+      "id": "food-beverage",
+      "name": "Food & Beverage",
+      "intro": "Distinct website directions for independent restaurants, neighborhood cafés and bakeries, and food trucks."
     }
   ],
   "functionalityTags": {
@@ -47,7 +52,15 @@
     "memberships": "Memberships",
     "product-catalog": "Product catalog",
     "maker-story": "Maker story",
-    "configurator": "Product configurator"
+    "configurator": "Product configurator",
+    "digital-menu": "Digital menu",
+    "reservations": "Reservations",
+    "private-dining": "Private dining",
+    "events": "Events calendar",
+    "preorders": "Online preorders",
+    "locations": "Locations",
+    "schedules": "Weekly schedules",
+    "catering": "Catering inquiries"
   },
   "concepts": [
     {
@@ -323,6 +336,84 @@
         "height": 975,
         "alt": "Illustrative custom jewelry website with a ring close-up and pictured style, metal and gemstone configuration controls.",
         "emailThumbnail": "/images/design-concepts/v1/custom-jewelry-email-640.jpg"
+      }
+    },
+    {
+      "id": "restaurant",
+      "title": "Ember & Oak Kitchen — Restaurant",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": [
+        "food-beverage"
+      ],
+      "functionalityTags": [
+        "digital-menu",
+        "gallery",
+        "reservations",
+        "private-dining",
+        "events"
+      ],
+      "description": "An upscale independent restaurant website concept featuring seasonal menus, food photography, reservations, private dining, craft cocktails and upcoming events.",
+      "image": {
+        "src": "/images/design-concepts/v1/restaurant-full.webp",
+        "small": "/images/design-concepts/v1/restaurant-640.webp",
+        "medium": "/images/design-concepts/v1/restaurant-960.webp",
+        "width": 1448,
+        "height": 975,
+        "alt": "Illustrative Ember & Oak Kitchen restaurant website with a seasonal food photograph, reservations, private dining, cocktails and events; the Velvet & Pixel Website Design Concept header is included.",
+        "emailThumbnail": "/images/design-concepts/v1/restaurant-email-640.jpg"
+      }
+    },
+    {
+      "id": "cafe-bakery",
+      "title": "Sunday Morning Bakehouse — Café & Bakery",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": [
+        "food-beverage"
+      ],
+      "functionalityTags": [
+        "collections",
+        "digital-menu",
+        "preorders",
+        "custom-orders",
+        "events"
+      ],
+      "description": "A warm neighborhood café and bakery website concept featuring product collections, coffee and pastry menus, online preorders, custom orders, gift boxes and community events.",
+      "image": {
+        "src": "/images/design-concepts/v1/cafe-bakery-full.webp",
+        "small": "/images/design-concepts/v1/cafe-bakery-640.webp",
+        "medium": "/images/design-concepts/v1/cafe-bakery-960.webp",
+        "width": 1448,
+        "height": 975,
+        "alt": "Illustrative Sunday Morning Bakehouse café and bakery website with coffee, pastries, preorders, gift boxes and community events; the Velvet & Pixel Website Design Concept header is included.",
+        "emailThumbnail": "/images/design-concepts/v1/cafe-bakery-email-640.jpg"
+      }
+    },
+    {
+      "id": "food-truck",
+      "title": "Street Riot Tacos — Food Truck",
+      "kind": "illustrative-design-concept",
+      "status": "approved",
+      "professionIds": [
+        "food-beverage"
+      ],
+      "functionalityTags": [
+        "digital-menu",
+        "locations",
+        "schedules",
+        "catering",
+        "booking"
+      ],
+      "description": "A bold street-food website concept featuring menu categories, rotating locations, weekly schedules, catering inquiries and event bookings.",
+      "image": {
+        "src": "/images/design-concepts/v1/food-truck-full.webp",
+        "small": "/images/design-concepts/v1/food-truck-640.webp",
+        "medium": "/images/design-concepts/v1/food-truck-960.webp",
+        "width": 1448,
+        "height": 975,
+        "alt": "Illustrative Street Riot Tacos food truck website with vivid taco imagery, menu categories, weekly locations and catering inquiries; the Velvet & Pixel Website Design Concept header is included.",
+        "emailThumbnail": "/images/design-concepts/v1/food-truck-email-640.jpg"
       }
     }
   ]

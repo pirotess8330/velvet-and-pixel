@@ -26,9 +26,9 @@ for(const c of concepts){const thumbnail=emailManifest.concepts.find(t=>t.id===c
 console.log('PASS generic approved JPEG email thumbnails, stable public URLs and shared catalog correspondence.');
 
 // Published discovery graph: collection cards, related concepts, services and sitemap.
-assert.deepEqual(categories.map(c=>c.id), ['visual-artists','beauty-professionals','photographers','barbers-hairstylists','jewelry-makers']);
-assert.equal(concepts.length,15);
-assert.equal((gallery.match(/data-collection-id=/g)||[]).length,5);
+assert.deepEqual(categories.map(c=>c.id), ['visual-artists','beauty-professionals','photographers','barbers-hairstylists','jewelry-makers','food-beverage']);
+assert.equal(concepts.length,18);
+assert.equal((gallery.match(/data-collection-id=/g)||[]).length,6);
 const sitemap=fs.readFileSync('dist/sitemap-0.xml','utf8');
 for(const category of categories){
  assert(gallery.includes('data-collection-id="'+category.id+'"'));
@@ -45,4 +45,17 @@ for(const c of concepts){
  for(const related of conceptsFor(c.professionIds[0]).filter(r=>r.id!==c.id))assert(page.includes('data-concept-id="'+related.id+'"'));
 }
 assert(conceptsFor('visual-artists').some(c=>c.id==='ceramics'));
-console.log('PASS all five collection cards, fifteen concepts including ceramics, related profession links, precise inquiry context and existing sitemap coverage.');
+console.log('PASS all six collection cards, eighteen concepts including ceramics, related profession links, precise inquiry context and existing sitemap coverage.');
+
+const food=JSON.parse(fs.readFileSync('src/data/commercial/catalog.json')).professions.find(p=>p.id==='food-beverage');
+assert(food && !food.creative && food.publicLocalPrices);
+const foodService=fs.readFileSync('dist/services-for/food-beverage/index.html','utf8');
+for(const term of ['Accessible digital menus','Online ordering and payment integrations','Reservations and booking integrations','Catering and private event inquiries','Seasonal specials and event calendars','Food truck location schedules','Loyalty programs and custom business software','Hosting and maintenance are optional','/spokane-local-business-program/'])assert(foodService.includes(term),term);
+for(const concept of conceptsFor('food-beverage')){
+ const thumbnail=emailManifest.concepts.find(t=>t.id===concept.id);
+ const derivative=sources.assets.find(a=>a.conceptId===concept.id).webDerivatives.find(d=>d.format==='jpeg');
+ assert.equal(thumbnail.bytes,derivative.bytes);assert.equal(thumbnail.height,derivative.height);assert.equal(thumbnail.alt,concept.image.alt);
+ assert.equal(thumbnail.collectionUrl,'https://velvetandpixel.com'+collectionPath('food-beverage'));
+ assert.equal(thumbnail.inquiryUrl,'https://velvetandpixel.com'+inquiryPath(concept));
+}
+console.log('PASS Food & Beverage shared-catalog pricing/local eligibility, all requested services and complete email thumbnail metadata.');

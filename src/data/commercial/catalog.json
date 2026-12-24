@@ -740,6 +740,24 @@
         "Supporter administration tools"
       ],
       "priority": 20
+    },
+    {
+      "id": "food-beverage",
+      "name": "Food & Beverage",
+      "creative": false,
+      "outreachEligible": true,
+      "publicLocalPrices": true,
+      "examples": [
+        "Custom restaurant, café, bakery and food truck websites",
+        "Accessible digital menus",
+        "Online ordering and payment integrations",
+        "Reservations and booking integrations",
+        "Catering and private event inquiries",
+        "Seasonal specials and event calendars",
+        "Food truck location schedules",
+        "Loyalty programs and custom business software"
+      ],
+      "priority": 21
     }
   ],
   "localProgram": {

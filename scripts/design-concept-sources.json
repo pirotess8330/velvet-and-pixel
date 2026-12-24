@@ -737,6 +737,153 @@
           "sha256": "2e64f18cac778ffc2a28cde8b9491b424dfdbee9859e6e11805526a828dbb51e"
         }
       ]
+    },
+    {
+      "conceptId": "restaurant",
+      "master": {
+        "id": "1l_GRfH5sp80Do4lxSP69yVbF7euKjElk",
+        "folderId": "1hG3rlfF2hWYAbkcy1P_2HnPacLVeCJ74",
+        "name": "VP-Concept-Restaurant.png",
+        "size": 1921303,
+        "width": 1448,
+        "height": 975,
+        "sha256": "55b98ea77d892800cebaf1b1af37ff703b137b9d7cefaf6ad6b23861d853fa1d"
+      },
+      "approvalBasis": "Owner approved the three finalized branded Food & Beverage desktop website mockups and authorized gallery publication, preserving the complete original artwork and header.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/restaurant-640.webp",
+          "width": 640,
+          "height": 431,
+          "lossless": false,
+          "bytes": 72048,
+          "sha256": "91c48b185134294695fc6970600dbb63cb8d4be529f48fb90388b1da4d677672"
+        },
+        {
+          "path": "/images/design-concepts/v1/restaurant-960.webp",
+          "width": 960,
+          "height": 646,
+          "lossless": false,
+          "bytes": 141090,
+          "sha256": "6c5ed5e87478154ea57cf156c951b8c95f8b7a952ff51a1338fe1566725b5965"
+        },
+        {
+          "path": "/images/design-concepts/v1/restaurant-full.webp",
+          "width": 1448,
+          "height": 975,
+          "lossless": true,
+          "bytes": 1457626,
+          "sha256": "632732a546015deb2c2cc5a7a108d18361b1fc80d598eeb2f68ce5284117c8d3"
+        },
+        {
+          "path": "/images/design-concepts/v1/restaurant-email-640.jpg",
+          "width": 640,
+          "height": 431,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally with its complete branded header and no tracking identifiers.",
+          "bytes": 125834,
+          "sha256": "3e957bd5b6dac1967c69f2e726b090684ad35eb5c2729a56bde661c4e48850ee"
+        }
+      ]
+    },
+    {
+      "conceptId": "cafe-bakery",
+      "master": {
+        "id": "1gpyvqifMUme1qYT-b2wunJNZlxVhU0n7",
+        "folderId": "1hG3rlfF2hWYAbkcy1P_2HnPacLVeCJ74",
+        "name": "VP-Concept-Cafe-Bakery.png",
+        "size": 1915661,
+        "width": 1448,
+        "height": 975,
+        "sha256": "ad97fe629d52e826e0ba9e4073831d196da26bed6c3f06ab5ca6edea40892570"
+      },
+      "approvalBasis": "Owner approved the three finalized branded Food & Beverage desktop website mockups and authorized gallery publication, preserving the complete original artwork and header.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/cafe-bakery-640.webp",
+          "width": 640,
+          "height": 431,
+          "lossless": false,
+          "bytes": 85784,
+          "sha256": "24e1969c8c4c4a14bae1d7c523cc17aa67197b295c42b90199d982e6f5d25f17"
+        },
+        {
+          "path": "/images/design-concepts/v1/cafe-bakery-960.webp",
+          "width": 960,
+          "height": 646,
+          "lossless": false,
+          "bytes": 155918,
+          "sha256": "65415d572af20bf2ba1920ba4beada4d3ba6e8ad2b65421c994215fa8904b0a3"
+        },
+        {
+          "path": "/images/design-concepts/v1/cafe-bakery-full.webp",
+          "width": 1448,
+          "height": 975,
+          "lossless": true,
+          "bytes": 1477456,
+          "sha256": "57de4caf1a5b6c3ec293ffe7f04d8ef7fa422236f58ce4d8bec1fbe407010c2e"
+        },
+        {
+          "path": "/images/design-concepts/v1/cafe-bakery-email-640.jpg",
+          "width": 640,
+          "height": 431,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally with its complete branded header and no tracking identifiers.",
+          "bytes": 144476,
+          "sha256": "74850ea7b8c55daf45d7a7275f2004812dcd745ba178f80fa26bbc9f0b2b3416"
+        }
+      ]
+    },
+    {
+      "conceptId": "food-truck",
+      "master": {
+        "id": "19FQm7MITJGw2GZdLqA1aEy_XB6gGfGXX",
+        "folderId": "1hG3rlfF2hWYAbkcy1P_2HnPacLVeCJ74",
+        "name": "VP-Concept-Food-Truck.png",
+        "size": 2079261,
+        "width": 1448,
+        "height": 975,
+        "sha256": "e76dea50c3296986f7fe60580ea5939079c9b01bdabbd417a7f8239494107e2d"
+      },
+      "approvalBasis": "Owner approved the three finalized branded Food & Beverage desktop website mockups and authorized gallery publication, preserving the complete original artwork and header.",
+      "webDerivatives": [
+        {
+          "path": "/images/design-concepts/v1/food-truck-640.webp",
+          "width": 640,
+          "height": 431,
+          "lossless": false,
+          "bytes": 95446,
+          "sha256": "2c683dd4691407f62567aff96217fdfdc35f681384a0c9152c407e80d4afba43"
+        },
+        {
+          "path": "/images/design-concepts/v1/food-truck-960.webp",
+          "width": 960,
+          "height": 646,
+          "lossless": false,
+          "bytes": 182544,
+          "sha256": "ecc25a94cffe3cf620974be55419d8de061c2e3c30d83b2c94a065ee1f2fe517"
+        },
+        {
+          "path": "/images/design-concepts/v1/food-truck-full.webp",
+          "width": 1448,
+          "height": 975,
+          "lossless": true,
+          "bytes": 1600764,
+          "sha256": "4afcc9978de5aa1e85742d3208a42622db24e4edaf9230549ef14f770b671663"
+        },
+        {
+          "path": "/images/design-concepts/v1/food-truck-email-640.jpg",
+          "width": 640,
+          "height": 431,
+          "format": "jpeg",
+          "lossless": false,
+          "purpose": "Generic public HTML email thumbnail; approved artwork resized proportionally with its complete branded header and no tracking identifiers.",
+          "bytes": 159173,
+          "sha256": "f23acb686f715e3d00b135bb52b44d7a5173013bfd9584270511d0bad989aac4"
+        }
+      ]
     }
   ]
 }

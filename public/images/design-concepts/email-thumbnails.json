@@ -226,6 +226,51 @@
       "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/custom-jewelry/",
       "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/jewelry-makers/",
       "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=jewelry-makers&concept=custom-jewelry"
+    },
+    {
+      "id": "restaurant",
+      "title": "Ember & Oak Kitchen — Restaurant",
+      "professionIds": [
+        "food-beverage"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/restaurant-email-640.jpg",
+      "width": 640,
+      "height": 431,
+      "bytes": 125834,
+      "alt": "Illustrative Ember & Oak Kitchen restaurant website with a seasonal food photograph, reservations, private dining, cocktails and events; the Velvet & Pixel Website Design Concept header is included.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/restaurant/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/food-beverage/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=food-beverage&concept=restaurant"
+    },
+    {
+      "id": "cafe-bakery",
+      "title": "Sunday Morning Bakehouse — Café & Bakery",
+      "professionIds": [
+        "food-beverage"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/cafe-bakery-email-640.jpg",
+      "width": 640,
+      "height": 431,
+      "bytes": 144476,
+      "alt": "Illustrative Sunday Morning Bakehouse café and bakery website with coffee, pastries, preorders, gift boxes and community events; the Velvet & Pixel Website Design Concept header is included.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/cafe-bakery/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/food-beverage/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=food-beverage&concept=cafe-bakery"
+    },
+    {
+      "id": "food-truck",
+      "title": "Street Riot Tacos — Food Truck",
+      "professionIds": [
+        "food-beverage"
+      ],
+      "imageUrl": "https://velvetandpixel.com/images/design-concepts/v1/food-truck-email-640.jpg",
+      "width": 640,
+      "height": 431,
+      "bytes": 159173,
+      "alt": "Illustrative Street Riot Tacos food truck website with vivid taco imagery, menu categories, weekly locations and catering inquiries; the Velvet & Pixel Website Design Concept header is included.",
+      "conceptUrl": "https://velvetandpixel.com/portfolio/design-concepts/food-truck/",
+      "collectionUrl": "https://velvetandpixel.com/portfolio/design-concepts/professions/food-beverage/",
+      "inquiryUrl": "https://velvetandpixel.com/start-a-project/?profession=food-beverage&concept=food-truck"
     }
   ]
 }
