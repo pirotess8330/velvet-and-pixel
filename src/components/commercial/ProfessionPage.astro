@@ -28,6 +28,15 @@ const title = "Independent technology for " + profession.name.toLowerCase();
       }. Start with the problem, then build the smallest useful solution.
     </p>
   </div><ConceptSection professionId={profession.id} /><div class="wrap">
+    {profession.id === "food-beverage" && (
+      <section class="commercial-section">
+        <h2>Your website. <em>Your business.</em></h2>
+        <p>Commission a website for your restaurant, café, bakery or food truck, with menus, ordering and booking journeys scoped around how you work. Payment and ordering integrations are commissioned features; the pictured mockups are static design concepts.</p>
+        <p>Your commissioned website, your choice of hosting and developer. Ownership and reusable software licensing are defined in your project agreement. Hosting and maintenance are optional.</p>
+        <p>Qualifying independent Spokane-area restaurants, cafés, bakeries and food trucks can request the same Spokane Local Business Program pricing available across industries. Eligibility is confirmed manually; nonlocal businesses can commission the same services at standard prices.</p>
+        <a href="/spokane-local-business-program/">Spokane Local Business Program details →</a>
+      </section>
+    )}
     <section class="commercial-section">
       <h2>What could we <em>make useful?</em></h2><div class="commercial-grid">
         {

@@ -38,5 +38,16 @@ for asset in manifest['assets']:
   decoded=Image.open(io.BytesIO(data));decoded.load();assert decoded.size==(width,height)
   if derivative['lossless']:assert decoded.convert('RGBA').tobytes()==image.convert('RGBA').tobytes(),'Full-size decoded pixels differ.'
   if update:derivative.update(bytes=len(data),sha256=digest)
-if update:sources.write_text(json.dumps(manifest,indent=2)+'\n')
+if update:
+ sources.write_text(json.dumps(manifest,indent=2)+'\n')
+ email_path=root/'public/images/design-concepts/email-thumbnails.json'
+ email=json.loads(email_path.read_text())
+ records=[]
+ for concept in catalog['concepts']:
+  if concept['id'] not in approved:continue
+  thumbnail=next(d for a in manifest['assets'] if a['conceptId']==concept['id'] for d in a['webDerivatives'] if d['path']==concept['image']['emailThumbnail'])
+  profession=concept['professionIds'][0];origin='https://velvetandpixel.com'
+  records.append(dict(id=concept['id'],title=concept['title'],professionIds=concept['professionIds'],imageUrl=origin+thumbnail['path'],width=thumbnail['width'],height=thumbnail['height'],bytes=thumbnail['bytes'],alt=concept['image']['alt'],conceptUrl=origin+'/portfolio/design-concepts/'+concept['id']+'/',collectionUrl=origin+'/portfolio/design-concepts/professions/'+profession+'/',inquiryUrl=origin+'/start-a-project/?profession='+profession+'&concept='+concept['id']))
+ email['concepts']=records
+ email_path.write_text(json.dumps(email,ensure_ascii=False,indent=2)+'\n')
 print('Verified approved source checksums, immutable derivatives and pixel-identical full-size previews. Original masters unchanged.')
