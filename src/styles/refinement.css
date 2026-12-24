@@ -22,28 +22,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible {
   outline:3px solid var(--pink);
   outline-offset:5px
 }
-.app-card .text-link {
-  min-height:48px;
-  padding:.65rem 0;
-  font-size:.95rem;
-  max-width:100%;
-  margin-top:14px
-}
-.app-card .product-website-link {
-  display:flex;
-  width:fit-content;
-  min-height:48px;
-  margin-top:22px;
-  margin-bottom:16px;
-  padding:.65rem 0;
-  font-weight:500;
-  color:var(--text)
-}
-.app-card .product-website-link~.text-link {
-  display:flex;
-  width:fit-content;
-  margin-top:12px
-}
 .card-content>p {
   font-size:1rem;
   line-height:1.7
@@ -119,9 +97,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible {
   }
   .header nav a {
     font-size:.9rem
-  }
-  .app-card .product-website-link,.app-card .text-link {
-    min-height:50px
   }
   .potion-product-head {
     padding-top:32px

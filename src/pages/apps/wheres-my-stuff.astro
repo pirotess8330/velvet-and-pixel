@@ -1,4 +1,6 @@
 ---
+import GooglePlayBadge from "../../components/GooglePlayBadge.astro";
+import AppActions from "../../components/AppActions.astro";
 import { Image } from "astro:assets";
 import AppIcon from "../../components/AppIcon.astro";
 import Layout from "../../layouts/Layout.astro";
@@ -57,7 +59,7 @@ const software = {
 >
   <section class="wrap page-head product-head">
     <p class="eyebrow">Organization &amp; Everyday Tools / Android</p>
-    <span class="status">Available on Google Play</span>
+    <GooglePlayBadge href={storeUrl} name='Where’s My Stuff?' />
     <div class="product-title">
       <AppIcon src={icon} app="wheres-my-stuff" variant="product" />
       <h1>
@@ -72,9 +74,7 @@ const software = {
       and find it again with photos, tags, and search.
     </p>
     <div class="product-download">
-      <a class="button" href={storeUrl}>
-        Get it on Google Play <span aria-hidden="true">→</span>
-      </a>
+      <AppActions app={apps.find(app => app.slug === "wheres-my-stuff")!} includeExplore={false} />
       <p class="fine">Available now for Android.</p>
     </div>
   </section>

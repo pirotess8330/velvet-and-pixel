@@ -1,4 +1,6 @@
 ---
+import GooglePlayBadge from "../../components/GooglePlayBadge.astro";
+import AppActions from "../../components/AppActions.astro";
 import { Image } from "astro:assets";
 import AppVideo from "../../components/AppVideo.astro";
 import AppIcon from "../../components/AppIcon.astro";
@@ -65,7 +67,7 @@ const software = {
 >
   <section class="wrap page-head product-head">
     <p class="eyebrow">Tattoo &amp; Creative Tools / Android</p>
-    <span class="status">Available on Google Play</span>
+    <GooglePlayBadge href={storeUrl} name='Tattoo Flash Sheet Maker' />
     <div class="product-title">
       <AppIcon src={icon} app="tattoo-flash-sheet-maker" variant="product" />
       <h1>Tattoo Flash Sheet Maker</h1>
@@ -77,9 +79,7 @@ const software = {
       organization—behind your tattoo practice.
     </p>
     <div class="product-download">
-      <a class="button" href={storeUrl}>
-        Get it on Google Play <span aria-hidden="true">→</span>
-      </a>
+      <AppActions app={apps.find(app => app.slug === "tattoo-flash-sheet-maker")!} includeExplore={false} />
       <p class="fine">
         Available now for Android. Free download with an optional one-time Pro
         unlock.

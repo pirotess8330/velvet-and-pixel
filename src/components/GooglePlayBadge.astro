@@ -1,0 +1,12 @@
+---
+import { url } from "../data/apps";
+interface Props { href: string; name: string; }
+const { href, name } = Astro.props;
+---
+<a class="google-play-badge" href={href} aria-label={`Get ${name} on Google Play`}>
+  <img src={url("email-media/global/google-play-badge.png")} alt="Get it on Google Play" width="646" height="250" />
+</a>
+<style>
+  .google-play-badge { display: inline-flex; align-items: center; width: 164px; max-width: 100%; min-height: 44px; flex-shrink: 0; padding: 0; border: 0; background: transparent; }
+  .google-play-badge img { display: block; width: 100%; height: auto; }
+</style>
