@@ -44,6 +44,43 @@ A manifest change requires an explicit rebuild/deployment; revision changes are
 shown in the UI. Public media-only products are discovered too, but cannot export
 until their canonical product manifest exists.
 
+## Approved commercial development sources
+
+The existing picker also registers **Velvet & Pixel — Commercial Development**
+(`velvet-and-pixel-commercial-development`) with independent variants
+`spokane-visual-artists`, `spokane-beauty` and `nationwide-visual-artists`.
+`marketing/projects/commercial-development/project.json` pins the approved HTML
+masters and plain-text derivatives by SHA-256. The build adapter
+`src/commercial-project.mjs` adds them to the same protected catalog, preview,
+private settings and three-file export path. It never re-renders their HTML or
+replaces the approved embedded signature/footer. Future shared app footer changes
+therefore do not rewrite these approved commercial masters.
+
+Commercial personalization intentionally contains only `{{recipient_name}}` and
+`{{intro_paragraph}}`. The current Outreach importer accepts the package without
+a collaboration paragraph or an extra CSV column. Use the existing Intro Paragraph
+field for a specific, conversational observation; actual recipient fallback and
+HTML escaping stay in Outreach. From and Reply-To remain existing Outreach sender
+settings. The tool's footer contact control is disabled for these fixed masters.
+Each campaign defaults to its stable variant ID; custom saved settings and all
+existing app/game settings retain their original storage keys.
+
+Plain text was derived using the current Outreach `plainTextFromEmailHtml`
+function and is pinned alongside each master. Replacing an approved master requires
+an approved replacement, matching text and updated hashes. Do not format or rewrite
+the HTML during conversion. Local prices remain $250/$400 (normally $300/$500);
+the nationwide template retains $300/$500 and no local eligibility claim.
+
+Validation: `OUTREACH_SOURCE=<read-only-consumer-checkout> node
+admin/marketing/test/commercial.mjs` exercises actual package/config parsing,
+CSV without collaboration, recipient fallback, escaping and markup fidelity.
+`admin/marketing/test/commercial-browser.mjs` checks all variants, hosted images,
+mobile/desktop preview, independent settings and three downloads using loopback-only
+synthetic owner storage. No real campaigns, contacts or mail are created. The
+approved tables retain a 297px minimum width: a 282px iframe on a 320px tool screen
+scrolls horizontally; the 352px mobile and 760px desktop frames fit. Browser checks
+are not Gmail/Outlook client certification.
+
 ## Functionality
 
 - Product/variant picker, icon, release status and revision details.

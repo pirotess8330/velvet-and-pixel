@@ -25,7 +25,9 @@ function warning() {
   if (!selected.validation.canonical) return selected.validation.importer.message;
   return selected.validation.importer.status === 'passed'
     ? 'Importer check passed. Review the final email before use.'
-    : (selected.validation.importer.status === 'changed' ? 'Package accepted; HTML fidelity review required: ' : 'Importer verification required: ') +
+    : (selected.validation.importer.status === 'changed'
+        ? 'Package accepted; HTML fidelity review required: '
+        : 'Importer verification required: ') +
         selected.validation.importer.message +
         (selected.reviewStatus === 'approved'
           ? ''
@@ -55,20 +57,64 @@ async function select(entryId) {
   settings = null;
   $('workspace').hidden = true;
   selected = entries.find((e) => e.id === (entryId || $('campaign').value));
-  const chapel=selected.slug==='cursed-gem-windows';
-  $('chapelControls').hidden=!chapel;
-  if(chapel){
-    $('chapelTheme').replaceChildren(...[{id:'general',name:'General/default Gothic Gem Windows',enabled:true},...(selected.chapelChoices||[])].map(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;o.disabled=!c.enabled;return o}));
-    $('chapelTheme').value=selected.chapel||'general';$('messagePurpose').value=selected.messagePurpose||'general-introduction';
-    $('chapelArtwork').hidden=!selected.themePreview;if(selected.themePreview)$('chapelArtwork').src=selected.themePreview.url;
-    const palette=selected.chapelChoices?.find(c=>c.id===selected.chapel)?.palette||{};
-    $('chapelPalette').replaceChildren(...Object.entries(palette).map(([name,color])=>{const span=document.createElement('span');span.textContent=name+' '+color;span.style.borderLeft='14px solid '+color;span.style.padding='4px';span.style.display='inline-block';return span}));
+  const chapel = selected.slug === 'cursed-gem-windows';
+  $('chapelControls').hidden = !chapel;
+  if (chapel) {
+    $('chapelTheme').replaceChildren(
+      ...[
+        {
+          id: 'general',
+          name: 'General/default Gothic Gem Windows',
+          enabled: true,
+        },
+        ...(selected.chapelChoices || []),
+      ].map((c) => {
+        const o = document.createElement('option');
+        o.value = c.id;
+        o.textContent = c.name;
+        o.disabled = !c.enabled;
+        return o;
+      }),
+    );
+    $('chapelTheme').value = selected.chapel || 'general';
+    $('messagePurpose').value = selected.messagePurpose || 'general-introduction';
+    $('chapelArtwork').hidden = !selected.themePreview;
+    if (selected.themePreview) $('chapelArtwork').src = selected.themePreview.url;
+    const palette = selected.chapelChoices?.find((c) => c.id === selected.chapel)?.palette || {};
+    $('chapelPalette').replaceChildren(
+      ...Object.entries(palette).map(([name, color]) => {
+        const span = document.createElement('span');
+        span.textContent = name + ' ' + color;
+        span.style.borderLeft = '14px solid ' + color;
+        span.style.padding = '4px';
+        span.style.display = 'inline-block';
+        return span;
+      }),
+    );
   }
   settings = await api('settings/' + selected.id);
   $('workspace').hidden = false;
   $('name').textContent = selected.name;
+  $('personalizationContract').textContent =
+    selected.sourceType === 'approved-html'
+      ? 'This approved commercial template uses recipient_name and intro_paragraph only. Write a genuine, individualized opening in the existing Intro Paragraph field in Outreach Manager, referring to specific work or a conversation. A generic business description is not a personalized introduction. A collaboration paragraph is intentionally omitted; no extra CSV column is required.'
+      : 'HTML retains recipient_name, intro_paragraph and collaboration_paragraph variables. The full permanent product pitch is always included. Other supported canonical URL bindings are fixed to approved destinations.';
+  $('signatureEmail').disabled = selected.signatureEditable === false;
+  $('signatureHelp').textContent =
+    selected.signatureEditable === false
+      ? 'The approved commercial signature, mailing address and opt-out instructions stay unchanged. Select the sending account and Reply-To through the existing Outreach Manager controls. This tool does not change either identity.'
+      : 'This changes the visible footer contact only. It does not configure From, Reply-To or a mailbox. Folder mappings stay in private server storage.';
   const identity = selected.productConfig;
-  $('identity').textContent = identity ? identity.fullTitle + ' · ' + identity.developer + (identity.websitePublication === 'awaiting-publication' ? ' · Dedicated website not yet published; exports retain the verified studio product page.' : identity.migration?.status === 'pending-dns' ? ' · New domain pending DNS; exports retain the working website URL.' : '') : '';
+  $('identity').textContent = identity
+    ? identity.fullTitle +
+      ' · ' +
+      identity.developer +
+      (identity.websitePublication === 'awaiting-publication'
+        ? ' · Dedicated website not yet published; exports retain the verified studio product page.'
+        : identity.migration?.status === 'pending-dns'
+          ? ' · New domain pending DNS; exports retain the working website URL.'
+          : '')
+    : '';
   $('identity').hidden = !identity;
   $('icon').hidden = !selected.icon;
   if (selected.icon) $('icon').src = selected.icon.url;
@@ -197,7 +243,9 @@ $('commit').addEventListener(
     $('commit').disabled = true;
     const id = planId;
     planId = null;
-    const result = await api('drive-save/' + selected.id, 'POST', { planId: id });
+    const result = await api('drive-save/' + selected.id, 'POST', {
+      planId: id,
+    });
     $('confirmation').hidden = true;
     $('savedFiles').replaceChildren(
       ...result.saved.map((f) => {
@@ -225,23 +273,38 @@ action(async () => {
     : 'Drive authorization unavailable. Individual downloads remain available.';
   $('plan').disabled = !data.drive;
   $('campaign').replaceChildren(
-    ...entries.filter(e=>e.slug!=='cursed-gem-windows'||e.variant==='default').map((e) => {
-      const o = document.createElement('option');
-      o.value = e.id;
-      o.textContent =
-        e.name +
-        (e.variant === 'default' ? '' : ' · ' + e.variant) +
-        (e.validation.canonical ? '' : ' · registration needed');
-      return o;
-    }),
+    ...entries
+      .filter((e) => e.slug !== 'cursed-gem-windows' || e.variant === 'default')
+      .map((e) => {
+        const o = document.createElement('option');
+        o.value = e.id;
+        o.textContent =
+          e.name +
+          (e.variant === 'default' ? '' : ' · ' + (e.variantLabel || e.variant)) +
+          (e.validation.canonical ? '' : ' · registration needed');
+        return o;
+      }),
   );
   $('campaign').value = entries.find((e) => e.slug === 'wheres-my-stuff')?.id || entries[0]?.id;
   await select();
 })();
 
-for(const id of ['chapelTheme','messagePurpose']) $(id).addEventListener('change',action(async()=>{
- if(settings && dirty()){$('chapelTheme').value=selected.chapel;$('messagePurpose').value=selected.messagePurpose;throw Error('Save your private settings before changing presentations.');}
- const entry=entries.find(e=>e.slug==='cursed-gem-windows'&&e.chapel===$('chapelTheme').value&&e.messagePurpose===$('messagePurpose').value);
- if(!entry)throw Error('This presentation is unavailable. Refresh the tool.');
- await select(entry.id);
-}));
+for (const id of ['chapelTheme', 'messagePurpose'])
+  $(id).addEventListener(
+    'change',
+    action(async () => {
+      if (settings && dirty()) {
+        $('chapelTheme').value = selected.chapel;
+        $('messagePurpose').value = selected.messagePurpose;
+        throw Error('Save your private settings before changing presentations.');
+      }
+      const entry = entries.find(
+        (e) =>
+          e.slug === 'cursed-gem-windows' &&
+          e.chapel === $('chapelTheme').value &&
+          e.messagePurpose === $('messagePurpose').value,
+      );
+      if (!entry) throw Error('This presentation is unavailable. Refresh the tool.');
+      await select(entry.id);
+    }),
+  );

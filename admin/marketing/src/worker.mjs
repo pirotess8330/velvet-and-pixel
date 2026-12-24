@@ -187,8 +187,8 @@ export class CampaignState {
     const value = validSettings({
       // The existing package importer uses campaignName as the saved-template name.
       // Chapel IDs use the current existing Template Variant routing.
-      campaignName: entry.slug === 'cursed-gem-windows' && entry.chapel && entry.chapel !== 'general'
-        ? entry.chapel : entry.name,
+      campaignName: entry.defaultCampaignName || (entry.slug === 'cursed-gem-windows' && entry.chapel && entry.chapel !== 'general'
+        ? entry.chapel : entry.name),
       subject: entry.productConfig?.defaults.subject || entry.name + ' — Velvet & Pixel',
       signatureEmail: entry.productConfig?.supportEmail || inheritedSignature,
       folderId: '',

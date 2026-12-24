@@ -28,13 +28,16 @@ for (const entry of catalog.entries.filter((e) => e.html)) {
   assert.doesNotThrow(() => readV4Config(JSON.stringify(config)));
   assert.doesNotThrow(() => readTemplatePackage(JSON.stringify(config)));
   assert(bundle.files['OUTREACH_TEMPLATE.txt'].trim());
-  assert.equal(config.vpExport.productionReady, entry.reviewStatus==='approved');
-  if(config.vpExport.productionReady)assert.equal(entry.validation.importer.fidelity?.passed,true);
+  assert.equal(config.vpExport.productionReady, entry.reviewStatus === 'approved');
+  if (config.vpExport.productionReady)
+    assert.equal(entry.validation.importer.fidelity?.passed, true);
   const html = bundle.files['OUTREACH_TEMPLATE.html'];
   assert(html.length < 20000, 'Current custom HTML limit');
   assert.deepEqual(
     new Set(templateVariables(html)),
-    new Set(['recipient_name', 'intro_paragraph', 'collaboration_paragraph']),
+    new Set(
+      entry.personalization || ['recipient_name', 'intro_paragraph', 'collaboration_paragraph'],
+    ),
   );
   const values = new Map(
     Object.entries({
@@ -47,17 +50,40 @@ for (const entry of catalog.entries.filter((e) => e.html)) {
   assert(!personalized.includes('{{'));
   assert(personalized.includes('&lt;script&gt;') && !personalized.includes('<script>'));
   const cleaned = cleanEmailHtml(html, true);
-  assert(cleaned.includes('mailto:campaign@outreach.example.invalid'), 'Current importer accepts canonical footer email links');
+  if (entry.signatureSlot)
+    assert(
+      cleaned.includes('mailto:campaign@outreach.example.invalid'),
+      'Current importer accepts canonical footer email links',
+    );
   assert.notEqual(cleaned, html);
   assert.equal(entry.validation.importer.status, 'passed');
-  {assert.deepEqual((await import(pathToFileURL(root+'/custom-email-html.js'))).emailMarkupModel(html),(await import(pathToFileURL(root+'/custom-email-html.js'))).emailMarkupModel(cleaned));}
-  assert(cleaned.includes('{{intro_paragraph}}') && cleaned.includes('{{collaboration_paragraph}}'));
-  assert(html.includes('overflow-wrap:anywhere') && cleaned.includes('overflow-wrap:anywhere'), 'Current importer preserves supported signature wrapping');
-  assert(cleaned.includes('word-wrap:break-word') && cleaned.includes('word-break:break-all'));
-  if(entry.slug === 'cursed-gem-windows'){
-    assert(html.includes('Gothic Gem Windows') && bundle.files['OUTREACH_TEMPLATE.txt'].includes('Find your light.'));
-    assert.equal(config.vpExport.product,'cursed-gem-windows');
-    assert.equal(config.variables.product_url,'https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedgemwindows');
+  {
+    assert.deepEqual(
+      (await import(pathToFileURL(root + '/custom-email-html.js'))).emailMarkupModel(html),
+      (await import(pathToFileURL(root + '/custom-email-html.js'))).emailMarkupModel(cleaned),
+    );
+  }
+  assert(cleaned.includes('{{intro_paragraph}}'));
+  if (entry.sourceType === 'approved-html')
+    assert(!cleaned.includes('{{collaboration_paragraph}}'));
+  else {
+    assert(cleaned.includes('{{collaboration_paragraph}}'));
+    assert(
+      html.includes('overflow-wrap:anywhere') && cleaned.includes('overflow-wrap:anywhere'),
+      'Current importer preserves supported signature wrapping',
+    );
+    assert(cleaned.includes('word-wrap:break-word') && cleaned.includes('word-break:break-all'));
+  }
+  if (entry.slug === 'cursed-gem-windows') {
+    assert(
+      html.includes('Gothic Gem Windows') &&
+        bundle.files['OUTREACH_TEMPLATE.txt'].includes('Find your light.'),
+    );
+    assert.equal(config.vpExport.product, 'cursed-gem-windows');
+    assert.equal(
+      config.variables.product_url,
+      'https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedgemwindows',
+    );
   }
   tested++;
 }

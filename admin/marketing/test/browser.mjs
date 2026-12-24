@@ -125,7 +125,7 @@ try {
     const installability = await cdp.send('Page.getInstallabilityErrors');
     console.log('INSTALLABILITY', width, JSON.stringify(installability));
     assert(installability.installabilityErrors.every(e => e.errorId === 'in-incognito'), 'Manifest/icon installation requirements must pass; isolated browser contexts cannot install.');
-    assert.equal(await page.locator('#campaign option').count(), 7);
+    assert.equal(await page.locator('#campaign option').count(), 10);
     assert((await page.locator('#validation').innerText()).includes('Importer check passed'));
     assert(await page.locator('#plan').isDisabled());
     assert(await page.locator('#driveSection').isHidden());
@@ -184,7 +184,7 @@ try {
       assert((await page.frameLocator('#preview').locator('body').innerText()).includes('{{intro_paragraph}}'));
       const config=JSON.parse(generated.files['CAMPAIGN_CONFIG.json']);assert.equal(config.vpExport.variant,chapel==='general'?'default':chapel);assert.equal(config.vpExport.messagePurpose,purpose);
       const email=page.frameLocator('#preview');await email.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(i=>i.decode())));assert(await email.locator('body').evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-      assert.equal(await page.locator('#campaign option').count(),7,'Product choices must not multiply while browsing chapel dimensions');
+      assert.equal(await page.locator('#campaign option').count(),10,'Product choices must not multiply while browsing chapel dimensions');
     }
     await page.screenshot({path:out+'/gothic-chapel-controls-'+width+'.png',fullPage:true});
     assert.deepEqual(errors, []);
