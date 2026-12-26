@@ -23,7 +23,7 @@
     "test:commercial": "node commercial/test/pricing.mjs && node commercial/test/worker.mjs && node commercial/test/inquiry-delivery.mjs && node commercial/test/readiness.mjs",
     "test:deployment": "node commercial/test/deployment.mjs && node commercial/test/native-build.mjs && node commercial/test/turnstile-alignment.mjs",
     "test:privacy": "node scripts/build-privacy-inventory.mjs --check && node commercial/test/privacy.mjs",
-    "test:backend-boundaries": "node commercial/test/portal.mjs && node commercial/test/conversion.mjs",
+    "test:backend-boundaries": "node commercial/test/portal.mjs && node commercial/test/conversion.mjs && node commercial/test/owner-preparation.mjs",
     "test:website-privacy": "node scripts/test-website-privacy.mjs"
   },
   "dependencies": {
