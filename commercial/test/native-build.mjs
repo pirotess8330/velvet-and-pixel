@@ -49,6 +49,7 @@ runNativeBootstrap({
             readiness_checks: 1,
             unique_request_id: 1,
             notification_recovery: 1,
+            owner_preparation: 1,
           },
         ],
       },

@@ -1,6 +1,8 @@
 import { conversion } from "../conversion/worker.mjs";
 import { authorize, requireMutation } from "../../admin/marketing/src/auth.mjs";
 import { governanceReadiness } from "../lib/governance.mjs";
+import { ownerPreparationReadiness } from "./preparation.mjs";
+export { ownerPreparationReadiness } from "./preparation.mjs";
 import review from "../data/portal-governance.json" with { type: "json" };
 import {
   schemaVersion,
@@ -114,6 +116,17 @@ export function portalReadiness(env, governance, portalReview = review) {
   if (env.PORTAL_ENABLED !== "true") missing.push("PORTAL_ENABLED");
   return { ready: !missing.length, missing };
 }
+const preparationRoutes = {
+  GET: new Set([
+    "customers",
+    "projects",
+    "onboarding",
+    "proposal",
+    "proposal-preview",
+    "proposal-print",
+  ]),
+  POST: new Set(["customers", "create-project", "proposal-save", "checklist"]),
+};
 const statement = (env, sql, ...args) =>
   env.STUDIO_DB.prepare(sql).bind(...args);
 const event = (env, project, customer, kind, actor, detail = "") =>
@@ -332,8 +345,19 @@ export async function handlePortal(
       u.pathname === admin + "/readiness" &&
       request.method === "GET"
     )
-      return reply(readiness);
-    if (!readiness.ready)
+      return reply({
+        ...readiness,
+        ownerPreparation: await ownerPreparationReadiness(env),
+      });
+    const preparationAllowed =
+      isAdmin &&
+      preparationRoutes[request.method]?.has(
+        u.pathname.slice(admin.length + 1),
+      );
+    if (
+      !readiness.ready &&
+      !(preparationAllowed && (await ownerPreparationReadiness(env)).ready)
+    )
       throw err(
         "Customer onboarding is not activated. Please contact the studio.",
         503,

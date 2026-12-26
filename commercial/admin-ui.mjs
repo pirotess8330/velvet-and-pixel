@@ -41,7 +41,7 @@ async function run(fn) {
 async function load() {
   const data = await api("/inquiries");
   $("list").replaceChildren();
-  if (!data.inquiries.length) el("p", "No inquiries yet.", $("list"));
+  if (!data.inquiries.length) el("p", "No direct submissions yet. Email inquiries arrive at projects@velvetandpixel.com. Use Projects & proposals to record a customer and prepare their project.", $("list"));
   for (const inquiry of data.inquiries) {
     const article = el("article", undefined, $("list"));
     button(inquiry.name + " · " + inquiry.status, article, () =>
@@ -228,7 +228,7 @@ run(async () => {
 
 export const adminHtml = baseAdminHtml.replace(
   "</nav>",
-  '<a href="/admin/marketing/studio/readiness">Inquiry setup check</a><a href="/admin/marketing/studio/portal">Customer onboarding</a><button id="community-records">Businesses &amp; publication</button><button id="eligibility-records">Local eligibility</button></nav>',
+  '<a href="/admin/marketing/studio/readiness">Inquiry setup check</a><a href="/admin/marketing/studio/portal">Projects &amp; proposals</a><button id="community-records">Businesses &amp; publication</button><button id="eligibility-records">Local eligibility</button></nav>',
 );
 
 export const adminScript =
