@@ -12,6 +12,17 @@ export interface ProductWebsite {
 }
 export const productWebsites: readonly ProductWebsite[] = [
   {
+    id: "cursed-gem-mosaics",
+    name: "Gilded Gem Mosaics",
+    url: "https://gildedgemmosaics.velvetandpixel.com/",
+    publication: "verified-live",
+    verification: {
+      checkedAt: "2026-12-28",
+      httpStatus: 200,
+      finalUrl: "https://gildedgemmosaics.velvetandpixel.com/",
+    },
+  },
+  {
     id: "cursed-potion-lab",
     name: "Enchanted Potion Lab",
     url: "https://potionlab.velvetandpixel.com/",
