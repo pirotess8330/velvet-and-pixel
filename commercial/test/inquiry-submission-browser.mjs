@@ -231,6 +231,13 @@ try {
     assert.equal(posts, before + 2);
     assert.equal(emails.length, emailBefore + 1);
     assert(await p.locator("#project-inquiry [name=name]").isDisabled());
+    assert.equal(
+      await p.locator("#project-inquiry button[type=submit]").innerText(),
+      "Inquiry received ✓",
+    );
+    assert(
+      await p.locator("#project-inquiry button[type=submit]").isDisabled(),
+    );
     assert(
       await p.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
