@@ -9,6 +9,9 @@ import { catalog } from "../../commercial/lib/pricing.mjs";
     I’ll contact you about the next steps.
   </p>
   <form id="project-inquiry" method="post" action="/api/studio/inquiries">
+    <div id="inquiry-errors" role="alert" hidden>
+      <p>Please check the highlighted fields:</p><ul></ul>
+    </div>
     <fieldset id="direct-inquiry-fields" disabled>
       <legend class="sr-only">Your project inquiry</legend>
       <label
@@ -112,10 +115,14 @@ import { catalog } from "../../commercial/lib/pricing.mjs";
         >What would you like to build or improve?<textarea
           name="description"
           minlength="20"
+          aria-describedby="inquiry-description-help"
           maxlength="5000"
           rows="6"
           required></textarea></label
       >
+      <p id="inquiry-description-help" class="inquiry-hint">
+        At least 20 characters. A sentence or two about your project is enough.
+      </p>
       <label
         >Business goals, optional<textarea
           name="objectives"
@@ -179,6 +186,26 @@ import { catalog } from "../../commercial/lib/pricing.mjs";
   setupDirectInquiry();
 </script>
 <style>
+  #inquiry-errors {
+    border: 1px solid #ff80b8;
+    padding: 12px 18px;
+    margin: 20px 0;
+    background: #23101b;
+  }
+  form :global(.inquiry-field-error) {
+    color: #ffc1df;
+    margin: -10px 0 20px;
+    font-size: 0.95rem;
+  }
+  form :global([aria-invalid="true"]) {
+    border-color: #ff80b8;
+    box-shadow: 0 0 0 1px #ff80b8;
+  }
+  .inquiry-hint {
+    font-size: 0.9rem;
+    color: var(--muted, #b9aab4);
+    margin-top: -10px;
+  }
   .sr-only {
     position: absolute;
     width: 1px;

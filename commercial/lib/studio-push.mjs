@@ -237,7 +237,7 @@ export async function drainStudioPush(
         const payload = {
           id: row.id,
           title: row.inquiry_id
-            ? "New project inquiry"
+            ? "Velvet & Pixel · New project inquiry"
             : "Velvet & Pixel notification test",
           body: row.inquiry_id
             ? "A new inquiry is ready in your private studio inbox. Reference: " +

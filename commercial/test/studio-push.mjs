@@ -13,6 +13,11 @@ import { base64url, pushCryptoCheck } from "../lib/web-push.mjs";
 import { handleStudio } from "../worker.mjs";
 import { pushServiceWorker } from "../push-ui.mjs";
 import vm from "node:vm";
+import { readFileSync } from "node:fs";
+const badge = readFileSync("public/notifications/studio-badge-v1.png");
+assert.equal(badge.readUInt32BE(16), 96);
+assert.equal(badge.readUInt32BE(20), 96);
+assert.equal(badge[25], 6, "Android badge must be RGBA, not an opaque square");
 const f = fixture(),
   owner = await ownerFixture(f.env);
 const identity = { email: f.env.OWNER_EMAILS };
@@ -211,6 +216,8 @@ listeners.push({
   waitUntil: (p) => (pending = p),
 });
 await pending;
+assert.equal(shown[0].data.icon, "/logo-icon-180.png");
+assert.equal(shown[0].data.badge, "/notifications/studio-badge-v1.png");
 assert.equal(
   shown[0].data.data.url,
   "https://studio.example.invalid/admin/marketing/studio/",
