@@ -20,6 +20,8 @@ import { adminHtml, adminScript } from "./admin-ui.mjs";
 import { readinessHtml, readinessScript } from "./readiness-ui.mjs";
 import { readinessStatus, runReadinessCheck } from "./lib/readiness.mjs";
 import { verifyTurnstile } from "./lib/turnstile.mjs";
+import { ownerPreparationReadiness } from "./portal/preparation.mjs";
+import { recordEmailInquiry } from "./lib/email-inquiries.mjs";
 const admin = "/admin/marketing/studio";
 const security = {
   "Cache-Control": "private, no-store",
@@ -361,6 +363,15 @@ export async function handleStudio(
       });
     if (!env.STUDIO_DB)
       throw fail("Commercial database is not configured.", 503);
+    if (
+      url.pathname === admin + "/api/email-inquiries" &&
+      request.method === "POST"
+    ) {
+      if (!(await ownerPreparationReadiness(env)).ready)
+        throw fail("Private inquiry preparation is not ready.", 503);
+      const result = await recordEmailInquiry(env, owner, await json(request));
+      return reply(result, result.created ? 201 : 200);
+    }
     if (url.pathname === admin + "/api/readiness") {
       if (request.method === "GET")
         return reply(await readinessStatus(env, owner, governance));
@@ -393,7 +404,7 @@ export async function handleStudio(
     }
     if (request.method === "GET" && url.pathname === admin + "/api/inquiries") {
       const records = await env.STUDIO_DB.prepare(
-        "SELECT i.id,i.status,i.created_at,c.name,c.email,c.business_name,o.state AS notification_state FROM studio_inquiries i JOIN studio_customers c ON c.id=i.customer_id LEFT JOIN studio_outbox o ON o.inquiry_id=i.id ORDER BY i.created_at DESC LIMIT 100",
+        "SELECT i.id,i.status,i.created_at,c.name,c.email,c.business_name,json_extract(i.payload,'$.source') AS source,o.state AS notification_state,h.project_id FROM studio_inquiries i JOIN studio_customers c ON c.id=i.customer_id LEFT JOIN studio_outbox o ON o.inquiry_id=i.id LEFT JOIN studio_inquiry_projects h ON h.inquiry_id=i.id ORDER BY i.created_at DESC LIMIT 100",
       ).all();
       return reply({ inquiries: records.results });
     }
@@ -448,6 +459,11 @@ export async function handleStudio(
         .bind(row.id)
         .first();
       return reply({
+        project: await env.STUDIO_DB.prepare(
+          "SELECT project_id AS id FROM studio_inquiry_projects WHERE inquiry_id=?",
+        )
+          .bind(row.id)
+          .first(),
         notification,
         inquiry: {
           ...row,

@@ -28,6 +28,10 @@
     {
       "file": "0006_readiness_checks.sql",
       "sha256": "12a1d9f901fe85b521f82bd43938ffd9d1b2fdad48b703b150eef51f1f381286"
+    },
+    {
+      "file": "0007_inquiry_projects.sql",
+      "sha256": "6d2189b88e02f5eb50d4f1f711c313134fa964e87d7f2a7a2f44a4bb9191b36f"
     }
   ]
 }

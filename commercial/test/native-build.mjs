@@ -50,6 +50,7 @@ runNativeBootstrap({
             unique_request_id: 1,
             notification_recovery: 1,
             owner_preparation: 1,
+            inquiry_handoff: 1,
           },
         ],
       },

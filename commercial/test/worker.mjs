@@ -3,25 +3,15 @@ import { approvedGovernanceFixture } from "./fixtures/governance.mjs";
 import vm from "node:vm";
 import { adminScript } from "../admin-ui.mjs";
 new vm.Script(adminScript);
+import nativeBuild from "../data/native-build.json" with { type: "json" };
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { handleStudio, deliverNotification } from "../worker.mjs";
 import { validateInquiry } from "../lib/inquiry.mjs";
 import { catalog } from "../lib/pricing.mjs";
 const sqlite = new DatabaseSync(":memory:");
-sqlite.exec(
-  readFileSync(
-    new URL("../migrations/0001_studio.sql", import.meta.url),
-    "utf8",
-  ),
-);
-sqlite.exec(
-  readFileSync(
-    new URL("../migrations/0002_business_publication.sql", import.meta.url),
-    "utf8",
-  ),
-);
-sqlite.exec(readFileSync(new URL('../migrations/0005_inquiry_delivery.sql',import.meta.url),'utf8'));
+for (const { file } of nativeBuild.migrations)
+  sqlite.exec(readFileSync(new URL("../migrations/" + file, import.meta.url), "utf8"));
 class Statement {
   constructor(sql, args = []) {
     this.sql = sql;

@@ -6,7 +6,10 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import ts from "typescript";
-import { ownerPreparationSchemaSql } from "../portal/preparation.mjs";
+import {
+  ownerPreparationSchemaSql,
+  ownerPreparationTables,
+} from "../portal/preparation.mjs";
 // Return only schema checks, never customer rows or request payloads.
 export const readinessSchemaSql = `SELECT
 EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='studio_customers') AS customers,
@@ -15,7 +18,10 @@ EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='studio_outbox') 
 EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='studio_readiness_checks') AS readiness_checks,
 EXISTS(SELECT 1 FROM pragma_index_list('studio_inquiries') l JOIN pragma_index_info(l.name) i WHERE l.[unique]=1 AND i.name='request_id' AND (SELECT count(*) FROM pragma_index_info(l.name))=1) AS unique_request_id,
 (SELECT count(*)=5 FROM pragma_table_info('studio_outbox') WHERE name IN ('attempts','lease_until','provider_message_id','failure_code','state')) AS notification_recovery,
-(${ownerPreparationSchemaSql})=16 AS owner_preparation`;
+(${ownerPreparationSchemaSql})=${ownerPreparationTables.length} AS owner_preparation,
+(EXISTS(SELECT 1 FROM pragma_index_list('studio_inquiry_projects') l JOIN pragma_index_info(l.name) i WHERE l.[unique]=1 AND i.name='inquiry_id' AND (SELECT count(*) FROM pragma_index_info(l.name))=1)
+ AND EXISTS(SELECT 1 FROM pragma_index_list('studio_inquiry_projects') l JOIN pragma_index_info(l.name) i WHERE l.[unique]=1 AND i.name='project_id' AND (SELECT count(*) FROM pragma_index_info(l.name))=1)
+ AND (SELECT count(*)=2 FROM pragma_foreign_key_list('studio_inquiry_projects') WHERE [table] IN ('studio_inquiries','studio_projects'))) AS inquiry_handoff`;
 export function nativeMigrationPlan(root = process.cwd(), env = process.env) {
   if (env.WORKERS_CI !== "1")
     return {
@@ -172,6 +178,7 @@ export function runNativeBootstrap({
         "unique_request_id",
         "notification_recovery",
         "owner_preparation",
+        "inquiry_handoff",
       ].some((k) => checks[k] !== 1)
     )
       throw Error();
@@ -181,7 +188,7 @@ export function runNativeBootstrap({
     );
   }
   log(
-    "PASS remote D1 inquiry/customer/outbox tables, unique request IDs notification recovery columns and all 16 owner-preparation tables. Read-only schema verification; no customer data accessed. Not an end-to-end submission or delivery test.",
+    "PASS remote D1 inquiry/customer/outbox tables, unique request IDs notification recovery columns and all required owner-preparation tables. Read-only schema verification; no customer data accessed. Not an end-to-end submission or delivery test.",
   );
   return plan;
 }
