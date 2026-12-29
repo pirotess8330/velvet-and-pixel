@@ -8,6 +8,37 @@ import {
   proposedMilestones,
   validateCatalogDraft,
 } from "../lib/pricing.mjs";
+// Owner-reported proposal: the base is included; ongoing care is separate.
+const screenshotSelection = {
+  packageId: "essential-website",
+  professionId: "tattoo-professionals",
+  localRequested: false,
+  upgrades: [
+    { id: "gallery-images", quantity: 3 },
+    { id: "map", quantity: 1 },
+    { id: "booking", quantity: 1 },
+  ],
+  recurringIds: ["website-maintenance"],
+};
+const screenshotEstimate = estimate(screenshotSelection);
+assert.equal(screenshotEstimate.baseCents, 30000);
+assert.deepEqual(
+  screenshotEstimate.lines.map((x) => x.totalCents),
+  [15000, 2500, 5000],
+);
+assert.equal(screenshotEstimate.oneTimeCents, 52500);
+assert.equal(screenshotEstimate.monthlyCents, 5000);
+assert.throws(
+  () =>
+    estimate({
+      ...screenshotSelection,
+      upgrades: [
+        ...screenshotSelection.upgrades,
+        { id: "authentication", quantity: 1 },
+      ],
+    }),
+  /Authentication and accounts is not compatible/,
+);
 const base = {
   packageId: "essential-website",
   professionId: "visual-artists",

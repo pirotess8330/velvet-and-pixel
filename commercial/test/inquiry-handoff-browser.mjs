@@ -175,6 +175,147 @@ try {
     await page.locator('#proposal-form [name="summary"]').inputValue(),
     description,
   );
+  // Reproduce the owner's screenshot selection and verify every charge.
+  await page.locator('[data-proposal-step="2"]').click();
+  await page.locator("#proposal-package").selectOption("essential-website");
+  await page
+    .locator("#proposal-upgrades")
+    .locator("..")
+    .locator("summary")
+    .click();
+  for (const [id, quantity] of Object.entries({
+    "gallery-images": 3,
+    map: 1,
+    booking: 1,
+  }))
+    await page
+      .locator('[data-proposal-upgrade="' + id + '"]')
+      .fill(String(quantity));
+  assert.equal(
+    await page.locator('[data-proposal-upgrade="authentication"]').isDisabled(),
+    true,
+  );
+  assert.match(
+    await page
+      .locator('[data-proposal-upgrade="authentication"]')
+      .locator("..")
+      .innerText(),
+    /Not available/,
+  );
+  await page
+    .locator("#proposal-recurring")
+    .locator("..")
+    .locator("summary")
+    .click();
+  await page
+    .locator('[data-proposal-recurring][value="website-maintenance"]')
+    .check();
+  await page.locator('#proposal-form [type="submit"]').click();
+  await page.waitForFunction(
+    () =>
+      document.getElementById("proposal-pricing").dataset.state === "current",
+  );
+  let pricing = await page.locator("#proposal-pricing").innerText();
+  for (const text of [
+    "base price: $300.00",
+    "3 × $50.00 = $150.00",
+    "1 × $25.00 = $25.00",
+    "1 × $50.00 = $50.00",
+    "One-time total: $525.00",
+    "Monthly total: $50.00/month",
+  ])
+    assert.ok(pricing.includes(text), pricing);
+  // An invalid retained selection must replace the old total with an error.
+  await page
+    .locator('[data-proposal-upgrade="authentication"]')
+    .evaluate((e) => {
+      e.disabled = false;
+      e.value = "1";
+      e.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  assert.equal(
+    await page.locator("#proposal-pricing").getAttribute("data-state"),
+    "pending",
+  );
+  assert.ok(
+    !(await page.locator("#proposal-pricing").innerText()).includes("$525"),
+  );
+  await page.waitForFunction(
+    () => document.getElementById("proposal-pricing").dataset.state === "error",
+  );
+  assert.match(
+    await page.locator("#proposal-pricing").innerText(),
+    /Authentication and accounts is not compatible/,
+  );
+  await page.locator('[data-proposal-upgrade="authentication"]').fill("0");
+  await page.waitForFunction(
+    () =>
+      document.getElementById("proposal-pricing").dataset.state === "current",
+  );
+  assert.match(
+    await page.locator("#proposal-pricing").innerText(),
+    /Monthly total: \$50.00/,
+  );
+  // Do not paint an older completed save over newer selections.
+  await page.evaluate(() => {
+    globalThis.__pricingDisplays = [];
+    new MutationObserver(() => {
+      const box = document.getElementById("proposal-pricing");
+      if (box.dataset.state === "current")
+        globalThis.__pricingDisplays.push(box.textContent);
+    }).observe(document.getElementById("proposal-pricing"), {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      characterData: true,
+    });
+  });
+  let releaseSave;
+  const gate = new Promise((resolve) => (releaseSave = resolve));
+  let intercepted = false;
+  await page.route("**/proposal-save", async (route) => {
+    const response = await route.fetch();
+    if (!intercepted) {
+      intercepted = true;
+      await gate;
+    }
+    await route.fulfill({ response });
+  });
+  await page.locator('[data-proposal-upgrade="gallery-images"]').fill("4");
+  await page.waitForFunction(() =>
+    document.getElementById("proposal-status").textContent.includes("Saving"),
+  );
+  await page.locator('[data-proposal-upgrade="gallery-images"]').fill("5");
+  releaseSave();
+  await page.waitForFunction(
+    () =>
+      document.getElementById("proposal-pricing").dataset.state === "current" &&
+      document
+        .getElementById("proposal-pricing")
+        .textContent.includes("One-time total: $625.00"),
+  );
+  assert.equal(
+    await page.evaluate(() =>
+      globalThis.__pricingDisplays.some((text) =>
+        text.includes("One-time total: $575.00"),
+      ),
+    ),
+    false,
+    "older saved selection must never be presented as current",
+  );
+  await page.unroute("**/proposal-save");
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    await page.screenshot({
+      path: output + "/pricing-" + width + ".png",
+      fullPage: true,
+    });
+  }
   await page.locator('[data-proposal-step="3"]').click();
   const popupPromise = page.waitForEvent("popup");
   await page.locator("#proposal-preview").click();

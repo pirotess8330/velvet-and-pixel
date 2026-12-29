@@ -174,6 +174,7 @@ export async function setupDirectInquiry() {
     if (busy || !validate()) return;
     busy = true;
     button.disabled = true;
+    button.textContent = "Checking submission…";
     let submitted = false;
     try {
       if (!frozen) {
@@ -210,6 +211,7 @@ export async function setupDirectInquiry() {
       say("Checking spam prevention…");
       const token = await challenge();
       say("Sending your project inquiry…");
+      button.textContent = "Sending inquiry…";
       submitted = true;
       const response = await fetch("/api/studio/inquiries", {
         method: "POST",
@@ -242,6 +244,8 @@ export async function setupDirectInquiry() {
       )
         throw Error("Your inquiry could not be confirmed. Please try again.");
       fields.disabled = true;
+      button.textContent = "Inquiry received ✓";
+      button.setAttribute("aria-disabled", "true");
       verification.replaceChildren();
       say(
         "Your inquiry has been received. Reference: " +
@@ -263,6 +267,7 @@ export async function setupDirectInquiry() {
             : ""),
       );
       button.disabled = false;
+      button.textContent = "Send project inquiry →";
     } finally {
       busy = false;
       if (widget !== undefined) {
