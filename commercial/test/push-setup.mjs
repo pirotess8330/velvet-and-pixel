@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
-import { runPushSetup } from "../scripts/push-setup.mjs";
+import { runPushSetup as runNativeOperation } from "../scripts/push-setup.mjs";
+import { nativeBuildFixture } from "./fixtures/native-build.mjs";
+const bootstrapFixture = nativeBuildFixture();
+const runPushSetup = (options) =>
+  runNativeOperation({ root: bootstrapFixture.root, ...options });
 const env = {
   WORKERS_CI: "1",
   WORKERS_CI_BRANCH: "main",
@@ -64,3 +68,5 @@ await assert.rejects(
 console.log(
   "PASS native-only provisioning, independently generated keys, stdin-only secrets, existing-key preservation, no rotation over enrolled devices.",
 );
+
+bootstrapFixture.cleanup();

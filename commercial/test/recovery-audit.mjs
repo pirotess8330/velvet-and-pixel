@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
-import { runRecoveryAudit } from "../scripts/recovery-audit.mjs";
+import { runRecoveryAudit as runNativeOperation } from "../scripts/recovery-audit.mjs";
+import { nativeBuildFixture } from "./fixtures/native-build.mjs";
+const bootstrapFixture = nativeBuildFixture();
+const runRecoveryAudit = (options) =>
+  runNativeOperation({ root: bootstrapFixture.root, ...options });
 const native = {
   WORKERS_CI: "1",
   WORKERS_CI_BRANCH: "main",
@@ -61,3 +65,5 @@ assert.throws(
 console.log(
   "PASS native-only read-only recovery-point inspection, previous-day timestamp, redacted metadata receipt, no restores/customer export and fail-closed provider errors.",
 );
+
+bootstrapFixture.cleanup();

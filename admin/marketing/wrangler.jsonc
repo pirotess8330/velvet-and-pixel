@@ -44,7 +44,7 @@
     "STUDIO_TURNSTILE_SITE_KEY": "0x4AAAAAAG7j97TjiGwlu-Uc",
     "STUDIO_NOTIFY_TRANSPORT": "cloudflare-email",
     "STUDIO_NOTIFY_FROM": "projects@velvetandpixel.com",
-    "STUDIO_ENABLED": "false",
+    "STUDIO_ENABLED": "true",
     "PORTAL_ENABLED": "false",
     "PORTAL_EMAIL_ENABLED": "false",
   },

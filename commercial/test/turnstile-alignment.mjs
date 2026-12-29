@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fixture } from "./fixtures/portal.mjs";
 import { alignTurnstile } from "../scripts/align-turnstile.mjs";
-const root = process.cwd(),
+import { nativeBuildFixture } from "./fixtures/native-build.mjs";
+const bootstrapFixture = nativeBuildFixture();
+const root = bootstrapFixture.root,
   manifest = JSON.parse(
     fs.readFileSync("commercial/data/turnstile-alignment.json"),
   );
@@ -128,3 +130,5 @@ for (const mode of ["success", "read-denied", "wrong-widget", "write-denied"]) {
 console.log(
   "PASS native main/one-release guards, official fixed account/widget/worker, domain checks, existing-secret-only alignment, restricted-permission outcomes, durable replay prevention and no secret/provider detail in receipts or logs. Synthetic APIs only.",
 );
+
+bootstrapFixture.cleanup();

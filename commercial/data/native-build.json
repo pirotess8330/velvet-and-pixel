@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "enabled": true,
+  "enabled": false,
   "worker": "vp-marketing-admin",
   "databaseId": "8a167656-e56a-4ec3-9ded-b9634d24d458",
-  "purpose": "Owner-authorized inquiry backend bootstrap with submissions and invitations disabled. Apply only pending, hash-pinned migrations; never reset storage.",
+  "purpose": "Completed inquiry bootstrap retired after the additive schema/recovery/key foundation release. No local, GitHub or native migration/secret operation runs while retired.",
   "migrations": [
     {
       "file": "0001_studio.sql",

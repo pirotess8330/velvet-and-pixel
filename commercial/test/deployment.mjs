@@ -76,13 +76,17 @@ assert(
   ),
 );
 assert(deployed.vars.STUDIO_TURNSTILE_SITE_KEY.startsWith("0x4"));
-assert.equal(deployed.vars.STUDIO_ENABLED, "false");
+assert.equal(deployed.vars.STUDIO_ENABLED, "true");
+assert.equal(
+  JSON.parse(fs.readFileSync("commercial/data/native-build.json")).enabled,
+  false,
+);
 assert.equal(deployed.vars.PORTAL_ENABLED, "false");
 assert.equal(deployed.vars.PORTAL_EMAIL_ENABLED, "false");
 assert(config.includes('"CAMPAIGN_STATE"'));
 assert(config.includes('"keep_vars": true'));
 assert(!config.includes("RETURNED_BY_OWNER_ACCOUNT_PROVISIONING"));
-assert(!config.includes('"STUDIO_ENABLED": "true"'));
+assert(config.includes('"STUDIO_ENABLED": "true"'));
 console.log(
   "PASS native Workers Builds readiness: no local credential requirement or secret leakage; remote configuration remains unverified, D1/governance gates and existing campaign configuration preserved.",
 );
