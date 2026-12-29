@@ -1,3 +1,4 @@
+import nativeBuild from "../../data/native-build.json" with { type: "json" };
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { schemaVersion } from "../../portal/questionnaire.mjs";
@@ -5,15 +6,7 @@ import { handlePortal } from "../../portal/worker.mjs";
 import { approvedGovernanceFixture } from "./governance.mjs";
 export function fixture() {
   const sqlite = new DatabaseSync(":memory:");
-  for (const file of [
-    "0001_studio.sql",
-    "0002_business_publication.sql",
-    "0003_customer_portal.sql",
-    "0004_commercial_conversion.sql",
-    "0005_inquiry_delivery.sql",
-    "0006_readiness_checks.sql",
-    "0007_inquiry_projects.sql",
-  ])
+  for (const { file } of nativeBuild.migrations)
     sqlite.exec(
       readFileSync(
         new URL("../../migrations/" + file, import.meta.url),
