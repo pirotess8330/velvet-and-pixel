@@ -32,6 +32,14 @@
     {
       "file": "0007_inquiry_projects.sql",
       "sha256": "6d2189b88e02f5eb50d4f1f711c313134fa964e87d7f2a7a2f44a4bb9191b36f"
+    },
+    {
+      "file": "0008_release_audits.sql",
+      "sha256": "af135f0650545a39852c9d37c779bb3d93006f822b9351c2c5f97f6f256d7a81"
+    },
+    {
+      "file": "0009_studio_push.sql",
+      "sha256": "3e8325cf3d419920edb358929fe5c77ee45719452e8883db9f221d742a32bc45"
     }
   ]
 }

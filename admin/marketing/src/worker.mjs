@@ -1,3 +1,4 @@
+import { drainStudioPush } from "../../../commercial/lib/studio-push.mjs";
 import { handleStudio } from '../../../commercial/worker.mjs';
 import catalog from '../.generated/catalog.mjs';
 import html from '../.generated/ui-html.mjs';
@@ -137,7 +138,7 @@ export async function handle(request, env, { fetcher = fetch, waitUntil } = {}) 
     );
   }
 }
-export default { fetch(request, env, ctx) { return handle(request, env, { waitUntil: ctx.waitUntil.bind(ctx) }); } };
+export default { scheduled(event,env,ctx){ctx.waitUntil(drainStudioPush(env));}, fetch(request, env, ctx) { return handle(request, env, { waitUntil: ctx.waitUntil.bind(ctx) }); } };
 export class CampaignState {
   constructor(ctx, env) {
     this.ctx = ctx;

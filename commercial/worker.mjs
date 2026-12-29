@@ -1,3 +1,12 @@
+import {
+  pushStatus,
+  subscribePush,
+  unsubscribePush,
+  testPush,
+  inquiryPushStatement,
+  drainStudioPush,
+} from "./lib/studio-push.mjs";
+import { pushScript, pushServiceWorker } from "./push-ui.mjs";
 import { portalAdminHtml, portalAdminScript } from "./portal/admin-ui.mjs";
 import { handlePortal } from "./portal/worker.mjs";
 import { governanceReadiness } from "./lib/governance.mjs";
@@ -304,6 +313,7 @@ export async function handleStudio(
           env.STUDIO_DB.prepare(
             "INSERT INTO studio_outbox(id,inquiry_id,updated_at) VALUES(?,?,?)",
           ).bind(outboxId, id, created),
+          ...inquiryPushStatement(env, id),
         ]);
       } catch (error) {
         const stored = await env.STUDIO_DB.prepare(
@@ -314,6 +324,9 @@ export async function handleStudio(
         if (stored) return replay(stored);
         throw error;
       }
+      const pushTask = drainStudioPush(env, { fetcher }).catch(() => false);
+      if (waitUntil) waitUntil(pushTask);
+      else await pushTask;
       const task = deliverNotification(
         env,
         outboxId,
@@ -352,6 +365,10 @@ export async function handleStudio(
       return reply(portalAdminScript, 200, "text/javascript");
     if (request.method === "GET" && [admin, admin + "/"].includes(url.pathname))
       return reply(adminHtml, 200, "text/html");
+    if (request.method === "GET" && url.pathname === admin + "/sw.js")
+      return reply(pushServiceWorker, 200, "text/javascript");
+    if (request.method === "GET" && url.pathname === admin + "/push.js")
+      return reply(pushScript, 200, "text/javascript");
     if (request.method === "GET" && url.pathname === admin + "/app.js")
       return reply(adminScript, 200, "text/javascript");
     if (request.method === "GET" && url.pathname === admin + "/api/catalog")
@@ -363,6 +380,46 @@ export async function handleStudio(
       });
     if (!env.STUDIO_DB)
       throw fail("Commercial database is not configured.", 503);
+    if (url.pathname === admin + "/api/push" && request.method === "GET")
+      return reply(await pushStatus(env, owner));
+    if (
+      url.pathname.startsWith(admin + "/api/push/") &&
+      request.method === "POST"
+    ) {
+      const input = await json(request),
+        action = url.pathname.slice((admin + "/api/push/").length);
+      if (action === "subscribe")
+        return reply(await subscribePush(env, owner, input));
+      if (action === "unsubscribe")
+        return reply(await unsubscribePush(env, owner, input.deviceId));
+      if (action === "device") {
+        const { base64url } = await import("./lib/web-push.mjs");
+        if (typeof input.endpoint !== "string" || input.endpoint.length > 2048)
+          throw fail("Invalid device.");
+        const id = base64url(
+          new Uint8Array(
+            await crypto.subtle.digest(
+              "SHA-256",
+              new TextEncoder().encode(owner.email + "\n" + input.endpoint),
+            ),
+          ),
+        );
+        const row = await env.STUDIO_DB.prepare(
+          "SELECT id FROM studio_push_devices WHERE id=? AND owner_email=?",
+        )
+          .bind(id, owner.email)
+          .first();
+        return reply({ deviceId: row?.id || null });
+      }
+      if (action === "test") {
+        const result = await testPush(env, owner, input.deviceId),
+          task = drainStudioPush(env, { fetcher }).catch(() => false);
+        if (waitUntil) waitUntil(task);
+        else await task;
+        return reply(result);
+      }
+      throw fail("Not found.", 404);
+    }
     if (
       url.pathname === admin + "/api/email-inquiries" &&
       request.method === "POST"
