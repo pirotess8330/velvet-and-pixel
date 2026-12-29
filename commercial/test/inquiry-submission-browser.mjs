@@ -143,10 +143,58 @@ try {
       .locator("#project-inquiry [name=email]")
       .fill("fixture@example.invalid");
     await p.locator("#project-inquiry [name=location]").fill("Spokane");
+    // Reproduce the reported mobile failure: short description and unchecked consent.
+    await p.locator("#project-inquiry [name=description]").fill("Stuff");
+    const validationPosts = posts;
+    await p.locator("#project-inquiry button[type=submit]").click();
+    await p.locator("#inquiry-description-error").waitFor({ state: "visible" });
+    assert.match(
+      await p.locator("#inquiry-description-error").innerText(),
+      /at least 20 characters \(5 entered\)/,
+    );
+    assert.equal(
+      await p
+        .locator("#project-inquiry [name=description]")
+        .getAttribute("aria-invalid"),
+      "true",
+    );
+    assert.equal(
+      await p
+        .locator("#project-inquiry [name=description]")
+        .evaluate((e) => e === document.activeElement),
+      true,
+    );
+    assert.equal(await p.locator("#inquiry-errors").isVisible(), true);
+    assert.equal(
+      posts,
+      validationPosts,
+      "invalid form must not reach the backend",
+    );
+    if (width === 390)
+      await p.screenshot({
+        path: "/workspace/artifacts/inquiry-validation-390.png",
+        fullPage: true,
+      });
     await p
       .locator("#project-inquiry [name=description]")
       .fill("Synthetic project description; this is not a real inquiry.");
+    await p.locator("#project-inquiry button[type=submit]").click();
+    await p.locator("#inquiry-dataConsent-error").waitFor({ state: "visible" });
+    assert.equal(
+      await p
+        .locator("#project-inquiry [name=dataConsent]")
+        .evaluate((e) => e === document.activeElement),
+      true,
+    );
+    assert.equal(posts, validationPosts);
     await p.locator("#project-inquiry [name=dataConsent]").check();
+    assert.equal(await p.locator("#inquiry-errors").isHidden(), true);
+    assert.equal(
+      await p
+        .locator("#project-inquiry [name=description]")
+        .getAttribute("aria-invalid"),
+      null,
+    );
     await p.waitForFunction(
       () =>
         !document.querySelector("#project-inquiry button[type=submit]")

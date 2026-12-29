@@ -8,10 +8,16 @@ export const pushScript = String.raw`
  const decode=value=>Uint8Array.from(atob(value.replaceAll('-','+').replaceAll('_','/')+'='.repeat((4-value.length%4)%4)),c=>c.charCodeAt(0));
  const supported=isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
  const buttons=()=>{$('push-enable').disabled=!config?.configured||!supported||!!deviceId;$('push-test').disabled=!deviceId;$('push-disable').disabled=!deviceId;};
+ async function activated(registration){
+  const worker=registration.installing||registration.waiting;
+  if(!worker||worker.state==='activated')return;
+  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('The notification update is still installing. Please reopen this page in a moment.')),15000);const check=()=>{if(worker.state==='activated'){clearTimeout(timer);resolve();}else if(worker.state==='redundant'){clearTimeout(timer);reject(Error('The notification update did not finish. Please reopen this page.'));}};worker.addEventListener('statechange',check);check();});
+ }
  async function refresh(){
   config=await request('');
   if(!config.configured){say('Phone notifications are not configured yet. Your inbox and email are available separately.');return;}
   registration=await navigator.serviceWorker.getRegistration('/admin/marketing/studio/');
+  if(registration){try{await registration.update();await activated(registration);}catch{/* Keep the existing subscription usable if an update is temporarily unavailable. */}}
   const subscription=await registration?.pushManager.getSubscription();
   // Subscription identifiers stay out of localStorage. Match only this device's endpoint hash.
   if(subscription){const result=await request('/device',{endpoint:subscription.endpoint});deviceId=result.deviceId;}
@@ -43,7 +49,7 @@ export const pushServiceWorker = String.raw`
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 function destination(value){try{const url=new URL(value,self.location.origin);if(url.origin===self.location.origin&&url.pathname.startsWith('/admin/marketing/studio/'))return url.href;}catch{}return self.location.origin+'/admin/marketing/studio/';}
-self.addEventListener('push',event=>{let message={};try{message=event.data.json();}catch{}event.waitUntil(self.registration.showNotification(String(message.title||'Velvet & Pixel studio').slice(0,150),{body:String(message.body||'Open your private inquiry inbox.').slice(0,500),tag:String(message.id||'studio').slice(0,150),icon:'/logo-icon-180.png',data:{url:destination(message.url)}}));});
+self.addEventListener('push',event=>{let message={};try{message=event.data.json();}catch{}event.waitUntil(self.registration.showNotification(String(message.title||'Velvet & Pixel studio').slice(0,150),{body:String(message.body||'Open your private inquiry inbox.').slice(0,500),tag:String(message.id||'studio').slice(0,150),icon:'/logo-icon-180.png',badge:'/notifications/studio-badge-v1.png',data:{url:destination(message.url)}}));});
 self.addEventListener('notificationclick',event=>{event.notification.close();const url=destination(event.notification.data?.url);event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(async clients=>{for(const client of clients)if(client.url===url&&'focus' in client)return client.focus();return self.clients.openWindow(url);}));});
 // No fetch handler: private workspace pages and inquiry answers are never cached.
 `;

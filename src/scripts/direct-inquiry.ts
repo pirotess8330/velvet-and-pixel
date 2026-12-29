@@ -1,3 +1,4 @@
+import { setupInquiryValidation } from "./inquiry-validation";
 type Turnstile = {
   render: (element: HTMLElement, options: Record<string, unknown>) => string;
   remove: (id: string) => void;
@@ -15,6 +16,7 @@ export async function setupDirectInquiry() {
     ),
     status = document.querySelector<HTMLElement>("#inquiry-status");
   if (!form || !section || !fields || !status) return;
+  const validate = setupInquiryValidation(form, status);
   const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!,
     verification = document.querySelector<HTMLElement>(
       "#inquiry-verification",
@@ -143,10 +145,14 @@ export async function setupDirectInquiry() {
           ),
         );
       };
+      say(
+        "Complete the spam-prevention check below. Your inquiry will send automatically when it passes.",
+      );
       widget = window.turnstile!.render(verification, {
         sitekey: config.siteKey,
         action: "studio-inquiry",
         size: "flexible",
+        theme: "dark",
         callback: (token: string) => {
           clearTimeout(timer);
           resolve(token);
@@ -155,11 +161,17 @@ export async function setupDirectInquiry() {
         "expired-callback": failed,
         "timeout-callback": failed,
       });
+      verification.scrollIntoView({
+        block: "center",
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+      });
     });
   }
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (busy || !form.reportValidity()) return;
+    if (busy || !validate()) return;
     busy = true;
     button.disabled = true;
     let submitted = false;
