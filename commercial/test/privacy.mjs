@@ -14,7 +14,7 @@ import {
   selectionMaxAgeMs,
 } from "../lib/selection-storage.mjs";
 import { approvedGovernanceFixture } from "./fixtures/governance.mjs";
-assert.equal(approvedPolicy("website-privacy").version, "1.0");
+assert.equal(approvedPolicy("website-privacy").version, "1.1");
 assert.equal(approvedPolicy("website-privacy").route, "/privacy/website/");
 assert.equal(approvedPolicy("website-terms"), null);
 assert.equal(approvedPolicy("local-creative-program-terms"), null);
@@ -23,7 +23,7 @@ assert.equal(
   legalPageIndexable("/spokane-local-creative-program/terms/"),
   false,
 );
-assert.equal(governanceReadiness().ready, false);
+assert.equal(governanceReadiness().ready, true);
 assert.equal(governanceReadiness(approvedGovernanceFixture).ready, true);
 const approved = structuredClone(approvedGovernanceFixture);
 assert.equal(

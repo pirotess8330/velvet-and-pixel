@@ -13,6 +13,15 @@ export function fixture() {
         "utf8",
       ),
     );
+  sqlite
+    .prepare("INSERT INTO studio_release_audits VALUES(?,?,?,?,?)")
+    .run(
+      "synthetic-release-assessment",
+      "0cc018afccd1af501c6c3d43d5c77c84e9c5c5d9",
+      new Date().toISOString(),
+      1,
+      1,
+    );
   class Statement {
     constructor(sql, args = []) {
       this.sql = sql;

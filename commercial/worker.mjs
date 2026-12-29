@@ -1,3 +1,4 @@
+import { activationAssessment } from "./lib/activation.mjs";
 import {
   pushStatus,
   subscribePush,
@@ -33,6 +34,7 @@ import { ownerPreparationReadiness } from "./portal/preparation.mjs";
 import { recordEmailInquiry } from "./lib/email-inquiries.mjs";
 const admin = "/admin/marketing/studio";
 const security = {
+  "X-VP-Studio-Release": "direct-inquiry-v1.1",
   "Cache-Control": "private, no-store",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
@@ -54,10 +56,21 @@ const infrastructureReady = (env) =>
       env.STUDIO_TURNSTILE_SITE_KEY &&
       env.STUDIO_TURNSTILE_SECRET &&
       env.STUDIO_RATE_SALT &&
-      notificationTransport(env),
+      notificationTransport(env) &&
+      /^[a-z0-9-]+\.cloudflareaccess\.com$/.test(
+        env.ACCESS_TEAM_DOMAIN || "",
+      ) &&
+      env.ACCESS_AUD &&
+      /^[^\s,@]+@[^\s,@]+\.[^\s,@]+$/.test((env.OWNER_EMAILS || "").trim()),
   );
-const ready = (env, governance) =>
-  infrastructureReady(env) && governanceReadiness(governance).ready;
+const ready = async (env, governance) => {
+  const policy = governanceReadiness(governance);
+  return (
+    infrastructureReady(env) &&
+    policy.ready &&
+    (await activationAssessment(env))
+  );
+};
 async function json(request) {
   if (!request.headers.get("Content-Type")?.startsWith("application/json"))
     throw fail("JSON request required.", 415);
@@ -129,7 +142,7 @@ export async function deliverNotification(
   fetcher = fetch,
   governance,
 ) {
-  if (!ready(env, governance)) return false;
+  if (!(await ready(env, governance))) return false;
   const now = Date.now();
   const leaseUntil = now + 90000;
   const leased = await env.STUDIO_DB.prepare(
@@ -200,17 +213,17 @@ export async function handleStudio(
     if (!env.PUBLIC_ORIGIN || url.origin !== env.PUBLIC_ORIGIN)
       throw fail("Invalid studio origin.", 403);
     if (url.pathname.startsWith("/api/studio/")) {
-      if (request.method === "GET" && url.pathname === "/api/studio/config")
+      if (request.method === "GET" && url.pathname === "/api/studio/config") {
+        const enabled = await ready(env, governance);
         return reply({
-          enabled: ready(env, governance),
-          siteKey: ready(env, governance)
-            ? env.STUDIO_TURNSTILE_SITE_KEY
-            : null,
+          enabled,
+          siteKey: enabled ? env.STUDIO_TURNSTILE_SITE_KEY : null,
           catalogRevision: catalog.revision,
-          privacyVersion: ready(env, governance)
+          privacyVersion: enabled
             ? governanceReadiness(governance).privacyVersion
             : null,
         });
+      }
       if (request.method !== "POST" || url.pathname !== "/api/studio/inquiries")
         throw fail("Not found.", 404);
       if (
@@ -220,7 +233,7 @@ export async function handleStudio(
         )
       )
         throw fail("Same-origin inquiry required.", 403);
-      if (!ready(env, governance))
+      if (!(await ready(env, governance)))
         throw fail(
           "Online inquiries are not active yet. Please email " +
             contacts.projectInquiries +
@@ -374,7 +387,7 @@ export async function handleStudio(
     if (request.method === "GET" && url.pathname === admin + "/api/catalog")
       return reply({
         catalog,
-        enabled: ready(env, governance),
+        enabled: await ready(env, governance),
         owner: owner.email,
         governance: governanceReadiness(governance),
       });
