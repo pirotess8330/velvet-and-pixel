@@ -553,6 +553,31 @@ export async function handlePortal(
           ).first())
         )
           throw err("Choose an existing customer.", 404);
+        const inquiryId = b.inquiryId ? text(b.inquiryId, 120) : null;
+        const linked = () =>
+          statement(
+            env,
+            "SELECT p.id AS projectId,p.business_id AS businessId FROM studio_inquiry_projects h JOIN studio_projects p ON p.id=h.project_id WHERE h.inquiry_id=?",
+            inquiryId,
+          ).first();
+        if (inquiryId) {
+          const inquiry = await statement(
+            env,
+            "SELECT customer_id,status FROM studio_inquiries WHERE id=?",
+            inquiryId,
+          ).first();
+          if (!inquiry) throw err("Inquiry unavailable.", 404);
+          if (inquiry.customer_id !== customer)
+            throw err("Inquiry/customer association does not match.", 409);
+          const existing = await linked();
+          if (existing)
+            return reply(
+              { ...existing, created: false, invitationSent: false },
+              200,
+            );
+          if (inquiry.status === "closed")
+            throw err("Reopen this inquiry before creating its project.", 409);
+        }
         const business = b.businessId
             ? text(b.businessId, 120)
             : "business-" + id(),
@@ -598,7 +623,7 @@ export async function handlePortal(
               {
                 id: "unclassified",
                 name: "Pending classification",
-                professionId: "general-independent-businesses",
+                professionId: "independent-businesses",
               },
             ],
             city: "",
@@ -664,11 +689,42 @@ export async function handlePortal(
           ),
           event(env, project, customer, "project-created", actor),
         );
-        await env.STUDIO_DB.batch(actions);
+        if (inquiryId)
+          actions.push(
+            statement(
+              env,
+              "INSERT INTO studio_inquiry_projects VALUES(?,?,?,?)",
+              inquiryId,
+              project,
+              actor,
+              date,
+            ),
+            statement(
+              env,
+              "UPDATE studio_inquiries SET status=CASE WHEN status='new' THEN 'reviewing' ELSE status END,updated_at=? WHERE id=?",
+              date,
+              inquiryId,
+            ),
+            event(env, project, customer, "inquiry-linked", actor, inquiryId),
+          );
+        try {
+          await env.STUDIO_DB.batch(actions);
+        } catch (error) {
+          // Concurrent clicks and a lost response resolve to the same project;
+          // the losing batch rolls back its business/project inserts atomically.
+          const existing = inquiryId && (await linked());
+          if (existing)
+            return reply(
+              { ...existing, created: false, invitationSent: false },
+              200,
+            );
+          throw error;
+        }
         return reply(
           {
             projectId: project,
             businessId: business,
+            created: true,
             publication: "draft",
             invitationSent: false,
           },
@@ -680,7 +736,12 @@ export async function handlePortal(
           projects: (
             await statement(
               env,
-              "SELECT p.id,p.business_id,p.profile,c.id AS customer_id,c.name,c.email FROM studio_projects p JOIN studio_businesses b ON b.id=p.business_id LEFT JOIN studio_customers c ON c.id=b.customer_id ORDER BY p.updated_at DESC LIMIT 100",
+              "SELECT p.id,p.business_id,p.profile,c.id AS customer_id,c.name,c.email FROM studio_projects p JOIN studio_businesses b ON b.id=p.business_id LEFT JOIN studio_customers c ON c.id=b.customer_id " +
+                (u.searchParams.has("project") ? "WHERE p.id=? " : "") +
+                "ORDER BY p.updated_at DESC LIMIT 100",
+              ...(u.searchParams.has("project")
+                ? [text(u.searchParams.get("project"), 120)]
+                : []),
             ).all()
           ).results,
         });
@@ -816,6 +877,11 @@ export async function handlePortal(
       if (converted) return converted;
       if (u.pathname === admin + "/onboarding" && request.method === "GET")
         return reply({
+          inquiry: await statement(
+            env,
+            "SELECT i.id,i.status,i.payload FROM studio_inquiries i JOIN studio_inquiry_projects h ON h.inquiry_id=i.id WHERE h.project_id=?",
+            project,
+          ).first(),
           invitations: (
             await statement(
               env,

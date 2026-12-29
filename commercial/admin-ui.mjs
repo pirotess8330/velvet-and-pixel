@@ -3,6 +3,8 @@ const baseAdminHtml =
 const baseAdminScript = String.raw`const base = "/admin/marketing/studio/api";
 const $ = (id) => document.getElementById(id);
 let selected;
+let emailRequestId=crypto.randomUUID();
+const statusNames={new:"New inquiry",reviewing:"Reviewing","awaiting-customer":"Waiting for reply","quoted-preliminary":"Estimate prepared",closed:"Closed"};
 let catalogue;
 async function api(path, method = "GET", body) {
   const res = await fetch(base + path, {
@@ -41,16 +43,16 @@ async function run(fn) {
 async function load() {
   const data = await api("/inquiries");
   $("list").replaceChildren();
-  if (!data.inquiries.length) el("p", "No direct submissions yet. Email inquiries arrive at projects@velvetandpixel.com. Use Projects & proposals to record a customer and prepare their project.", $("list"));
+  if (!data.inquiries.length) el("p", "No inquiries recorded yet. Use Record an emailed inquiry to bring an existing project conversation into this workspace.", $("list"));
   for (const inquiry of data.inquiries) {
     const article = el("article", undefined, $("list"));
-    button(inquiry.name + " · " + inquiry.status, article, () =>
+    button(inquiry.name + " · " + (statusNames[inquiry.status]||inquiry.status), article, () =>
       open(inquiry.id),
     );
     el("p", inquiry.business_name + " · " + inquiry.email, article);
     el(
       "p",
-      inquiry.created_at + " · notification: " + ({pending:"Waiting",sending:"Being submitted",sent:"Accepted by email service",failed:"Needs attention"}[inquiry.notification_state] || "Not configured"),
+      new Date(inquiry.created_at).toLocaleString() + (inquiry.source === "owner-recorded-email" ? " · Recorded from email" : " · notification: " + ({pending:"Waiting",sending:"Being submitted",sent:"Accepted by email service",failed:"Needs attention"}[inquiry.notification_state] || "Not configured")),
       article,
     );
   }
@@ -62,7 +64,7 @@ async function open(id) {
   target.replaceChildren();
   const payload = data.inquiry.payload;
   el("h2", payload.businessName || payload.name || "Project inquiry", target);
-  el("p", "Received " + data.inquiry.created_at + " · Reference " + id, target);
+  el("p", (payload.source === "owner-recorded-email" ? "Recorded " : "Received ") + new Date(data.inquiry.created_at).toLocaleString() + " · Reference " + id, target);
   el("h3", "What they would like to build", target);
   el("p", payload.description, target);
   const labels = {name:"Name",businessName:"Business",email:"Reply email",phone:"Phone",professionId:"Profession or industry",location:"Location",website:"Existing website",serviceId:"Requested service",objectives:"Business goals",functionality:"Needed functionality",budget:"Approximate budget",timeline:"Desired timing",interests:"Ongoing service interests"};
@@ -72,12 +74,13 @@ async function open(id) {
     p.append(document.createTextNode(key.endsWith("Id") ? String(payload[key]).replaceAll("-", " ") : String(payload[key])));
   }
   if (payload.localRequested) el("p", "Spokane Local Business Program eligibility review requested. This does not approve a discount.", target);
-  el("h3", "Email notification", target);
-  el("p", ({sent:"Accepted by the email service. Inbox delivery is not confirmed here.",failed:"The inquiry is saved. Its email notification needs attention.",pending:"The inquiry is saved. Notification is waiting.",sending:"The inquiry is saved. Notification is being submitted."}[data.notification?.state] || "The inquiry is saved. No notification record is available."), target);
+  el("h3", payload.source === "owner-recorded-email" ? "Inquiry source" : "Email notification", target);
+  el("p", payload.source === "owner-recorded-email" ? "Received by email and recorded privately here. No notification or invitation is sent by recording it." : ({sent:"Accepted by the email service. Inbox delivery is not confirmed here.",failed:"The inquiry is saved. Its email notification needs attention.",pending:"The inquiry is saved. Notification is waiting.",sending:"The inquiry is saved. Notification is being submitted."}[data.notification?.state] || "The inquiry is saved. No notification record is available."), target);
   if (data.notification?.failure_code === 'delivery-unknown') el("p", "The email service may already have accepted this notice. Check its history before retrying; another attempt could duplicate the notification.", target);
   const technical = el("details", undefined, target);
-  el("summary", "Submission and notification details", technical);
+  el("summary", payload.source === "owner-recorded-email" ? "Record details" : "Submission and notification details", technical);
   for (const [key,label] of Object.entries({privacyPolicyVersion:"Privacy policy version",noticeVersion:"Inquiry notice version",dataConsent:"Contact acknowledgment",selectionConsent:"Calculator attachment permission"})) if (payload[key] !== undefined) el("p", label + ": " + String(payload[key]), technical);
+  if(payload.source === "owner-recorded-email"){el("p","Source: received by email and recorded by the owner",technical);el("p","Recorded by: "+payload.recordedBy,technical);el("p","Recorded at: "+payload.recordedAt,technical);}
   if (data.notification) {
     el("p", "Notification attempts: " + data.notification.attempts + " of 3", technical);
     if (data.notification.provider_message_id) el("p", "Email service reference: " + data.notification.provider_message_id, technical);
@@ -92,14 +95,16 @@ async function open(id) {
     "quoted-preliminary",
     "closed",
   ]) {
-    const o = el("option", value, status);
+    const o = el("option", statusNames[value] || value, status);
     o.value = value;
     o.selected = data.inquiry.status === value;
   }
   button("Save status", target, async () => {
     await api("/inquiries/" + id, "PUT", { status: status.value });
     await load();
+    await open(id);
   });
+  renderInquiryHandoff(data,target);
   el("h3", "Internal notes", target);
   for (const note of data.notes)
     el("p", note.created_at + " · " + note.author + ": " + note.body, target);
@@ -110,13 +115,14 @@ async function open(id) {
     await api("/inquiries/" + id + "/notes", "POST", { body: note.value });
     await open(id);
   });
-  el("h3", "Preliminary estimate", target);
+  const estimatePanel = el("details",undefined,target);estimatePanel.hidden=payload.source === "owner-recorded-email" && !data.inquiry.estimate && !data.quotes.length;el("summary","Advanced preliminary estimate tools",estimatePanel);
+  el("h3", "Preliminary estimate", estimatePanel);
   el(
     "p",
     "Use canonical estimator selections. Totals are recalculated on the server; proposed payment milestones do not form a contract.",
-    target,
+    estimatePanel,
   );
-  const quoteLabel = el("label", "Estimator selection JSON", target);
+  const quoteLabel = el("label", "Estimator selection JSON", estimatePanel);
   const quote = el("textarea", undefined, quoteLabel);
   quote.value = JSON.stringify(
     data.inquiry.estimate?.selection || {
@@ -130,7 +136,7 @@ async function open(id) {
     null,
     2,
   );
-  button("Save preliminary estimate", target, async () => {
+  button("Save preliminary estimate", estimatePanel, async () => {
     await api(
       "/inquiries/" + id + "/estimate",
       "POST",
@@ -144,9 +150,9 @@ async function open(id) {
       item.created_at +
         "\n" +
         JSON.stringify(JSON.parse(item.estimate), null, 2),
-      target,
+      estimatePanel,
     );
-  button(
+  if(data.notification) button(
     "Retry internal notification (maximum three attempts)",
     target,
     async () => {
@@ -216,20 +222,49 @@ async function prices() {
     a.download = "studio-catalog-" + result.catalog.revision + ".json";
   });
 }
+
+function renderInquiryHandoff(data,target){
+ const section=el('section',undefined,target);el('h3','Prepare the project proposal',section);
+ if(data.project){const a=el('a','Open linked project and proposal',section);a.href='/admin/marketing/studio/portal?project='+encodeURIComponent(data.project.id)+'&view=proposal';return;}
+ if(data.inquiry.status==='closed'){el('p','This inquiry is closed. Change its status before creating a project.',section);return;}
+ el('p','Create one private project from this inquiry. Its original brief stays linked. No invitation, sharing or email is sent.',section);
+ const form=el('form',undefined,section);form.id='inquiry-project-form';const businessLabel=el('label','Business or customer name',form),business=el('input',undefined,businessLabel);business.name='businessName';business.required=true;business.maxLength=160;business.value=data.inquiry.payload.businessName||data.inquiry.payload.name;
+ const titleLabel=el('label','Project title',form),title=el('input',undefined,titleLabel);title.name='title';title.required=true;title.maxLength=180;title.value='Project for '+(data.inquiry.payload.businessName||data.inquiry.payload.name);
+ const submit=el('button','Create project and prepare proposal',form);submit.type='submit';
+ form.onsubmit=e=>{e.preventDefault();if(!form.reportValidity())return;run(async()=>{submit.disabled=true;try{const b=await api('/portal/create-project','POST',{inquiryId:data.inquiry.id,customerId:data.inquiry.customer_id,businessName:business.value,title:title.value});location.assign('/admin/marketing/studio/portal?project='+encodeURIComponent(b.projectId)+'&view=proposal');}finally{submit.disabled=false;}});};
+}
+$('record-email-form').onsubmit=e=>{e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;const data={...Object.fromEntries(new FormData(form)),requestId:emailRequestId};run(async()=>{const fields=$('record-email-fields');fields.disabled=true;try{const b=await api('/email-inquiries','POST',data);form.reset();await load();location.hash=b.reference;await open(b.reference);$('record-email').open=false;}finally{fields.disabled=false;}});};
+$('record-email-form').onreset=()=>{emailRequestId=crypto.randomUUID();};
+
 $("refresh").addEventListener("click", () => run(load));
 $("customers").addEventListener("click", () => run(customers));
 $("catalogue").addEventListener("click", () => run(prices));
 run(async () => {
+  const capability=await api("/portal/readiness");
+  $("record-email-fields").disabled=!capability.ownerPreparation?.ready;
+  $("record-email-state").textContent=capability.ownerPreparation?.ready?"Use details already received by email. This records the inquiry privately and sends no message.":"Private inquiry recording is not ready yet. Your existing email contact remains available.";
   await load();
   const id = location.hash.slice(1);
   if (/^[a-f0-9-]{36}$/.test(id)) await open(id);
 });
 `;
 
-export const adminHtml = baseAdminHtml.replace(
-  "</nav>",
-  '<a href="/admin/marketing/studio/readiness">Inquiry setup check</a><a href="/admin/marketing/studio/portal">Projects &amp; proposals</a><button id="community-records">Businesses &amp; publication</button><button id="eligibility-records">Local eligibility</button></nav>',
-);
+const emailInquiryHtml = `<details id="record-email"><summary>Record an emailed inquiry</summary><p id="record-email-state" role="status">Checking private recording…</p><form id="record-email-form"><fieldset id="record-email-fields" disabled><legend>Inquiry details from their email</legend><label>Customer name<input name="name" maxlength="120" autocomplete="off" required></label><label>Reply email address<input name="email" type="email" maxlength="254" autocomplete="off" required></label><label>Business name, optional<input name="businessName" maxlength="160"></label><label>Location, optional<input name="location" maxlength="200"></label><label>Website, optional<input name="website" type="url" maxlength="500" placeholder="https://"></label><label>What they want to build<textarea name="description" minlength="20" maxlength="5000" required></textarea></label><label>Budget, optional<input name="budget" maxlength="200"></label><label>Timing, optional<input name="timeline" maxlength="200"></label><p>Keep the original email in your inbox. Leave out passwords, sign-in details and payment-card information. If your connection drops, retry saving; your entries stay here.</p><button type="submit">Save private inquiry</button><button type="reset">Clear and start another</button></fieldset></form></details>`;
+
+export const adminHtml = baseAdminHtml
+  .replace(
+    "</style>",
+    "fieldset{min-width:0;border:1px solid #705666;padding:16px}input,select{max-width:100%}#record-email input{width:100%}#record-email{margin:20px 0}#record-email summary{min-height:44px;cursor:pointer}.split>section{min-width:0}p{overflow-wrap:anywhere}#inquiry-project-form input{width:100%}</style>",
+  )
+  .replace(
+    '<div id="status" role="status"></div>',
+    '<div id="status" role="status" aria-live="polite"></div>' +
+      emailInquiryHtml,
+  )
+  .replace(
+    "</nav>",
+    '<a href="/admin/marketing/studio/readiness">Inquiry setup check</a><a href="/admin/marketing/studio/portal">Projects &amp; proposals</a><button id="community-records">Businesses &amp; publication</button><button id="eligibility-records">Local eligibility</button></nav>',
+  );
 
 export const adminScript =
   baseAdminScript +
