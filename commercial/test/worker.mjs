@@ -1,3 +1,4 @@
+import activation from "../data/activation.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { approvedGovernanceFixture } from "./fixtures/governance.mjs";
 import vm from "node:vm";
@@ -18,7 +19,7 @@ sqlite
   .prepare("INSERT INTO studio_release_audits VALUES(?,?,?,?,?)")
   .run(
     "synthetic-release-assessment",
-    "0cc018afccd1af501c6c3d43d5c77c84e9c5c5d9",
+    activation.recoveryAssessmentSource,
     new Date().toISOString(),
     1,
     1,
