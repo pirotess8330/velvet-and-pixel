@@ -1,3 +1,4 @@
+import { catalog, upgradeAvailability } from "../lib/pricing.mjs";
 // Full owner workflow against isolated SQLite and signed synthetic Access only.
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
@@ -247,7 +248,11 @@ try {
     await page.locator("#proposal-pricing").innerText(),
     /Authentication and accounts is not compatible/,
   );
-  await page.locator('[data-proposal-upgrade="authentication"]').fill("0");
+  await page
+    .locator('[data-proposal-upgrade="authentication"]')
+    .locator("..")
+    .getByRole("button", { name: "Remove unavailable selection" })
+    .click();
   await page.waitForFunction(
     () =>
       document.getElementById("proposal-pricing").dataset.state === "current",
@@ -316,6 +321,97 @@ try {
       fullPage: true,
     });
   }
+  // Every package enables only catalog-compatible, separately chargeable options.
+  await page
+    .locator("#proposal-package")
+    .selectOption("professional-portfolio");
+  assert.equal(
+    await page.locator('[data-proposal-upgrade="gallery-images"]').inputValue(),
+    "5",
+    "compatible quantities survive package changes",
+  );
+  await page.locator("#proposal-package").selectOption("interactive-web-tool");
+  assert.equal(
+    await page.locator('[data-proposal-upgrade="gallery-images"]').inputValue(),
+    "0",
+  );
+  assert.equal(
+    await page
+      .locator('[data-proposal-recurring][value="website-maintenance"]')
+      .isChecked(),
+    true,
+  );
+  assert.equal(
+    await page.locator("#proposal-package-notice").isVisible(),
+    true,
+  );
+  assert.match(
+    await page.locator("#proposal-package-notice").innerText(),
+    /gallery images/,
+  );
+  await page.locator('[data-proposal-upgrade="authentication"]').fill("1");
+  await page
+    .locator('[data-proposal-recurring][value="app-maintenance"]')
+    .check();
+  await page.locator("#proposal-package").selectOption("connected-application");
+  assert.equal(
+    await page.locator('[data-proposal-upgrade="authentication"]').inputValue(),
+    "0",
+  );
+  assert.equal(
+    await page.locator('[data-proposal-upgrade="authentication"]').isDisabled(),
+    true,
+  );
+  assert.equal(
+    await page
+      .locator('[data-proposal-recurring][value="website-maintenance"]')
+      .isChecked(),
+    false,
+  );
+  assert.match(
+    await page.locator("#proposal-package-notice").innerText(),
+    /Website Care/,
+  );
+
+  assert.equal(
+    await page
+      .locator('[data-proposal-recurring][value="app-maintenance"]')
+      .isChecked(),
+    true,
+  );
+  for (const pkg of catalog.packages) {
+    await page.locator("#proposal-package").selectOption(pkg.id);
+    const states = await page.evaluate(() => ({
+      upgrades: [...document.querySelectorAll("[data-proposal-upgrade]")].map(
+        (e) => ({ id: e.dataset.proposalUpgrade, disabled: e.disabled }),
+      ),
+      recurring: [
+        ...document.querySelectorAll("[data-proposal-recurring]"),
+      ].map((e) => ({ id: e.value, disabled: e.disabled })),
+    }));
+    for (const option of states.upgrades) {
+      const state = upgradeAvailability(pkg.id, option.id).state;
+      assert.equal(
+        option.disabled,
+        state === "included" || state === "incompatible",
+        pkg.id + "/" + option.id,
+      );
+    }
+    for (const option of states.recurring)
+      assert.equal(
+        option.disabled,
+        !catalog.recurring
+          .find((x) => x.id === option.id)
+          .kinds.includes(pkg.kind),
+        pkg.id + "/" + option.id,
+      );
+  }
+  await page.locator("#proposal-package").selectOption("essential-website");
+  await page.locator('#proposal-form [type="submit"]').click();
+  await page.waitForFunction(
+    () =>
+      document.getElementById("proposal-pricing").dataset.state === "current",
+  );
   await page.locator('[data-proposal-step="3"]').click();
   const popupPromise = page.waitForEvent("popup");
   await page.locator("#proposal-preview").click();
