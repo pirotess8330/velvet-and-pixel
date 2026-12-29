@@ -68,7 +68,8 @@ const ready = async (env, governance) => {
   return (
     infrastructureReady(env) &&
     policy.ready &&
-    (await activationAssessment(env))
+    (await activationAssessment(env)) &&
+    (await ownerPreparationReadiness(env)).ready
   );
 };
 async function json(request) {

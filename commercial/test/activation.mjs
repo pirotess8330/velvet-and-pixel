@@ -17,6 +17,8 @@ insert(activation.recoveryAssessmentSource, 1, 1, "2999-01-01");
 assert.equal(await activationAssessment(f.env), false);
 insert(activation.recoveryAssessmentSource, 1, 1);
 assert.equal(await activationAssessment(f.env), true);
+f.sqlite.exec("DROP TABLE studio_push_jobs");
+assert.equal(await activationAssessment(f.env),false);
 f.sqlite.exec("DROP TABLE studio_release_audits");
 assert.equal(await activationAssessment(f.env), false);
 console.log(

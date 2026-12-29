@@ -7,7 +7,9 @@ import {
   runNativeBootstrap,
   readinessSchemaSql,
 } from "../scripts/native-build.mjs";
-const root = process.cwd();
+import { nativeBuildFixture } from "./fixtures/native-build.mjs";
+const bootstrapFixture = nativeBuildFixture(),
+  root = bootstrapFixture.root;
 const native = {
   WORKERS_CI: "1",
   WORKERS_CI_BRANCH: "main",
@@ -113,7 +115,7 @@ try {
       .readdirSync("commercial/migrations")
       .map((n) => "commercial/migrations/" + n),
   ])
-    fs.copyFileSync(file, path.join(fixture, file));
+    fs.copyFileSync(path.join(root, file), path.join(fixture, file));
   const conf = path.join(fixture, "admin/marketing/wrangler.jsonc"),
     original = fs.readFileSync(conf, "utf8");
   fs.writeFileSync(
@@ -146,3 +148,5 @@ try {
 console.log(
   "PASS native-only main-branch migration bootstrap, exact database and hash inventory, disabled gates, no local/GitHub operations, no destructive commands or leaked credentials, failure stops deployment and explicit retirement.",
 );
+
+bootstrapFixture.cleanup();
