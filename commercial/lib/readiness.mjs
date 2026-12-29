@@ -1,3 +1,4 @@
+import { activationAssessment } from "./activation.mjs";
 import { governanceReadiness } from "./governance.mjs";
 import { verifyTurnstile } from "./turnstile.mjs";
 import {
@@ -24,6 +25,7 @@ export async function readinessStatus(env, owner, governance) {
         : null,
     checks: {
       databaseSchema: database?.count === 4,
+      launchRecoveryAssessment: await activationAssessment(env),
       turnstileSiteKey: Boolean(env.STUDIO_TURNSTILE_SITE_KEY),
       turnstileSecret: Boolean(env.STUDIO_TURNSTILE_SECRET),
       rateSalt:
@@ -31,7 +33,10 @@ export async function readinessStatus(env, owner, governance) {
         env.STUDIO_RATE_SALT.length >= 32,
       nativeEmail: notificationTransport(env) === "cloudflare-email",
     },
-    publicSubmissionsEnabled: env.STUDIO_ENABLED === "true",
+    publicSubmissionsEnabled:
+      env.STUDIO_ENABLED === "true" &&
+      governanceReadiness(governance).ready &&
+      (await activationAssessment(env)),
     portalEnabled: env.PORTAL_ENABLED === "true",
     governance: governanceReadiness(governance),
     history: history.results,

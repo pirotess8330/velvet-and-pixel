@@ -46,7 +46,7 @@ assert(
   !absent.missing.some((x) => x.includes("Configure recipient-restricted")),
 );
 assert(absent.missing.some((x) => x.includes("actual inbox receipt")));
-assert(absent.missing.some((x) => x.includes("Approval/readiness:")));
+assert(!absent.missing.some((x) => x.includes("Approval/readiness:")));
 assert(!JSON.stringify(present).includes(sentinel));
 assert(
   !absent.missing.some((x) =>

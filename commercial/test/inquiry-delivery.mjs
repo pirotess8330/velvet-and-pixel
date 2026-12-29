@@ -88,7 +88,16 @@ assert.equal(
 assert.equal(
   (
     await (
-      await handleStudio(request("/api/studio/config"), f.env, { fetcher })
+      await handleStudio(request("/api/studio/config"), f.env, {
+        fetcher,
+        governance: {
+          ...approvedGovernanceFixture,
+          review: {
+            ...approvedGovernanceFixture.review,
+            reviewStatus: "pending",
+          },
+        },
+      })
     ).json()
   ).enabled,
   false,

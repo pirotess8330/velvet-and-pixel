@@ -76,6 +76,14 @@ const server = createServer(async (req, res) => {
       res.end(Buffer.from(await response.arrayBuffer()));
       return;
     }
+    if (process.env.INQUIRY_REVIEW_ORIGIN) {
+      const upstream = await fetch(
+        new URL(req.url, process.env.INQUIRY_REVIEW_ORIGIN),
+      );
+      res.writeHead(upstream.status, Object.fromEntries(upstream.headers));
+      res.end(Buffer.from(await upstream.arrayBuffer()));
+      return;
+    }
     let file = resolve(root, "." + decodeURIComponent(u.pathname));
     if (!file.startsWith(root + "/") && file !== root) throw Error("path");
     if ((await stat(file)).isDirectory()) file = resolve(file, "index.html");
@@ -115,7 +123,7 @@ try {
     await c.route("https://challenges.cloudflare.com/turnstile/**", (r) =>
       r.fulfill({
         contentType: "text/javascript",
-        body: 'window.turnstile={render:(e,o)=>{window.fixtureCallback=o.callback;o.callback("fixture-token");return "fixture"},reset:()=>setTimeout(()=>window.fixtureCallback("fresh-fixture-token"),0)};',
+        body: 'window.turnstile={render:(e,o)=>{window.fixtureCallback=o.callback;o.callback("fixture-token");return "fixture"},remove:()=>{}};',
       }),
     );
     let lose = true;
@@ -127,7 +135,7 @@ try {
       } else await route.fulfill({ response });
     });
     await p.goto(origin + "/start-a-project/");
-    await p.locator("#enable-online-inquiry").waitFor({ state: "visible" });
+    await p.locator("#direct-inquiry").waitFor({ state: "visible" });
     await p
       .locator("#project-inquiry [name=name]")
       .fill("Synthetic browser reviewer");
@@ -139,7 +147,6 @@ try {
       .locator("#project-inquiry [name=description]")
       .fill("Synthetic project description; this is not a real inquiry.");
     await p.locator("#project-inquiry [name=dataConsent]").check();
-    await p.locator("#enable-online-inquiry").click();
     await p.waitForFunction(
       () =>
         !document.querySelector("#project-inquiry button[type=submit]")
@@ -164,13 +171,13 @@ try {
     );
     assert(
       !(await p.locator("#inquiry-status").innerText()).includes(
-        "has been stored",
+        "has been received",
       ),
     );
     await p.locator("#project-inquiry button[type=submit]").click();
     await p
       .locator("#inquiry-status")
-      .getByText("Your inquiry has been stored.", { exact: false })
+      .getByText("Your inquiry has been received.", { exact: false })
       .waitFor();
     await Promise.all(tasks);
     assert.equal(posts, before + 2);
@@ -197,11 +204,11 @@ try {
   await c.route("https://challenges.cloudflare.com/turnstile/**", (r) =>
     r.fulfill({
       contentType: "text/javascript",
-      body: 'window.turnstile={render:(e,o)=>{o.callback("fixture");return "widget"},reset:()=>{}};',
+      body: 'window.turnstile={render:(e,o)=>{o.callback("fixture");return "widget"},remove:()=>{}};',
     }),
   );
   await p.goto(origin + "/start-a-project/");
-  await p.locator("#enable-online-inquiry").waitFor({ state: "visible" });
+  await p.locator("#direct-inquiry").waitFor({ state: "visible" });
   for (const [name, value] of Object.entries({
     name: "Failure-path reviewer",
     email: "failure@example.invalid",
@@ -211,11 +218,10 @@ try {
   }))
     await p.locator("#project-inquiry [name=" + name + "]").fill(value);
   await p.locator("#project-inquiry [name=dataConsent]").check();
-  await p.locator("#enable-online-inquiry").click();
   await p.locator("#project-inquiry button[type=submit]").click();
   await p
     .locator("#inquiry-status")
-    .getByText("Your inquiry has been stored.", { exact: false })
+    .getByText("Your inquiry has been received.", { exact: false })
     .waitFor();
   await Promise.all(tasks);
   assert(
@@ -243,7 +249,10 @@ try {
   const ownerPage = await ownerContext.newPage();
   await ownerPage.goto(origin + "/admin/marketing/studio/");
   await ownerPage
-    .getByRole("button", { name: "Failure-path reviewer · new", exact: true })
+    .getByRole("button", {
+      name: "Failure-path reviewer · New inquiry",
+      exact: true,
+    })
     .click();
   await ownerPage
     .getByRole("heading", {
@@ -265,9 +274,31 @@ try {
     path: out + "/owner-inquiry-390.png",
     fullPage: true,
   });
+  await ownerPage
+    .getByRole("button", {
+      name: "Create project and prepare proposal",
+      exact: true,
+    })
+    .click();
+  await ownerPage.waitForURL(/\/portal\?project=.+&view=proposal/);
+  await ownerPage.locator("#proposal-desk").waitFor({ state: "visible" });
+  await ownerPage
+    .locator("#proposal-desk details > summary")
+    .filter({ hasText: "Read the original inquiry" })
+    .click();
+  assert(
+    (await ownerPage.locator("#proposal-request").innerText()).includes(
+      "Synthetic failure-path inquiry stored despite notification rejection.",
+    ),
+  );
+  assert.equal(
+    f.sqlite.prepare("SELECT count(*) AS n FROM studio_inquiry_projects").get()
+      .n,
+    1,
+  );
   await ownerContext.close();
   console.log(
-    "PASS actual browser-to-handler-to-SQLite/outbox flow at320/390/768/1440, lost-response retry, one durable inquiry/email, in-flight protection, retained fields, durable provider-failure confirmation and owner-only HQ. All data synthetic; no real email sent.",
+    "PASS actual browser-to-handler-to-SQLite/outbox flow at320/390/768/1440, lost-response retry, one durable inquiry/email, in-flight protection, retained fields, durable provider-failure confirmation and owner-only HQ → linked project/proposal with original web brief. All data synthetic; no real email sent.",
   );
 } finally {
   await b.close();

@@ -73,7 +73,7 @@ assert.equal(r.status, 200);
 let status = await r.json();
 assert.equal(status.publicSubmissionsEnabled, false);
 assert.equal(status.checks.databaseSchema, true);
-assert.equal(status.governance.ready, false);
+assert.equal(status.governance.ready, true);
 assert.equal(status.turnstileSiteKey, "synthetic-public-key");
 assert(!JSON.stringify(status).includes("PRIVATE-"));
 assert.equal(r.headers.get("Cache-Control"), "private, no-store");

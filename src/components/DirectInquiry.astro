@@ -1,0 +1,280 @@
+---
+import { catalog } from "../../commercial/lib/pricing.mjs";
+---
+
+<section id="direct-inquiry" hidden aria-labelledby="direct-inquiry-title">
+  <h2 id="direct-inquiry-title">Tell me about your project.</h2>
+  <p>
+    Send your inquiry here. It goes straight to the studio’s private inbox, and
+    I’ll contact you about the next steps.
+  </p>
+  <form id="project-inquiry" method="post" action="/api/studio/inquiries">
+    <fieldset id="direct-inquiry-fields" disabled>
+      <legend class="sr-only">Your project inquiry</legend>
+      <label
+        >Your name<input
+          name="name"
+          autocomplete="name"
+          maxlength="120"
+          required
+        /></label
+      >
+      <label
+        >Email address<input
+          name="email"
+          type="email"
+          autocomplete="email"
+          maxlength="254"
+          required
+        /></label
+      >
+      <label
+        >Business name, optional<input
+          name="businessName"
+          autocomplete="organization"
+          maxlength="160"
+        /></label
+      >
+      <label
+        >Phone number, optional<input
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          maxlength="40"
+        /></label
+      >
+      <label
+        >Business location<input
+          name="location"
+          maxlength="200"
+          placeholder="City and region"
+          required
+        /></label
+      >
+      <label
+        >Existing website, optional<input
+          name="website"
+          type="url"
+          maxlength="2048"
+          placeholder="https://"
+        /></label
+      >
+      <details class="inquiry-choice">
+        <summary
+          >Profession or industry: <span data-choice-name="professionId"
+            >Independent businesses</span
+          ></summary
+        ><fieldset>
+          <legend class="sr-only">Profession or industry</legend>{
+            catalog.professions.map((p) => (
+              <label>
+                <>
+                  <input
+                    type="radio"
+                    name="professionId"
+                    value={p.id}
+                    checked={p.id === "independent-businesses"}
+                  />
+                  <span>{p.name}</span>
+                </>
+              </label>
+            ))
+          }
+        </fieldset>
+      </details>
+      <details class="inquiry-choice">
+        <summary
+          >Project starting point: <span data-choice-name="serviceId"
+            >Essential website</span
+          ></summary
+        ><p>
+          Choose the closest fit. We’ll confirm the scope together before any
+          quote.
+        </p><fieldset>
+          <legend class="sr-only">Project starting point</legend>{
+            catalog.packages.map((p) => (
+              <label>
+                <>
+                  <input
+                    type="radio"
+                    name="serviceId"
+                    value={p.id}
+                    checked={p.id === "essential-website"}
+                  />
+                  <span>{p.name}</span>
+                </>
+              </label>
+            ))
+          }
+        </fieldset>
+      </details>
+      <label
+        >What would you like to build or improve?<textarea
+          name="description"
+          minlength="20"
+          maxlength="5000"
+          rows="6"
+          required></textarea></label
+      >
+      <label
+        >Business goals, optional<textarea
+          name="objectives"
+          maxlength="2000"
+          rows="3"></textarea></label
+      >
+      <label
+        >Features or functionality, optional<textarea
+          name="functionality"
+          maxlength="2000"
+          rows="3"></textarea></label
+      >
+      <label
+        >Approximate budget, optional<input
+          name="budget"
+          maxlength="200"
+        /></label
+      >
+      <label
+        >Desired timing, optional<input
+          name="timeline"
+          maxlength="200"
+        /></label
+      >
+      <label class="inquiry-check"
+        ><input name="localRequested" type="checkbox" /><span
+          >Request a Spokane Local Business Program eligibility review</span
+        ></label
+      >
+      <label
+        >Hosting, maintenance or search visibility interests, optional<input
+          name="interests"
+          maxlength="500"
+        /></label
+      >
+      <div class="inquiry-disclosure">
+        <p>
+          Submit your inquiry to Velvet &amp; Pixel so we can respond about your
+          project. Your submitted details are stored in our private
+          Cloudflare-backed project system. Cloudflare Turnstile helps prevent
+          spam. Please read the <a href="/privacy/website/"
+            >Website Privacy Policy</a
+          > and do not include passwords, payment-card details or other sensitive
+          records. Sending an inquiry does not subscribe you to promotional email.
+        </p><label class="inquiry-check"
+          ><input type="checkbox" name="dataConsent" required /><span
+            >I have read the <a href="/privacy/website/"
+              >Website Privacy Policy</a
+            > and would like Velvet &amp; Pixel to contact me about this inquiry.</span
+          ></label
+        >
+      </div>
+      <div id="inquiry-verification" aria-label="Spam prevention"></div>
+      <button class="button" type="submit">Send project inquiry →</button>
+    </fieldset>
+  </form>
+  <p id="inquiry-status" role="status" aria-live="polite" tabindex="-1"></p>
+</section>
+<script>
+  import { setupDirectInquiry } from "../scripts/direct-inquiry";
+  setupDirectInquiry();
+</script>
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  fieldset {
+    min-width: 0;
+    border: 0;
+    padding: 0;
+  }
+  label {
+    display: grid;
+    gap: 8px;
+    margin: 20px 0;
+  }
+  input,
+  textarea {
+    font: inherit;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    background: #100c12;
+    border: 1px solid #735364;
+    color: var(--text, #eee);
+    border-radius: 0;
+    min-height: 48px;
+  }
+  textarea {
+    resize: vertical;
+  }
+  button {
+    cursor: pointer;
+    font: inherit;
+  }
+  .inquiry-choice {
+    border: 1px solid #735364;
+    background: #100c12;
+    padding: 14px;
+    margin: 20px 0;
+  }
+  .inquiry-choice summary {
+    cursor: pointer;
+    min-height: 44px;
+    line-height: 1.5;
+  }
+  .inquiry-choice label,
+  .inquiry-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.6;
+  }
+  .inquiry-choice input,
+  .inquiry-check input {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    min-height: 22px;
+    accent-color: #ff5ba7;
+    margin-top: 3px;
+  }
+  .inquiry-choice label {
+    padding: 10px;
+    margin: 6px 0;
+    border: 1px solid transparent;
+  }
+  .inquiry-choice label:has(input:checked) {
+    border-color: #ff5ba7;
+    background: #28141f;
+  }
+  .inquiry-disclosure {
+    border-top: 1px solid #735364;
+    padding-top: 16px;
+    margin: 24px 0;
+  }
+  a {
+    overflow-wrap: anywhere;
+  }
+  input:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid #ff80b8;
+    outline-offset: 3px;
+  }
+  #inquiry-status {
+    overflow-wrap: anywhere;
+  }
+  #inquiry-verification {
+    max-width: 100%;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+</style>

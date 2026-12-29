@@ -120,9 +120,9 @@ export async function subscribePush(env, owner, input) {
     at = new Date().toISOString();
   // One conditional statement bounds devices even when requests arrive together.
   await env.STUDIO_DB.prepare(
-    "INSERT INTO studio_push_devices(id,owner_email,subscription,created_at) SELECT ?,?,?,? WHERE (SELECT count(*) FROM studio_push_devices WHERE owner_email=?)<10 ON CONFLICT(id) DO UPDATE SET subscription=excluded.subscription",
+    "INSERT INTO studio_push_devices(id,owner_email,subscription,created_at) SELECT ?,?,?,? WHERE (SELECT count(*) FROM studio_push_devices WHERE owner_email=?)<10 OR EXISTS(SELECT 1 FROM studio_push_devices WHERE id=?) ON CONFLICT(id) DO UPDATE SET subscription=excluded.subscription",
   )
-    .bind(id, owner.email, encrypted, at, owner.email)
+    .bind(id, owner.email, encrypted, at, owner.email, id)
     .run();
   const row = await env.STUDIO_DB.prepare(
     "SELECT id FROM studio_push_devices WHERE id=? AND owner_email=?",

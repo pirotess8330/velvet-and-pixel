@@ -11,7 +11,18 @@ import { validateInquiry } from "../lib/inquiry.mjs";
 import { catalog } from "../lib/pricing.mjs";
 const sqlite = new DatabaseSync(":memory:");
 for (const { file } of nativeBuild.migrations)
-  sqlite.exec(readFileSync(new URL("../migrations/" + file, import.meta.url), "utf8"));
+  sqlite.exec(
+    readFileSync(new URL("../migrations/" + file, import.meta.url), "utf8"),
+  );
+sqlite
+  .prepare("INSERT INTO studio_release_audits VALUES(?,?,?,?,?)")
+  .run(
+    "synthetic-release-assessment",
+    "0cc018afccd1af501c6c3d43d5c77c84e9c5c5d9",
+    new Date().toISOString(),
+    1,
+    1,
+  );
 class Statement {
   constructor(sql, args = []) {
     this.sql = sql;
@@ -235,11 +246,15 @@ assert.equal(
   0,
 );
 captchaOkay = true;
-// Real production configuration remains disabled even with infrastructure configured.
+// The public collection switch remains independent from approved policy review.
 assert.equal(
   (
     await (
-      await handleStudio(request("/api/studio/config"), env, { fetcher })
+      await handleStudio(
+        request("/api/studio/config"),
+        { ...env, STUDIO_ENABLED: "false" },
+        { fetcher },
+      )
     ).json()
   ).enabled,
   false,

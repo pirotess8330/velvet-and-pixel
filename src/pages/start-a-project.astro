@@ -1,4 +1,5 @@
 ---
+import DirectInquiry from "../components/DirectInquiry.astro";
 import ConceptInquiryContext from "../components/concepts/ConceptInquiryContext.astro";
 import Layout from "../layouts/Layout.astro";
 import { contacts } from "../lib/project-email.mjs";
@@ -18,105 +19,111 @@ import { contacts } from "../lib/project-email.mjs";
   </header>
   <div class="wrap inquiry-layout">
     <section aria-labelledby="inquiry-title">
-      <h2 id="inquiry-title">Start with a conversation.</h2><p>
-        This prepares a message to <a
-          href={"mailto:" + contacts.projectInquiries}
-          >{contacts.projectInquiries}</a
-        >. Review and send it in your email app.
-      </p><p><a href="/privacy/website/">Website Privacy Policy</a></p><ConceptInquiryContext/><form
-        id="project-email-form"
-        method="post"
-        action="/start-a-project/"
+      <ConceptInquiryContext /><DirectInquiry /><details
+        id="email-inquiry-fallback"
+        open
       >
-        <fieldset id="project-email-fields" disabled>
-          <legend class="sr-only">Your project inquiry</legend><label
-            >Your name<input
-              name="name"
-              autocomplete="name"
-              maxlength="120"
-              required
-            /></label
-          ><label
-            >Business name, optional<input
-              name="business"
-              autocomplete="organization"
-              maxlength="160"
-            /></label
-          ><label
-            >Business location, optional<input
-              name="location"
-              maxlength="200"
-              placeholder="City and region"
-            /></label
-          ><label
-            >Existing website, optional<input
-              name="website"
-              type="url"
-              maxlength="500"
-              placeholder="https://"
-            /></label
-          ><label
-            >What would you like to build or improve?<textarea
-              name="description"
-              minlength="20"
-              maxlength="3000"
-              rows="6"
-              required></textarea></label
-          ><label
-            >Approximate budget, optional<input
-              name="budget"
-              maxlength="200"
-            /></label
-          ><label
-            >Desired timing, optional<input
-              name="timeline"
-              maxlength="200"
-            /></label
+        <summary id="inquiry-title">Prefer email? Prepare a message.</summary><p
+        >
+          This prepares a message to <a
+            href={"mailto:" + contacts.projectInquiries}
+            >{contacts.projectInquiries}</a
+          >. Review and send it in your email app.
+        </p><p><a href="/privacy/website/">Website Privacy Policy</a></p><form
+          id="project-email-form"
+          method="post"
+          action="/start-a-project/"
+        >
+          <fieldset id="project-email-fields" disabled>
+            <legend class="sr-only">Your project inquiry</legend><label
+              >Your name<input
+                name="name"
+                autocomplete="name"
+                maxlength="120"
+                required
+              /></label
+            ><label
+              >Business name, optional<input
+                name="business"
+                autocomplete="organization"
+                maxlength="160"
+              /></label
+            ><label
+              >Business location, optional<input
+                name="location"
+                maxlength="200"
+                placeholder="City and region"
+              /></label
+            ><label
+              >Existing website, optional<input
+                name="website"
+                type="url"
+                maxlength="500"
+                placeholder="https://"
+              /></label
+            ><label
+              >What would you like to build or improve?<textarea
+                name="description"
+                minlength="20"
+                maxlength="3000"
+                rows="6"
+                required></textarea></label
+            ><label
+              >Approximate budget, optional<input
+                name="budget"
+                maxlength="200"
+              /></label
+            ><label
+              >Desired timing, optional<input
+                name="timeline"
+                maxlength="200"
+              /></label
+            ><p class="inquiry-note">
+              Your answers stay on this page until you open an email draft. They
+              are not uploaded through this form. Please leave out passwords,
+              payment details and sensitive customer records.
+            </p><button class="button" type="submit"
+              >Prepare my email inquiry →</button
+            >
+          </fieldset>
+        </form><noscript
+          ><p>
+            You can <a
+              href={"mailto:" +
+                contacts.projectInquiries +
+                "?subject=Project%20inquiry"}
+              >email your project inquiry directly</a
+            >. Include what you’d like to build, your business and any useful
+            budget or timing information.
+          </p><style>
+            #project-email-form {
+              display: none;
+            }
+          </style></noscript
+        >
+        <section
+          id="prepared-inquiry"
+          class="prepared"
+          hidden
+          aria-labelledby="prepared-title"
+        >
+          <h3 id="prepared-title" tabindex="-1">
+            Your inquiry is ready for email.
+          </h3><p id="email-instructions"></p><a
+            class="button"
+            id="open-email-draft">Open email draft →</a
           ><p class="inquiry-note">
-            Your answers stay on this page until you open an email draft. They
-            are not uploaded through this form. Please leave out passwords,
-            payment details and sensitive customer records.
-          </p><button class="button" type="submit"
-            >Prepare my email inquiry →</button>
-        </fieldset>
-      </form><noscript
-        ><p>
-          You can <a
-            href={"mailto:" +
-              contacts.projectInquiries +
-              "?subject=Project%20inquiry"}
-            >email your project inquiry directly</a
-          >. Include what you’d like to build, your business and any useful
-          budget or timing information.
-        </p><style>
-          #project-email-form {
-            display: none;
-          }
-        </style></noscript
-      >
-      <section
-        id="prepared-inquiry"
-        class="prepared"
-        hidden
-        aria-labelledby="prepared-title"
-      >
-        <h3 id="prepared-title" tabindex="-1">
-          Your inquiry is ready for email.
-        </h3><p id="email-instructions"></p><a
-          class="button"
-          id="open-email-draft">Open email draft →</a
-        ><p class="inquiry-note">
-          The inquiry reaches the studio only after you send it from your email
-          app. If no email app opens, copy the text below into a message to {
-            contacts.projectInquiries
-          }.
-        </p><details>
-          <summary>Copy or review the message text</summary><label
-            >Prepared email<textarea id="email-copy" readonly rows="10"
-            ></textarea></label
-          ><button type="button" id="copy-inquiry">Copy message text</button>
-        </details>
-      </section><p id="email-status" role="status" aria-live="polite"></p>
+            The inquiry reaches the studio only after you send it from your
+            email app. If no email app opens, copy the text below into a message
+            to {contacts.projectInquiries}.
+          </p><details>
+            <summary>Copy or review the message text</summary><label
+              >Prepared email<textarea id="email-copy" readonly rows="10"
+              ></textarea></label
+            ><button type="button" id="copy-inquiry">Copy message text</button>
+          </details>
+        </section><p id="email-status" role="status" aria-live="polite"></p>
+      </details>
     </section>
     <aside>
       <p class="eyebrow">One useful conversation</p><h2>
@@ -132,11 +139,13 @@ import { contacts } from "../lib/project-email.mjs";
         Prefer to write your own message?<br /><a
           href={"mailto:" +
             contacts.projectInquiries +
-            "?subject=Project%20inquiry"}>{contacts.projectInquiries}</a>
+            "?subject=Project%20inquiry"}>{contacts.projectInquiries}</a
+        >
       </p><p>
         Existing development customer?<br /><a
           href={"mailto:" + contacts.developmentSupport}
-          >{contacts.developmentSupport}</a>
+          >{contacts.developmentSupport}</a
+        >
       </p><p><a href="/#hire">About working with the studio →</a></p>
     </aside>
   </div>
