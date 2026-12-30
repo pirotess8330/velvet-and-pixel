@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {fixture,ownerFixture} from './fixtures/portal.mjs';
+import {handlePortal,issueToken} from '../portal/worker.mjs';
+import {validateProposal,pricingFor,formalBlockers} from '../conversion/model.mjs';
+import {catalog} from '../lib/pricing.mjs';
+const f=fixture(),owner=await ownerFixture(f.env),options={...f.options,fetcher:owner.fetcher};
+const standard=JSON.stringify(catalog);
+const content={title:'Custom software discussion',summary:'Synthetic project',internalNotes:'OWNER-ONLY',customDevelopmentCents:123456,selection:{packageId:'complex-software',professionId:'independent-businesses',localRequested:false,upgrades:[{id:'development-hours',quantity:2}],recurringIds:[]}};
+async function admin(route,data,jwt=owner.jwt){return handlePortal(new Request(f.env.PUBLIC_ORIGIN+'/admin/marketing/studio/api/portal/'+route,{method:data?'POST':'GET',headers:{Origin:f.env.PUBLIC_ORIGIN,'X-VP-Admin':'1','Content-Type':'application/json','Cf-Access-Jwt-Assertion':jwt},body:data?JSON.stringify(data):undefined}),f.env,options);}
+for(const value of [-1,1.1,'1234',null,NaN,Infinity,100000001])assert.throws(()=>validateProposal({...content,customDevelopmentCents:value}),/whole cents/);
+assert.throws(()=>validateProposal({...content,selection:{...content.selection,localRequested:true}}),/no automatic Spokane discount/);
+assert.throws(()=>validateProposal({...content,selection:{...content.selection,packageId:'essential-website'}}),/only available for individually scoped/);
+assert.equal((await admin('proposal-save',{projectId:'alice',revision:0,content},'')).status,401);
+let r=await admin('proposal-save',{projectId:'alice',revision:0,content});assert.equal(r.status,200,await r.clone().text());const saved=await r.json(),p=saved.pricing;
+assert.equal(p.customDevelopment,true);assert.equal(p.estimate.baseCents,123456);assert.equal(p.estimate.oneTimeCents,143456);assert.equal(p.estimate.standardOneTimeCents,null);assert.equal(p.localPricing,undefined);assert.equal(p.estimate.savingsCents,null);assert.equal(p.milestones.payments.reduce((sum,x)=>sum+x.cents,0),143456);assert.ok(formalBlockers({pricing:p}).some(x=>x.includes('final scope and price review')));assert.equal(p.binding,false);
+assert.equal((await admin('proposal-save',{projectId:'alice',revision:0,content})).status,409);
+r=await admin('proposal-preview?project=alice');const preview=await r.text();assert.match(preview,/owner-entered development base/);assert.match(preview,/Individually scoped estimate/);assert.match(preview,/\$1,234.56/);assert.match(preview,/\$1,434.56/);assert.match(preview,/Payment requested today[\s\S]*\$0/);assert.ok(!preview.includes('OWNER-ONLY'));assert.ok(!preview.includes('Spokane discount'));
+r=await admin('proposal-share',{projectId:'alice',revision:1});assert.equal(r.status,200,await r.clone().text());const {versionId}=await r.json();
+const invite=await issueToken(f.env,'alice','alice','fixture');r=await f.request('redeem','POST',{token:invite.token});f.setCookie(r.headers.get('Set-Cookie').split(';')[0]);
+const versions=await (await f.request('proposals?project=alice')).json();assert.equal(versions.versions[0].snapshot.pricing.estimate.oneTimeCents,143456);assert.ok(!JSON.stringify(versions).includes('OWNER-ONLY'));assert.equal((await f.request('proposal-save?project=alice','POST',{revision:1,content})).status,405);assert.equal((await f.request('proposals?project=bob')).status,404);
+r=await admin('proposal-save',{projectId:'alice',revision:1,content:{...content,customDevelopmentCents:200000}});assert.equal(r.status,200);assert.equal(JSON.parse(f.sqlite.prepare('SELECT snapshot FROM studio_proposal_versions WHERE id=?').get(versionId).snapshot).pricing.estimate.oneTimeCents,143456);
+const unpriced=structuredClone(content);delete unpriced.customDevelopmentCents;const absent=await pricingFor(f.env.STUDIO_DB,'alice',validateProposal(unpriced));assert.equal(absent.estimate.oneTimeCents,null);assert.equal(absent.customDevelopment,undefined);
+const zero=await pricingFor(f.env.STUDIO_DB,'alice',validateProposal({...content,customDevelopmentCents:0,selection:{...content.selection,upgrades:[]}}));assert.equal(zero.estimate.oneTimeCents,0);
+await assert.rejects(()=>pricingFor(f.env.STUDIO_DB,'alice',validateProposal({...content,customDevelopmentCents:100000000})),/including additional work/);
+assert.equal((await admin('proposal-save',{projectId:'alice',revision:2,content:{...content,selection:{...content.selection,packageId:'essential-website'}}})).status,400);
+assert.equal(JSON.stringify(catalog),standard);assert.equal(f.sqlite.prepare('SELECT count(*) n FROM studio_eligibility_reviews').get().n,0);
+console.log('PASS individually scoped owner estimates: exact cents/add-on totals, optional blank/zero, fixed-price and local-discount rejection, bounded totals, save/share/immutable history, customer isolation, private-note exclusion, unchanged catalog and no approval/payment.');

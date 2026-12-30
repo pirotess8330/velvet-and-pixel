@@ -102,6 +102,11 @@ const content = {
     recurringIds: [catalog.recurring.find(r => r.name === "Website Care").id],
   },
 };
+const customMode = process.env.CUSTOM_PROPOSAL_TEST === '1';
+if (customMode) {
+  content.customDevelopmentCents = 123456;
+  content.selection = {packageId:'complex-software',professionId:'independent-businesses',localRequested:false,upgrades:[{id:'development-hours',quantity:2}],recurringIds:[]};
+}
 const draft = await admin("proposal-save", {
     projectId: "alice",
     revision: 0,
@@ -151,8 +156,9 @@ try {
   await page
     .getByRole("heading", { name: "Synthetic customer proposal · revision 1" })
     .waitFor();
-  assert.match(await page.locator('#portal-proposals').innerText(), /Standard development: \$300.00; proposed Spokane discount: −\$50.00; proposed total: \$250.00/);
-  assert.match(await page.locator('#portal-proposals').innerText(), /Spokane eligibility approval pending/);
+  if (!customMode) assert.match(await page.locator('#portal-proposals').innerText(), /Standard development: \$300.00; proposed Spokane discount: −\$50.00; proposed total: \$250.00/);
+  if (!customMode) assert.match(await page.locator('#portal-proposals').innerText(), /Spokane eligibility approval pending/);
+  else {assert.match(await page.locator('#portal-proposals').innerText(), /\$1,434.56/);assert.match(await page.locator('#portal-proposals').innerText(), /owner-entered estimate for individually scoped work/);}
   assert.match(await page.locator('#portal-proposals').innerText(), /Separate third-party estimates: \$12.50 one-time; \$9.90\/month/);
   assert.ok(
     !(await page.locator("#portal-proposals").innerText()).includes(
@@ -246,9 +252,10 @@ try {
   }
   const print = await context.newPage();
   await print.goto(origin+'/api/portal/proposal-print?project=alice&version='+shared.versionId);
-  assert.match(await print.locator('tfoot').innerText(), /Proposed total with Spokane discount/);
+  assert.match(await print.locator('tfoot').innerText(), customMode ? /Total estimated development/ : /Proposed total with Spokane discount/);
+  if(customMode) {assert.match(await print.locator('tfoot').innerText(), /\$1,434.56/);assert.match(await print.locator('body').innerText(), /owner-entered development base/);}
   assert.match(await print.locator('.due-now').innerText(), /\$0/);
-  assert.match(await print.locator('body').innerText(), /Website Care · \$50\/month/);
+  if(!customMode) assert.match(await print.locator('body').innerText(), /Website Care · \$50\/month/);
   for(const width of [390,1440]){await print.setViewportSize({width,height:844});assert.ok(await print.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await print.screenshot({path:out+'/clear-proposal-pricing-'+width+'.png',fullPage:true});}
   await print.close();
   const ownerContext = await b.newContext({viewport:{width:390,height:844},permissions:['clipboard-read','clipboard-write'],extraHTTPHeaders:{'Cf-Access-Jwt-Assertion':owner.jwt}});
