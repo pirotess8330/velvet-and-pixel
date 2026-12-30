@@ -74,10 +74,20 @@ async function overview() {
     list.replaceChildren();
     for (const m of b.milestones) {
       const li = document.createElement("li");
-      li.textContent =
-        m.title +
-        " — " +
-        (m.complete ? "Complete" : "Awaiting action or studio review");
+      const heading = document.createElement("strong");
+      heading.textContent = m.title;
+      li.append(heading, document.createElement("br"), m.message || (m.complete ? "The studio has recorded this step as complete." : "Check with the studio for this step’s current status."));
+      if (m.view) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = m.view === "requirements" ? (m.complete || b.questionnaire?.state === "submitted" ? "View requirements" : b.questionnaire?.state === "revision-requested" ? "Update requirements" : Object.keys(answers).length ? "Continue requirements" : "Fill in requirements") : m.view === "proposals" ? "Review proposal" : "Open project assets";
+        button.onclick = () => {
+          const tab = document.querySelector<HTMLButtonElement>('[data-view="' + m.view + '"]');
+          tab?.click();
+          tab?.focus();
+        };
+        li.append(document.createElement("br"), button);
+      }
       list.append(li);
     }
     el("portal-messages").replaceChildren();
@@ -347,6 +357,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
         b.setAttribute("aria-current", String(b === button));
       if (button.dataset.view === "assets" && uploadsEnabled) await assets();
       if (button.dataset.view === "proposals") await proposals();
+      if (button.dataset.view === "overview") await overview();
     } catch (e) {
       fail(e);
     }
@@ -460,12 +471,12 @@ async function proposals() {
             style: "currency",
             currency: "USD",
           }).format(estimate.oneTimeCents / 100)) +
-      " preliminary development estimate. Tax not calculated. Optional monthly services: " +
+      " total estimated development. Tax not calculated. Optional monthly services: " +
       new Intl.NumberFormat("en-US", {
         style: "currency",
         currency: "USD",
       }).format(estimate.monthlyCents / 100) +
-      ".";
+      "/month. Payment requested today with this discussion proposal: $0.00. This is not an invoice.";
     link.href =
       "/api/portal/" +
       path("proposal-print") +

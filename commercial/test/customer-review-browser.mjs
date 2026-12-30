@@ -5,6 +5,7 @@ import { mkdir } from "node:fs/promises";
 import { fixture, ownerFixture } from "./fixtures/portal.mjs";
 import { handleStudio } from "../worker.mjs";
 import { handlePortal } from "../portal/worker.mjs";
+import { catalog } from "../lib/pricing.mjs";
 import { portalPageHeaders } from "../portal/public-page.mjs";
 const { chromium } = await import(
   process.env.PLAYWRIGHT_MODULE ||
@@ -97,7 +98,7 @@ const content = {
     professionId: "visual-artists",
     localRequested: false,
     upgrades: [],
-    recurringIds: [],
+    recurringIds: [catalog.recurring.find(r => r.name === "Website Care").id],
   },
 };
 const draft = await admin("proposal-save", {
@@ -137,7 +138,15 @@ try {
   await page.getByRole("button", { name: "Continue with invitation" }).click();
   await page.locator("#portal-projects").waitFor({ state: "visible" });
   assert.equal(await page.locator("[data-view=assets]").isHidden(), true);
-  await page.getByRole("button", { name: "Proposals", exact: true }).click();
+  assert.match(await page.locator('#portal-milestones').innerText(), /Fill in your project requirements/);
+  assert.match(await page.locator('#portal-milestones').innerText(), /studio has shared a proposal/);
+  assert.ok(!(await page.locator('#portal-milestones').innerText()).includes('Awaiting action or studio review'));
+  await page.getByRole('button',{name:'Fill in requirements',exact:true}).click();
+  await page.locator('#portal-requirements').waitFor({state:'visible'});
+  await page.getByRole('button',{name:'Overview',exact:true}).click();
+  await page.locator('#portal-overview').waitFor({state:'visible'});
+  await page.getByRole('button',{name:'Review proposal',exact:true}).click();
+
   await page
     .getByRole("heading", { name: "Synthetic customer proposal · revision 1" })
     .waitFor();
@@ -224,6 +233,38 @@ try {
       fullPage: true,
     });
   }
+  await page.getByRole('button',{name:'Overview',exact:true}).click();
+  await page.locator('#portal-milestones').filter({hasText:'waiting for the studio to revise'}).waitFor();
+  for(const width of [390,1440]) {
+    await page.setViewportSize({width,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.screenshot({path:out+'/accurate-next-steps-'+width+'.png',fullPage:true});
+  }
+  const print = await context.newPage();
+  await print.goto(origin+'/api/portal/proposal-print?project=alice&version='+shared.versionId);
+  assert.match(await print.locator('tfoot').innerText(), /Total estimated development/);
+  assert.match(await print.locator('.due-now').innerText(), /\$0/);
+  assert.match(await print.locator('body').innerText(), /Website Care · \$50\/month/);
+  for(const width of [390,1440]){await print.setViewportSize({width,height:844});assert.ok(await print.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await print.screenshot({path:out+'/clear-proposal-pricing-'+width+'.png',fullPage:true});}
+  await print.close();
+  const ownerContext = await b.newContext({viewport:{width:390,height:844},permissions:['clipboard-read','clipboard-write'],extraHTTPHeaders:{'Cf-Access-Jwt-Assertion':owner.jwt}});
+  const ownerPage = await ownerContext.newPage();
+  await ownerPage.goto(origin+'/admin/marketing/studio/portal?project=alice');
+  await ownerPage.locator('#desk').waitFor({state:'visible'});
+  assert.equal(await ownerPage.locator('#proposal-template').count(),0);
+  assert.equal(await ownerPage.getByText('Advanced document setup',{exact:false}).count(),0);
+  await ownerPage.locator('#invite').click();
+  await ownerPage.locator('#invitation-wrap').waitFor({state:'visible'});
+  const privateLink = await ownerPage.locator('#invitation').inputValue();
+  await ownerPage.locator('#copy-invitation').click();
+  await ownerPage.getByText('Private invitation link copied.',{exact:false}).waitFor();
+  assert.equal(await ownerPage.evaluate(()=>navigator.clipboard.readText()),privateLink);
+  await ownerPage.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('Synthetic denied clipboard');}}}));
+  await ownerPage.locator('#copy-invitation').click();
+  await ownerPage.getByText('Automatic copy is unavailable.',{exact:false}).waitFor();
+  assert.equal(await ownerPage.locator('#invitation').evaluate(e=>e.selectionEnd-e.selectionStart),privateLink.length);
+  assert.ok(await ownerPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await ownerContext.close();
   const raw = new URL(invite.url).hash.slice(7);
   assert.ok(!urls.some((url) => url.includes(raw)));
   assert.ok(

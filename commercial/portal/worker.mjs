@@ -1,4 +1,5 @@
 import { conversion } from "../conversion/worker.mjs";
+import { customerProgress } from "./customer-progress.mjs";
 import { authorize, requireMutation } from "../../admin/marketing/src/auth.mjs";
 import { governanceReadiness } from "../lib/governance.mjs";
 import { ownerPreparationReadiness } from "./preparation.mjs";
@@ -8,7 +9,6 @@ import {
   schemaVersion,
   validateAnswers,
   checklistItems,
-  milestones,
 } from "./questionnaire.mjs";
 const base = "/api/portal",
   admin = "/admin/marketing/studio/api/portal";
@@ -1149,20 +1149,18 @@ export async function handlePortal(
           project,
         ).all()
       ).results;
-      return reply({
-        milestones: Object.entries(milestones).map(([title, keys]) => ({
-          title,
-          complete: keys.every((k) =>
-            items.some(
-              (i) => i.item === k && ["complete", "waived"].includes(i.state),
-            ),
-          ),
-        })),
-        questionnaire: await statement(
+      const questionnaire = await statement(
           env,
           "SELECT schema_version,revision,answers,state FROM studio_portal_questionnaires WHERE project_id=?",
           project,
-        ).first(),
+        ).first();
+      const review = await statement(env,
+        "SELECT r.decision,s.revision FROM studio_portal_reviews r JOIN studio_portal_submissions s ON s.id=r.submission_id WHERE s.project_id=? ORDER BY r.created_at DESC,r.rowid DESC LIMIT 1", project).first();
+      const proposal = await statement(env,
+        "SELECT p.state,(SELECT r.action FROM studio_proposal_responses r WHERE r.version_id=v.id AND r.customer_id=? ORDER BY r.created_at DESC,r.rowid DESC LIMIT 1) AS action FROM studio_proposal_versions v JOIN studio_proposal_publications p ON p.version_id=v.id WHERE v.project_id=? ORDER BY CASE p.state WHEN 'shared' THEN 0 ELSE 1 END,v.created_at DESC,v.rowid DESC LIMIT 1", s.customer_id, project).first();
+      return reply({
+        milestones: customerProgress({items, questionnaire, review, proposal, uploadsEnabled: env.PORTAL_UPLOADS_ENABLED === "true"}),
+        questionnaire,
         messages: (
           await statement(
             env,
