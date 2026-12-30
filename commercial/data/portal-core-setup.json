@@ -1,0 +1,6 @@
+{
+  "enabled": true,
+  "worker": "vp-marketing-admin",
+  "databaseId": "8a167656-e56a-4ec3-9ded-b9634d24d458",
+  "purpose": "Owner-authorized core portal preparation only. Read existing schema and provision a missing rate-limit salt through the native deployment connection. Customer access, uploads and customer email stay disabled. Retire before activation."
+}

@@ -109,11 +109,14 @@ export function fixture() {
     PORTAL_RATE_SALT: "synthetic-test-only",
     PORTAL_ENABLED: "true",
     PORTAL_EMAIL_ENABLED: "false",
+    PORTAL_UPLOADS_ENABLED: "true",
     PORTAL_EMAIL_URL: "",
     PORTAL_EMAIL_TOKEN: "",
   };
   const portalReview = {
     status: "approved",
+    privacyPolicyVersion: "synthetic-test-v1",
+    approvedCapabilities: { core: true, uploads: true, customerEmail: true },
     ...Object.fromEntries(
       [
         "approvalReference",

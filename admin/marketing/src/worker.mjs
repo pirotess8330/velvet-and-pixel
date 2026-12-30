@@ -1,3 +1,4 @@
+import {portalPage} from "../../../commercial/portal/public-page.mjs";
 import { drainStudioPush } from "../../../commercial/lib/studio-push.mjs";
 import { handleStudio } from '../../../commercial/worker.mjs';
 import catalog from '../.generated/catalog.mjs';
@@ -48,6 +49,8 @@ async function readJson(request) {
   }
 }
 export async function handle(request, env, { fetcher = fetch, waitUntil } = {}) {
+  const customerPage=await portalPage(request,env,fetcher);
+  if(customerPage)return customerPage;
   // Preserve the established legacy-host redirect before dispatching studio routes.
   if (new URL(request.url).origin === env.PUBLIC_ORIGIN) {
     const studio = await handleStudio(request, env, { fetcher, waitUntil });

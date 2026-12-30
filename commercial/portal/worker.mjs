@@ -24,6 +24,7 @@ const headers = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
   "X-Frame-Options": "DENY",
+  "X-Robots-Tag": "noindex, nofollow, noarchive",
 };
 const reply = (data, status = 200, extra = {}) =>
   new Response(JSON.stringify(data), {
@@ -100,18 +101,49 @@ export function portalReadiness(env, governance, portalReview = review) {
   const missing = [];
   if (!governanceReadiness(governance).ready)
     missing.push("website-privacy-review");
+  if (
+    !portalReview.privacyPolicyVersion ||
+    governanceReadiness(governance).privacyVersion !==
+      portalReview.privacyPolicyVersion
+  )
+    missing.push("portal-privacy-policy-version");
   if (portalReview.status !== "approved") missing.push("portal-privacy-review");
+  if (portalReview.approvedCapabilities?.core !== true)
+    missing.push("core-portal-scope-approval");
+  if (
+    env.PORTAL_UPLOADS_ENABLED === "true" &&
+    portalReview.approvedCapabilities?.uploads !== true
+  )
+    missing.push("upload-scope-approval");
+  if (
+    env.PORTAL_EMAIL_ENABLED === "true" &&
+    portalReview.approvedCapabilities?.customerEmail !== true
+  )
+    missing.push("customer-email-scope-approval");
   for (const k of [
     "approvalReference",
     "authenticationReviewReference",
-    "transactionalEmailProvider",
     "processorReviewReference",
     "retentionAndDeletionReference",
-    "privateStorageReviewReference",
     "recoveryProcedureReference",
   ])
     if (!portalReview[k]) missing.push(k);
-  for (const k of ["STUDIO_DB", "STUDIO_PRIVATE_ASSETS", "PORTAL_RATE_SALT"])
+  if (
+    env.PORTAL_EMAIL_ENABLED === "true" &&
+    !portalReview.transactionalEmailProvider
+  )
+    missing.push("transactionalEmailProvider");
+  if (
+    env.PORTAL_EMAIL_ENABLED === "true" &&
+    (!env.PORTAL_EMAIL_URL || !env.PORTAL_EMAIL_TOKEN)
+  )
+    missing.push("transactional-email-configuration");
+  if (env.PORTAL_UPLOADS_ENABLED === "true") {
+    if (!portalReview.privateStorageReviewReference)
+      missing.push("privateStorageReviewReference");
+    if (!env.STUDIO_PRIVATE_ASSETS) missing.push("STUDIO_PRIVATE_ASSETS");
+  }
+  for (const k of ["STUDIO_DB", "PORTAL_RATE_SALT"])
     if (!env[k]) missing.push(k);
   if (env.PORTAL_ENABLED !== "true") missing.push("PORTAL_ENABLED");
   return { ready: !missing.length, missing };
@@ -333,6 +365,13 @@ export async function handlePortal(
     if (!isAdmin && request.method === "GET" && u.pathname === base + "/config")
       return reply({
         enabled: portalReadiness(env, governance, portalReview).ready,
+        uploadsEnabled:
+          portalReadiness(env, governance, portalReview).ready &&
+          env.PORTAL_UPLOADS_ENABLED === "true" &&
+          Boolean(env.STUDIO_PRIVATE_ASSETS),
+        emailEnabled:
+          portalReadiness(env, governance, portalReview).ready &&
+          env.PORTAL_EMAIL_ENABLED === "true",
       });
     let owner;
     if (isAdmin) {
@@ -348,6 +387,12 @@ export async function handlePortal(
       return reply({
         ...readiness,
         ownerPreparation: await ownerPreparationReadiness(env),
+        capabilities: {
+          uploads:
+            env.PORTAL_UPLOADS_ENABLED === "true" &&
+            Boolean(env.STUDIO_PRIVATE_ASSETS),
+          customerEmail: env.PORTAL_EMAIL_ENABLED === "true",
+        },
       });
     const preparationAllowed =
       isAdmin &&
@@ -360,6 +405,16 @@ export async function handlePortal(
     )
       throw err(
         "Customer onboarding is not activated. Please contact the studio.",
+        503,
+      );
+    if (
+      ["assets", "asset-review", "download"].includes(
+        u.pathname.split("/").pop(),
+      ) &&
+      (env.PORTAL_UPLOADS_ENABLED !== "true" || !env.STUDIO_PRIVATE_ASSETS)
+    )
+      throw err(
+        "File uploads and downloads are not activated. Contact the studio.",
         503,
       );
     if (!["GET", "POST", "PUT"].includes(request.method))
@@ -1075,6 +1130,8 @@ export async function handlePortal(
     }
     const project = u.searchParams.get("project");
     await membership(env, project, s.customer_id);
+    if (u.pathname === base + "/proposal-response" && request.method === "POST")
+      await rate(env, request, "discussion-response", s.customer_id, 30);
     const converted = await conversion({
       request,
       env,

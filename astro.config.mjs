@@ -5,5 +5,11 @@ export default defineConfig({
   base: "/",
   trailingSlash: "always",
   output: "static",
-  integrations: [sitemap({ filter: (page) => !page.endsWith("/404/") })],
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        !page.endsWith("/404/") &&
+        !new URL(page).pathname.startsWith("/portal/"),
+    }),
+  ],
 });

@@ -47,6 +47,14 @@ const server = createServer(async (req, res) => {
       res.end(Buffer.from(await response.arrayBuffer()));
       return;
     }
+    if (process.env.PORTAL_REVIEW_ORIGIN) {
+      const upstream = await fetch(
+        new URL(req.url, process.env.PORTAL_REVIEW_ORIGIN),
+      );
+      res.writeHead(upstream.status, Object.fromEntries(upstream.headers));
+      res.end(Buffer.from(await upstream.arrayBuffer()));
+      return;
+    }
     let file = resolve(root, "." + decodeURIComponent(u.pathname));
     if (!file.startsWith(root + "/")) {
       res.writeHead(403);
@@ -113,7 +121,9 @@ try {
     .fill("Synthetic browser-test business, not a real customer.");
   await page.getByRole("button", { name: "Save draft", exact: true }).click();
   await page
-    .getByText("Saved. You can return using a fresh sign-in link.")
+    .getByText(
+      "Saved. Return while signed in, or ask the studio for a new invitation.",
+    )
     .waitFor();
   await page.reload();
   await page.locator("#portal-projects").waitFor({ state: "visible" });
@@ -197,6 +207,7 @@ try {
   const adminPage = await context.newPage();
   adminPage.setDefaultTimeout(10000);
   await adminPage.goto(origin + "/admin/marketing/studio/portal");
+  await adminPage.locator('[data-owner-view="requirements"]').click();
   await adminPage
     .locator("#desk")
     .waitFor({ state: "visible", timeout: 10000 })
@@ -227,9 +238,7 @@ try {
     .click();
   const reviewed = await reviewResponse;
   assert.equal(reviewed.status(), 200, await reviewed.text());
-  await adminPage
-    .getByText("Project loaded. Internal evidence is private.")
-    .waitFor();
+  await adminPage.getByText("Questionnaire review saved.").waitFor();
   await adminPage.screenshot({
     path: output + "/desktop-admin-onboarding.png",
     fullPage: true,

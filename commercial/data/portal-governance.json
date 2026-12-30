@@ -1,10 +1,16 @@
 {
   "status": "pending",
   "approvalReference": null,
-  "authenticationReviewReference": null,
+  "authenticationReviewReference": "staged-invitation-session-tenant-isolation-review-v1",
   "transactionalEmailProvider": null,
-  "processorReviewReference": null,
-  "retentionAndDeletionReference": null,
+  "processorReviewReference": "existing-cloudflare-workers-d1-core-portal-review-v1",
+  "retentionAndDeletionReference": "private-portal-manual-retention-export-deletion-addendum-v1",
   "privateStorageReviewReference": null,
-  "recoveryProcedureReference": null
+  "recoveryProcedureReference": "manual-revocation-and-verified-contact-recovery-procedure-v1",
+  "privacyPolicyVersion": "1.2",
+  "approvedCapabilities": {
+    "core": false,
+    "uploads": false,
+    "customerEmail": false
+  }
 }

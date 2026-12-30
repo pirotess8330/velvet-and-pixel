@@ -34,7 +34,7 @@ import { ownerPreparationReadiness } from "./portal/preparation.mjs";
 import { recordEmailInquiry } from "./lib/email-inquiries.mjs";
 const admin = "/admin/marketing/studio";
 const security = {
-  "X-VP-Studio-Release": "direct-inquiry-v1.1-ui4",
+  "X-VP-Studio-Release": "studio-customer-portal-staged-v1",
   "Cache-Control": "private, no-store",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
