@@ -94,7 +94,7 @@ export function validateProposal(input) {
   });
   return out;
 }
-export async function pricingFor(db, project, content, data = catalog) {
+export async function projectEligibility(db, project) {
   const association = await db
     .prepare(
       "SELECT b.id,b.customer_id,b.profile FROM studio_projects p JOIN studio_businesses b ON b.id=p.business_id WHERE p.id=?",
@@ -108,6 +108,10 @@ export async function pricingFor(db, project, content, data = catalog) {
     )
     .bind(association.id, association.customer_id)
     .first();
+  return { association, eligibility };
+}
+export async function pricingFor(db, project, content, data = catalog) {
+  const {association, eligibility} = await projectEligibility(db, project);
   const approved = Boolean(eligibility?.state === "approved");
   const selection = {
     ...content.selection,

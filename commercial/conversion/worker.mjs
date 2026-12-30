@@ -2,6 +2,7 @@ import { catalog } from "../lib/pricing.mjs";
 import {
   validateProposal,
   pricingFor,
+  projectEligibility,
   customerSnapshot,
   formalBlockers,
   hash,
@@ -78,7 +79,9 @@ export async function conversion({
     ).results;
   if (route === "proposal" && admin && request.method === "GET") {
     const d = await draft();
+    const local = await projectEligibility(db, project);
     return reply({
+      eligibility: { businessId: local.association.id, state: local.eligibility?.state || "not-reviewed" },
       draft: d
         ? {
             revision: d.revision,

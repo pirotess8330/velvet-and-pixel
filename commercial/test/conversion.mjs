@@ -76,6 +76,7 @@ assert.equal(
   f.sqlite.prepare("SELECT count(*) n FROM studio_proposal_versions").get().n,
   0,
 );
+assert.deepEqual((await (await admin('proposal?project=alice')).json()).eligibility,{businessId:'alice',state:'not-reviewed'});
 assert.equal(saved.pricing.estimate.baseCents, 50000);
 assert.equal(saved.pricing.eligibilityStatus, "standard");
 assert.ok(saved.pricing.proposedUpgradeIds.length);
@@ -101,6 +102,7 @@ const version = (await r.json()).versionId;
 assert.equal((await f.request("proposal-preview?project=alice")).status, 405);
 let customer = await (await f.request("proposals?project=alice")).json();
 assert.equal(customer.versions.length, 1);
+assert.equal(customer.eligibility, undefined, 'owner review metadata is not a customer API field');
 assert.ok(!JSON.stringify(customer).includes("DO-NOT-EXPOSE"));
 assert.ok(!JSON.stringify(customer).includes("eligibilityReference"));
 assert.equal(customer.versions[0].snapshot.acceptanceEnabled, false);
@@ -229,6 +231,7 @@ assert.equal(
   ).eligibilityStatus,
   "approved",
 );
+assert.deepEqual((await (await admin('proposal?project=alice')).json()).eligibility,{businessId:'alice',state:'approved'});
 const shared = await admin("proposal-share", {
   projectId: "alice",
   revision: 4,
