@@ -1,3 +1,4 @@
+import { ownerProposalSummary } from "./owner-proposal.mjs";
 import { conversion } from "../conversion/worker.mjs";
 import { customerProgress } from "./customer-progress.mjs";
 import { authorize, requireMutation } from "../../admin/marketing/src/auth.mjs";
@@ -932,6 +933,7 @@ export async function handlePortal(
       if (converted) return converted;
       if (u.pathname === admin + "/onboarding" && request.method === "GET")
         return reply({
+          proposal: await ownerProposalSummary(env.STUDIO_DB, project),
           inquiry: await statement(
             env,
             "SELECT i.id,i.status,i.payload FROM studio_inquiries i JOIN studio_inquiry_projects h ON h.inquiry_id=i.id WHERE h.project_id=?",
