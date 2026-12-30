@@ -8,6 +8,18 @@
   "preview_urls": false,
   "routes": [
     {
+      "pattern": "velvetandpixel.com/api/portal/*",
+      "zone_name": "velvetandpixel.com",
+    },
+    {
+      "pattern": "velvetandpixel.com/portal/*",
+      "zone_name": "velvetandpixel.com",
+    },
+    {
+      "pattern": "velvetandpixel.com/portal",
+      "zone_name": "velvetandpixel.com",
+    },
+    {
       "pattern": "velvetandpixel.com/api/studio/*",
       "zone_name": "velvetandpixel.com",
     },
@@ -47,6 +59,7 @@
     "STUDIO_ENABLED": "true",
     "PORTAL_ENABLED": "false",
     "PORTAL_EMAIL_ENABLED": "false",
+    "PORTAL_UPLOADS_ENABLED": "false",
   },
   "triggers": { "crons": ["*/5 * * * *"] },
   "observability": { "enabled": false },

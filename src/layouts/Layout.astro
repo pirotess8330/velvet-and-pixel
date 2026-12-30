@@ -14,6 +14,7 @@ interface Props {
   socialImage?: string;
   socialImageAlt?: string;
   structuredData?: Record<string, unknown>;
+  noIndex?: boolean;
 }
 const {
   title,
@@ -21,6 +22,7 @@ const {
   socialImage = url("social.jpg"),
   socialImageAlt = "Velvet & Pixel in hot-pink neon script",
   structuredData,
+  noIndex = false,
 } = Astro.props;
 const is404 = Astro.url.pathname.replace(/\/$/, "").endsWith("/404");
 const canonical = new URL(
@@ -46,7 +48,11 @@ const nav = [
     <title>{title} · Velvet & Pixel</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {is404 && <meta name="robots" content="noindex" />}
+    {
+      (is404 || noIndex) && (
+        <meta name="robots" content="noindex,nofollow,noarchive" />
+      )
+    }
     <link
       rel="icon"
       type="image/x-icon"
@@ -71,27 +77,36 @@ const nav = [
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(socialImage, Astro.site)} />
     <meta property="og:image:alt" content={socialImageAlt} />
-    {structuredData && (
-      <script
-        type="application/ld+json"
-        set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
-      />
-    )}
+    {
+      structuredData && (
+        <script
+          type="application/ld+json"
+          set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
+        />
+      )
+    }
     <meta name="theme-color" content="#09090b" />
   </head>
   <body>
-    <a class="skip" href="#main">
-      Skip to content
-    </a>
+    <a class="skip" href="#main"> Skip to content </a>
     <header class="header wrap">
       <a class="wordmark" href={url()} aria-label="Velvet & Pixel home">
-        <span class="wordmark-velvet">Velvet &amp;</span>{" "}<span class="wordmark-pixel">Pixel</span>
+        <span class="wordmark-velvet">Velvet &amp;</span>{" "}<span
+          class="wordmark-pixel">Pixel</span
+        >
         <i aria-hidden="true">+</i>
       </a>
-      <SiteNavigation links={nav.map(([path, label]) => ({
-        href: url(path), label,
-        current: !path.includes("#") && (path ? Astro.url.pathname.startsWith(url(path)) : Astro.url.pathname === url()),
-      }))} />
+      <SiteNavigation
+        links={nav.map(([path, label]) => ({
+          href: url(path),
+          label,
+          current:
+            !path.includes("#") &&
+            (path
+              ? Astro.url.pathname.startsWith(url(path))
+              : Astro.url.pathname === url()),
+        }))}
+      />
     </header>
     <main id="main">
       <slot />
@@ -99,7 +114,9 @@ const nav = [
     <footer class="wrap footer">
       <div>
         <a class="wordmark" href={url()} aria-label="Velvet & Pixel home">
-          <span class="wordmark-velvet">Velvet &amp;</span>{" "}<span class="wordmark-pixel">Pixel</span>
+          <span class="wordmark-velvet">Velvet &amp;</span>{" "}<span
+            class="wordmark-pixel">Pixel</span
+          >
         </a>
         <p>Beautifully Strange Software</p>
       </div>
@@ -107,7 +124,9 @@ const nav = [
         <a href={url("apps/")}>Apps & Games</a>
         <a href={url("portfolio/")}>Built by Velvet &amp; Pixel</a>
         <a href={url("portfolio/design-concepts/")}>Design Concepts</a>
-        <a href={url("spokane-local-business-program/")}>Spokane Local Business Program</a>
+        <a href={url("spokane-local-business-program/")}
+          >Spokane Local Business Program</a
+        >
         <a href={url("spokane-creative-network/")}>Spokane Creative Network</a>
         <a href={url("support/")}>Support</a>
         <a href={url("#hire")}>Hire the studio</a>
@@ -121,8 +140,7 @@ const nav = [
             <path
               d="M4 16 16 4M4 4h12v12"
               stroke="currentColor"
-              stroke-width="1.5"
-            />
+              stroke-width="1.5"></path>
           </svg>
         </a>
       </div>
