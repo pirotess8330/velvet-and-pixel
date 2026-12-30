@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "id": "portal-launch-v12-query-20261230",
-  "purpose": "Owner-authorized one-time live verification through scoped queries. Retire after a durable passing receipt; no real customer data, email, upload or payment."
+  "purpose": "One-time owner-authorized launch verification retired after a durable native production receipt. Synthetic records remain private, access revoked and proposal withdrawn. No further verification fixture operations while retired."
 }
