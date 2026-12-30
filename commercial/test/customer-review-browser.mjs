@@ -97,7 +97,7 @@ const content = {
   selection: {
     packageId: "essential-website",
     professionId: "visual-artists",
-    localRequested: false,
+    localRequested: true,
     upgrades: [],
     recurringIds: [catalog.recurring.find(r => r.name === "Website Care").id],
   },
@@ -151,6 +151,8 @@ try {
   await page
     .getByRole("heading", { name: "Synthetic customer proposal · revision 1" })
     .waitFor();
+  assert.match(await page.locator('#portal-proposals').innerText(), /Standard development: \$300.00; proposed Spokane discount: −\$50.00; proposed total: \$250.00/);
+  assert.match(await page.locator('#portal-proposals').innerText(), /Spokane eligibility approval pending/);
   assert.match(await page.locator('#portal-proposals').innerText(), /Separate third-party estimates: \$12.50 one-time; \$9.90\/month/);
   assert.ok(
     !(await page.locator("#portal-proposals").innerText()).includes(
@@ -244,7 +246,7 @@ try {
   }
   const print = await context.newPage();
   await print.goto(origin+'/api/portal/proposal-print?project=alice&version='+shared.versionId);
-  assert.match(await print.locator('tfoot').innerText(), /Total estimated development/);
+  assert.match(await print.locator('tfoot').innerText(), /Proposed total with Spokane discount/);
   assert.match(await print.locator('.due-now').innerText(), /\$0/);
   assert.match(await print.locator('body').innerText(), /Website Care · \$50\/month/);
   for(const width of [390,1440]){await print.setViewportSize({width,height:844});assert.ok(await print.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await print.screenshot({path:out+'/clear-proposal-pricing-'+width+'.png',fullPage:true});}

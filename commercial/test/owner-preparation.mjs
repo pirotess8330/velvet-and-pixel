@@ -101,8 +101,8 @@ const content = {
 response = await admin("proposal-save", { projectId, revision: 0, content });
 assert.equal(response.status, 200, await response.clone().text());
 const saved = await response.json();
-assert.equal(saved.pricing.estimate.baseCents, 50000);
-assert.equal(saved.pricing.eligibilityStatus, "standard");
+assert.equal(saved.pricing.estimate.baseCents, 40000);
+assert.equal(saved.pricing.eligibilityStatus, "pending");
 assert.equal(
   (await admin("proposal-save", { projectId, revision: 0, content })).status,
   409,
