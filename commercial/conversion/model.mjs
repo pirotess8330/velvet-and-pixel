@@ -115,7 +115,7 @@ export async function pricingFor(db, project, content, data = catalog) {
   const approved = Boolean(eligibility?.state === "approved");
   const selection = {
     ...content.selection,
-    localRequested: Boolean(content.selection.localRequested && approved),
+    localRequested: Boolean(content.selection.localRequested),
   };
   const business = JSON.parse(association.profile);
   if (
@@ -143,7 +143,7 @@ export async function pricingFor(db, project, content, data = catalog) {
     );
   if (content.selection.localRequested && !approved)
     blockers.push(
-      "Local Business eligibility is not approved for this business; standard prices are shown.",
+      "Spokane eligibility approval pending. The proposed local discount is conditional and must be confirmed before a formal quote.",
     );
   if (result.recurring.length)
     blockers.push(
@@ -154,8 +154,10 @@ export async function pricingFor(db, project, content, data = catalog) {
       "Individually scoped development price has not been established.",
     );
   const pkg = data.packages.find((p) => p.id === result.packageId);
+  const standard = selection.localRequested ? estimate({...selection, localRequested:false}, data) : null;
   return {
     estimate: result,
+    ...(standard ? {localPricing:{standardBaseCents:standard.baseCents,standardLines:standard.lines,standardTotalCents:standard.oneTimeCents,discountCents:standard.oneTimeCents === null || result.oneTimeCents === null ? null : standard.oneTimeCents-result.oneTimeCents}} : {}),
     scope: [...pkg.scope],
     catalogHash: await hash(data),
     catalogRevision: data.revision,
@@ -165,7 +167,7 @@ export async function pricingFor(db, project, content, data = catalog) {
     },
     proposedUpgradeIds: proposed.map((l) => l.id),
     eligibilityStatus:
-      approved && selection.localRequested ? "approved" : "standard",
+      selection.localRequested ? (approved ? "approved" : "pending") : "standard",
     eligibilityReference: approved ? eligibility.id : null,
     blockers,
     milestones:

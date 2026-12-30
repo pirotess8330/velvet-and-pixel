@@ -31,3 +31,25 @@ assert.match(html,/Final · \$150/);
 assert.match(html,/Website Care · \$50\/month/);
 assert.ok(!html.includes('One-time development estimate'));
 console.log('PASS customer progress state matrix; distinct development breakdown/total, separate recurring costs, no payment requested today and existing proposed payment stages.');
+
+// Conditional proposal math uses the same canonical rates; it never grants eligibility.
+const {fixture} = await import('./fixtures/portal.mjs');
+const {pricingFor,validateProposal,formalBlockers} = await import('../conversion/model.mjs');
+const f=fixture(), project='alice';
+for(const [packageId,upgrades] of [['essential-website',[]],['professional-portfolio',[]],['essential-website',[{id:'search-setup',quantity:1}]],['complex-software',[]]]){
+  const content=validateProposal({title:'Conditional pricing',selection:{packageId,professionId:'visual-artists',localRequested:true,upgrades,recurringIds:[]}});
+  const pricing=await pricingFor(f.env.STUDIO_DB,project,content);
+  assert.equal(pricing.eligibilityStatus,'pending');
+  const local=pricing.localPricing;
+  if(pricing.estimate.oneTimeCents!==null){
+    assert.equal(local.standardBaseCents+local.standardLines.reduce((sum,l)=>sum+l.totalCents,0),local.standardTotalCents);
+    assert.equal(local.standardTotalCents-local.discountCents,pricing.estimate.oneTimeCents);
+  }else{assert.equal(local.discountCents,null);}
+  assert.match(proposalPricing(pricing),/Spokane eligibility approval pending/);
+  assert.ok(formalBlockers({content,pricing}).some(x=>x.includes('approval pending')));
+}
+assert.equal(f.sqlite.prepare('SELECT count(*) n FROM studio_eligibility_reviews').get().n,0);
+// Historical snapshots without comparison metadata retain their original stored amounts.
+assert.ok(!html.includes('Proposed Spokane'));
+assert.match(html,/\$300/);
+console.log('PASS conditional proposal package/add-on arithmetic, null scoped totals, pending formal-review blocker, no automatic eligibility grant, unchanged standard/historical rendering.');

@@ -160,7 +160,7 @@ let r = await call("portal/proposal-save", {
   content,
 });
 assert.equal(r.status, 200, await r.clone().text());
-assert.equal((await r.json()).pricing.estimate.baseCents, 50000);
+assert.equal((await r.json()).pricing.estimate.baseCents, 40000);
 r = await call("portal/proposal-preview?project=" + p.projectId);
 assert.equal(r.status, 200);
 const preview = await r.text();

@@ -77,9 +77,13 @@ assert.equal(
   0,
 );
 assert.deepEqual((await (await admin('proposal?project=alice')).json()).eligibility,{businessId:'alice',state:'not-reviewed'});
-assert.equal(saved.pricing.estimate.baseCents, 50000);
-assert.equal(saved.pricing.eligibilityStatus, "standard");
+assert.equal(saved.pricing.estimate.baseCents, 40000);
+assert.equal(saved.pricing.eligibilityStatus, "pending");
 assert.ok(saved.pricing.proposedUpgradeIds.length);
+assert.equal(saved.pricing.localPricing.standardBaseCents, 50000);
+assert.equal(saved.pricing.localPricing.standardTotalCents - saved.pricing.localPricing.discountCents, saved.pricing.estimate.oneTimeCents);
+assert.equal(f.sqlite.prepare('SELECT count(*) n FROM studio_eligibility_reviews').get().n, 0);
+assert.ok(saved.pricing.blockers.some(x => x.includes('approval pending')));
 assert.equal(
   (await admin("proposal-save", { projectId: "alice", revision: 0, content }))
     .status,
@@ -123,6 +127,10 @@ assert.ok(!html.includes("<script>"));
 assert.ok(html.includes("&lt;script&gt;"));
 assert.ok(!html.includes("NaN"));
 assert.ok(!html.includes("DO-NOT-EXPOSE"));
+assert.match(html, /Standard development subtotal/);
+assert.match(html, /Proposed Spokane Local Business discount/);
+assert.match(html, /Spokane eligibility approval pending/);
+assert.equal(f.sqlite.prepare('SELECT count(*) n FROM studio_eligibility_reviews').get().n, 0);
 assert.match(
   print.headers.get("Content-Security-Policy"),
   /default-src 'none'/,
@@ -176,14 +184,14 @@ r = await admin("proposal-save", {
   content: updated,
 });
 assert.equal(r.status, 200);
-assert.equal((await r.json()).pricing.estimate.baseCents, 100000);
+assert.equal((await r.json()).pricing.estimate.baseCents, 85000);
 assert.equal(
   JSON.parse(
     f.sqlite
       .prepare("SELECT snapshot FROM studio_proposal_versions WHERE id=?")
       .get(version).snapshot,
   ).pricing.estimate.baseCents,
-  50000,
+  40000,
 );
 const parallel = await Promise.all([
   admin("proposal-save", { projectId: "alice", revision: 2, content: updated }),
@@ -325,5 +333,5 @@ assert.throws(
   /Invalid review date/,
 );
 console.log(
-  "Conversion: owner authorization, tenant isolation, CAS races, frozen prices, local eligibility gating, explicit sharing/withdrawal, idempotent nonbinding responses, escaped stationery, immutable draft imports and blocked/deduplicated final artifacts passed. No email, payment or permanent PDF generated.",
+  "Conversion: owner authorization, tenant isolation, CAS races, frozen prices, conditional local proposal pricing without eligibility grants, explicit sharing/withdrawal, idempotent nonbinding responses, escaped stationery, immutable draft imports and blocked/deduplicated final artifacts passed. No email, payment or permanent PDF generated.",
 );

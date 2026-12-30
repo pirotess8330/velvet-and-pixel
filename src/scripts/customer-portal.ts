@@ -1,3 +1,4 @@
+import { localPricingNote } from "../../commercial/conversion/local-pricing.mjs";
 import {
   steps,
   schemaVersion,
@@ -478,6 +479,12 @@ async function proposals() {
         currency: "USD",
       }).format(estimate.monthlyCents / 100) +
       "/month. Payment requested today with this discussion proposal: $0.00. This is not an invoice.";
+    const localPrice = document.createElement("p");
+    if (v.snapshot.pricing.localPricing) {
+      const local = v.snapshot.pricing.localPricing;
+      const usd = (cents: number | null) => cents === null ? "To be confirmed" : new Intl.NumberFormat("en-US", {style:"currency",currency:"USD"}).format(cents / 100);
+      localPrice.textContent = "Standard development: " + usd(local.standardTotalCents) + "; proposed Spokane discount: " + (local.discountCents === null ? "Subject to scope review" : "−" + usd(local.discountCents)) + "; proposed total: " + usd(estimate.oneTimeCents) + ". " + localPricingNote(v.snapshot.pricing);
+    } else localPrice.hidden = true;
     const separateCosts = document.createElement("p");
     if (v.snapshot.content.expenses?.length) {
       const totals = expenseTotals(v.snapshot.content.expenses);
@@ -551,7 +558,7 @@ async function proposals() {
         submit.disabled = completed;
       }
     };
-    box.append(heading, details, pricing, separateCosts, link, form);
+    box.append(heading, details, pricing, localPrice, separateCosts, link, form);
     list.append(box);
   }
 }
