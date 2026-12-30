@@ -245,6 +245,7 @@ run(async () => {
   $("record-email-fields").disabled=!capability.ownerPreparation?.ready;
   $("record-email-state").textContent=capability.ownerPreparation?.ready?"Use details already received by email. This records the inquiry privately and sends no message.":"Private inquiry recording is not ready yet. Your existing email contact remains available.";
   await load();
+  if(new URL(location.href).searchParams.get('view')==='eligibility'){await eligibilityRecords();return;}
   const id = location.hash.slice(1);
   if (/^[a-f0-9-]{36}$/.test(id)) await open(id);
 });
@@ -296,19 +297,23 @@ async function recordEditor(kind,row){
  button('Record publication review',target,async()=>{const body={expectedVersion:row.version,state:state.value,authorizationReference:reference.value};if(state.value==='published')body.releaseEvidence=JSON.parse(evidence.value);await api('/'+kind+'/'+row.id+'/review','POST',body);await communityRecords();});
  button('View private version history',target,async()=>{const result=await api('/'+kind+'/'+row.id+'/history');el('pre',JSON.stringify(result.history,null,2),target);});
 }
-async function eligibilityRecords(){
+async function eligibilityRecords(saved=false){
  const data=await api('/community'),target=$('detail');target.replaceChildren();el('h2','Spokane local business eligibility',target);el('p','Manual owner verification. No unapproved geographic boundary is assumed. This review does not publish a business or retroactively change project pricing.',target);
  if(!data.businesses.length){el('p','Initialize or create business records before reviewing eligibility.',target);return;}
  const businessLabel=el('label','Associated business',target),business=el('select',undefined,businessLabel);for(const row of data.businesses){const o=el('option',JSON.parse(row.profile).name,business);o.value=row.id;}
+ const context=new URL(window.location.href).searchParams,requested=context.get('business');if(requested){if(!data.businesses.some(b=>b.id===requested))throw Error('The requested business is unavailable. Return to the project to choose its business.');business.value=requested;}business.id='eligibility-business';
  const professionLabel=el('label','Professional category',target),profession=el('select',undefined,professionLabel);const config=await api('/catalog');for(const p of config.catalog.professions){const o=el('option',p.name,profession);o.value=p.id;}
+ if(config.catalog.professions.some(p=>p.id===context.get('profession')))profession.value=context.get('profession');profession.id='eligibility-profession';
  const locationLabel=el('label','Qualifying business location (private)',target),location=el('input',undefined,locationLabel);
- const stateLabel=el('label','Eligibility status',target),state=el('select',undefined,stateLabel);for(const value of ['pending-review','approved','not-eligible','requires-updated-verification']){const o=el('option',value,state);o.value=value;}
+ const stateLabel=el('label','Eligibility status',target),state=el('select',undefined,stateLabel);for(const value of ['pending-review','approved','not-eligible','requires-updated-verification']){const o=el('option',({'pending-review':'Needs review',approved:'Approved','not-eligible':'Not eligible','requires-updated-verification':'Needs updated verification'})[value],state);o.value=value;}
+ state.id='eligibility-state';
  const dateLabel=el('label','Verification date',target),date=el('input',undefined,dateLabel);date.type='date';
  const localLabel=el('label','I manually confirm the business location qualifies under the current owner policy',target),local=el('input',undefined,localLabel);local.type='checkbox';
  const creativeLabel=el('label','I confirm this is a qualifying independent small business',target),creative=el('input',undefined,creativeLabel);creative.type='checkbox';
  const quoteLabel=el('label','Associated preliminary quote ID (optional)',target),quote=el('input',undefined,quoteLabel);
  const notesLabel=el('label','Private verification notes',target),notes=el('textarea',undefined,notesLabel);
- button('Append eligibility review',target,async()=>{const row=data.businesses.find(row=>row.id===business.value);await api('/eligibility','POST',{businessId:business.value,customerId:row.customer_id||null,professionId:profession.value,location:location.value,state:state.value,verificationMethod:'owner-manual-review',verifiedAt:date.value||null,locationQualifies:local.checked,independentBusiness:creative.checked,quoteId:quote.value||null,notes:notes.value});await eligibilityRecords();});
+ button('Save eligibility review',target,async()=>{const row=data.businesses.find(row=>row.id===business.value);await api('/eligibility','POST',{businessId:business.value,customerId:row.customer_id||null,professionId:profession.value,location:location.value,state:state.value,verificationMethod:'owner-manual-review',verifiedAt:date.value||null,locationQualifies:local.checked,independentBusiness:creative.checked,quoteId:quote.value||null,notes:notes.value});await eligibilityRecords(true);});
+ if(context.get('returnProject')){const back=el('a',saved?'Return to proposal and update estimate':'Return to proposal',target);back.id='eligibility-return';const query=new URLSearchParams({project:context.get('returnProject'),view:'proposal'});if(saved)query.set('updateLocal','1');back.href='/admin/marketing/studio/portal?'+query.toString();}if(saved)el('p','Eligibility review saved. Return to the proposal to update its private estimate. Shared proposals are unchanged until you share a new version.',target);
  el('h3','Review history',target);for(const review of data.eligibility)el('pre',JSON.stringify(review,null,2),target);
 }
 $('community-records').addEventListener('click',()=>run(communityRecords));
