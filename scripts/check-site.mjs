@@ -10,6 +10,10 @@ const publicProductURLs = new Set(
   productWebsites.filter(isPublicWebsite).map((site) => site.url),
 );
 const root = path.resolve("dist");
+const portalShell = await readFile(path.join(root, "portal/index.html"), "utf8");
+const portalScripts = [...portalShell.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
+assert.ok(portalScripts.some((script) => /src="[^" ]*SiteNavigation\.astro_[^"]+\.js"/.test(script[1])), "Portal mobile menu must be an external same-origin script allowed by its CSP");
+assert.ok(portalScripts.every((script) => !script[2].trim()), "Portal must not rely on inline scripts blocked by its CSP");
 const base = `${(config.base || "/").replace(/\/+$/, "")}/`;
 const origin = new URL(config.site).origin;
 async function walk(dir) {
