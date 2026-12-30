@@ -18,7 +18,8 @@ const env={WORKERS_CI:'1',WORKERS_CI_BRANCH:'main',WORKERS_CI_COMMIT_SHA:'a'.rep
 const calls=[],logs=[];
 function execute(_command,args,options){
  assert.equal(options.cwd,root);assert.ok(args.includes('--remote'));assert.equal(args[args.indexOf('--config')+1],'admin/marketing/wrangler.jsonc');
- const sql=fs.readFileSync(args[args.indexOf('--file')+1],'utf8');calls.push(sql);
+ assert.ok(args.includes('--command'));assert.ok(!args.includes('--file'));
+ const sql=args[args.indexOf('--command')+1];calls.push(sql);
  assert.ok(!/DROP |DELETE |ALTER |TRIGGER /i.test(sql));
  const results=/^SELECT/.test(sql)?f.sqlite.prepare(sql).all(): (f.sqlite.exec(sql),[]);
  return JSON.stringify([{success:true,results}]);

@@ -26,11 +26,8 @@ export async function runLaunchCheck({root = process.cwd(), env = process.env, e
   if (!plan) { log("Live customer verification retired or outside approved native main build."); return {run:false}; }
   const fixture = plan.id, project = fixture + "-project", version = fixture + "-version", passed = fixture + "-passed", actor = "owner-authorized-technical-verification";
   let seeded = false, stage = "preflight", cookie = "";
-  const directory = fs.mkdtempSync(path.join(root, ".portal-launch-"));
   function sql(command) {
-    const file = path.join(directory, "check.sql");
-    fs.writeFileSync(file, command, {mode:0o600});
-    const raw = execute("npx", ["--yes", "wrangler@4.171.0", "d1", "execute", "STUDIO_DB", "--remote", "--config", "admin/marketing/wrangler.jsonc", "--file", file, "--json"], {cwd:root, env:{...env,CI:"true"}, encoding:"utf8", stdio:["ignore","pipe","pipe"]});
+    const raw = execute("npx", ["--yes", "wrangler@4.171.0", "d1", "execute", "STUDIO_DB", "--remote", "--config", "admin/marketing/wrangler.jsonc", "--command", command, "--json"], {cwd:root, env:{...env,CI:"true"}, encoding:"utf8", stdio:["ignore","pipe","pipe"]});
     const rows = JSON.parse(raw);
     if (!Array.isArray(rows) || !rows.length || rows.some(r => r.success !== true)) throw Error();
     return rows;
@@ -40,19 +37,23 @@ export async function runLaunchCheck({root = process.cwd(), env = process.env, e
     if (r.status !== expected) throw Error();
     return r;
   }
-  function cleanup() {
+  function cleanup(target = fixture) {
     const stamp = Math.floor(Date.now()/1000);
-    sql(`UPDATE studio_portal_memberships SET state='revoked' WHERE project_id=${quote(project)} AND customer_id=${quote(fixture)};
-UPDATE studio_portal_tokens SET revoked_at=${stamp} WHERE customer_id=${quote(fixture)};
-UPDATE studio_portal_sessions SET revoked_at=${stamp} WHERE customer_id=${quote(fixture)};
-UPDATE studio_proposal_publications SET state='withdrawn',withdrawn_at=${stamp},withdrawal_reason='Synthetic launch verification complete; not a customer proposal' WHERE version_id=${quote(version)};`);
+    sql(`UPDATE studio_portal_memberships SET state='revoked' WHERE project_id=${quote(target + "-project")} AND customer_id=${quote(target)};
+UPDATE studio_portal_tokens SET revoked_at=${stamp} WHERE customer_id=${quote(target)};
+UPDATE studio_portal_sessions SET revoked_at=${stamp} WHERE customer_id=${quote(target)};
+UPDATE studio_proposal_publications SET state='withdrawn',withdrawn_at=${stamp},withdrawal_reason='Synthetic launch verification complete; not a customer proposal' WHERE version_id=${quote(target + "-version")};`);
   }
   try {
     const config = await (await request("config")).json();
     if (!config.enabled || config.uploadsEnabled || config.emailEnabled) throw Error();
     const policy = await fetcher(origin + "/privacy/website/", {signal:AbortSignal.timeout(20000)});
     if (!policy.ok || !(await policy.text()).includes("Version 1.2")) throw Error();
-    if (sql(`SELECT count(*) n FROM studio_portal_events WHERE id=${quote(passed)} AND kind='launch-verification-passed'`)[0].results[0].n === 1) { log("PASS prior durable live customer verification; no repeat fixture created."); return {run:true,previouslyPassed:true}; }
+    const previous = sql(`SELECT count(*) n FROM studio_portal_events WHERE id=${quote(passed)} AND kind='launch-verification-passed'`)[0].results[0].n;
+    if (![0,1].includes(previous)) throw Error();
+    if (previous === 1) { log("PASS prior durable live customer verification; no repeat fixture created."); return {run:true,previouslyPassed:true}; }
+    // Safely revoke only the earlier technical attempt, if any rows were created.
+    cleanup("portal-launch-v12-20261230");
     stage = "synthetic-fixture";
     const stamp = Math.floor(Date.now()/1000), date = new Date().toISOString(), raw = randomBytes(32).toString("base64url"), digest = createHash("sha256").update(raw).digest("hex");
     const content = validateProposal({title:"Technical launch check — not a customer proposal",summary:"Synthetic verification only",deliverables:"No commissioned work",internalNotes:"PRIVATE-LAUNCH-NOTE",selection:{packageId:"essential-website",professionId:"visual-artists",localRequested:false,upgrades:[],recurringIds:[]}});
@@ -110,7 +111,6 @@ UPDATE studio_proposal_publications SET state='withdrawn',withdrawn_at=${stamp},
   } finally {
     try { if (seeded) cleanup(); }
     catch { throw Error("Synthetic verification cleanup could not be confirmed; inspect its scoped membership/session revocation. Provider output is withheld."); }
-    finally { fs.rmSync(directory,{recursive:true,force:true}); }
   }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) await runLaunchCheck();
