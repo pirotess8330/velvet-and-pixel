@@ -1,6 +1,6 @@
 {
-  "status": "pending",
-  "approvalReference": null,
+  "status": "approved",
+  "approvalReference": "owner-explicit-customer-portal-amendment-v1.2-and-activation",
   "authenticationReviewReference": "staged-invitation-session-tenant-isolation-review-v1",
   "transactionalEmailProvider": null,
   "processorReviewReference": "existing-cloudflare-workers-d1-core-portal-review-v1",
@@ -9,7 +9,7 @@
   "recoveryProcedureReference": "manual-revocation-and-verified-contact-recovery-procedure-v1",
   "privacyPolicyVersion": "1.2",
   "approvedCapabilities": {
-    "core": false,
+    "core": true,
     "uploads": false,
     "customerEmail": false
   }

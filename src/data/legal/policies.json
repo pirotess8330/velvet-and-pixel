@@ -8,7 +8,7 @@
       "title": "Website Privacy Policy",
       "route": "/privacy/website/",
       "status": "approved",
-      "currentVersion": "1.1",
+      "currentVersion": "1.2",
       "versions": [
         {
           "version": "1.0",
@@ -364,20 +364,20 @@
         },
         {
           "version": "1.2",
-          "status": "draft",
-          "approvedAt": null,
-          "effectiveDate": null,
+          "status": "approved",
+          "approvedAt": "2026-12-30T02:24:00.058908+00:00",
+          "effectiveDate": "2026-12-29",
           "publicationTimeZone": "America/Los_Angeles",
-          "approvalReference": null,
-          "legalReviewReference": null,
-          "approvalType": "pending owner review; not approved or published",
-          "versionLabel": "Version 1.2 — customer portal amendment (draft)",
+          "approvalReference": "owner-explicit-customer-portal-amendment-v1.2-and-activation",
+          "legalReviewReference": "owner-approved-content-v1.2",
+          "approvalType": "owner-content-approval; no independent counsel review asserted",
+          "versionLabel": "Version 1.2",
           "metadata": [
-            "Effective date: pending approval and publication",
+            "Effective date: December 29, 2026",
             "Business operator: La Rompe Corazones LLC, doing business as Velvet & Pixel",
             "Website: www.velvetandpixel.com"
           ],
-          "contentSha256": "72cd5e31d225c3e0f9a9eb42162390a499427445df500fa53f00e6d97fed65f4",
+          "contentSha256": "277fe9922075eb135b98c3ecb462808a222f7825cbac96e0e5289bf5972a07ac",
           "sections": [
             {
               "heading": "1. Introduction",
