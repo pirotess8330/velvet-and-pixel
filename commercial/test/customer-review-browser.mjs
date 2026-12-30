@@ -263,6 +263,7 @@ try {
   await ownerPage.locator('#copy-invitation').click();
   await ownerPage.getByText('Automatic copy is unavailable.',{exact:false}).waitFor();
   assert.equal(await ownerPage.locator('#invitation').evaluate(e=>e.selectionEnd-e.selectionStart),privateLink.length);
+  assert.equal(await ownerPage.locator('#copy-invitation').innerText(),'Copy link');
   assert.ok(await ownerPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await ownerContext.close();
   const raw = new URL(invite.url).hash.slice(7);
