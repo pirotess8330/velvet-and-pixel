@@ -17,6 +17,8 @@ assert.match(get({},1).message,/Waiting for the studio/);
 assert.match(get({},2).message,/Online signing is not available/);
 assert.equal(get({},3).view,null);assert.equal(get({uploadsEnabled:true},3).view,'assets');
 assert.match(get({},4).message,/does not request or collect payment/);
+assert.match(get({items:[{item:'initial-payment',state:'complete'}]},4).message,/recorded your initial payment/);
+assert.match(get({items:[{item:'initial-payment',state:'waived'}]},4).message,/not needed/);
 assert.match(get({},5).message,/studio will confirm/);
 const recurring=catalog.recurring.find(r=>r.name==='Website Care');
 const e=estimate({packageId:'essential-website',professionId:'visual-artists',upgrades:[],recurringIds:[recurring.id]});

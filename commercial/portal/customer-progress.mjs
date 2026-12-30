@@ -25,11 +25,14 @@ export function customerProgress({items = [], questionnaire, review, proposal, u
   const pricing = proposal?.state === "shared"
     ? result("Proposal and pricing", responses[proposal.action] || "The studio has shared a proposal — review your proposal and pricing.", "proposals")
     : result("Proposal and pricing", proposal ? "The previous proposal was withdrawn — waiting for the studio to share a replacement." : "Waiting for the studio to share your proposal and pricing.");
-  const recorded = (title, keys, completed, pending, view = null) => result(title, keys.every(done) ? completed : pending, keys.every(done) ? null : view, keys.every(done));
+  const recorded = (title, keys, completed, pending, view = null) => {
+    const waived = keys.length <= 2 && keys.every(key => items.some(i => i.item === key && i.state === "waived"));
+    return result(title, waived ? "The studio has marked this step as not needed." : keys.every(done) ? completed : pending, keys.every(done) ? null : view, keys.every(done));
+  };
   return [requirements, pricing,
     recorded("Project agreement", ["agreement"], "Agreement preparation has been recorded by the studio.", "The studio will arrange your project agreement. Online signing is not available here."),
     recorded("Brand assets", ["brand-assets", "content"], "The studio has recorded the required branding files and content.", uploadsEnabled ? "Provide the branding files and content requested by the studio." : "The studio will arrange your branding files and content separately. Uploads are not available here.", uploadsEnabled ? "assets" : null),
-    recorded("Initial payment", ["initial-payment"], "Initial payment has been recorded by the studio (or marked not needed).", "The studio will arrange any initial payment separately. This portal does not request or collect payment."),
+    recorded("Initial payment", ["initial-payment"], "The studio has recorded your initial payment.", "The studio will arrange any initial payment separately. This portal does not request or collect payment."),
     recorded("Ready for development", milestones["Ready for development"], "The studio has marked project preparation complete.", "The studio will confirm when project preparation is complete."),
   ];
 }
