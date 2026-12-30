@@ -116,6 +116,7 @@ export function fixture() {
   const portalReview = {
     status: "approved",
     privacyPolicyVersion: "synthetic-test-v1",
+    approvedCapabilities: { core: true, uploads: true, customerEmail: true },
     ...Object.fromEntries(
       [
         "approvalReference",

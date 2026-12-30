@@ -1,8 +1,34 @@
 import assert from "node:assert/strict";
 import {
-  runPortalSetup,
+  runPortalSetup as runProductionPortalSetup,
   corePortalTables,
 } from "../scripts/portal-core-setup.mjs";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+const root = fs.mkdtempSync(path.join(os.tmpdir(), "vp-core-setup-test-"));
+for (const dir of ["commercial/data", "admin/marketing"])
+  fs.mkdirSync(path.join(root, dir), { recursive: true });
+const manifest = JSON.parse(
+  fs.readFileSync("commercial/data/portal-core-setup.json"),
+);
+manifest.enabled = true;
+fs.writeFileSync(
+  path.join(root, "commercial/data/portal-core-setup.json"),
+  JSON.stringify(manifest),
+);
+fs.writeFileSync(
+  path.join(root, "admin/marketing/wrangler.jsonc"),
+  fs
+    .readFileSync("admin/marketing/wrangler.jsonc", "utf8")
+    .replace(
+      /("PORTAL_(?:ENABLED|EMAIL_ENABLED|UPLOADS_ENABLED)":\s*)"true"/g,
+      '$1"false"',
+    ),
+);
+const runPortalSetup = (options) =>
+  runProductionPortalSetup({ root, ...options });
+process.on("exit", () => fs.rmSync(root, { recursive: true, force: true }));
 const env = {
   WORKERS_CI: "1",
   WORKERS_CI_BRANCH: "main",

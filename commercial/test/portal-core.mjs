@@ -35,6 +35,22 @@ f.env.PORTAL_UPLOADS_ENABLED = "false";
 f.env.PORTAL_EMAIL_ENABLED = "true";
 assert.equal(portalReadiness(f.env, f.options.governance, review).ready, false);
 f.env.PORTAL_EMAIL_ENABLED = "false";
+assert.equal(
+  portalReadiness(f.env, f.options.governance, {
+    ...review,
+    approvedCapabilities: { core: false, uploads: false, customerEmail: false },
+  }).ready,
+  false,
+  "core access requires its own scope approval",
+);
+f.env.PORTAL_UPLOADS_ENABLED = "true";
+assert.ok(
+  portalReadiness(f.env, f.options.governance, {
+    ...review,
+    approvedCapabilities: { core: true, uploads: false, customerEmail: false },
+  }).missing.includes("upload-scope-approval"),
+);
+f.env.PORTAL_UPLOADS_ENABLED = "false";
 let fetched;
 const request = new Request(
   f.env.PUBLIC_ORIGIN + "/portal/?token=do-not-forward",

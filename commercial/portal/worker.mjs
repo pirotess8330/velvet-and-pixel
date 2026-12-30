@@ -108,6 +108,18 @@ export function portalReadiness(env, governance, portalReview = review) {
   )
     missing.push("portal-privacy-policy-version");
   if (portalReview.status !== "approved") missing.push("portal-privacy-review");
+  if (portalReview.approvedCapabilities?.core !== true)
+    missing.push("core-portal-scope-approval");
+  if (
+    env.PORTAL_UPLOADS_ENABLED === "true" &&
+    portalReview.approvedCapabilities?.uploads !== true
+  )
+    missing.push("upload-scope-approval");
+  if (
+    env.PORTAL_EMAIL_ENABLED === "true" &&
+    portalReview.approvedCapabilities?.customerEmail !== true
+  )
+    missing.push("customer-email-scope-approval");
   for (const k of [
     "approvalReference",
     "authenticationReviewReference",
