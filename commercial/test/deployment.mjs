@@ -81,7 +81,8 @@ assert.equal(
   JSON.parse(fs.readFileSync("commercial/data/native-build.json")).enabled,
   false,
 );
-assert.equal(deployed.vars.PORTAL_ENABLED, "false");
+assert.equal(deployed.vars.PORTAL_ENABLED, "true");
+assert.equal(deployed.vars.PORTAL_UPLOADS_ENABLED, "false");
 assert.equal(deployed.vars.PORTAL_EMAIL_ENABLED, "false");
 assert(config.includes('"CAMPAIGN_STATE"'));
 assert(config.includes('"keep_vars": true'));

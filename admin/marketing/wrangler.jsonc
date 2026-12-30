@@ -57,7 +57,7 @@
     "STUDIO_NOTIFY_TRANSPORT": "cloudflare-email",
     "STUDIO_NOTIFY_FROM": "projects@velvetandpixel.com",
     "STUDIO_ENABLED": "true",
-    "PORTAL_ENABLED": "false",
+    "PORTAL_ENABLED": "true",
     "PORTAL_EMAIL_ENABLED": "false",
     "PORTAL_UPLOADS_ENABLED": "false",
   },

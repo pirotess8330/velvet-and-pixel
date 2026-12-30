@@ -28,7 +28,8 @@ export function nativeBuildFixture() {
     config,
     fs
       .readFileSync(config, "utf8")
-      .replace('"STUDIO_ENABLED": "true"', '"STUDIO_ENABLED": "false"'),
+      .replace('"STUDIO_ENABLED": "true"', '"STUDIO_ENABLED": "false"')
+      .replace('"PORTAL_ENABLED": "true"', '"PORTAL_ENABLED": "false"'),
   );
   return {
     root,
