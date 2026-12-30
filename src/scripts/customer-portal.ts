@@ -479,6 +479,7 @@ async function proposals() {
         currency: "USD",
       }).format(estimate.monthlyCents / 100) +
       "/month. Payment requested today with this discussion proposal: $0.00. This is not an invoice.";
+    if (v.snapshot.pricing.customDevelopment) pricing.textContent += " Development base is an owner-entered estimate for individually scoped work; final scope and pricing review remain required.";
     const localPrice = document.createElement("p");
     if (v.snapshot.pricing.localPricing) {
       const local = v.snapshot.pricing.localPricing;

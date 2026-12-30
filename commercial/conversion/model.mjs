@@ -1,3 +1,4 @@
+import { customDevelopmentAmount } from "./custom-development.mjs";
 import { catalog, estimate, proposedMilestones } from "../lib/pricing.mjs";
 import governance from "../data/catalog-governance.json" with { type: "json" };
 import operations from "../contracts/future-operations.json" with { type: "json" };
@@ -38,6 +39,7 @@ export function validateProposal(input) {
     "selection",
     "expenses",
     "reviewBy",
+    "customDevelopmentCents",
   ];
   if (
     !input ||
@@ -60,6 +62,8 @@ export function validateProposal(input) {
   if (!out.title) throw fail("A proposal title is required.");
   out.selection = structuredClone(input.selection);
   estimate(out.selection); // Existing canonical validation and nonduplication.
+  const custom = customDevelopmentAmount(input.customDevelopmentCents, catalog.packages.find(p => p.id === out.selection.packageId), out.selection.localRequested);
+  if (custom !== undefined) out.customDevelopmentCents = custom;
   if (input.reviewBy) {
     out.reviewBy = clean(input.reviewBy, "review date", 10);
     if (
@@ -129,7 +133,17 @@ export async function pricingFor(db, project, content, data = catalog) {
       "Heartbreaker hosting affiliation must be verified in the business record.",
     );
   const result = estimate(selection, data),
-    blockers = [];
+    blockers = [],
+    pkg = data.packages.find(p => p.id === result.packageId),
+    custom = customDevelopmentAmount(content.customDevelopmentCents, pkg, selection.localRequested);
+  if (custom !== undefined) {
+    const total = custom + result.lines.reduce((sum, line) => sum + line.totalCents, 0);
+    if (total > 100000000) throw fail("Development estimate including additional work must not exceed $1,000,000.00.");
+    result.baseCents = custom;
+    result.oneTimeCents = total;
+    result.combinedPeriodCents = total + result.recurringPeriodCents;
+    blockers.push("Owner-entered development estimate requires final scope and price review.");
+  }
   const proposed = result.lines.filter(
     (l) => !governance.establishedUpgradeExceptions.includes(l.id),
   );
@@ -153,10 +167,10 @@ export async function pricingFor(db, project, content, data = catalog) {
     blockers.push(
       "Individually scoped development price has not been established.",
     );
-  const pkg = data.packages.find((p) => p.id === result.packageId);
   const standard = selection.localRequested ? estimate({...selection, localRequested:false}, data) : null;
   return {
     estimate: result,
+    ...(custom !== undefined ? {customDevelopment:true} : {}),
     ...(standard ? {localPricing:{standardBaseCents:standard.baseCents,standardLines:standard.lines,standardTotalCents:standard.oneTimeCents,discountCents:standard.oneTimeCents === null || result.oneTimeCents === null ? null : standard.oneTimeCents-result.oneTimeCents}} : {}),
     scope: [...pkg.scope],
     catalogHash: await hash(data),
