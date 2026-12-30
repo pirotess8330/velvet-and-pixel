@@ -90,6 +90,7 @@ const admin = async (route, body) => {
 };
 const content = {
   title: "Synthetic customer proposal",
+  expenses: [{description:"Domain estimate",cents:1250,frequency:"once"},{description:"Paid plugin estimate",cents:990,frequency:"monthly"}],
   summary: "Original shared project brief",
   deliverables: "Portfolio and contact pages",
   internalNotes: "PRIVATE-OWNER-NOTE",
@@ -150,6 +151,7 @@ try {
   await page
     .getByRole("heading", { name: "Synthetic customer proposal · revision 1" })
     .waitFor();
+  assert.match(await page.locator('#portal-proposals').innerText(), /Separate third-party estimates: \$12.50 one-time; \$9.90\/month/);
   assert.ok(
     !(await page.locator("#portal-proposals").innerText()).includes(
       "PRIVATE-OWNER-NOTE",

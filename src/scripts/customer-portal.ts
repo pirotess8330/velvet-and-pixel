@@ -4,6 +4,7 @@ import {
   visible,
   choiceLabel,
 } from "../../commercial/portal/questionnaire.mjs";
+import { expenseTotals } from "../../commercial/conversion/expenses.mjs";
 const el = (id: string) => document.getElementById(id)!;
 const show = (id: string, yes: boolean) => {
   el(id).hidden = !yes;
@@ -477,6 +478,12 @@ async function proposals() {
         currency: "USD",
       }).format(estimate.monthlyCents / 100) +
       "/month. Payment requested today with this discussion proposal: $0.00. This is not an invoice.";
+    const separateCosts = document.createElement("p");
+    if (v.snapshot.content.expenses?.length) {
+      const totals = expenseTotals(v.snapshot.content.expenses);
+      const dollars = (cents: number) => new Intl.NumberFormat("en-US", {style:"currency",currency:"USD"}).format(cents / 100);
+      separateCosts.textContent = "Separate third-party estimates: " + dollars(totals.onceCents) + " one-time; " + dollars(totals.monthlyCents) + "/month. These are outside development and care fees. See the full discussion record for each cost.";
+    } else separateCosts.hidden = true;
     link.href =
       "/api/portal/" +
       path("proposal-print") +
@@ -544,7 +551,7 @@ async function proposals() {
         submit.disabled = completed;
       }
     };
-    box.append(heading, details, pricing, link, form);
+    box.append(heading, details, pricing, separateCosts, link, form);
     list.append(box);
   }
 }

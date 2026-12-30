@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {fixture,ownerFixture} from './fixtures/portal.mjs';
+import {handlePortal,issueToken} from '../portal/worker.mjs';
+import {expenseAmount,expenseTotals} from '../conversion/expenses.mjs';
+import {proposalExpenses} from '../conversion/render.mjs';
+for(const [input,cents] of [['12.50',1250],['0.10',10],['.09',9],['12.',1200],['$1,234.56',123456],['1000000',100000000],['0',0]])assert.equal(expenseAmount(input),cents,input);
+for(const input of ['', ' ', '-1','1e2','NaN','Infinity','12.345','1,23','1.000,00','1000000.01','--5'])assert.throws(()=>expenseAmount(input),/USD amount/);
+assert.deepEqual(expenseTotals([{cents:1250,frequency:'once'},{cents:9,frequency:'once'},{cents:999,frequency:'monthly'}]),{onceCents:1259,monthlyCents:999});
+assert.throws(()=>expenseTotals([{cents:-1,frequency:'once'}]));
+const f=fixture(),owner=await ownerFixture(f.env),options={...f.options,fetcher:owner.fetcher};
+async function admin(route,data){return handlePortal(new Request(f.env.PUBLIC_ORIGIN+'/admin/marketing/studio/api/portal/'+route,{method:data?'POST':'GET',headers:{Origin:f.env.PUBLIC_ORIGIN,'Content-Type':'application/json','X-VP-Admin':'1','Cf-Access-Jwt-Assertion':owner.jwt},body:data?JSON.stringify(data):undefined}),f.env,options);}
+const content={title:'Separate cost test',selection:{packageId:'essential-website',professionId:'visual-artists',upgrades:[],recurringIds:[]},expenses:[{description:'Domain <script>unsafe()</script>',cents:1250,frequency:'once'},{description:'Paid plugin',cents:999,frequency:'monthly'}]};
+let r=await admin('proposal-save',{projectId:'alice',revision:0,content});assert.equal(r.status,200);let saved=await r.json();assert.equal(saved.pricing.estimate.oneTimeCents,30000);assert.equal(saved.pricing.estimate.monthlyCents,0);assert.equal(saved.pricing.milestones.payments[0].cents,15000);
+const shared=await(await admin('proposal-share',{projectId:'alice',revision:1})).json();
+const invite=await issueToken(f.env,'alice','alice','fixture');r=await f.request('redeem','POST',{token:invite.token});f.setCookie(r.headers.get('Set-Cookie').split(';')[0]);
+let versions=await(await f.request('proposals?project=alice')).json();assert.deepEqual(versions.versions[0].snapshot.content.expenses,content.expenses);
+const print=await(await f.request('proposal-print?project=alice&version='+shared.versionId)).text();assert.ok(print.includes('&lt;script&gt;unsafe()&lt;/script&gt;'));assert.ok(!print.includes('<script>unsafe()'));
+assert.ok(print.includes('Separate one-time total:'));assert.ok(print.includes('$12.50'));assert.ok(print.includes('$9.99/month'));assert.ok(print.includes('Payment requested today'));
+const changed={...content,expenses:[{description:'New separate cost',cents:2000,frequency:'once'}]};assert.equal((await admin('proposal-save',{projectId:'alice',revision:1,content:changed})).status,200);
+versions=await(await f.request('proposals?project=alice')).json();assert.deepEqual(versions.versions[0].snapshot.content.expenses,content.expenses,'editing draft must not rewrite shared costs');
+assert.equal((await admin('proposal-save',{projectId:'alice',revision:2,content:{...content,expenses:[{description:'Invalid',cents:1.5,frequency:'once'}]}})).status,400);
+assert.equal((await admin('proposal-save',{projectId:'alice',revision:2,content:{...content,expenses:Array(21).fill(content.expenses[0])}})).status,400);
+assert.equal((await admin('proposal-save',{projectId:'alice',revision:2,content:{...content,expenses:[]}})).status,200);
+const draft=await(await admin('proposal?project=alice')).json();assert.deepEqual(draft.draft.content.expenses,[]);
+assert.equal(proposalExpenses([]),'');
+console.log('PASS exact USD cents, invalid amounts, separate one-time/monthly totals, existing server contract/limits, no fee/deposit changes, escaped customer output, frozen shared costs and deliberate draft removal.');

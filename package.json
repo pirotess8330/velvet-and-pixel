@@ -23,7 +23,7 @@
     "test:commercial": "node commercial/test/pricing.mjs && node commercial/test/worker.mjs && node commercial/test/inquiry-delivery.mjs && node commercial/test/readiness.mjs && node commercial/test/studio-push.mjs && node commercial/test/activation.mjs",
     "test:deployment": "node commercial/test/deployment.mjs && node commercial/test/native-build.mjs && node commercial/test/turnstile-alignment.mjs && node commercial/test/recovery-audit.mjs && node commercial/test/push-setup.mjs && node commercial/test/portal-core-setup.mjs && node commercial/test/portal-launch-check.mjs",
     "test:privacy": "node scripts/build-privacy-inventory.mjs --check && node commercial/test/privacy.mjs",
-    "test:backend-boundaries": "node commercial/test/portal.mjs && node commercial/test/conversion.mjs && node commercial/test/owner-preparation.mjs && node commercial/test/inquiry-handoff.mjs && node commercial/test/portal-core.mjs && node commercial/test/customer-clarity.mjs",
+    "test:backend-boundaries": "node commercial/test/portal.mjs && node commercial/test/conversion.mjs && node commercial/test/owner-preparation.mjs && node commercial/test/inquiry-handoff.mjs && node commercial/test/portal-core.mjs && node commercial/test/customer-clarity.mjs && node commercial/test/proposal-expenses.mjs",
     "test:website-privacy": "node scripts/test-website-privacy.mjs"
   },
   "dependencies": {
