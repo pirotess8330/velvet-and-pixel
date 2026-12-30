@@ -1,5 +1,5 @@
 {
-  "enabled": false,
+  "enabled": true,
   "id": "portal-launch-v12-20261230",
   "purpose": "Owner-authorized one-time live customer verification using a synthetic private project, only through native main deployment. Arm after customer access is live; retire after durable verification. Never send email or access real customer data."
 }
