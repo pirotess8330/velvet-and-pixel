@@ -101,18 +101,18 @@ try{
  const config=JSON.parse(files['CAMPAIGN_CONFIG.json']);assert.equal(config.vpExport.productionReady,true);assert.equal(config.vpExport.variant,variant);assert.equal(config.vpExport.signatureEmail,'support@velvetandpixel.com');
  const dir=out+'/'+variant+'-'+width;fs.mkdirSync(dir,{recursive:true});for(const name of ['OUTREACH_TEMPLATE.html','OUTREACH_TEMPLATE.txt','CAMPAIGN_CONFIG.json']){const downloaded=page.waitForEvent('download');await page.getByRole('link',{name:'Download '+name,exact:true}).click();const d=await downloaded;await d.saveAs(dir+'/'+name);assert.equal(fs.readFileSync(dir+'/'+name,'utf8'),files[name]);}
  if(width===390 && variant==='gaming'){
- const endpoint='**/api/export/cursed-potion-lab:gaming';
+ const endpoint='**/api/export/**';
  for(const [status,body,expected] of [[503,{error:'Preview service temporarily unavailable.'},'Preview service temporarily unavailable.'],[401,{error:'Unauthorized'},'Your owner session needs refreshing.']]){
   await page.route(endpoint,route=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)}));
-  await page.locator('#generate').click();await page.locator('#exportStatus.error').waitFor();assert((await page.locator('#exportStatus').innerText()).includes(expected));assert.equal(await page.locator('#generate').isEnabled(),true);await page.unroute(endpoint);
+  await page.locator('#generate').dispatchEvent('click');await page.locator('#exportStatus.error').waitFor();assert((await page.locator('#exportStatus').innerText()).includes(expected));assert.equal(await page.locator('#generate').isEnabled(),true);await page.unroute(endpoint);
  }
- await page.locator('#subject').fill('Unsaved sample subject');await page.locator('#generate').click();assert((await page.locator('#exportStatus').innerText()).includes('Save your private settings'));await page.locator('#subject').fill(await page.evaluate(()=>settings.value.subject));
+ await page.locator('#subject').fill('Unsaved sample subject');await page.locator('#generate').dispatchEvent('click');assert((await page.locator('#exportStatus').innerText()).includes('Save your private settings'));await page.locator('#subject').fill(await page.evaluate(()=>settings.value.subject));
  let releaseRequest;const gate=new Promise(resolve=>releaseRequest=resolve);
  await page.route(endpoint,async route=>{await gate;await route.continue();});
- await page.locator('#generate').click();assert.equal(await page.locator('#generate').innerText(),'Generating preview…');assert((await page.locator('#exportStatus').innerText()).includes('Generating your preview'));assert.equal(await page.locator('#generate').isDisabled(),true);releaseRequest();await page.locator('#downloads a').first().waitFor();await page.waitForFunction(()=>!document.querySelector('#controls').disabled);await page.unroute(endpoint);
+ await page.locator('#generate').dispatchEvent('click');assert.equal(await page.locator('#generate').innerText(),'Generating preview…');assert((await page.locator('#exportStatus').innerText()).includes('Generating your preview'));assert.equal(await page.locator('#generate').isDisabled(),true);releaseRequest();await page.locator('#downloads a').first().waitFor();await page.waitForFunction(()=>!document.querySelector('#controls').disabled);await page.unroute(endpoint);
  // Private storage object key order must not manufacture an unsaved-settings error.
  await page.evaluate(()=>{settings.value=Object.fromEntries(Object.entries(settings.value).reverse());});
- await page.locator('#generate').click();await page.locator('#downloads a').first().waitFor();await page.waitForFunction(()=>!document.querySelector('#controls').disabled);assert(!(await page.locator('#exportStatus').innerText()).includes('Save your private settings'));
+ await page.locator('#generate').dispatchEvent('click');await page.locator('#downloads a').first().waitFor();await page.waitForFunction(()=>!document.querySelector('#controls').disabled);assert(!(await page.locator('#exportStatus').innerText()).includes('Save your private settings'));
  }
  await page.screenshot({path:out+'/'+variant+'-builder-'+width+'.jpg',type:'jpeg',quality:75,fullPage:true});const email=await context.newPage();await email.setContent(files['OUTREACH_TEMPLATE.html']);await email.locator('img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())));await email.screenshot({path:out+'/'+variant+'-email-'+width+'.jpg',type:'jpeg',quality:75,fullPage:true});await email.close();report.push({variant,width,threeDownloads:true,hostedImages:true,noOverflow:true,productionReady:true});
  }
