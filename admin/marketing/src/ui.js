@@ -12,11 +12,23 @@ function notice(message, error = false) {
   $('notice').classList.toggle('error', error);
 }
 async function api(path, method = 'GET', body) {
-  const r = await fetch(base + '/api/' + path, {
-    method,
-    headers: method === 'GET' ? {} : { 'Content-Type': 'application/json', 'X-VP-Admin': '1' },
-    ...(method === 'GET' ? {} : { body: JSON.stringify(body || {}) }),
-  });
+  let r;
+  try {
+    r = await fetch(base + '/api/' + path, {
+      signal: AbortSignal.timeout(30000),
+      method,
+      headers: method === 'GET' ? {} : { 'Content-Type': 'application/json', 'X-VP-Admin': '1' },
+      ...(method === 'GET' ? {} : { body: JSON.stringify(body || {}) }),
+    });
+  } catch (error) {
+    throw Error(error.name === 'TimeoutError'
+      ? 'The request timed out. Check your connection and try again.'
+      : 'The request could not connect. Check your connection and try again.');
+  }
+  if (r.redirected || r.status === 401 || r.status === 403)
+    throw Error('Your owner session needs refreshing. Close and reopen this app, then sign in again.');
+  if (!r.headers.get('content-type')?.includes('application/json'))
+    throw Error('The server did not return a valid response. Reopen the app and try again.');
   const value = await r.json();
   if (!r.ok) throw Error(value.error || 'Request failed');
   return value;
@@ -33,12 +45,13 @@ function warning() {
           ? ''
           : ' Product copy/visual approval is also required.');
 }
-function clear() {
+function clear({ keepFeedback = false } = {}) {
   for (const u of urls) URL.revokeObjectURL(u);
   urls = [];
   bundle = null;
   planId = null;
   $('downloads').replaceChildren();
+  if (!keepFeedback) $('exportStatus').textContent = '';
   $('plain').textContent = '';
   $('preview').srcdoc = '';
   $('confirmation').hidden = true;
@@ -50,7 +63,8 @@ function fields() {
   );
 }
 function dirty() {
-  return JSON.stringify(fields()) !== JSON.stringify(settings.value);
+  const current = fields();
+  return Object.keys(current).some(key => current[key] !== settings.value[key]);
 }
 async function select(entryId) {
   clear();
@@ -142,7 +156,7 @@ async function select(entryId) {
 }
 async function generate() {
   if (dirty()) throw Error('Save your private settings before generating files.');
-  clear();
+  clear({ keepFeedback: true });
   bundle = await api('export/' + selected.id, 'POST', {});
   $('preview').srcdoc = bundle.files['OUTREACH_TEMPLATE.html'];
   $('plain').textContent = bundle.files['OUTREACH_TEMPLATE.txt'];
@@ -167,24 +181,41 @@ async function generate() {
         : 'Files generated for review. Import validation is blocked/unverified; do not treat this as production acceptance.',
   );
 }
-function action(fn) {
+function action(fn, { exportFeedback = false } = {}) {
   return async () => {
     if (busy) return;
     busy = true;
     $('controls').disabled = true;
+    const buttonLabel = $('generate').textContent;
+    if (exportFeedback) {
+      $('generate').textContent = 'Generating preview…';
+      $('exportStatus').textContent = 'Generating your preview and three export files…';
+      $('exportStatus').classList.remove('error');
+      $('preview').setAttribute('aria-busy', 'true');
+    }
     try {
       await fn();
+      if (exportFeedback) {
+        $('exportStatus').textContent = $('notice').textContent;
+        $('exportStatus').scrollIntoView({ block: 'nearest' });
+      }
     } catch (e) {
       notice(e.message, true);
-      $('notice').scrollIntoView({ block: 'nearest' });
+      const feedback = exportFeedback ? $('exportStatus') : $('notice');
+      if (exportFeedback) { feedback.textContent = e.message; feedback.classList.add('error'); }
+      feedback.scrollIntoView({ block: 'nearest' });
     } finally {
       $('controls').disabled = false;
+      if (exportFeedback) {
+        $('generate').textContent = buttonLabel;
+        $('preview').removeAttribute('aria-busy');
+      }
       busy = false;
     }
   };
 }
 $('campaign').addEventListener('change', action(select));
-$('generate').addEventListener('click', action(generate));
+$('generate').addEventListener('click', action(generate, { exportFeedback: true }));
 $('settings').addEventListener('submit', (event) => {
   event.preventDefault();
   action(async () => {

@@ -103,13 +103,15 @@ a:focus-visible {
   margin: 0;
 }
 .validation,
-#notice:not(:empty) {
+#notice:not(:empty),
+#exportStatus:not(:empty) {
   padding: 14px;
   border-left: 3px solid #f0b763;
   background: #251f29;
   overflow-wrap: anywhere;
 }
-#notice.error {
+#notice.error,
+#exportStatus.error {
   border-color: #ff8282;
 }
 details,
