@@ -163,7 +163,7 @@ export class CampaignState {
     const saved = await this.ctx.storage.get('settings:' + id);
     if (saved) {
       const productEmail=entry.productConfig?.supportEmail;
-      if(productEmail && (!saved.value.signatureEmail || saved.value.signatureEmail==='velvetandpixel@gmail.com')) return {...saved,revision:saved.revision+'~contact-'+entry.manifestRevision.slice(0,12),value:{...saved.value,signatureEmail:productEmail}};
+      if(productEmail && (!saved.value.signatureEmail || saved.value.signatureEmail==='velvetandpixel@gmail.com' || (entry.slug==='cursed-potion-lab' && saved.value.signatureEmail==='potionlab@outreach.velvetandpixel.com'))) return {...saved,revision:saved.revision+'~contact-'+entry.manifestRevision.slice(0,12),value:{...saved.value,signatureEmail:productEmail}};
       const formerNames = entry.formerNames || [];
       const oldName = formerNames.includes(saved.value.campaignName);
       const oldSubject = formerNames.some(name => saved.value.subject === name || saved.value.subject === name + ' — Velvet & Pixel');

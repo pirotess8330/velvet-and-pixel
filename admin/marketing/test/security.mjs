@@ -448,12 +448,17 @@ for(const variant of ['gaming','creative-learning']){
  assert(pack.files[EXPORT_FILES[0]].includes('Enchanted Potion Lab'));
  assert(pack.files[EXPORT_FILES[1]].includes('Enchanted Potion Lab'));
  assert(!pack.files[EXPORT_FILES[0]].includes('youtube.com'));
- assert(!pack.ready);
- assert.equal(JSON.parse(pack.files[EXPORT_FILES[2]]).releaseState,'unreleased');
+ assert(pack.ready);
+ assert.equal(JSON.parse(pack.files[EXPORT_FILES[2]]).releaseState,'released');
+ assert.equal(JSON.parse(pack.files[EXPORT_FILES[2]]).vpExport.signatureEmail,'support@velvetandpixel.com');
 }
 const oldPotionState = new CampaignState({storage:{get:async()=>({revision:'old-potion',value:{campaignName:'Cursed Potion Lab',subject:'Cursed Potion Lab — Velvet & Pixel',signatureEmail:'campaign@example.invalid',folderId:'existing_folder_123'}})}},env);
 const newPotionSettings=await oldPotionState.settings('cursed-potion-lab:gaming');
 assert.equal(newPotionSettings.value.campaignName,'Enchanted Potion Lab');
-assert.equal(newPotionSettings.value.subject,'Enchanted Potion Lab — Velvet & Pixel');
+assert.equal(newPotionSettings.value.subject,potionEntry.defaultSubject);
 assert.equal(newPotionSettings.value.folderId,'existing_folder_123');
-console.log('PASS: Enchanted identity, two unchanged export variants, verified canonical destination, old defaults and Drive folder compatibility, unset trailer and unreleased gate.');
+console.log('PASS: Enchanted identity, two unchanged export variants, verified canonical destination, old defaults and Drive folder compatibility, unset trailer and verified public release.');
+
+const legacyPotionContact = new CampaignState({storage:{get:async()=>({revision:'contact-old',value:{campaignName:'My approved campaign',subject:'My private subject',signatureEmail:'potionlab@outreach.velvetandpixel.com',folderId:'existing_folder_123'}})}},env);
+const migratedContact=await legacyPotionContact.settings('cursed-potion-lab:creative-learning');
+assert.equal(migratedContact.value.signatureEmail,'support@velvetandpixel.com');assert.equal(migratedContact.value.subject,'My private subject');assert.equal(migratedContact.value.folderId,'existing_folder_123');

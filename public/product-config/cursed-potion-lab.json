@@ -4,12 +4,13 @@
   "name": "Enchanted Potion Lab",
   "fullTitle": "Enchanted Potion Lab: Alchemy",
   "tagline": "Pour. Stir. Discover.",
-  "supportEmail": "potionlab@outreach.velvetandpixel.com",
+  "supportEmail": "support@velvetandpixel.com",
   "websiteUrl": "https://potionlab.velvetandpixel.com/",
   "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedpotionlab",
   "release": {
-    "status": "development",
-    "label": "Coming soon to Android"
+    "status": "released",
+    "label": "Available on Google Play",
+    "verifiedAt": "2027-01-01"
   },
   "trailer": null
 }

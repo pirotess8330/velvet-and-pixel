@@ -89,7 +89,10 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
   const entitlementCopy = product.entitlements?.summary || [product.entitlements?.free,product.entitlements?.pro].filter(Boolean).join(' ');
   const sharedFooterRow = sharedFooter.html ? `<tr><td bgcolor="#17141b" style="background:#17141b;">${sharedFooter.html}</td></tr>` : '';
   const copy = product.emailCopy || {};
-  const invitation = normalize(collaboration) || normalize(copy.invitation);
+  const personalizedInvitation = normalize(collaboration) || normalize(copy.invitation);
+  const invitation = [normalize(copy.invitationPrefix),personalizedInvitation].filter(Boolean).join(' ');
+  const contactText = copy.contactBefore && copy.contactAfter ? copy.contactBefore + product.supportEmail + copy.contactAfter : '';
+  const introMarkup = (s,i) => { const lead=campaign?.introductionLead; if(i===0&&lead){assert(s.startsWith(lead),'Approved introduction lead must match its text');return '<strong>'+e(lead)+'</strong>'+lines(s.slice(lead.length));}return lines(s); };
   const resource=campaign?.printableResources || product.printableResources;
   assert(Array.isArray(attachments),'attachments must be an array of supplied file metadata');
   const attached=resource?.attachment && attachments.some(a=>a.filename===resource.attachment.filename && a.mimeType===resource.attachment.mimeType && a.bytes===resource.attachment.bytes);
@@ -129,7 +132,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
   } else {
     // Retain game presentation while sharing additive-copy and invitation semantics.
     content = {
-      ...t,name:product.name,tagline:product.tagline,introduction:paragraphs(introduction).map(s=>`<p style="margin:0 0 12px;font-size:16px;line-height:1.6;">${lines(s)}</p>`).join(''),releaseLabel:product.release.label,
+      ...t,name:product.name,tagline:product.tagline,introduction:paragraphs(introduction).map((s,i)=>`<p style="margin:0 0 12px;font-size:16px;line-height:1.6;">${introMarkup(s,i)}</p>`).join(''),releaseLabel:product.release.label,
       wordmark:image(product.shared.wordmark,236,product.websiteUrl),appIcon:image(product.appIcon,72,product.websiteUrl),
       productTitle:product.titleArtwork?image(product.titleArtwork,344):e(product.name),
       personalizedCopy:[greeting,openingCopy].flatMap(paragraphs).map(s=>paragraph(s)).join(''),
@@ -139,7 +142,7 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
       outputRows:examples.map(o=>row(`<h2 style="margin:0 0 12px;font:normal 24px/1.3 Georgia,serif;">${e(o.heading)}</h2>`+(o.description?paragraph(o.description):'')+image(o.image,552)+(o.disclosure?paragraph(o.disclosure,t.muted):''))).join(''),
       videoRow:product.demonstration?row(`<h2 style="margin:0 0 12px;font:normal 24px/1.3 Georgia,serif;">See it in motion</h2>`+image(product.demonstration.thumbnail,552,product.demonstration.url)+`<p style="margin:12px 0 0;font-size:16px;line-height:1.5;">${link(product.demonstration.url,'Watch the demonstration on YouTube')}</p>`):'',
       entitlementRow:product.entitlements?.free||product.entitlements?.pro?row(['free','pro'].filter(k=>product.entitlements[k]).map(key=>`<h2 style="margin:0 0 8px;font:normal 23px/1.3 Georgia,serif;">${key==='free'?'Start free':'Pro, one time'}</h2>`+paragraph(product.entitlements[key])).join('')):product.entitlements?.summary?row(paragraph(product.entitlements.summary)):'',
-      invitation:paragraphs(invitation).map(s=>paragraph(s)).join(''),
+      invitation:paragraphs(invitation).map(s=>paragraph(s)).join('')+(contactText?`<p style="margin:0 0 16px;color:${t.text};font-size:16px;line-height:1.6;">${e(copy.contactBefore)}<a style="color:${t.accent}" href="mailto:${e(product.supportEmail)}">${e(product.supportEmail)}</a>${e(copy.contactAfter)}</p>`:''),
       resourceLinks:[product.websiteUrl?link(product.websiteUrl,'Explore the product website'):'',product.pressKitUrl?link(product.pressKitUrl,'Browse press resources'):''].filter(Boolean).map(s=>`<p style="margin:0 0 12px;">${s}</p>`).join(''),
       disclosures:product.disclosures?.map(s=>`<p style="margin:0 0 12px;">${e(s)}</p>`).join('')||'',
       sharedFooterRow
@@ -220,12 +223,12 @@ export function renderEmail(product, {footer, footerText, greeting, opening, col
     ...(product.category==='utility' && copy.featuresHeading ? [copy.featuresHeading] : []),
     ...product.features.map(f=>`${f.heading}: ${f.description}`),
     ...(product.category==='game'&&product.entitlements?[product.entitlements.free,product.entitlements.pro]:[]),
-    invitation,product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text
+    invitation,contactText,product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text
   ].filter(Boolean).join('\n\n')+'\n';
   if(campaign?.presentation==='creative-learning'){
     const educationalText=[product.name,!released?'Coming soon to Android':null,product.tagline,campaign.supportingMessage,heading,openingCopy,introduction,resourceText,campaign.guideHeading,campaign.guideCopy,
       ...product.features.map(f=>`${f.heading}: ${f.description}`),'A sprinkle of something unexpected.',campaign.companionHeading,campaign.companionCopy,
-      ...(product.demonstration?[`Watch: ${product.demonstration.url}`]:[]),invitation,campaign.learningDestination?.url,(releasePreview?'Available on Google Play':product.release.label),
+      ...(product.demonstration?[`Watch: ${product.demonstration.url}`]:[]),invitation,contactText,campaign.learningDestination?.url,(releasePreview?'Available on Google Play':product.release.label),
       ...(released?[`Google Play: ${product.googlePlayUrl}`]:[]),product.websiteUrl,product.pressKitUrl,...(product.disclosures||[]),sharedFooter.text].filter(Boolean).join('\n\n')+'\n';
     return {html,plainText:educationalText};
   }
