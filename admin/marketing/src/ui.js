@@ -154,8 +154,14 @@ async function select(entryId) {
   $('generate').disabled = !selected.validation.canonical;
   notice('Campaign loaded. Private settings are owner-only.');
 }
+async function saveSettings() {
+  settings = await api('settings/' + selected.id, 'PUT', {
+    revision: settings.revision,
+    value: fields(),
+  });
+}
 async function generate() {
-  if (dirty()) throw Error('Save your private settings before generating files.');
+  if (dirty()) await saveSettings();
   clear({ keepFeedback: true });
   bundle = await api('export/' + selected.id, 'POST', {});
   $('preview').srcdoc = bundle.files['OUTREACH_TEMPLATE.html'];
@@ -219,10 +225,7 @@ $('generate').addEventListener('click', action(generate, { exportFeedback: true 
 $('settings').addEventListener('submit', (event) => {
   event.preventDefault();
   action(async () => {
-    settings = await api('settings/' + selected.id, 'PUT', {
-      revision: settings.revision,
-      value: fields(),
-    });
+    await saveSettings();
     clear();
     notice('Private campaign settings saved. Generate fresh files.');
   })();
