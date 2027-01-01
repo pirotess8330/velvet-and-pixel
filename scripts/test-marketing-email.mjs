@@ -169,10 +169,10 @@ console.log('PASS: default/omitted/paired override CLI footer modes, no unresolv
  assert(edu.html.includes('Little experiments. Big discoveries.') && !gaming.html.includes('Learning is a little more magical with a friend.'));
  assert(edu.html.includes('&lt;script&gt;') && !edu.html.includes('Private opening <script>'));
  for(const output of [edu.html,edu.plainText]){
-  assert(output.indexOf('Private opening')<output.indexOf('A little laboratory for curious minds.'));
-  assert(output.includes('Explore creative questions together'));
-  assert(output.includes('Private invitation') && !output.includes(p.campaignVariants['creative-learning'].emailCopy.invitation));
-  assert(!output.includes('play.google.com/store/apps/details') && !output.includes('chatgpt.site'));
+  assert(output.indexOf('Private opening')<output.indexOf(p.campaignVariants['creative-learning'].introductionLead));
+  assert(output.includes('ASMR-style sounds') && output.includes(p.campaignVariants['creative-learning'].emailCopy.invitationPrefix));
+  assert(output.includes('Private invitation') && output.includes('support@velvetandpixel.com'));
+  assert(output.includes(p.googlePlayUrl) && !output.includes('chatgpt.site'));
  }
  assert.throws(()=>renderEmail(p,{variant:'unknown'}));
  const invalid=structuredClone(p);invalid.campaignVariants['creative-learning'].release={status:'released'};
@@ -201,6 +201,7 @@ console.log('PASS: default/omitted/paired override CLI footer modes, no unresolv
 // Platform cue is visible before the hero, and a Play badge requires verified release state.
 {
  const p=JSON.parse(fs.readFileSync('marketing/products/cursed-potion-lab.json'));
+ p.release={status:'development',label:'Coming soon to Android'};
  for(const variant of ['gaming','creative-learning']){
   const hero=variant==='gaming'?p.banner:p.campaignVariants[variant].banner;
   const draft=renderEmail(p,{variant});

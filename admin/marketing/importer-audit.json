@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "auditedAt": "2026-12-24",
+  "auditedAt": "2027-01-01",
   "entries": {
     "before-after-studio:default": {
       "htmlSha256": "e87f221cacb8912b7b0beadcae312052f2b304641bb5b1da26be14a3e23b1947",
@@ -14,7 +14,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:default": {
       "htmlSha256": "a1f0ea8e59612f81c3a25e80572c90792cbc734de8543cd76561ecdf60897acb",
@@ -28,7 +28,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:general--release-follow-up": {
       "htmlSha256": "326550648b9bc7e1ad1ee6614626e3073944bab370075c86f1b648d11ad1e7f4",
@@ -42,7 +42,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:candlelit-abbey--general-introduction": {
       "htmlSha256": "bff02f190db3ed307de46acc8780dc2c591b73b9afe857a5b3ba6f493f802289",
@@ -56,7 +56,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:candlelit-abbey--release-follow-up": {
       "htmlSha256": "40740ea9c6ec65c9d662c999c3288aaa0fcf468ac13a55be1b344fa436620470",
@@ -70,7 +70,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:moonlit-cathedral--general-introduction": {
       "htmlSha256": "e4536007e15f9a9f684f1c2f6dac19412e38cb681d516a2dbcb039055ebe3955",
@@ -84,7 +84,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:moonlit-cathedral--release-follow-up": {
       "htmlSha256": "9d55d36b766344b7f17fdfb6a8a47a2ad6cae1a95f6d6de935757eea4b18530e",
@@ -98,7 +98,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:overgrown-chapel--general-introduction": {
       "htmlSha256": "83d685b8f2049dc024de889891d640aefe43215553d392d9d933aab4935a5d7c",
@@ -112,7 +112,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:overgrown-chapel--release-follow-up": {
       "htmlSha256": "9eacfe8cf0caa9ea40adea97facba624962baa43a458d0d3ea82cd8b85a8f4f5",
@@ -126,7 +126,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:blooming-cloister--general-introduction": {
       "htmlSha256": "b3703afeb4198035c88de3271e84784354387890d94a843933c8f1a92be1febc",
@@ -140,7 +140,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:blooming-cloister--release-follow-up": {
       "htmlSha256": "3c79dbb4d81a24fc24fcea3ea9580879ef05a291384b57599306fb36b245c123",
@@ -154,7 +154,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:crimson-vespers--general-introduction": {
       "htmlSha256": "1f34b8565179f14771bb5b38e91e986f99be658732afdf58ca38f12105b77ec9",
@@ -168,7 +168,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:crimson-vespers--release-follow-up": {
       "htmlSha256": "2cd6b3053e59a3b5e8e6ff352a970364d18a5b12c7ba791355347c54b4f29ce0",
@@ -182,7 +182,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:obsidian-organum--general-introduction": {
       "htmlSha256": "ce2fb1dbc4a135ed7bc7401d45541591bdea0129521900454076fa3f1ba90737",
@@ -196,7 +196,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:obsidian-organum--release-follow-up": {
       "htmlSha256": "a31114270d34f47b07692ceaa71d684545708e2d94d8ebc1e4eef04a60ee3955",
@@ -210,7 +210,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:emerald-abyss--general-introduction": {
       "htmlSha256": "42bb41093735143a0fdd1ed5c3da216a01ed019533fef5d26aac8165cca71cea",
@@ -224,7 +224,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:emerald-abyss--release-follow-up": {
       "htmlSha256": "7976000d7441fb0907e2168fc464da0b3c6bcb884f42792635a7da686ff6a5e6",
@@ -238,7 +238,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:astral-basilica--general-introduction": {
       "htmlSha256": "8cea4d2cf8f889a7a502bac1dddbe1fc3900876b3435e1c511fc52e748449043",
@@ -252,7 +252,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:astral-basilica--release-follow-up": {
       "htmlSha256": "13ede08e2e81188bbad977e5e8fe4d00f909502451fed0f8447dcc80704fadcb",
@@ -266,7 +266,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:cathedral-of-cascades--general-introduction": {
       "htmlSha256": "651b10777b3c2bfda39d81c7a28677b35d096f3c822dd44e860542a9c31fbb29",
@@ -280,7 +280,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-gem-windows:cathedral-of-cascades--release-follow-up": {
       "htmlSha256": "a7699baaa650a7f0f61d6eb07b43b083c271b0d70a1024f0eccd3b6974df7381",
@@ -294,13 +294,13 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-potion-lab:gaming": {
-      "htmlSha256": "1623d2e57a210eefca79704f03de0b08a861f8b46191abc4f66bd5576197b43d",
+      "htmlSha256": "697e7d0272bf252bc38de69a41bd410d53ed173dae04e5db971e2bdc12bd4219",
       "fidelity": {
-        "source": "7e2a4e52d4fa7d4b5e3f06fdc4f5caa7a422bbb05e53b6f52a9a725df94b1679",
-        "imported": "7e2a4e52d4fa7d4b5e3f06fdc4f5caa7a422bbb05e53b6f52a9a725df94b1679",
+        "source": "72e48892986a3cc765fac511582ae2b79eb070f0454777f4259fb93cccc1b0d9",
+        "imported": "72e48892986a3cc765fac511582ae2b79eb070f0454777f4259fb93cccc1b0d9",
         "passed": true
       },
       "status": "passed",
@@ -308,13 +308,13 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "cursed-potion-lab:creative-learning": {
-      "htmlSha256": "200ff06fc0f32eafe245d384ebd36d2cd6893989624666b6135cd70ee48d3b67",
+      "htmlSha256": "652d3940701da2109b684865ae5a4354e806633100428c8a5a5e9567f500e666",
       "fidelity": {
-        "source": "c9cd54788cbc633028ba9732916899cbf8a3a20cf9110f36f4dc3e901f906965",
-        "imported": "c9cd54788cbc633028ba9732916899cbf8a3a20cf9110f36f4dc3e901f906965",
+        "source": "675dad8adc917746631c842a55b17e225f02392c19269e8b6040214cc835f33c",
+        "imported": "675dad8adc917746631c842a55b17e225f02392c19269e8b6040214cc835f33c",
         "passed": true
       },
       "status": "passed",
@@ -322,7 +322,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "spinreel:default": {
       "htmlSha256": "91d555fec25d6063fb8597b06e7ec6f898250ef661e5ff3eb8d5ac7546b21289",
@@ -336,7 +336,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "tattoo-flash-sheet-maker:default": {
       "htmlSha256": "edc017851a96370cbdf4cb142dd0471b7fb2e99d75888d722ff55c20232428ab",
@@ -350,7 +350,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "wheres-my-stuff:default": {
       "htmlSha256": "5fba136a4a3b2920c284ee814a5f6d0d1e782805722310bf61edd59edc6557bc",
@@ -364,7 +364,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "velvet-and-pixel-commercial-development:spokane-visual-artists": {
       "htmlSha256": "a7da9113479bd2045f8ed63db83de5f2b1d11d46015d13096fc8d19a1b93f09c",
@@ -378,7 +378,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "velvet-and-pixel-commercial-development:nationwide-visual-artists": {
       "htmlSha256": "de2ee10f2bda642e1684d070f5106b09a6bcdd5b8ff1a2f200a8fad2d0a80c41",
@@ -392,7 +392,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "velvet-and-pixel-commercial-development:spokane-beauty": {
       "htmlSha256": "a8c1b9fb9cc000104d004549149a2f458a052610d218b8f004f61b4937dc3a76",
@@ -406,7 +406,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "velvet-and-pixel-commercial-development:nationwide-beauty": {
       "htmlSha256": "82caaef53dfd77764d9807f25ed1fc9ccba6af68402a8cf84c3647c502b438e6",
@@ -420,7 +420,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "velvet-and-pixel-commercial-development:spokane-photography": {
       "htmlSha256": "7f6f59e6e85ef1387238bd55d4d0c853acdd30691d32aaad209d78164a3683cc",
@@ -434,7 +434,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "velvet-and-pixel-commercial-development:nationwide-photography": {
       "htmlSha256": "a1b3c8c1675354e0be2a2fb80f2dd07974189f6d4032b7eeb6bc2aafdea529e2",
@@ -448,7 +448,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "velvet-and-pixel-commercial-development:spokane-hair-barbering": {
       "htmlSha256": "fc275b7032c7326cd21bdc60cf49255c117d9580d974184ff09598971328907d",
@@ -462,7 +462,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "velvet-and-pixel-commercial-development:nationwide-hair-barbering": {
       "htmlSha256": "937351f69b210bd34231be4de294587fad086a29d15f0821d79a4d2264486dcc",
@@ -476,7 +476,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "velvet-and-pixel-commercial-development:spokane-jewelry": {
       "htmlSha256": "ae78323364263a183c3ddc88a7192f7b3ae6e855a35260727a0f543de661ebb9",
@@ -490,7 +490,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "velvet-and-pixel-commercial-development:nationwide-jewelry": {
       "htmlSha256": "da4db561caa9f25d6996c836b7fe4cfec43da14ed98cdbeac8e0ac9b9cea63bd",
@@ -504,7 +504,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "velvet-and-pixel-commercial-development:spokane-pottery-ceramics": {
       "htmlSha256": "685d6a36ac3cc3bb7fd19a36e57694379fb6f91a0dba8649f531b3a905ae898e",
@@ -518,7 +518,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     },
     "velvet-and-pixel-commercial-development:nationwide-pottery-ceramics": {
       "htmlSha256": "debb51d26f19a7114ebf9a03869954a6ab7515fdafa1d5d68189c77e2d3ec7e9",
@@ -532,7 +532,7 @@
       "revision": "e08637e972cb1eeb0be6573b40ce47f9bb442f9af7ea9e4b23b613f22402a9c3",
       "removedStyles": [],
       "packageImporter": true,
-      "sourceCommit": "262e9037fe50e9c6fe700f9f9aa95ad846ba9f18"
+      "sourceCommit": "835eec753b9f4ac7b3438c3d4f1da2151408cfec"
     }
   }
 }

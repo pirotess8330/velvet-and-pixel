@@ -120,7 +120,7 @@
     "introduction": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 700
+      "maxLength": 1200
     },
     "googlePlayUrl": {
       "type": "string",
@@ -275,6 +275,21 @@
           "minLength": 1,
           "maxLength": 120,
           "pattern": "^[^\\r\\n\\u0000-\\u001f]+$"
+        },
+        "invitationPrefix": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 700
+        },
+        "contactBefore": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 700
+        },
+        "contactAfter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 700
         }
       }
     },
@@ -338,7 +353,7 @@
           "introduction": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 700
+            "maxLength": 1200
           },
           "banner": {
             "$ref": "#/$defs/image"
@@ -359,6 +374,27 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 700
+              },
+              "invitationPrefix": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 700
+              },
+              "contactBefore": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 700
+              },
+              "contactAfter": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 700
+              },
+              "subject": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "pattern": "^[^\\r\\n\\u0000-\\u001f]+$"
               }
             }
           },
@@ -426,6 +462,11 @@
           },
           "printableResources": {
             "$ref": "#/$defs/printableResources"
+          },
+          "introductionLead": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
           }
         },
         "allOf": [

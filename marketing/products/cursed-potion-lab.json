@@ -4,10 +4,11 @@
   "name": "Enchanted Potion Lab",
   "slug": "cursed-potion-lab",
   "category": "game",
-  "reviewStatus": "marketing-review",
+  "reviewStatus": "approved",
   "release": {
-    "status": "development",
-    "label": "Coming soon to Android"
+    "status": "released",
+    "label": "Available on Google Play",
+    "verifiedAt": "2027-01-01"
   },
   "theme": {
     "accent": "#83e3d4",
@@ -83,7 +84,8 @@
     }
   ],
   "emailCopy": {
-    "invitation": "Would you be interested in exploring Enchanted Potion Lab or sharing it with your community?"
+    "invitation": "Would you be interested in exploring Enchanted Potion Lab or sharing it with your community?",
+    "subject": "Enchanted Potion Lab is here — Pour. Stir. Discover."
   },
   "websiteUrl": "https://potionlab.velvetandpixel.com/",
   "shared": {
@@ -214,7 +216,7 @@
       },
       "tagline": "Little experiments. Big discoveries.",
       "supportingMessage": "Imagine. Experiment. Discover.",
-      "introduction": "A little laboratory for curious minds. Enchanted Potion Lab invites players to pour, stir and notice what changes: a green surprise, a little more color, a sprinkle of sparkle.\n\nExplore creative questions together, make a prediction and describe what you discover. These optional shared activities follow the game’s artistic rules; they are an opportunity for curiosity and imagination, not a formal curriculum.\n\nFree to play, with optional permanent one-time purchases. No advertisements or subscriptions.",
+      "introduction": "What if learning about colors, textures and mixing could feel like playing in a magical laboratory? Enchanted Potion Lab is a fun, interactive game for children to explore colors, proportions and textures through creative experimentation.\n\nPour colorful liquids, sprinkle sparkling glitter and stir magical mixtures. Watch powders drift through syrup, colors swirl together and ingredients sparkle. With satisfying ASMR-style sounds and visuals, children can explore, create and discover at their own pace.\n\nThe free game includes 105 potion discoveries, 21 magical companions, 19 ingredients and three atmospheric laboratories. No advertisements, subscriptions or account required to play. Optional one-time purchases expand the experience.",
       "banner": {
         "assetId": "epl-education-banner-v2",
         "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/epl-education-banner-v2.jpg",
@@ -247,14 +249,14 @@
         "mimeType": "image/jpeg",
         "assetId": "cpl-email-companions"
       },
-      "guideHeading": "Learning is a little more magical with a friend.",
-      "guideCopy": "What do you think will happen? Try a small mixture, look closely and share what you notice. Pip keeps you company in the game; these optional questions are activities to explore together.",
-      "companionHeading": "A little company for every experiment.",
-      "companionCopy": "Players can discover little magical companions who accompany their experiments, greet and react. Pip is fully revealed here; the other curious little creatures keep their mystery.",
+      "guideHeading": "Make predictions. Experiment. Discover.",
+      "guideCopy": "Encourage curiosity as children try different combinations, predict what might happen and observe the results. Pip makes every experiment a little more fun.",
+      "companionHeading": "Discover magical friends and make the lab your own",
+      "companionCopy": "Discover adorable companions, collect magical potions and decorate a personalized laboratory. Every new discovery gives children another reason to explore and create.",
       "features": [
         {
-          "heading": "What happens when colors meet?",
-          "description": "Small Moonwater and Sunspun Syrup mixtures can make a green surprise. Explore the game’s artistic color relationships together; they follow their own magical rules.",
+          "heading": "Explore the magic of color mixing",
+          "description": "Mix different colors and discover new shades in the game's imaginative digital color system. Experiment with Moonwater and Sunspun Syrup to see how turquoise and gold can create a green surprise.",
           "screenshot": {
             "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-color-v1.jpg",
             "alt": "Three authentic unfinished flasks:turquoise,golden orange and their green mixture",
@@ -265,8 +267,8 @@
           }
         },
         {
-          "heading": "A little more of this. A little less of that.",
-          "description": "Compare small pours and describe the shift toward teal or yellow-green. Notice sparkle and sheen as well as hue. Predict. Mix. Observe. Discover.",
+          "heading": "Explore proportions, textures and movement",
+          "description": "Change the amount of each ingredient and watch the mixture transform. Explore how glitter, shimmering powders and opal chips move through different liquids, with satisfying sounds and mesmerizing visual effects.",
           "screenshot": {
             "url": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/cpl-learning-proportions-v1.jpg",
             "alt": "Actual mixture comparisons move from teal through green toward yellow green as proportions change",
@@ -278,15 +280,18 @@
         }
       ],
       "emailCopy": {
-        "invitation": "Would you be interested in exploring Enchanted Potion Lab or sharing its creative observation activities with the families, teachers or readers in your community?"
+        "invitationPrefix": "We would love for you to try Enchanted Potion Lab and share it with the parents, families and fellow educators in your community.",
+        "contactBefore": "Please reach out to our studio at ",
+        "contactAfter": " for additional information, educational resources or media materials. We'd love to hear from you!",
+        "subject": "Enchanted Potion Lab — A Magical Way for Kids to Explore Colors & Creativity"
       },
       "learningDestination": {
         "url": "https://potionlab.velvetandpixel.com/learning-through-magic/",
         "verifiedAt": "2026-12-09"
       },
       "printableResources": {
-        "heading": "Free printable magic — 17 pages",
-        "description": "Explore color, patterns, symmetry, visual textures, creativity and imagination with Pip. These illustrated activities stand alone: no game installation, registration or purchase is required. Traditional art-color examples are separate from the game’s artistic digital blends.",
+        "heading": "Free printable activities for home and classroom",
+        "description": "Our free 17-page activity book brings the magic off the screen with color exploration, patterns, symmetry, creative potion design and coloring pages. Use it alongside the game or on its own at home or in the classroom. No game download, registration or purchase required.",
         "pageCount": 17,
         "destination": "https://potionlab.velvetandpixel.com/learning-through-magic/#free-printables",
         "ctaLabel": "Explore the free printable activities",
@@ -336,7 +341,8 @@
             }
           }
         ]
-      }
+      },
+      "introductionLead": "What if learning about colors, textures and mixing could feel like playing in a magical laboratory?"
     }
   },
   "fullTitle": "Enchanted Potion Lab: Alchemy",
@@ -348,5 +354,5 @@
   "entitlements": {
     "summary": "Free with optional permanent one-time purchases. No advertisements or subscriptions."
   },
-  "supportEmail": "potionlab@outreach.velvetandpixel.com"
+  "supportEmail": "support@velvetandpixel.com"
 }

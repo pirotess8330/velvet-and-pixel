@@ -236,7 +236,7 @@ for (const file of fs
         name: productConfig.displayName,
         productConfig,
         formerNames: product.formerNames || [],
-        defaultSubject: product.emailCopy?.subject,
+        defaultSubject: campaign?.emailCopy?.subject || product.emailCopy?.subject,
         category: product.category,
         icon: product.appIcon,
         reviewStatus: dimension ? 'marketing-review' : product.reviewStatus,
@@ -247,7 +247,7 @@ for (const file of fs
         plainText,
         signatureSlot: sentinels.signature,
         links,
-        invitation: campaign?.emailCopy?.invitation || product.emailCopy?.invitation || '',
+        invitation: campaign?.emailCopy?.invitationPrefix ? '' : campaign?.emailCopy?.invitation || product.emailCopy?.invitation || '',
         validation,
       });
     }
