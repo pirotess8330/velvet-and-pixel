@@ -4,6 +4,9 @@ import Layout from "../layouts/Layout.astro";
 import BusinessCard from "../components/community/BusinessCard.astro";
 import NetworkContext from "../components/community/NetworkContext.astro";
 import CaseStudies from "../components/CaseStudies.astro";
+import AppActions from "../components/AppActions.astro";
+import { apps } from "../data/apps";
+const potion = apps.find(app => app.slug === "cursed-potion-lab")!;
 import {
   publicRecordSnapshot,
   publicBusiness,
@@ -34,5 +37,6 @@ const businesses = publicRecordSnapshot.businesses
       Sheet Maker demonstrate practical software built around organization,
       creative work and real studio workflows.
     </p><a class="button" href="/apps/">Explore published applications</a>
+    {potion.storeUrl && <section aria-label="Enchanted Potion Lab release"><h3>Enchanted Potion Lab</h3><p>{potion.status}. Pour. Stir. Discover.</p><AppActions app={potion} /></section>}
   </section></Layout
 >
