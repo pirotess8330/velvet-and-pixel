@@ -962,14 +962,17 @@
         "pageCount": 17
       },
       "release": {
-        "status": "development",
-        "label": "Coming soon to Android"
+        "status": "released",
+        "label": "Available on Google Play",
+        "verifiedAt": "2027-01-01"
       },
       "websiteUrl": "https://potionlab.velvetandpixel.com/",
       "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedpotionlab",
       "manifestUrl": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/manifest.json",
       "assetUrlsUrl": "https://velvetandpixel.com/email-media/products/cursed-potion-lab/asset-urls-v1.txt",
-      "emailHtml": {}
+      "emailHtml": {
+        "googlePlayBadge": "<a href=\"https://play.google.com/store/apps/details?id=com.velvetandpixel.cursedpotionlab\"><img src=\"https://velvetandpixel.com/email-media/global/google-play-badge.png\" width=\"180\" height=\"70\" alt=\"Get it on Google Play\" style=\"display:block;max-width:100%;height:auto;border:0;\" /></a>"
+      }
     }
   },
   "assets": [
